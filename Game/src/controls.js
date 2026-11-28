@@ -1,4 +1,4 @@
-import { screenOpen } from './keyboard.js';
+import { screenOpen, controlPrefs } from './keyboard.js';
 // REAL — input (touch joystick + camera drag, keyboard/mouse), third-person camera, player controller.
 import * as THREE from 'three';
 import { P2W } from './world.js';
@@ -25,6 +25,7 @@ export class Input {
       this.keys.add(e.code); if (e.code === 'KeyE' || e.code === 'Space') { e.preventDefault(); this.onInteract && this.onInteract(); } if (e.code === 'KeyP' || e.code === 'Tab') { e.preventDefault(); this.onPhone && this.onPhone(); } });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
     addEventListener('blur', () => this.keys.clear());
+    setInterval(() => this._padButtons(), 33);
   }
   _down(e) {
     if (!this.enabled) return;
@@ -65,9 +66,14 @@ export class Input {
     if (b(12)) P.y = 1; if (b(13)) P.y = -1; if (b(14)) P.x = -1; if (b(15)) P.x = 1;   // d-pad
     if (g.axes.length >= 4) { const lx = dead(g.axes[2]), ly = dead(g.axes[3]); this.look.x += lx * Math.abs(lx) * 420 * dt; this.look.y += ly * Math.abs(ly) * 300 * dt; }
     P.sprint = b(1) || b(7) || b(10);
-    const a = b(0), st = b(9) || b(3);
-    if (a && !P.a && !screenOpen()) this.onInteract && this.onInteract();
-    if (st && !P.st && !screenOpen()) this.onPhone && this.onPhone();
+  }
+  /** A (talk / use) and Start (phone), read on their own timer so a slow frame never swallows a press */
+  _padButtons() {
+    const P = this.pad; let g = null; try { for (const x of navigator.getGamepads ? navigator.getGamepads() : []) if (x && x.connected) { g = x; break; } } catch (e) {}
+    if (!g) return;
+    const b = (i) => !!(g.buttons[i] && g.buttons[i].pressed), a = b(0), st = b(9) || b(3);
+    if (this.enabled && a && !P.a && !screenOpen()) this.onInteract && this.onInteract();
+    if (this.enabled && st && !P.st && !screenOpen()) this.onPhone && this.onPhone();
     P.a = a; P.st = st;
   }
   read() {
@@ -104,7 +110,8 @@ export class FollowCamera {
     const now = performance.now();
     if (input) {
       if (input.look.x || input.look.y || input.zoom) this.lastLook = now;
-      this.yaw -= input.look.x * 0.006; this.pitch = THREE.MathUtils.clamp(this.pitch + input.look.y * 0.004, this.first ? -0.9 : 0.05, 1.1);
+      const cp = this._cp && performance.now() - this._cpT < 2000 ? this._cp : (this._cpT = performance.now(), this._cp = controlPrefs());   // camera speed and invert (Settings)
+      this.yaw -= input.look.x * 0.006 * cp.sens; this.pitch = THREE.MathUtils.clamp(this.pitch + input.look.y * 0.004 * cp.sens * (cp.invert ? -1 : 1), this.first ? -0.9 : 0.05, 1.1);
       input.look.set(0, 0);
       if (input.zoom) { this.dist = THREE.MathUtils.clamp(this.dist + input.zoom * 0.5, this.minDist, this.maxDist); input.zoom = 0; }
     }

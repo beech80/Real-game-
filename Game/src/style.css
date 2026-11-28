@@ -935,3 +935,41 @@ body.in-class #hud, body.in-class .hud-left, body.in-class #minimap { visibility
 .cr-entry .row { gap: 8px; flex-wrap: wrap; }
 .cr-band { max-width: 100%; }
 body.in-class .dialog, body.in-class .toasts { z-index: 37; }
+/* 🎮 controller hints: shown only while a game controller is in use */
+.pad-mode :focus-visible, .pad-mode :focus { outline: 4px solid #ffd27a !important; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(255, 210, 122, .25); }
+.pad-mode .i-key { display: grid !important; font-size: 0; width: 34px; height: 34px; border-radius: 50%; background: #2fb35a; }
+.pad-mode .i-key::after { content: 'A'; font: 800 18px var(--f-head); color: #fff; }
+.pad-mode .d-next::before, .pad-mode .cr-btns .primary::before, .pad-mode .act > .primary::before { content: 'A'; display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; background: #2fb35a; color: #fff; font: 800 14px var(--f-head); vertical-align: middle; }
+.pad-mode .sh-x { position: relative; }
+.pad-mode .sh-x::after { content: 'B'; position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 50%; background: #d9433b; color: #fff; font: 800 12px/20px var(--f-head); text-align: center; }
+.pad-mode #btn-phone { position: relative; }
+.pad-mode #btn-phone::after { content: '☰'; position: absolute; right: -4px; bottom: -4px; width: 22px; height: 22px; border-radius: 50%; background: #3a4258; color: #fff; font: 700 12px/22px var(--f-head); text-align: center; }
+.pad-mode .sprint-btn { display: none; }
+.howto-ctl { background: rgba(255,255,255,.05); border-radius: 12px; padding: 8px 12px; margin: 6px 0; }
+.howto-ctl summary { font-weight: 700; cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+.howto-ctl li { margin: 6px 0; line-height: 1.45; }
+
+/* 📱 iPhone sizing pass: every tappable control at least 40×40 (the main ones 44×44, as Apple asks), no tiny labels */
+.sh-x, .say-btn { min-width: 44px !important; min-height: 44px !important; }
+.objective #obj-say { width: 40px; min-width: 40px; height: 40px; }
+.go-btn { height: 40px; }
+button.sm, .ghost.sm, .primary.sm { min-height: 40px; padding-top: 8px; padding-bottom: 8px; }
+.ghost:not(.sm), .primary:not(.sm) { min-height: 44px; }
+.opt, .wlab-item, .town-lot, .town-pick { min-height: 44px; }
+.chip-btn { min-width: 40px; min-height: 40px; }
+.cr-band, select { min-height: 40px; }
+summary { min-height: 44px; display: flex; align-items: center; }
+.activity .row .say, .ghost.sm.say { min-width: 40px; }
+.legal-links a { display: inline-block; padding: 12px 6px; }
+.app { font-size: 12px !important; }
+.app > :not(.app-ic) { font-size: 12px !important; }
+.budget small, .statgrid small, .bill-list small { font-size: 12px; letter-spacing: .02em; }
+.hud-tl .bar-ic, .hud-tl small { font-size: 13px; }
+button.sm, .ghost.sm, .primary.sm { min-width: 44px; }
+.bar-row > span { font-size: 15px; }
+/* messages never block a tap, and over an open screen they sit below its ✕ and 🔊, not on top of them */
+.toasts, .toast { pointer-events: none !important; }
+body:has(#modal .modal) .toasts { top: calc(max(12px, env(safe-area-inset-top, 0px)) + 70px) !important; }
+/* a number pad that fits an iPhone screen with its ✓ button in view */
+.key { padding: 10px 0; min-height: 46px; }
+.keypad { gap: 6px; }

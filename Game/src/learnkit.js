@@ -252,7 +252,7 @@ export function runActivity(G, gen, ctx = 'world', title = 'Task', icon = '🧩'
         const n = parseSpokenNumber(said); if (n == null) { UI.toast(`I heard “${said}”, but no number. Try “twenty five”.`, 'info', 3600); return; }
         val = Q.decimals ? String(Math.round(n * 100)) : String(n); show(); body.querySelector('.key.ok').click();
       } }, '🎤 Say it');
-      body = h('div', {}, disp, h('div', { class: 'keypad' }, ['1', '2', '3', '4', '5', '6', '7', '8', '9', Q.decimals ? '⌫' : '.', '0', Q.decimals ? '' : '⌫'].filter(Boolean).map(key),
+      body = h('div', {}, disp, h('div', { class: 'keypad' }, (Q.decimals || Number.isInteger(+Q.a) ? ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0'] : ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '⌫']).map(key),   // the “.” only when the answer has one: four rows, so ✓ stays on screen
         h('button', { class: 'key ok', onclick: () => { if (!done.hidden) return; const v = value(); const ok = Math.abs(v - Q.a) < 0.005; if (!attempt(ok, ok ? null : (v === 0 ? 'blank' : Math.abs(v - Q.a) / Math.max(1, Math.abs(Q.a)) < 0.15 ? 'close' : 'far'))) { if (!CHECK && val) explainWrong(reasonFor({ ...Q, a: Q.a }, fmt(Q, v), sk)); val = ''; show(); } } }, '✓')));
     } else if (Q.type === 'order') {
       // simpler for side quests and younger learners: three steps (first, middle, last), and each tap is checked right away:

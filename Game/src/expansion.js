@@ -172,7 +172,7 @@ export function installExpansion(Game) {
     if (s.biz) {
       const b = s.biz, B = BUSINESSES[b.type];
       const c = await UI.sheet('Small Business Center', (close) => h('div', { class: 'act' },
-        h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'DAYS OPEN'), h('b', {}, b.days)), h('div', {}, h('small', {}, 'PROFIT'), h('b', { class: b.profit >= 0 ? 'pos' : 'neg' }, money(b.profit))), h('div', {}, h('small', {}, 'REPUTATION'), h('b', {}, '★'.repeat(Math.round(b.rep / 2)) || '—'))),
+        h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'Days open'), h('b', {}, b.days)), h('div', {}, h('small', {}, 'Profit'), h('b', { class: b.profit >= 0 ? 'pos' : 'neg' }, money(b.profit))), h('div', {}, h('small', {}, 'Reputation'), h('b', {}, '★'.repeat(Math.round(b.rep / 2)) || '—'))),
         h('div', { class: 'opts' },
           h('button', { class: 'opt', onclick: () => close('hire') }, b.staff.length < 3 ? '👥 Hire an employee' : '👥 Team (3/3)'),
           !b.store ? h('button', { class: 'opt', onclick: () => close('store') }, '🏪 Open a shop in Midtown') : null,
@@ -411,7 +411,7 @@ export function installExpansion(Game) {
     const s = this.state, G = this; s.savings = s.savings || 0;
     if (!s.flags.savingsOpen) { await runTask(G, { skill: 'math.percent', q: 'A real savings account pays 4% interest a year. You save $500. How much interest do you get in one year?', a: '$20', o: ['$20', '$200', '$4', '$2'], why: '4% of $500 = 0.04 × 500 = $20 in a year. If a person says you will get much more, with no risk, it may be a trick.' }, 'bank', 'How interest works', '🏦'); s.flags.savingsOpen = true; this.achieve('investor'); }
     const act = await UI.sheet('Heights Bank · Savings', (close) => h('div', { class: 'act' },
-      h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'CHECKING'), h('b', {}, money(s.money))), h('div', {}, h('small', {}, 'SAVINGS'), h('b', { class: 'pos' }, money(s.savings))), h('div', {}, h('small', {}, 'RATE'), h('b', {}, '4% / year (APY)'))),
+      h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'Checking'), h('b', {}, money(s.money))), h('div', {}, h('small', {}, 'Savings'), h('b', { class: 'pos' }, money(s.savings))), h('div', {}, h('small', {}, 'Rate'), h('b', {}, '4% / year (APY)'))),
       h('div', { class: 'opts' }, [50, 100, 500].map((v) => h('button', { class: 'opt', disabled: s.money < v, onclick: () => close(v) }, `Deposit ${money(v)}`)), h('button', { class: 'opt', disabled: s.savings <= 0, onclick: () => close(-1) }, 'Withdraw everything')),
       h('p', { class: 'tip' }, 'Interest is added every week on what’s in savings, at 4% a year. Interest earns interest: that’s compounding. APY (annual percentage yield) includes that compounding, so it’s the rate to compare for savings.')), { icon: '🏦' });
     if (!act) return;
@@ -575,7 +575,7 @@ export function installExpansion(Game) {
     const P2 = s.portfolio;
     const c = await UI.sheet('Investing simulator', (close) => h('div', { class: 'act' },
       h('p', { class: 'tip' }, 'Simulated money only. Each night is one week of market time, the same clock as your rent and loans. Bond fund (safe): about 4% a year on average, small ups and downs. Mixed: about 6%. Stock fund (risky): about 8%, with big swings. Any of them can lose money. Real stock funds have averaged roughly 7–10% a year over long periods, but have dropped 20–50% in bad years.'),
-      h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'SAFE'), h('b', {}, money(P2.safe))), h('div', {}, h('small', {}, 'MIXED'), h('b', {}, money(P2.mixed))), h('div', {}, h('small', {}, 'RISKY'), h('b', {}, money(P2.risky)))),
+      h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'Safe'), h('b', {}, money(P2.safe))), h('div', {}, h('small', {}, 'Mixed'), h('b', {}, money(P2.mixed))), h('div', {}, h('small', {}, 'Risky'), h('b', {}, money(P2.risky)))),
       h('div', { class: 'opts' }, ['safe', 'mixed', 'risky'].map((k) => h('button', { class: 'opt', disabled: s.money < 50, onclick: () => close(k) }, `Put $50 in ${k}`)), h('button', { class: 'opt', onclick: () => close('sell') }, 'Sell it all. Move the money to checking'))), { icon: '📈' });
     if (!c) return;
     if (c === 'sell') { const tot = Math.round((P2.safe + P2.mixed + P2.risky) * 100) / 100; if (tot > 0) { this.earn(tot, 'Investments sold'); s.stats.earned -= tot; } P2.safe = P2.mixed = P2.risky = 0; }

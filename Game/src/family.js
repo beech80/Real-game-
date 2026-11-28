@@ -41,7 +41,7 @@ export function familyView(G) {
   ].filter(Boolean).join('\n');
   return h('div', { class: 'act family' },
     h('p', { class: 'lead' }, `📅 ${name}’s week`),
-    h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'DAYS PLAYED'), h('b', {}, `${W.daysPlayed}/7`)), h('div', {}, h('small', {}, 'QUESTIONS'), h('b', {}, W.answered)), h('div', {}, h('small', {}, 'FIRST TRY'), h('b', {}, `${pct}%`))),
+    h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'Days played'), h('b', {}, `${W.daysPlayed}/7`)), h('div', {}, h('small', {}, 'Questions'), h('b', {}, W.answered)), h('div', {}, h('small', {}, 'First try'), h('b', {}, `${pct}%`))),
     bars,
     h('div', { class: 'tier-h' }, '🌱 Learned this week'),
     W.learned.length ? h('ul', { class: 'list' }, ...[...new Map(W.learned.map((j) => [j.id, j])).values()].map((j) => h('li', {}, h('b', {}, SKILLS[j.id].name), ` · ${STATES.indexOf(j.what) >= 4 ? 'mastered' : 'can do it on their own'} — ${SKILLS[j.id].objective}`)))

@@ -59,3 +59,74 @@ export function installKeyboard() {
     }
   }, true);
 }
+
+// ------------------------------------------------------------------------------------------ game controllers in menus
+// Xbox / PlayStation / Switch pads drive every screen, like a console game:
+//  D-pad or left stick: move between buttons (to the nearest one in that direction) · A / ✕: choose · B / ◯: back or close
+//  right stick: scroll a long screen · Start / Options: the phone (in the world; handled by the player controls)
+// While a pad is in use, body.pad-mode shows button hints (A on the main button, B on close) and a bright focus ring.
+// Touch, mouse or keyboard input switches the hints off again.
+const PREFS_KEY = 'real.controls';
+export const controlPrefs = () => { try { return Object.assign({ sens: 1, invert: false, rumble: true }, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}')); } catch (e) { return { sens: 1, invert: false, rumble: true }; } };
+export const setControlPref = (k, v) => { const p = controlPrefs(); p[k] = v; try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch (e) {} return p; };
+/** a short buzz on the controller (and the phone, where it can): soft for taps, stronger for rewards and bumps */
+export function rumble(strength = 0.4, ms = 60) {
+  if (!controlPrefs().rumble) return;
+  try { for (const g of navigator.getGamepads ? navigator.getGamepads() : []) if (g && g.vibrationActuator && g.vibrationActuator.playEffect) g.vibrationActuator.playEffect('dual-rumble', { duration: ms, strongMagnitude: strength, weakMagnitude: Math.min(1, strength + 0.2) }).catch(() => {}); } catch (e) {}
+}
+function padMode(on) { document.body.classList.toggle('pad-mode', on); }
+/** the nearest focusable control in a direction from the current one (screen positions, so it works for any layout) */
+function nearest(list, from, dx, dy) {
+  const a = from.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+  let best = null, bs = Infinity;
+  for (const el of list) {
+    if (el === from) continue;
+    const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, vx = x - ax, vy = y - ay;
+    const along = vx * dx + vy * dy; if (along <= 4) continue;              // must lie in that direction
+    const across = Math.abs(vx * dy - vy * dx);
+    const s = along + across * 2.2; if (s < bs) { bs = s; best = el; }
+  }
+  return best;
+}
+export function installPadMenus() {
+  const prev = {}; let held = null, nextAt = 0;
+  for (const ev of ['pointerdown', 'keydown', 'touchstart']) addEventListener(ev, () => padMode(false), { passive: true, capture: true });
+  const press = (i, g) => !!(g.buttons[i] && g.buttons[i].pressed);
+  const loop = () => {   // read the pad on its own timer (not every drawn frame), so a slow frame never swallows a press
+    const now = performance.now();
+    let g = null; try { for (const x of navigator.getGamepads ? navigator.getGamepads() : []) if (x && x.connected) { g = x; break; } } catch (e) {}
+    if (!g) return;
+    const any = g.buttons.some((b) => b && b.pressed) || g.axes.some((v) => Math.abs(v) > 0.5);
+    if (any && !document.body.classList.contains('pad-mode')) padMode(true);
+    const t = topLayer(); if (!t) { for (const i of [0, 1]) prev[i] = press(i, g); return; }
+    const inWorld = !screenOpen() && !/^(title|creator)$/.test(t.id || '');
+    if (inWorld) { for (const i of [0, 1]) prev[i] = press(i, g); return; }
+    // direction (with key-repeat after a short hold)
+    const ax = g.axes[0] || 0, ay = g.axes[1] || 0;
+    const dir = press(12, g) || ay < -0.6 ? [0, -1] : press(13, g) || ay > 0.6 ? [0, 1] : press(14, g) || ax < -0.6 ? [-1, 0] : press(15, g) || ax > 0.6 ? [1, 0] : null;
+    const key = dir ? dir.join() : null;
+    if (key && (key !== held || now >= nextAt)) {
+      const list = focusables(t), cur = t.contains(document.activeElement) ? document.activeElement : null;
+      const to = cur ? nearest(list, cur, dir[0], dir[1]) : list[0];
+      if (to) { try { to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {} }
+      nextAt = now + (key === held ? 140 : 380); held = key;
+    } else if (!key) held = null;
+    // right stick scrolls a long screen
+    const sy = g.axes[3] || 0; if (Math.abs(sy) > 0.25) { const sc = t.querySelector('.sheet-body, .sheet, .modal-body') || t; sc.scrollTop += sy * 14; }
+    // A: choose the focused control (or the screen's main button)
+    const a = press(0, g), bb = press(1, g);
+    if (a && !prev[0]) {
+      const cur = t.contains(document.activeElement) ? document.activeElement : null;
+      if (cur && cur.matches(FOCUSABLE)) { if (/^(TEXTAREA|INPUT)$/.test(cur.tagName)) cur.focus(); else cur.click(); }
+      else { const go = t.querySelector('.d-next, .d-choice, .opt:not([disabled]), button.primary:not([hidden])'); if (go && visible(go)) go.click(); else focusFirst(t); }
+      rumble(0.15, 30);
+    }
+    // B: back / close (the sheet's ✕, or a dialog's Continue so a story never gets stuck)
+    if (bb && !prev[1]) {
+      const x = t.querySelector('.sh-x') || t.querySelector('.wcard button:last-child');
+      if (x && visible(x)) x.click(); else { const go = t.querySelector('.d-next'); if (go && visible(go)) go.click(); }
+    }
+    prev[0] = a; prev[1] = bb;
+  };
+  setInterval(loop, 33);
+}

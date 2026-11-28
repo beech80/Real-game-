@@ -1,6 +1,7 @@
 // REAL — game director: chapters, needs, time, Jax, careers, Life Level, phone, save/load.
 import { UI, h, money, clock, wait } from './ui.js';
 import { askGrade, gradeName, gradeStart } from './grade.js';
+import { controlPrefs, setControlPref } from './keyboard.js';
 import { cursiveClass } from './cursive.js';
 import { citySchool } from './cityschool.js';
 import { isCalm, setCalm } from './calm.js';
@@ -384,7 +385,7 @@ export class Game {
       await UI.say(J, 'People judge fast. They hire people who look ready. Go to your next job talk in that sad jacket and see.', null, { tone: 'jax' });
       const after = s.money - price, due = this.upcomingBills(7);
       c = await UI.sheet('Think it through', (close) => h('div', { class: 'act' },
-        h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'YOU HAVE'), h('b', {}, money(s.money))), h('div', {}, h('small', {}, 'HOODIE'), h('b', { class: 'neg' }, '−' + money(price))), h('div', {}, h('small', {}, 'BILLS THIS WEEK'), h('b', { class: after < due ? 'neg' : '' }, money(due)))),
+        h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'You have'), h('b', {}, money(s.money))), h('div', {}, h('small', {}, 'Hoodie'), h('b', { class: 'neg' }, '−' + money(price))), h('div', {}, h('small', {}, 'Bills this week'), h('b', { class: after < due ? 'neg' : '' }, money(due)))),
         h('p', {}, `Jax has a point. Looking ready can matter. But after the hoodie you’d have ${money(after)}, and ${money(due)} in bills are due within a week.`),
         h('p', { class: 'q' }, 'Is it a need or a want? What would you give up for it?'),
         h('div', { class: 'opts' }, h('button', { class: 'opt', onclick: () => close(0) }, 'Buy it. I can cover my bills and it helps me look ready.'), h('button', { class: 'opt', onclick: () => close(1) }, 'Skip it for now. Bills come first.'))), { icon: '🧠', noClose: true });
@@ -529,7 +530,7 @@ export class Game {
     const ll = this.life();
     await UI.fade(0, 500);
     await UI.sheet(`Day ${s.day - 1} complete`, (close) => h('div', { class: 'act' },
-      h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'EARNED'), h('b', { class: 'pos' }, money(earned))), h('div', {}, h('small', {}, 'SPENT'), h('b', { class: 'neg' }, money(spent))), h('div', {}, h('small', {}, 'BALANCE'), h('b', {}, money(s.money)))),
+      h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'Earned'), h('b', { class: 'pos' }, money(earned))), h('div', {}, h('small', {}, 'Spent'), h('b', { class: 'neg' }, money(spent))), h('div', {}, h('small', {}, 'Balance'), h('b', {}, money(s.money)))),
       ...nightNotes.map((n) => h('p', { class: 'tip' }, n)),
       late.length ? h('p', { class: 'warnline' }, `Late fee: ${late.map((b) => b.name).join(', ')} +$15. Pay bills before their due date. You can catch up.`) : null,
       h('div', { class: 'lifering' }, h('b', {}, `Life Level ${ll.level}`), h('div', { class: 'bar' }, h('i', { style: { width: Math.round(100 * (ll.total % 6) / 6) + '%' } }))),
@@ -647,7 +648,7 @@ export function openPhone(G) {
       if (n === 'Bills') { close(); A.bills(G); return; }
       const ll = G.life();
       const page = {
-        Bank: () => h('div', {}, h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'CHECKING'), h('b', {}, money(s.money))), h('div', {}, h('small', {}, 'EARNED'), h('b', { class: 'pos' }, money(s.stats.earned))), h('div', {}, h('small', {}, 'SPENT'), h('b', { class: 'neg' }, money(s.stats.spent)))),
+        Bank: () => h('div', {}, h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'Checking'), h('b', {}, money(s.money))), h('div', {}, h('small', {}, 'Earned'), h('b', { class: 'pos' }, money(s.stats.earned))), h('div', {}, h('small', {}, 'Spent'), h('b', { class: 'neg' }, money(s.stats.spent)))),
           h('div', { class: 'tx' }, s.bank.slice(0, 30).map((t) => h('div', { class: 'rline' }, h('span', {}, `Day ${t.day} · ${t.desc}`), h('span', { class: t.amt < 0 ? 'neg' : 'pos' }, money(t.amt)))))),
         Jobs: () => h('div', { class: 'act' }, ...TIER_NAMES.map((tn, t) => h('div', { class: 'tier' }, h('div', { class: 'tier-h' }, `Tier ${t} · ${tn}`),
           CAREERS.filter((c) => c.tier === t).map((c) => { const st = careerStatus(c, s, G.edu, ll.level); return h('div', { class: 'bill' + (st.held ? ' paid' : '') }, h('div', {}, h('b', {}, c.title), h('small', {}, st.held ? 'Your job ✓' : st.ready ? (st.playable ? 'Available now' : `Ready · ${c.where}`) : st.missing.slice(0, 2).join(' · '))), c.rate ? h('span', { class: 'amt' }, `$${c.rate}`) : null); })))),
@@ -664,7 +665,7 @@ export function openPhone(G) {
           for (const b of s.bills.filter((b) => !b.paid && b.due === d)) ev.push(`Due: ${b.name} ${money(b.amount)}`);
           if (s.flags.jaxChallenge && !s.flags.jaxChallengeDone && s.flags.jaxChallenge.by === d) ev.push('Jax’s $300 challenge deadline');
           return h('div', { class: 'bill' }, h('div', {}, h('b', {}, i === 0 ? `Today · Day ${d}` : `Day ${d}`), h('small', {}, ev.join(' · ') || 'Free day'))); }))),
-        Business: () => s.biz ? h('div', { class: 'act' }, h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'DAYS'), h('b', {}, s.biz.days)), h('div', {}, h('small', {}, 'PROFIT'), h('b', { class: s.biz.profit >= 0 ? 'pos' : 'neg' }, money(s.biz.profit))), h('div', {}, h('small', {}, 'TEAM'), h('b', {}, s.biz.staff.length))),
+        Business: () => s.biz ? h('div', { class: 'act' }, h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'Days'), h('b', {}, s.biz.days)), h('div', {}, h('small', {}, 'Profit'), h('b', { class: s.biz.profit >= 0 ? 'pos' : 'neg' }, money(s.biz.profit))), h('div', {}, h('small', {}, 'Team'), h('b', {}, s.biz.staff.length))),
             h('b', {}, s.biz.name + (s.biz.store ? ' · Midtown storefront' : ' · Brighter Park')), s.biz.loan > 0 ? h('p', { class: 'warnline' }, `Loan balance ${money(s.biz.loan)}`) : null,
             h('div', { class: 'tx' }, s.biz.log.map((l) => h('div', { class: 'rline' }, h('span', {}, `Day ${l.day}${l.team ? ' (team)' : ''} · sold ${l.sold}/${l.demand}`), h('span', { class: l.profit < 0 ? 'neg' : 'pos' }, money(l.profit))))),
             h('button', { class: 'primary', onclick: () => { close(); G.runBusiness(); } }, 'Run today'), h('p', { class: 'tip' }, 'Hire staff and open a storefront at the Small Business Center (Opportunity District).'))
@@ -747,6 +748,14 @@ export function openPhone(G) {
           h('div', { class: 'row' }, h('span', {}, `REAL v${VERSION}`), h('button', { class: 'ghost sm', onclick: () => { close(); whatsNew(true); } }, '🆕 What’s new')),
           h('div', { class: 'row' }, h('span', {}, '💡 Tips for new players'), h('button', { class: tipsOff() ? 'ghost sm' : 'primary sm', onclick: () => { setTips(true); UI.toast('Tips are on. They will show up as you play.', 'good'); open('Settings'); } }, tipsOff() ? 'Show tips again' : 'On')),
           h('div', { class: 'row' }, h('span', {}, '🎒 My grade (where lessons start)'), h('button', { class: 'primary sm', id: 'set-grade', onclick: async () => { const n = await askGrade(G.edu.start); if (n) { const gs = gradeStart(n); s.school = Object.assign(s.school || {}, { band: gs.band, today: null }); G.edu.setStart(gs.level); s.wordLevel = G.edu.floor('reading'); G.save(); UI.toast('Your lessons now start at this level.', 'good'); } open('Settings'); } }, G.edu.start ? gradeName(G.edu.start) : 'Choose')),
+          h('div', { class: 'tier-h' }, 'Controls'),
+          (() => { const cp = controlPrefs(), lab = { 0.6: 'Slow', 1: 'Normal', 1.5: 'Fast' }; return h('div', { class: 'row' }, h('span', {}, '🎥 Camera speed'), h('button', { class: 'primary sm', id: 'set-camspeed', onclick: () => { const n = cp.sens < 0.8 ? 1 : cp.sens < 1.2 ? 1.5 : 0.6; setControlPref('sens', n); UI.toast(`Camera speed: ${lab[n]}`, 'good'); open('Settings'); } }, lab[cp.sens] || 'Normal')); })(),
+          h('div', { class: 'row' }, h('span', {}, '↕️ Invert camera up and down'), h('button', { class: controlPrefs().invert ? 'primary sm' : 'ghost sm', id: 'set-invert', onclick: () => { setControlPref('invert', !controlPrefs().invert); open('Settings'); } }, controlPrefs().invert ? 'On' : 'Off')),
+          h('div', { class: 'row' }, h('span', {}, '📳 Controller vibration'), h('button', { class: controlPrefs().rumble ? 'primary sm' : 'ghost sm', id: 'set-rumble', onclick: () => { setControlPref('rumble', !controlPrefs().rumble); open('Settings'); } }, controlPrefs().rumble ? 'On' : 'Off')),
+          h('details', { class: 'howto-ctl' }, h('summary', {}, '🎮 How to play: touch, keyboard and controller'),
+            h('ul', {}, h('li', {}, '📱 Touch: drag the left side to walk, drag the right side to look, tap the big button to talk or use.'),
+              h('li', {}, '⌨️ Keyboard: WASD or arrows to walk, Shift to run, E or Space to talk or use, P for the phone, Tab and Enter in menus.'),
+              h('li', {}, '🎮 Controller (Xbox, PlayStation, Switch): left stick to walk, right stick to look, A / ✕ to talk, use or choose, B / ◯ to go back, Start for the phone, a trigger to run. The D-pad moves between buttons in every menu.'))),
           h('div', { class: 'tier-h' }, 'Accessibility'),
           h('div', { class: 'row' }, h('span', {}, '🌿 Calm & clear: softer sounds, no surprises, a calm space'), h('button', { class: isCalm() ? 'primary sm' : 'ghost sm', id: 'set-calm', onclick: () => { setCalm(!isCalm()); UI.toast(isCalm() ? 'Calm & clear is on. Tap 🌿 any time to take a break.' : 'Calm & clear is off.', 'good'); open('Settings'); } }, isCalm() ? 'On' : 'Off')),
           h('div', { class: 'row' }, h('span', {}, 'How my REAL gets around'), h('button', { class: 'primary sm', onclick: () => { const order = ['', 'chair', 'crutches']; s.aid = order[(order.indexOf(s.aid || '') + 1) % 3]; if (!s.aid) delete s.aid; G.hooks.setAid(s.aid); G.save(); open('Settings'); } }, s.aid === 'chair' ? '♿ Wheelchair' : s.aid === 'crutches' ? '🩼 Crutches' : '🚶 Walking')),

@@ -30,7 +30,7 @@ import { MapView } from './mapview.js';
 import { installEvents } from './events.js';
 import { scatterFlora, updateLook, inkEdges } from './lookfx.js';
 import { schoolFromLink, enableSchool, teacherDashboard, assignFromLink, setAssignment } from './school.js';
-import { installKeyboard } from './keyboard.js';
+import { installKeyboard, installPadMenus, rumble, controlPrefs, setControlPref } from './keyboard.js';
 import { initLang, lang, setLang, setReadLevel, tr } from './i18n.js';
 import { voicePanel, bindVoicePanel } from './game.js';
 import { tutorialTick } from './tutorial.js';
@@ -87,7 +87,7 @@ setTimeout(() => { try { loadNatural(); } catch (e) {} }, 4000);   // the record
 { const tb = document.getElementById('btn-lang'); if (tb) { const lab = () => { tb.textContent = lang() === 'es' ? '🌎 English' : '🌎 Español'; }; lab(); tb.onclick = () => { setLang(lang() === 'es' ? 'en' : 'es'); lab(); }; } }
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.__installPrompt = e; });   // offer Install from Settings › Play offline
 UI.onLine = (who, text) => logLine(who, text);   // the Talk log in the phone
-installKeyboard();
+installKeyboard(); installPadMenus();
 // 🔊 on the goal bar, and the "Read to me" switch on the title screen
 document.getElementById('obj-say').onclick = (e) => { e.stopPropagation(); readEls([document.getElementById('obj-text')]); };
 { const b = document.getElementById('btn-readtome'); const show = () => { b.querySelector('b').textContent = readToMe() ? 'On' : 'Off'; b.setAttribute('aria-pressed', readToMe()); b.classList.toggle('primary', readToMe()); b.classList.toggle('ghost', !readToMe()); };
@@ -327,7 +327,7 @@ async function startGameInner(state, isNew) {
   applyA11y(state.settings || {});
   { const lastSeen = state.story && state.story.seen; setTimeout(() => { if (game) storyCheck(game, { quiet: true }); }, 0); if (!navigator.webdriver) setTimeout(() => { if (game && mode === 'play' && !busy()) storyRecap(game, lastSeen); }, 7000); }   // chapters an older save already finished; after a long break, Heart says where the story is
   game = new Game(state, {
-    sfx: (n) => { audio.play(n); buzz(n === 'bad' ? [18, 50, 18] : n === 'good' ? 12 : 0); },
+    sfx: (n) => { audio.play(n); buzz(n === 'bad' ? [18, 50, 18] : n === 'good' ? 12 : 0); const R = { good: [0.3, 70], bad: [0.6, 140], level: [0.7, 260], coin: [0.2, 40], cash: [0.35, 90] }[n]; if (R) rumble(R[0], R[1]); },
     enterApartment: (silent) => enterApartment(silent), exitApartment: () => exitApartment(),
     playerAnim: (n, secs) => playerAnim(n, secs), setAid: (a) => { player.ch.setAid(a); fpT = 0; }, setOutfit: (o) => player.ch.setOutfit(o),
     npcExpr: (n, e) => npcs[n] && npcs[n].ch.expression(e, 3),
@@ -472,7 +472,7 @@ async function prologue() {
   fcam.yaw = 0; fcam.pitch = 0.22; fcam.cur.set(0, 1e4, 0);
   mode = 'play'; UI.showHUD(true); $('#hud').classList.add('prologue');
   await UI.caption(['THE CLUB.', 'A place with money, power and big chances each day.'], 2600);
-  UI.toast('Drag the left side to move · drag the right side to look', 'info', 5000);
+  if (!UI.anySheet()) UI.toast('Drag the left side to move · drag the right side to look', 'info', 5000);
 }
 async function councilScene() {
   if (game.state.flags.council) return; game.state.flags.council = true;

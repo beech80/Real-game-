@@ -3,8 +3,13 @@
 import { h, UI } from './ui.js';
 import { lang } from './i18n.js';
 
-export const VERSION = '1.14.1';
+export const VERSION = '1.15.0';
 export const NOTES = [
+  ['1.15.0', [
+    ['🎮', 'Play with a controller', 'Xbox, PlayStation and Switch controllers now work everywhere: the D-pad moves between buttons in every menu, A / ✕ chooses, B / ◯ goes back, Start opens the phone. Button hints show while you use a controller, and it rumbles for rewards.'],
+    ['📱', 'Easier to tap', 'Every button is now big enough for a thumb, labels are easier to read, messages never cover the ✕, and the number pad keeps its ✓ on screen.'],
+    ['⚙️', 'Control settings', 'Settings has camera speed, invert camera, controller vibration, and a How to play card for touch, keyboard and controller.'],
+  ]],
   ['1.14.1', [
     ['🔍', 'A full check-up', 'Every part of the game was tested again. Goals never send you in circles: cooking points to the fridge (and tells you to buy rice or pasta first), late at night it says to sleep, and savings waits for payday. Pre-K questions are clearer, and Pre-K is in Spanish too.'],
   ]],

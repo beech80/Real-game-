@@ -102,7 +102,7 @@ export async function firstBudget(G) {
       if (ok) { G.sfx('good'); G.state.stats.budgetsPlanned = (G.state.stats.budgetsPlanned || 0) + 1; close(true); }
       else { G.sfx('bad'); hp.box.hidden = false; UI.toast('Start with $100. Take away each must-pay amount.', 'warn', 3500); reset(); }
     });
-    return h('div', { class: 'act' }, h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'MONEY'), h('b', {}, '$100')), h('div', {}, h('small', {}, 'GROCERIES'), h('b', { class: 'neg' }, '−$25')), h('div', {}, h('small', {}, 'PHONE'), h('b', { class: 'neg' }, '−$25'))),
+    return h('div', { class: 'act' }, h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'Money'), h('b', {}, '$100')), h('div', {}, h('small', {}, 'Groceries'), h('b', { class: 'neg' }, '−$25')), h('div', {}, h('small', {}, 'Phone'), h('b', { class: 'neg' }, '−$25'))),
       h('p', { class: 'lead' }, q), hp.box, disp, pad, hp.btn);
   }, { icon: '📝', noClose: true });
 }
@@ -500,9 +500,9 @@ export function bills(G) {
       const upcoming = due.reduce((t, b) => t + b.amount, 0);
       body.replaceChildren(h('div', { class: 'act' },
         h('div', { class: 'budget' },
-          h('div', {}, h('small', {}, 'BANK BALANCE'), h('b', {}, money(s.money))),
-          h('div', {}, h('small', {}, 'BILLS DUE'), h('b', { class: upcoming > s.money ? 'neg' : '' }, money(upcoming))),
-          h('div', {}, h('small', {}, 'AFTER BILLS'), h('b', { class: s.money - upcoming < 0 ? 'neg' : 'pos' }, money(s.money - upcoming)))),
+          h('div', {}, h('small', {}, 'Bank balance'), h('b', {}, money(s.money))),
+          h('div', {}, h('small', {}, 'Bills due'), h('b', { class: upcoming > s.money ? 'neg' : '' }, money(upcoming))),
+          h('div', {}, h('small', {}, 'After bills'), h('b', { class: s.money - upcoming < 0 ? 'neg' : 'pos' }, money(s.money - upcoming)))),
         due.length ? null : h('p', { class: 'tip' }, 'All paid. Anything left over can go to savings.'),
         h('div', { class: 'bill-list' }, s.bills.map((b) => h('div', { class: 'bill' + (b.paid ? ' paid' : b.due < s.day ? ' late' : '') },
           h('div', {}, h('b', {}, b.name), h('small', {}, b.paid ? 'Paid' : b.due < s.day ? `Overdue since Day ${b.due}` : `Due Day ${b.due}`)),

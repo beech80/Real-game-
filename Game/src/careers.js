@@ -254,7 +254,7 @@ export async function school(G, where) {
     const aid = Math.min(0.65, need + merit), cost = Math.round(c.cost * (1 - aid));
     const loanAmt = Math.max(0, cost - Math.max(0, Math.floor(s.money - 200)));
     const ok = await UI.sheet('Enrollment', (close) => h('div', { class: 'act' },
-      h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'TUITION'), h('b', {}, money(c.cost))), h('div', {}, h('small', {}, 'GRANT (NEED)'), h('b', { class: 'pos' }, need ? `−${money(c.cost * need)}` : '—')), h('div', {}, h('small', {}, 'SCHOLARSHIP'), h('b', { class: 'pos' }, merit ? `−${money(c.cost * merit)}` : '—'))),
+      h('div', { class: 'budget' }, h('div', {}, h('small', {}, 'Tuition'), h('b', {}, money(c.cost))), h('div', {}, h('small', {}, 'GRANT (NEED)'), h('b', { class: 'pos' }, need ? `−${money(c.cost * need)}` : '—')), h('div', {}, h('small', {}, 'Scholarship'), h('b', { class: 'pos' }, merit ? `−${money(c.cost * merit)}` : '—'))),
       h('p', {}, `You pay ${money(cost)}. ${merit ? 'Your learning record earned a scholarship.' : 'A stronger learning record earns scholarships.'}`),
       h('button', { class: 'primary', disabled: s.money < cost, onclick: () => close('cash') }, `Pay ${money(cost)} from savings`),
       cost > 0 ? h('button', { class: 'ghost', onclick: () => close('loan') }, `Federal student loan for ${money(loanAmt || cost)} (6.5% APR, paid back after you finish)`) : null,
