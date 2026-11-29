@@ -40,8 +40,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await tap(4); R.padMode = await ev(() => document.body.classList.contains('pad-mode'));
   // left stick walks
   const a0 = await ev(() => window.REAL.playerPos());
-  await ev(() => { window.__pad.axes[1] = -1; }); await sleep(4000); await ev(() => { window.__pad.axes[1] = 0; }); await sleep(300);
-  const a1 = await ev(() => window.REAL.playerPos()); R.walked = +Math.hypot(a1.x - a0.x, a1.y - a0.y).toFixed(2);
+  await ev(() => { window.__pad.axes[1] = -1; });   // hold the stick until the player has clearly moved (slow test machines draw few frames)
+  for (let t = 0; t < 24; t++) { await sleep(500); const q = await ev(() => window.REAL.playerPos()); R.walked = +Math.hypot(q.x - a0.x, q.y - a0.y).toFixed(2); if (R.walked > 1) break; }
+  await ev(() => { window.__pad.axes[1] = 0; }); await sleep(300);
   await shot('1_world_hints');
   // Start opens the phone; the D-pad moves between apps; A opens one; B goes back
   await tap(9); await p.waitForSelector('#modal .app', { timeout: 15000 }).catch(() => {}); R.phoneOpened = await p.isVisible('#modal .app');
@@ -71,7 +72,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await p.$eval('.howto-ctl', (e) => { e.open = true; e.scrollIntoView(); }).catch(() => {}); await sleep(300); await shot('4_settings');
   console.log(JSON.stringify(R, null, 1));
   if (!R.padMode) fail('using the pad did not show button hints');
-  if (!(R.walked > 0.2)) fail('the left stick did not walk');
+  if (!(R.walked > 0.5)) fail('the left stick did not walk');
   if (!R.phoneOpened) fail('Start did not open the phone');
   if (!R.dpadMoved) fail('the D-pad did not move between buttons');
   if (R.openedWithA !== true) fail('A did not open the focused app: ' + R.openedWithA);
