@@ -18,9 +18,12 @@ import { Game, newState, loadSave, openPhone, saveFromText } from './game.js';
 import { buildWilderness, wildHeight, WILD, buildClub, CLUB, setGate, textTexture } from './scenes.js';
 import { runLesson, LAB, paragraphBuilder } from './writelab.js';
 import { loadScreen } from './loadscreen.js';
-import { addStreetProps } from './props.js';
+import { photoMode } from './photo.js';
+import { streakHello } from './streak.js';
+import { addStreetProps, districtSpots } from './props.js';
+import { AvenueTraffic, rainGear, benchRest } from './citylife.js';
 import { installNewtown, syncTown, LOTS, doorOf, BUILDS, population } from './newtown.js';
-import { DISTRICTS, buildDistrict, clampToWalk, districtHeight } from './districts.js';
+import { DISTRICTS, AVE, buildDistrict, clampToWalk, districtHeight } from './districts.js';
 import { installExpansion, HOMES, VEHICLES, PET_TYPES, FRIENDS } from './expansion.js';
 import { WORK, COURSES } from './careers.js';
 import { CAREERS } from './life.js';
@@ -161,6 +164,7 @@ async function boot() {
   progress(0.88, 'Waking up the residents…');
   await loadSpecies('Fox');
   traffic = new Traffic(scene, coll);
+  traffic.onHorn = () => { try { audio.play('horn'); } catch (e) {} };
   beacon = makeBeacon(); scene.add(beacon);
   W.pools = makeLightPools(data.district.colliders.filter((c) => c.n === 'PROP_StreetLight'));
   scene.add(W.pools);
@@ -330,6 +334,7 @@ async function startGameInner(state, isNew) {
   applyA11y(state.settings || {});
   { const lastSeen = state.story && state.story.seen; setTimeout(() => { if (game) storyCheck(game, { quiet: true }); }, 0); if (!navigator.webdriver) setTimeout(() => { if (game && mode === 'play' && !busy()) storyRecap(game, lastSeen); }, 7000); }   // chapters an older save already finished; after a long break, Heart says where the story is
   game = new Game(state, {
+    photoMode: () => photoMode({ canvas: engine.renderer.domElement, render: () => engine.render(), player, sfx: (n) => audio.play(n) }),
     sfx: (n) => { audio.play(n); buzz(n === 'bad' ? [18, 50, 18] : n === 'good' ? 12 : 0); const R = { good: [0.3, 70], bad: [0.6, 140], level: [0.7, 260], coin: [0.2, 40], cash: [0.35, 90] }[n]; if (R) rumble(R[0], R[1]); },
     enterApartment: (silent) => enterApartment(silent), exitApartment: () => exitApartment(),
     playerAnim: (n, secs) => playerAnim(n, secs), setAid: (a) => { player.ch.setAid(a); fpT = 0; }, setOutfit: (o) => player.ch.setOutfit(o),
@@ -372,6 +377,9 @@ async function startGameInner(state, isNew) {
       const where = s.chapter === 'prologue' || s.location === 'club' ? 'club' : s.location === 'apartment' || s.location === 'interior' || (player && inFreshMart(player.pos)) ? 'indoor' : player && inWild(player.pos) ? 'wild' : s.location === 'midtown' ? 'midtown' : s.location === 'heights' ? 'heights' : 'city';
       audio.setMood(lesson ? 'lesson' : (t >= 20 || t < 6) && where !== 'club' && where !== 'indoor' ? 'night' : where);
       const n = document.querySelectorAll('#modal .modal').length; if (n > sheets) audio.play('whoosh'); sheets = n;
+      { const P = player && player.pos, inD = /^(midtown|opportunity|heights)$/.test(s.location);
+        audio.surface = where === 'indoor' ? 'wood' : where === 'club' ? 'stone' : where === 'wild' ? 'grass' : inD || !P ? 'stone' : Math.abs(P.x) < 9.5 || Math.abs(P.y) < 9.5 ? 'stone' : 'grass';
+        const outside = where !== 'indoor' && where !== 'club'; audio.ambience(outside && where !== 'wild' && !lesson, outside && s.weather === 'rain'); }
       const p = player && player.pos; if (p && lastP) { walked += Math.min(1.5, Math.hypot(p.x - lastP.x, p.y - lastP.y)); if (walked > 0.8) { walked = 0; if (!busy()) audio.play('step'); } } lastP = p ? { ...p } : null;
     } catch (e) {} }, 150); }
   // the guided first minutes: one tip at a time, when it matters
@@ -397,7 +405,8 @@ async function startGameInner(state, isNew) {
   else { player.pos = { ...WILD.start }; player.heading = 0; }
   player.apply();
   mode = 'play'; UI.showHUD(true);
-  if (!isNew && !navigator.webdriver) setTimeout(() => { if (!busy()) whatsNew(); }, 1500);   // returning players: what's new in this update
+  if (!isNew && !navigator.webdriver) setTimeout(() => { if (!busy()) whatsNew(); }, 1500);
+  if (!navigator.webdriver) setTimeout(() => { try { if (game && game.state.chapter !== 'prologue' && game.state.flags.phone) streakHello(game.state); } catch (e) {} }, 7000);   // returning players: what's new in this update
   // welcome back: skills you know that are due for a spaced review
   setTimeout(() => { try { const n = game.edu.dueReviews().length; if (n >= 1 && !isNew) UI.toast(`🔁 Welcome back! ${n} skill${n > 1 ? 's are' : ' is'} ready for a quick review in 📚 Learn.`, 'info', 5200); } catch (e) {} }, 2500);
 }
@@ -625,6 +634,7 @@ window.__replayEnding = () => { if (!game || !game.state.ending || game.busy) re
 // ------------------------------------------------------------------------------------------ Chapter 7: the bigger world
 function showDistrict(D, on) {
   D.group.visible = on;
+  if (D.traffic) D.traffic.group.visible = on; if (D.props) D.props.visible = on;
   for (const p of D.peds) p.ch.root.visible = on && p.ch.root.visible;
   for (const f of D.friends) f.ch.root.visible = on;
 }
@@ -638,6 +648,8 @@ async function ensureDistrict(id) {
   D.pools = makeLightPools(D.lamps); D.group.add(D.pools);
   try { const fl = scatterFlora(D.group, { tufts: isMobile ? 1500 : 2500, flowers: isMobile ? 300 : 500, seed: id.length * 7 }); if (fl) D.group.add(fl); } catch (e) { console.warn('flora off', e); }
   scene.add(D.group); W.d[id] = D;
+  try { D.traffic = new AvenueTraffic(scene, D.coll, DISTRICTS[id].ox, AVE, isMobile ? 4 : 6); } catch (e) { console.warn('avenue traffic off', e); }
+  { const avoid = D.points.concat(D.colliders.filter((c) => c.n === 'car')); addStreetProps(scene, P2W, () => 0.13, D.coll, districtSpots(DISTRICTS[id].ox, AVE, avoid)).then((g) => { D.props = g; g.visible = D.group.visible; }).catch((e) => console.warn('district props off', e)); }
   const pk = (a) => a[Math.floor(Math.random() * a.length)];
   for (let i = 0; i < (isMobile ? 6 : 10); i++) {
     const sp = SPECIES[(i * 3 + id.length) % SPECIES.length].id;
@@ -1161,12 +1173,15 @@ function loop(now) {
   if (companion && mode === 'play' && !busy() && (tipT -= dt) < 0) { tipT = 90; const tip = game.companionTip(); if (tip) UI.toast(tip, 'info', 3800); }
   if (DD) {
     for (const p of DD.peds) p.update(dt, player.pos, camera.position, isMobile ? 48 : 75);
+    if (DD.traffic) DD.traffic.update(dt, player.pos, engine.lampLevel || 0);
+    rainGear(DD.peds, s.weather === 'rain'); benchRest(DD.peds, DD.props && DD.props.userData.benches, dt, s.weather === 'rain');
     for (const n of DD.friends) n.update(dt, player.pos, camera.position);
   } else if (!apt && !club && !IR) {
     if (traffic.busHold) { const b = traffic.busHold; b.vmax = b.hold(dt); }
     traffic.update(dt, player.pos); traffic.setNight(engine.lampLevel);
     for (const c of traffic.cars) c.m.visible = Math.abs(c.s) < 74;
     for (const p of peds) p.update(dt, player.pos, camera.position, isMobile ? 48 : 75);
+    rainGear(peds, s.weather === 'rain'); benchRest(peds, W.props && W.props.userData.benches, dt, s.weather === 'rain');
     for (const n of Object.values(npcs)) n.update(dt, player.pos, camera.position);
   }
   if (mode === 'play') storyTriggers();

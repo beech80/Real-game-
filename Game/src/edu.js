@@ -165,6 +165,7 @@ export class Edu {
   /** Record evidence. ctx = where it happened (e.g. "register", "groceries"). hinted = used a hint. */
   record(id, correct, { ctx = 'world', hinted = false, err = null } = {}) {
     const day = this.hooks.day ? this.hooks.day() : 1;
+    try { this.hooks.onRecord && this.hooks.onRecord(id, correct); } catch (e) {}
     const k = this.get(id);
     if (k.st === 0) k.st = 1;
     const now = Date.now(), wasDue = k.st >= 3 && k.lastSeenAt && now - k.lastSeenAt >= REAL_GAPS[Math.min(REAL_GAPS.length - 1, k.reviews || 0)] * DAY_MS;

@@ -80,9 +80,22 @@ export function carMesh(color, bus = false) {
     const h = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.14, 0.05), head); h.position.set(x, 0.8, L / 2 + 0.01); g.add(h);
     const t = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.14, 0.05), tail); t.position.set(x, 0.85, -L / 2 - 0.01); g.add(t);
   }
-  g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-  g.userData = { L, W, head, tail };
+  // turn signals (amber, one material per side so a side blinks on its own) and a soft headlight beam for the night
+  const blink = [-1, 1].map(() => new THREE.MeshStandardMaterial({ color: 0x553300, emissive: 0xffa21a, emissiveIntensity: 0 }));
+  [-1, 1].forEach((sd, i) => { for (const z of [L / 2 + 0.02, -L / 2 - 0.02]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.05), blink[i]); b.position.set(sd * (W / 2 - 0.06), bus ? 1.0 : 0.72, z); g.add(b); } });
+  const beamM = new THREE.MeshBasicMaterial({ color: 0xfff1c8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  const beamG = new THREE.ConeGeometry(1.6, 9, 16, 1, true); beamG.rotateX(-Math.PI / 2); beamG.translate(0, 0, 4.5);
+  const beams = [];
+  for (const x of [W / 2 - 0.35, -W / 2 + 0.35]) { const b = new THREE.Mesh(beamG, beamM); b.position.set(x, 0.8, L / 2 + 0.05); b.rotation.x = 0.12; b.visible = false; b.renderOrder = 2; g.add(b); beams.push(b); }
+  g.traverse((o) => { if (o.isMesh && o.material !== beamM) { o.castShadow = true; o.receiveShadow = true; } });
+  g.userData = { L, W, head, tail, blink, beamM, beams };
   return g;
+}
+
+/** headlights brighter and beams on as the evening comes */
+export function setCarNight(m, level) {
+  const u = m.userData; u.head.emissiveIntensity = 0.6 + level * 3;
+  if (u.beamM) { u.beamM.opacity = Math.max(0, level - 0.25) * 0.16; for (const b of u.beams) b.visible = level > 0.3; }
 }
 
 export class Traffic {
@@ -90,6 +103,7 @@ export class Traffic {
     this.scene = scene; this.collision = collision; this.cars = []; this.phase = 0; this.timer = 0;
     // lanes: axis, dir, fixed coordinate (right-hand traffic)
     const lanes = [{ ax: 'x', dir: 1, c: -1.75 }, { ax: 'x', dir: -1, c: 1.75 }, { ax: 'y', dir: 1, c: 1.75 }, { ax: 'y', dir: -1, c: -1.75 }];
+    this.lanes = lanes;
     for (const lane of lanes) for (let i = 0; i < 3; i++) this.addCar(lane, -70 + i * 50 + rnd(-6, 6));
     this.lights = this._signals();
   }
@@ -123,7 +137,7 @@ export class Traffic {
   }
   green(axis) { return (this.phase === 0 && axis === 'x') || (this.phase === 2 && axis === 'y'); }
   update(dt, player) {
-    this.timer += dt;
+    this.timer += dt; this.t = (this.t || 0) + dt;
     const durs = [14, 3, 14, 3];
     if (this.timer > durs[this.phase]) { this.timer = 0; this.phase = (this.phase + 1) % 4; }
     for (const L of this.lights) {
@@ -131,7 +145,7 @@ export class Traffic {
       L.mats.g.emissiveIntensity = g ? 3 : 0; L.mats.y.emissiveIntensity = yellow ? 3 : 0; L.mats.r.emissiveIntensity = !g && !yellow ? 3 : 0;
     }
     for (const c of this.cars) {
-      const { lane } = c;
+      let { lane } = c;
       let target = c.vmax;
       // signal: stop line at 6.5 m before centre
       const along = c.s * lane.dir;
@@ -142,22 +156,43 @@ export class Traffic {
         const gap = (o.s - c.s) * lane.dir;
         if (gap > 0 && gap < 22) target = Math.min(target, Math.max(0, (gap - (o.m.userData.L + c.m.userData.L) / 2 - 2.5) * 1.2));
       }
-      // pedestrian (player) ahead in lane
+      // pedestrian (player) ahead in lane: slow, stop, and after a wait give a short friendly honk
       const px = lane.ax === 'x' ? player.x : player.y, py = lane.ax === 'x' ? player.y : player.x;
       const pg = (px - c.s) * lane.dir;
-      if (Math.abs(py - lane.c) < 1.8 && pg > 0 && pg < 14) target = Math.min(target, Math.max(0, (pg - c.m.userData.L / 2 - 1.6) * 1.0));
+      const blocked = Math.abs(py - lane.c) < 1.8 && pg > 0 && pg < 14;
+      if (blocked) target = Math.min(target, Math.max(0, (pg - c.m.userData.L / 2 - 1.6) * 1.0));
+      c.wait = blocked && c.v < 0.5 ? (c.wait || 0) + dt : 0;
+      c.hornT = Math.max(0, (c.hornT || 0) - dt);
+      if (c.wait > 3 && !c.hornT && this.onHorn) { c.hornT = 8; this.onHorn(); }
+      // turning: some cars plan a turn onto a cross street and signal for the last stretch before it
+      if (c.turn === undefined) c.turn = !c.bus && Math.random() < 0.4 ? this.lanes.filter((l) => l.ax !== lane.ax)[Math.random() < 0.5 ? 0 : 1] : null;
       c.v += THREE.MathUtils.clamp(target - c.v, -14 * dt, 4 * dt);
+      const prev = c.s;
       c.s += c.v * dt * lane.dir;
-      if (c.s * lane.dir > 82) c.s = -82 * lane.dir;
+      if (c.turn) {
+        const at = c.turn.c;   // the cross lane meets ours where our s equals its fixed coordinate
+        if ((prev - at) * lane.dir <= 0 && (c.s - at) * lane.dir > 0) {
+          const nl = c.turn; c.s = lane.c; c.lane = lane = nl; c.turn = null; c.turned = true;
+        }
+      }
+      if (c.s * lane.dir > 82) { c.s = -82 * lane.dir; c.turn = undefined; c.turned = false; }
       const x = lane.ax === 'x' ? c.s : lane.c, y = lane.ax === 'x' ? lane.c : c.s;
       c.m.position.copy(P2W(x, y, 0));
       const heading = lane.ax === 'x' ? (lane.dir > 0 ? Math.PI / 2 : -Math.PI / 2) : (lane.dir > 0 ? 0 : Math.PI);
-      c.m.rotation.y = Math.PI - heading;
+      if (c.h === undefined) c.h = heading;
+      let dh = heading - c.h; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); c.h += dh * Math.min(1, dt * 5);
+      c.m.rotation.y = Math.PI - c.h;
       c.m.userData.tail.emissiveIntensity = target < c.v - 0.5 ? 4 : 1.2;
+      // blinker: on while a turn is coming up (and for a moment while finishing it)
+      const soon = c.turn && (c.turn.c - c.s) * lane.dir < 30;
+      let side = 0;
+      if (soon) { const h0 = heading, h1 = c.turn.ax === 'x' ? (c.turn.dir > 0 ? Math.PI / 2 : -Math.PI / 2) : (c.turn.dir > 0 ? 0 : Math.PI); side = Math.sin(h1 - h0) > 0 ? 1 : 0; c.side = side; }
+      const on = (soon || Math.abs(dh) > 0.2) && Math.floor(this.t * 2.6) % 2 === 0;
+      const bl = c.m.userData.blink; bl[0].emissiveIntensity = on && (soon ? side : c.side) === 0 ? 3 : 0; bl[1].emissiveIntensity = on && (soon ? side : c.side) === 1 ? 3 : 0;
       Object.assign(c.col, { x, y, hx: lane.ax === 'x' ? c.m.userData.L / 2 : c.m.userData.W / 2, hy: lane.ax === 'x' ? c.m.userData.W / 2 : c.m.userData.L / 2 });
     }
   }
-  setNight(level) { for (const c of this.cars) c.m.userData.head.emissiveIntensity = 0.6 + level * 3; }
+  setNight(level) { for (const c of this.cars) setCarNight(c.m, level); }
 }
 
 // ------------------------------------------------------------------------------------------ population

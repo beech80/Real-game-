@@ -38,6 +38,37 @@ export class Audio {
     const g = this.windGain.gain; g.value += ((level ? 0.5 : 0) - g.value) * 0.02;
     if (this.musicBus) this.musicBus.gain.value += ((level ? 0.06 : this.musicLevel()) - this.musicBus.gain.value) * 0.02;
   }
+  /** footsteps that sound like the ground: 'stone', 'grass', 'wood' or 'road' (set by the game as you walk) */
+  _step(t) {
+    const c = this.ctx, src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), k = this.surface || 'stone';
+    src.buffer = this.noise; src.playbackRate.value = (k === 'grass' ? 0.35 : k === 'wood' ? 0.45 : 0.6) + Math.random() * 0.15;
+    f.type = k === 'grass' ? 'highpass' : 'lowpass'; f.frequency.value = k === 'grass' ? 1800 : k === 'wood' ? 450 : 900;
+    g.gain.value = k === 'grass' ? 0.035 : k === 'wood' ? 0.07 : 0.055;
+    src.connect(f); f.connect(g); g.connect(this.sfxBus); src.start(t);
+    if (k === 'wood') this.tone(110 + Math.random() * 20, t, 0.08, 'sine', 0.05);   // a hollow knock on floorboards
+    if (k === 'stone') this.tone(2600 + Math.random() * 400, t, 0.02, 'triangle', 0.012);   // a light heel click
+  }
+  /** the sound of the place: a soft city hum with distant traffic, and rain when it rains. levels 0..1, smoothed */
+  ambience(city, rain) {
+    if (!this.ctx) return;
+    const c = this.ctx;
+    const loop = (color, filt, freq, q) => {
+      const len = c.sampleRate * 3, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+      let b = 0; for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; b = color * b + (1 - color) * w; d[i] = color ? b * 4 : w; }
+      const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+      const fl = c.createBiquadFilter(); fl.type = filt; fl.frequency.value = freq; fl.Q.value = q;
+      const g = c.createGain(); g.gain.value = 0; src.connect(fl); fl.connect(g); g.connect(this.sfxBus); src.start();
+      return { g, fl };
+    };
+    if (!this.amb) {
+      this.amb = { hum: loop(0.99, 'lowpass', 260, 0.7), rain: loop(0, 'highpass', 1400, 0.5) };
+      // distant traffic: the hum's filter breathes slowly, like cars passing a block away
+      const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.07; lg.gain.value = 120; lfo.connect(lg); lg.connect(this.amb.hum.fl.frequency); lfo.start();
+    }
+    const a = this.amb, calm = calmOn() ? 0.5 : 1;
+    a.hum.g.gain.value += ((city ? 0.18 * calm : 0) - a.hum.g.gain.value) * 0.05;
+    a.rain.g.gain.value += ((rain ? 0.05 * calm : 0) - a.rain.g.gain.value) * 0.05;
+  }
   musicLevel() { return (calmOn() ? 0.08 : 0.22) * (this.ducked ? 0.35 : 1); }
   /** turn the music down while Heart speaks, so every word is clear */
   duck(on) { this.ducked = !!on; if (this.musicBus && this.ctx) { const g = this.musicBus.gain, t = this.ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(this.musicLevel(), t + (on ? 0.15 : 0.6)); } }
@@ -56,7 +87,10 @@ export class Audio {
       door: () => { this.tone(330, t, 0.25, 'sine', 0.1); this.tone(247, t + 0.1, 0.3, 'sine', 0.08); },
       phone: () => { this.tone(1200, t, 0.05, 'sine', 0.08); this.tone(1600, t + 0.06, 0.08, 'sine', 0.08); },
       whoosh: () => { const c = this.ctx, src = c.createBufferSource(); src.buffer = this.noise; src.playbackRate.value = 0.35; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(600, t); bp.frequency.exponentialRampToValueAtTime(2400, t + 0.14); const g = c.createGain(); g.gain.value = 0.12; src.connect(bp); bp.connect(g); g.connect(this.sfxBus); src.start(t); },
-      step: () => { const c = this.ctx, src = c.createBufferSource(); src.buffer = this.noise; src.playbackRate.value = 0.5 + Math.random() * 0.2; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700; const g = c.createGain(); g.gain.value = 0.05; src.connect(lp); lp.connect(g); g.connect(this.sfxBus); src.start(t); },
+      step: () => this._step(t),
+      horn: () => { const c = this.ctx, lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400; lp.connect(this.sfxBus); for (const f of [392, 494]) { const o = c.createOscillator(), g = c.createGain(); o.type = 'square'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.035, t + 0.02); g.gain.setValueAtTime(0.035, t + 0.22); g.gain.linearRampToValueAtTime(0.0001, t + 0.3); o.connect(g); g.connect(lp); o.start(t); o.stop(t + 0.32); } },
+      shutter: () => { this.tone(2400, t, 0.03, 'square', 0.06); const c = this.ctx, src = c.createBufferSource(); src.buffer = this.noise; const g = c.createGain(); g.gain.value = 0.15; src.connect(g); g.connect(this.sfxBus); src.start(t + 0.04); },
+      streak: () => { [523, 784, 1046, 1568].forEach((f, i) => this.tone(f, t + i * 0.08, 0.5, 'triangle', 0.11)); },
       reward: () => { [523, 659, 784, 1046, 1318].forEach((f, i) => this.tone(f, t + i * 0.07, 0.5, 'triangle', 0.1)); [1568, 2093].forEach((f, i) => this.tone(f, t + 0.42 + i * 0.05, 0.6, 'sine', 0.06)); },
       register: () => { this.tone(1567, t, 0.07, 'square', 0.05); this.tone(2093, t + 0.08, 0.12, 'square', 0.05); },
       msg: () => { this.tone(1046, t, 0.12, 'sine', 0.1); this.tone(1568, t + 0.12, 0.2, 'sine', 0.1); },

@@ -1,5 +1,6 @@
 // REAL — game director: chapters, needs, time, Jax, careers, Life Level, phone, save/load.
 import { UI, h, money, clock, wait } from './ui.js';
+import { streakAnswer, streakInfo, streakBonus, STREAK_GOAL } from './streak.js';
 import { askGrade, gradeName, gradeStart } from './grade.js';
 import { controlPrefs, setControlPref } from './keyboard.js';
 import { cursiveClass } from './cursive.js';
@@ -51,7 +52,7 @@ export function clearSave() { try { localStorage.removeItem(SAVE_KEY); localStor
 export class Game {
   constructor(state, hooks) {
     this.state = state; this.hooks = hooks;
-    this.edu = new Edu(state.edu, { day: () => this.state.day, onState: (sk, st) => this.onSkill(sk, st) });
+    this.edu = new Edu(state.edu, { day: () => this.state.day, onState: (sk, st) => this.onSkill(sk, st), onRecord: () => streakAnswer(this) });
     if (state.pendingStart) { const gs = gradeStart(state.pendingStart); state.school = Object.assign(state.school || {}, { band: gs.band }); this.edu.setStart(gs.level); state.wordLevel = this.edu.floor('reading'); delete state.pendingStart; }   // the grade chosen in the creator
     this.busy = false;
   }
@@ -636,7 +637,7 @@ export function openPhone(G) {
   G.sfx('phone');
   return UI.sheet('', (close, body) => {
     const apps = [['Bank', '🏦', '#2f5bd2'], ['Jobs', '💼', '#8b2f3c'], ['Map', '📍', '#2f8f5a'], ['Messages', '💬', '#2f8f5a'], ['Bills', '🧾', '#2a9fd6'], ['Calendar', '📅', '#d24f2f'],
-      ['Learn', '📚', '#5a3fd2'], ['School', '🏫', '#2f8f5a'], ['Business', '🚀', '#b2632a'], ['Builder', '🏗️', '#c98a1a'], ['Writing Lab', '✏️', '#7a4fd2'], ['Goals', '🎯', '#2a9fd6'], ['Stats', '📊', '#2f5bd2'], ['Discover', '🧭', '#e8823a'], ['Home', '🏡', '#2f8f5a'], ['Pal', '🧸', '#d24f9a'], ['Neighbors', '👋', '#2a9fd6'], ['Club', '♛', '#e8a33a'], ['Words', '📖', '#b5651d'], ['Cursive', '✍️', '#7a4fd2'], ['Talks', '🗨️', '#7a4fd2'], ['Toolbox', '🧰', '#d2552f'], ['Story', '📖', '#8b2f3c'], ['Trophies', '🏆', '#c9a227'], ...(s.assign ? [['Assignment', '📋', '#2f8f5a']] : []), ['Settings', '⚙️', '#55607e'], ['Feedback', '📝', '#7a7f99']];
+      ['Learn', '📚', '#5a3fd2'], ['School', '🏫', '#2f8f5a'], ['Business', '🚀', '#b2632a'], ['Builder', '🏗️', '#c98a1a'], ['Writing Lab', '✏️', '#7a4fd2'], ['Goals', '🎯', '#2a9fd6'], ['Stats', '📊', '#2f5bd2'], ['Discover', '🧭', '#e8823a'], ['Home', '🏡', '#2f8f5a'], ['Pal', '🧸', '#d24f9a'], ['Neighbors', '👋', '#2a9fd6'], ['Club', '♛', '#e8a33a'], ['Words', '📖', '#b5651d'], ['Cursive', '✍️', '#7a4fd2'], ['Talks', '🗨️', '#7a4fd2'], ['Toolbox', '🧰', '#d2552f'], ['Story', '📖', '#8b2f3c'], ['Trophies', '🏆', '#c9a227'], ['Camera', '📸', '#1b1b1f'], ...(s.assign ? [['Assignment', '📋', '#2f8f5a']] : []), ['Settings', '⚙️', '#55607e'], ['Feedback', '📝', '#7a7f99']];
     const unread = s.messages.filter((m) => !m.read).length;
     const home = () => body.replaceChildren(h('div', { class: 'phone' },
       h('div', { class: 'ph-top' }, h('b', {}, clock(s.time)), h('small', {}, `Day ${s.day} · ${money(s.money)}`)),
@@ -645,6 +646,7 @@ export function openPhone(G) {
     const back = h('button', { class: 'ghost', onclick: () => home() }, '‹ Home');
     const open = (n) => {
       if (n === 'Learn') { close(); A.learn(G); return; }
+      if (n === 'Camera') { close(); setTimeout(() => G.hooks.photoMode && G.hooks.photoMode(), 350); return; }
       if (n === 'Bills') { close(); A.bills(G); return; }
       const ll = G.life();
       const page = {
@@ -688,6 +690,7 @@ export function openPhone(G) {
           h('div', { class: 'bill-list' }, [['Find your way to the city', !!s.achievements.found_way], ['Find a place to live', !!s.flags.housed], ['Get your first job', !!s.flags.hired], ['Earn your first paycheck', s.stats.shifts >= 1], ['Pay rent on time', !!s.achievements.rent_on_time], ['Hold two jobs', s.jobs.length >= 2], ['Save $300', s.money >= 300], ['Earn a promotion', !!s.achievements.promoted], [`Reach Life Level ${INVITE_LEVEL}`, ll.level >= INVITE_LEVEL], ['Make the REAL decision', !!s.ending], ['Visit Midtown, Opportunity and The Heights', !!s.achievements.explorer], ['Get a Tier 2 career', !!s.achievements.career], ['Complete a course', !!s.achievements.graduate], ['Open your own business', !!s.biz], ['Hire an employee', !!s.achievements.boss], ['Buy a vehicle', !!s.vehicle], ['Move to a better home', !!s.achievements.moved_up || !!s.achievements.homeowner], ['Adopt a pet', !!s.pet], ['Make three friends', !!s.achievements.friend3], ['Clear a challenge zone', !!s.achievements.challenge], ['Become a Tier 3 professional', !!s.achievements.professional], ['Buy a home', !!s.achievements.homeowner]].map(([t, d]) =>
             h('div', { class: 'bill' + (d ? ' paid' : '') }, h('div', {}, h('b', {}, t)), h('span', { class: 'ok' }, d ? '✓' : '○'))))),
         Stats: () => h('div', { class: 'act' }, h('div', { class: 'lifering' }, h('b', {}, `Life Level ${ll.level}`), h('small', {}, 'Growth across your whole life. Never a measure of your worth.')),
+          (() => { const k = streakInfo(s); return h('div', { class: 'streak-card' }, h('b', {}, `🔥 ${k.n} ${k.n === 1 ? 'day' : 'days'} learning streak`), h('small', {}, k.paid ? `Done for today! Come back tomorrow for $${streakBonus(k.n + 1)}.` : `Today: ${k.today} of ${STREAK_GOAL} questions · bonus $${streakBonus(k.startedToday ? k.n : k.n + 1)}`), h('div', { class: 'load-track' }, h('i', { style: { width: Math.min(100, k.today / STREAK_GOAL * 100) + '%' } })), k.best ? h('small', {}, `Best: ${k.best} days`) : null); })(),
           h('div', { class: 'tier-h' }, 'My learning'),
           h('div', { class: 'statgrid' }, [['📚', s.stats.lessons || 0, 'lessons'], ['⭐', G.edu.proficientCount(), 'skills I can do'], ['🏅', G.edu.masteredCount(), 'skills mastered'], ['📖', (s.words || []).length, 'words learned'], ['⏱️', Math.round((s.stats.playSecs || 0) / 60), 'minutes played'], ['📅', s.day, 'days in the city']].map(([ic, n, l]) => h('div', { class: 'stat' }, h('span', {}, ic), h('b', {}, n), h('small', {}, l)))),
           h('div', { class: 'skills' }, Object.entries(SUBJECTS).map(([k, sb]) => { const p = G.edu.progress(k); const can = p.list.filter((x) => G.edu.state(x.id) >= 3).length; return h('div', { class: 'skill' }, h('span', {}, `${sb.icon} ${sb.name}`), h('div', { class: 'bar' }, h('i', { style: { width: Math.round(can / Math.max(1, p.list.length) * 100) + '%' } })), h('b', {}, `${can}/${p.list.length}`)); })),
