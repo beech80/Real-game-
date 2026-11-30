@@ -3,8 +3,16 @@
 import { h, UI } from './ui.js';
 import { lang } from './i18n.js';
 
-export const VERSION = '1.17.0';
+export const VERSION = '1.18.0';
 export const NOTES = [
+  ['1.18.0', [
+    ['🚗', 'Cars that drive like real ones', 'Cars turn at the crossing and flash their blinkers first, stop at red lights and for people, shine their headlights at night, and give a short friendly beep if you stand in the road. Midtown, the Opportunity District and The Heights have traffic and a traffic light too.'],
+    ['☂️', 'A city that feels alive', 'On rainy days people open umbrellas and hurry along, and the streets turn shiny and wet. People stop to rest on benches, and every district has benches, bins and planters.'],
+    ['🔊', 'Sounds of the city', 'Footsteps sound different on stone, grass and wood floors. Outside you hear a soft city hum with traffic far away, and rain when it rains.'],
+    ['📸', 'Photo mode', 'Open Camera on your phone. The buttons hide, you turn the camera, strike a pose, pick a filter and take a picture to save or share.'],
+    ['🔥', 'Learning streak', 'Answer 5 questions on any day to keep your streak. Each day in a row earns a bigger bonus, up to $50. See it in Stats.'],
+    ['⚡', 'Starts faster', 'The game file is about 40% smaller. Pictures and street props load after the game starts.'],
+  ]],
   ['1.17.0', [
     ['🌆', 'A city loading screen', 'While the game loads, big pictures of the city drift by with the place name and a helpful tip.'],
   ]],

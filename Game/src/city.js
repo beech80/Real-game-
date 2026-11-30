@@ -84,7 +84,7 @@ export function carMesh(color, bus = false) {
   const blink = [-1, 1].map(() => new THREE.MeshStandardMaterial({ color: 0x553300, emissive: 0xffa21a, emissiveIntensity: 0 }));
   [-1, 1].forEach((sd, i) => { for (const z of [L / 2 + 0.02, -L / 2 - 0.02]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.05), blink[i]); b.position.set(sd * (W / 2 - 0.06), bus ? 1.0 : 0.72, z); g.add(b); } });
   const beamM = new THREE.MeshBasicMaterial({ color: 0xfff1c8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
-  const beamG = new THREE.ConeGeometry(1.6, 9, 16, 1, true); beamG.rotateX(-Math.PI / 2); beamG.translate(0, 0, 4.5);
+  const beamG = new THREE.ConeGeometry(1.1, 6.5, 16, 1, true); beamG.rotateX(-Math.PI / 2); beamG.translate(0, 0, 3.25);
   const beams = [];
   for (const x of [W / 2 - 0.35, -W / 2 + 0.35]) { const b = new THREE.Mesh(beamG, beamM); b.position.set(x, 0.8, L / 2 + 0.05); b.rotation.x = 0.12; b.visible = false; b.renderOrder = 2; g.add(b); beams.push(b); }
   g.traverse((o) => { if (o.isMesh && o.material !== beamM) { o.castShadow = true; o.receiveShadow = true; } });
@@ -95,7 +95,7 @@ export function carMesh(color, bus = false) {
 /** headlights brighter and beams on as the evening comes */
 export function setCarNight(m, level) {
   const u = m.userData; u.head.emissiveIntensity = 0.6 + level * 3;
-  if (u.beamM) { u.beamM.opacity = Math.max(0, level - 0.25) * 0.16; for (const b of u.beams) b.visible = level > 0.3; }
+  if (u.beamM) { u.beamM.opacity = Math.max(0, level - 0.25) * 0.055; for (const b of u.beams) b.visible = level > 0.3; }
 }
 
 export class Traffic {

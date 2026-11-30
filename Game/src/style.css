@@ -1006,7 +1006,7 @@ body:has(#modal .modal) .toasts { top: calc(max(12px, env(safe-area-inset-top, 0
 @media (prefers-reduced-motion: reduce) { .ls-img { animation: none; transform: scale(1.05); } .ls-place.in { animation: none; opacity: 1; } .ls-spin { animation-duration: 3s; } }
 
 /* ---------- photo mode (photo.js) ---------- */
-body.photo > *:not(#view):not(#photo-ui) { visibility: hidden !important; }
+body.photo #root > *:not(#view) { visibility: hidden !important; }
 #photo-ui { position: fixed; inset: 0; z-index: 90; pointer-events: none; color: #fff; font-family: var(--f-head); }
 #photo-ui > * { pointer-events: auto; }
 .pm-top { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.45); padding: 8px 16px; border-radius: 14px; text-align: center; display: flex; flex-direction: column; gap: 2px; pointer-events: none; }

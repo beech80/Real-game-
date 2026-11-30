@@ -1,7 +1,7 @@
 // REAL — world loading: GLB levels -> chunked merged static meshes, colliders, ground, sockets.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { gunzipSync } from 'fflate';
+import { loadBytes, toArrayBuffer } from './assetbytes.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { enhanceMaterial } from './engine.js';
 
@@ -11,54 +11,10 @@ export const loader = new GLTFLoader();
  *  DecompressionStream — no WebAssembly decoder needed. If the server already inflated it, the gzip
  *  magic bytes are absent and the buffer is parsed directly. */
 export async function loadGLB(url, onProgress) {
-  // Hosted builds (claude.ai artifacts) only serve text/media types: assets ship as base64 text there.
-  // the one-file offline copy carries every asset inside the page (base64 of the .gz): no network at all
-  const pack = typeof window !== 'undefined' && window.__REAL_PACK && window.__REAL_PACK[url];
-  if (pack) {
-    const bin = atob(pack); let b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
-    if (onProgress) onProgress(1);
-    if (b[0] === 0x1f && b[1] === 0x8b) b = await gunzip(b);
-    const ab0 = b.byteOffset === 0 && b.byteLength === b.buffer.byteLength ? b.buffer : b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength);
-    return new Promise((res, rej) => loader.parse(ab0, '', res, rej));
-  }
-  const b64 = typeof window !== 'undefined' && window.__REAL_B64 && url.endsWith('.gz');
-  if (b64) url = url.replace(/\.gz$/, '.b64.txt');
-  const resp = await fetch(url);
-  if (!resp.ok) throw new Error(`${url}: HTTP ${resp.status}`);
-  const total = +resp.headers.get('content-length') || 0;
-  let buf;
-  if (resp.body && resp.body.getReader) {
-    const reader = resp.body.getReader(), chunks = [];
-    let got = 0;
-    for (;;) {
-      const { done, value } = await reader.read(); if (done) break;
-      chunks.push(value); got += value.length;
-      // servers that compress on the fly omit content-length: show an estimate instead of a frozen bar
-      if (onProgress) onProgress(total ? Math.min(1, got / total) : Math.min(0.95, got / 3.5e6));
-    }
-    buf = new Uint8Array(got); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
-  } else {
-    buf = new Uint8Array(await resp.arrayBuffer());
-  }
-  if (b64) {
-    const txt = new TextDecoder().decode(buf).trim(), bin = atob(txt);
-    buf = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
-  }
-  if (buf[0] === 0x1f && buf[1] === 0x8b) buf = await gunzip(buf);
-  const ab = buf.byteOffset === 0 && buf.byteLength === buf.buffer.byteLength ? buf.buffer : buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
-  return new Promise((res, rej) => loader.parse(ab, '', res, rej));
+  const buf = await loadBytes(url, onProgress);
+  return new Promise((res, rej) => loader.parse(toArrayBuffer(buf), '', res, rej));
 }
 
-async function gunzip(buf) {
-  // Native inflate where available (Safari 16.4+, Chrome 80+); pure-JS fallback for older phones.
-  if (typeof DecompressionStream !== 'undefined') {
-    try {
-      const ds = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
-      return new Uint8Array(await new Response(ds).arrayBuffer());
-    } catch (e) { /* fall through */ }
-  }
-  return gunzipSync(buf);
-}
 
 // plan (Blender XY) <-> three
 export const P2W = (x, y, h = 0) => new THREE.Vector3(x, h, -y);

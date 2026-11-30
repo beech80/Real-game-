@@ -2,24 +2,21 @@
 // Starting District's sidewalks. Spots were chosen to stay clear of doors, buildings, trees, lamps and people
 // (see SPOTS: [x, y on the plan, rotation in degrees facing the road, kind]). Each prop is solid, like a lamp post.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import bench from './props/painted_wooden_bench.glb';
-import bin from './props/metal_trash_can.glb';
-import planter from './props/planter_box_01.glb';
+import { loadGLB } from './world.js';
 
 const SPOTS = [[-5.4,-66,90,"bench"],[-66,-5.4,0,"planter"],[-5.4,-48,90,"bin"],[-48,-5.4,0,"bench"],[-5.4,-36,90,"planter"],[-5.4,-18,90,"bin"],[-5.4,18,90,"bench"],[18,-5.4,0,"planter"],[-5.4,36,90,"bin"],[36,-5.4,0,"bench"],[-5.4,48,90,"planter"],[48,-5.4,0,"bin"],[-5.4,66,90,"bench"],[66,-5.4,0,"planter"],[5.4,-66,-90,"bin"],[-66,5.4,180,"bench"],[5.4,-48,-90,"planter"],[-48,5.4,180,"bin"],[5.4,-36,-90,"bench"],[-36,5.4,180,"planter"],[5.4,-18,-90,"bin"],[-18,5.4,180,"bench"],[5.4,18,-90,"planter"],[18,5.4,180,"bin"],[5.4,36,-90,"bench"],[36,5.4,180,"planter"],[5.4,48,-90,"bin"],[48,5.4,180,"bench"],[5.4,66,-90,"planter"],[66,5.4,180,"bin"]];
-const FILES = { bench, bin, planter };
+const FILES = { bench: 'assets/props/painted_wooden_bench.glb.gz', bin: 'assets/props/metal_trash_can.glb.gz', planter: 'assets/props/planter_box_01.glb.gz' };
 const RADIUS = { bench: 0.75, bin: 0.4, planter: 0.55 };
 
 /** add the props to the scene once; returns the group (hidden indoors with the rest of the city) */
 let protoP = null;
 function loadProtos() {
   if (protoP) return protoP;
-  const loader = new GLTFLoader(), proto = {};
-  return (protoP = Promise.all(Object.entries(FILES).map(([k, url]) => new Promise((res) => loader.load(url, (g) => {
+  const proto = {};
+  return (protoP = Promise.all(Object.entries(FILES).map(([k, url]) => loadGLB(url).then((g) => {
     const o = g.scene; o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
-    proto[k] = o; res();
-  }, undefined, (e) => { console.warn('prop failed to load', k, e && e.message); res(); })))).then(() => proto));
+    proto[k] = o;
+  }, (e) => console.warn('prop failed to load', k, e && e.message)))).then(() => proto));
 }
 /** benches, bins and planters for a district's sidewalks: a spot every 16 m, clear of doors and stops */
 export function districtSpots(ox, ave, points) {
