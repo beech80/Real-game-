@@ -1,0 +1,2 @@
+Street props from Poly Haven (https://polyhaven.com), CC0: painted_wooden_bench, metal_trash_can, planter_box_01.
+Simplified and textures resized to 256 px with gltf-transform.

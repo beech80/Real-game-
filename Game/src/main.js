@@ -17,6 +17,7 @@ import { Audio } from './audio.js';
 import { Game, newState, loadSave, openPhone, saveFromText } from './game.js';
 import { buildWilderness, wildHeight, WILD, buildClub, CLUB, setGate, textTexture } from './scenes.js';
 import { runLesson, LAB, paragraphBuilder } from './writelab.js';
+import { addStreetProps } from './props.js';
 import { installNewtown, syncTown, LOTS, doorOf, BUILDS, population } from './newtown.js';
 import { DISTRICTS, buildDistrict, clampToWalk, districtHeight } from './districts.js';
 import { installExpansion, HOMES, VEHICLES, PET_TYPES, FRIENDS } from './expansion.js';
@@ -383,6 +384,7 @@ async function startGameInner(state, isNew) {
   $('#btn-sprint').onclick = (e) => { input.sprintLatch = !input.sprintLatch; e.currentTarget.classList.toggle('on', input.sprintLatch); };
   startLoader(true, 0.35, 'Meeting the residents…');
   await spawnStoryNPCs();
+  loadStreetProps();
   if (state.chapter === 'prologue') { startLoader(true, 0.7, 'Opening The Club…'); await prologue(); return; }
   spawnAdventureNPCs();
   refreshWorld();
@@ -432,7 +434,7 @@ function placeJax(x, y, facing) {
 // ------------------------------------------------------------------------------------------ spaces
 function setCitySpace(on) {
   for (const D of Object.values(W.d)) showDistrict(D, false);
-  if (cart) cart.visible = on; for (const m of Object.values(W.built || {})) m.visible = on; if (W.town && W.town.group) W.town.group.visible = on;
+  if (cart) cart.visible = on; for (const m of Object.values(W.built || {})) m.visible = on; if (W.town && W.town.group) W.town.group.visible = on; if (W.props) W.props.visible = on;
   W.district.visible = on; W.wild.group.visible = on; if (W.pools) W.pools.visible = on; W.ccSign.visible = on;
   for (const c of traffic.cars) c.m.visible = on;
   for (const p of peds) p.ch.root.visible = on && p.ch.root.visible;
@@ -823,12 +825,16 @@ async function runMini(kind, a, b, c) {
   return res;
 }
 
+/** benches, bins and planters (Poly Haven) along the Starting District sidewalks, loaded once */
+function loadStreetProps() { if (W.propsLoading) return; W.propsLoading = true; addStreetProps(scene, P2W, groundAt, coll).then((g) => { W.props = g; g.visible = game.state.location === 'district'; }); }
 function refreshWorld() {
   const s = game.state;
   W.built = W.built || {};
   for (const k of s.built || []) if (!W.built[k]) { const m = builtMesh(k); const [x, y] = BUILT_AT[k]; m.position.copy(P2W(x, y, 0.13)); scene.add(m); W.built[k] = m; coll.items.push({ t: 'circle', x, y, r: k === 'bench' ? 1.1 : 2.2, cos: 1, sin: 0, n: 'built' }); }
   for (const m of Object.values(W.built)) m.visible = s.location === 'district';
   W.town = syncTown(W.town || {}, s, { THREE, scene, P2W, ground: groundAt, coll, textTexture });   // 🏗️ Newtown
+  loadStreetProps();
+  if (W.props) W.props.visible = s.location === 'district';
   if (s.biz && !cart) {
     cart = new THREE.Group();
     const wood = new THREE.MeshStandardMaterial({ color: 0x7a5230, roughness: 0.7 }), cloth = new THREE.MeshStandardMaterial({ color: 0x2f8f5a, roughness: 0.8 }), metal = new THREE.MeshStandardMaterial({ color: 0xcfd3d8, metalness: 0.8, roughness: 0.3 });
@@ -1244,7 +1250,7 @@ window.REAL = {
   life: () => game.life(),
   practice: (sk) => runActivity(game, () => ({ skill: sk, ...PRACTICE[sk]() }), 'learn', 'Practice', '📚'),
   travel: (loc) => travelTo(loc, true), districtPoints: () => (W.d[game.state.location] || { points: [] }).points.map((p) => ({ ...p })),
-  refresh: () => refreshWorld(), askNPC: (n) => askNPC(game, { name: n }), speakPractice: async (k = 'cashier', i = 0) => { const V = await import('./voice.js'); return V.speakTask(game, V.SPEAK_TASKS[k][i], 'Rosa · Manager'); }, camPos: () => camera.position.toArray().map((v) => Math.round(v)), mini: () => mode === 'mini', raceState: () => race && race.player && { x: race.player.x, y: race.player.y, v: race.player.v, lap: race.player.lap, idx: race.player.idx, t: race.t }, petCue: () => petCourse && petCourse.cue(), openMap: () => openMap(), mapOpen: () => !!(mapView && mapView.open), roomPoints: () => { const R = curRoom(); return R ? R.points.map((p) => ({ ...p })) : []; }, leave: () => leaveBuilding(),
+  propsInfo: () => ({ n: W.props ? W.props.children.length : -1, loading: !!W.propsLoading, vis: W.props ? W.props.visible : null, first: W.props && W.props.children[0] ? W.props.children[0].position.toArray().map((v) => +v.toFixed(1)) : null }), refresh: () => refreshWorld(), askNPC: (n) => askNPC(game, { name: n }), speakPractice: async (k = 'cashier', i = 0) => { const V = await import('./voice.js'); return V.speakTask(game, V.SPEAK_TASKS[k][i], 'Rosa · Manager'); }, camPos: () => camera.position.toArray().map((v) => Math.round(v)), mini: () => mode === 'mini', raceState: () => race && race.player && { x: race.player.x, y: race.player.y, v: race.player.v, lap: race.player.lap, idx: race.player.idx, t: race.t }, petCue: () => petCourse && petCourse.cue(), openMap: () => openMap(), mapOpen: () => !!(mapView && mapView.open), roomPoints: () => { const R = curRoom(); return R ? R.points.map((p) => ({ ...p })) : []; }, leave: () => leaveBuilding(),
   info: () => ({ draws: engine.renderer.info.render.calls, tris: engine.renderer.info.render.triangles, peds: peds.length, quality: engine.quality }),
 };
 

@@ -7,6 +7,29 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { lookMaterial, setLookQuality, LK_NOISE } from './lookfx.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+// photo-scanned surfaces from Poly Haven (CC0): grey detail (the game's colours tint it), bumps and roughness
+import brick_d from './tex/brick_d.jpg';
+import brick_n from './tex/brick_n.jpg';
+import brick_r from './tex/brick_r.jpg';
+import paving_d from './tex/paving_d.jpg';
+import paving_n from './tex/paving_n.jpg';
+import paving_r from './tex/paving_r.jpg';
+import asphalt_d from './tex/asphalt_d.jpg';
+import asphalt_n from './tex/asphalt_n.jpg';
+import asphalt_r from './tex/asphalt_r.jpg';
+import plaster_d from './tex/plaster_d.jpg';
+import plaster_n from './tex/plaster_n.jpg';
+import plaster_r from './tex/plaster_r.jpg';
+import grass_d from './tex/grass_d.jpg';
+import grass_n from './tex/grass_n.jpg';
+import grass_r from './tex/grass_r.jpg';
+import wood_d from './tex/wood_d.jpg';
+import wood_n from './tex/wood_n.jpg';
+import wood_r from './tex/wood_r.jpg';
+import tile_d from './tex/tile_d.jpg';
+import tile_n from './tex/tile_n.jpg';
+import tile_r from './tex/tile_r.jpg';
+const PH = { brick: [brick_d, brick_n, brick_r], paving: [paving_d, paving_n, paving_r], asphalt: [asphalt_d, asphalt_n, asphalt_r], concrete: [plaster_d, plaster_n, plaster_r], grass: [grass_d, grass_n, grass_r], wood: [wood_d, wood_n, wood_r], tile: [tile_d, tile_n, tile_r] };
 
 export const isMobile = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
 
@@ -347,24 +370,39 @@ export function makeSurfaceTextures() {
     g.fillStyle = 'rgba(0,0,0,0.06)'; for (let i = 0; i < n; i += 3) { g.fillRect(i, 0, 1, n); g.fillRect(0, i, n, 1); }
     T.fabric = tex(c);
   }
+  // the real surfaces: start with the drawn ones above (instant), then swap the scanned images in as they decode.
+  // Every material shares the same image source, so one swap updates the whole city.
+  const img = (url, onload) => { const i = new Image(); i.decoding = 'async'; i.onload = () => onload(i); i.src = url; };
+  const canv = (w, h, fill) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = fill; g.fillRect(0, 0, w, h); return c; };   // neutral until the real map arrives
+  for (const [k, [d, nrm, rgh]] of Object.entries(PH)) {
+    if (!T[k]) continue;
+    if (!T[k + 'N']) { T[k + 'N'] = tex(canv(4, 4, '#8080ff'), false); T[k + 'N'].userData.blank = true; }
+    T[k + 'R'] = tex(canv(4, 4, '#ffffff'), false); T[k + 'R'].userData.blank = true;
+    img(d, (i) => { T[k].source.data = i; T[k].source.needsUpdate = true; });
+    img(nrm, (i) => { T[k + 'N'].source.data = i; T[k + 'N'].source.needsUpdate = true; T[k + 'N'].userData.blank = false; });
+    img(rgh, (i) => { T[k + 'R'].source.data = i; T[k + 'R'].source.needsUpdate = true; T[k + 'R'].userData.blank = false; });
+  }
   return T;
 }
 
 // Material name -> treatment
 export function enhanceMaterial(m, T) {
   const n = m.name || '';
-  const set = (map, nrm, rough, rep = 1) => {
+  const set = (map, nrm, rough, rep = 1, key) => {
     if (map) { m.map = map.clone(); m.map.repeat.set(rep, rep); m.map.needsUpdate = true; }
+    nrm = nrm || (key && T[key + 'N']);
     if (nrm) { m.normalMap = nrm.clone(); m.normalMap.repeat.set(rep, rep); m.normalMap.needsUpdate = true; m.normalScale = new THREE.Vector2(0.8, 0.8); }
+    const rm = key && T[key + 'R'];
+    if (rm) { m.roughnessMap = rm.clone(); m.roughnessMap.repeat.set(rep, rep); m.roughnessMap.needsUpdate = true; }
     if (rough !== undefined) m.roughness = rough;
   };
-  if (/Brick/.test(n)) set(T.brick, T.brickN, 0.9);
-  else if (/Sidewalk/.test(n)) set(T.paving, T.pavingN, 0.85, 0.5);
-  else if (/Asphalt/.test(n)) set(T.asphalt, null, 0.92, 0.25);
-  else if (/Concrete|Plaster/.test(n)) set(T.concrete, null, 0.85, 0.5);
-  else if (/Grass/.test(n)) set(T.grass, null, 0.95, 0.5);
-  else if (/Wood/.test(n)) set(T.wood, null, 0.6);
-  else if (/Tile/.test(n)) set(T.tile, T.tileN, 0.25);
+  if (/Brick/.test(n)) set(T.brick, T.brickN, 0.9, 1, 'brick');
+  else if (/Sidewalk/.test(n)) set(T.paving, T.pavingN, 0.85, 0.5, 'paving');
+  else if (/Asphalt/.test(n)) set(T.asphalt, null, 0.92, 0.25, 'asphalt');
+  else if (/Concrete|Plaster/.test(n)) set(T.concrete, null, 0.85, 0.5, 'concrete');
+  else if (/Grass/.test(n)) set(T.grass, null, 0.95, 0.5, 'grass');
+  else if (/Wood/.test(n)) set(T.wood, null, 0.6, 1, 'wood');
+  else if (/Tile/.test(n)) set(T.tile, T.tileN, 0.25, 1, 'tile');
   else if (/Glass$/.test(n)) { m.transparent = true; m.opacity = 0.32; m.roughness = 0.05; m.metalness = 0.2; m.envMapIntensity = 1.6; m.depthWrite = false; }
   // keep bright paints/tiles below the bloom threshold in full sun
   if (/RoadLine|TileWhite|MAT_REAL_White$|Sidewalk|Plaster$/.test(n) && m.emissive.getHex() === 0) m.color.multiplyScalar(0.82);
