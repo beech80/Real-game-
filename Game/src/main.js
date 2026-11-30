@@ -1131,7 +1131,7 @@ function loop(now) {
   fcam.update(dt, focus, playing ? input : null, IR ? 5.6 : apt || club || (inFreshMart(player.pos) ? 4.6 : false));
   { const base = camera.aspect < 1 ? 68 : 55, calm = (s.settings || {}).calm, fast = playing && input.sprint && player.vel.length() > 4 && !fcam.first;   // running widens the view a touch: you feel the speed
     const want = base + (fast && !calm ? 5 : 0); if (Math.abs(camera.fov - want) > 0.05) { camera.fov += (want - camera.fov) * Math.min(1, dt * 5); camera.updateProjectionMatrix(); } }
-  camera.updateMatrixWorld(); cullCharacters(camera, player.ch, engine.quality === 'high' ? 90 : engine.quality === 'medium' ? 60 : 45, engine.quality === 'high' ? 30 : 18);
+  camera.updateMatrixWorld(); cullCharacters(camera, player.ch, engine.quality === 'ultra' ? 130 : engine.quality === 'high' ? 90 : engine.quality === 'medium' ? 60 : 45, engine.quality === 'high' ? 30 : 18);
   // nobody blocks your view: characters standing between the camera and you fade out of the way
   { const cp = camera.position, tp = fcam.target, seg = tp.clone().sub(cp), L2 = seg.lengthSq() || 1;
     const roots = [...Object.values(npcs).map((n) => n && n.ch && n.ch.root), ...peds.map((p) => p && p.ch && p.ch.root), ...members.map((m) => m && (m.root || (m.ch && m.ch.root)))];
@@ -1140,6 +1140,8 @@ function loop(now) {
       if (block && !r.userData.camHidden && r.visible) { r.userData.camHidden = true; r.visible = false; } else if (!block && r.userData.camHidden) { r.userData.camHidden = false; r.visible = true; } } }   // only un-hide what this hid
   engine.setTime(IR ? 12.5 : apt ? Math.min(Math.max(s.time, 6), 23.9) : s.time % 24, apt ? new THREE.Vector3(0, -500, 0) : focus);
   if (IR) { engine.sun.intensity *= 0.4; engine.renderer.toneMappingExposure *= 0.9; }
+  engine.updateFx(dt, { indoor: !!(IR || apt || club), weather: s.weather || 'clear' });   // rain and drifting leaves
+  if (s.weather === 'rain' && !IR && !apt) { engine.sun.intensity *= 0.55; engine.hemi.intensity *= 0.85; }   // an overcast sky
   if (IR && IR.npc) IR.npc.update(dt, player.pos, camera.position);
   // wide horizon in the wilderness so the faint skyline shows
   const wild = !apt && !club && !IR && inWild(player.pos);

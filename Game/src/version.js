@@ -3,8 +3,12 @@
 import { h, UI } from './ui.js';
 import { lang } from './i18n.js';
 
-export const VERSION = '1.15.0';
+export const VERSION = '1.16.0';
 export const NOTES = [
+  ['1.16.0', [
+    ['🎬', 'A more cinematic look', 'New color grading gives richer colors, gentle contrast and a soft film-like edge. Some days it rains, with a cooler, darker sky, and leaves drift through the air on the others.'],
+    ['✨', 'Ultra graphics', 'A new Ultra setting for strong computers: the sharpest and softest shadows, extra detail and more people in view. The game still steps down by itself if a device can’t keep up.'],
+  ]],
   ['1.15.0', [
     ['🎮', 'Play with a controller', 'Xbox, PlayStation and Switch controllers now work everywhere: the D-pad moves between buttons in every menu, A / ✕ chooses, B / ◯ goes back, Start opens the phone. Button hints show while you use a controller, and it rumbles for rewards.'],
     ['📱', 'Easier to tap', 'Every button is now big enough for a thumb, labels are easier to read, messages never cover the ✕, and the number pad keeps its ✓ on screen.'],

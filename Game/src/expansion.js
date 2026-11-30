@@ -456,6 +456,8 @@ export function installExpansion(Game) {
     const s = this.state, notes = [];
     const bz = this.bizOvernight(); if (bz) notes.push(bz);
     const tn = this.townNightly && this.townNightly(); if (tn) notes.push(tn);
+    s.weather = Math.random() < 0.18 ? 'rain' : 'clear';   // about one day in six is rainy
+    if (s.weather === 'rain') notes.push('🌧️ Rain today. Bring a coat!');
     loanGrace(this);
     if (s.portfolio) {   // simulated markets: safe barely moves, risky can swing a lot either way
       const P = s.portfolio, before = P.safe + P.mixed + P.risky;

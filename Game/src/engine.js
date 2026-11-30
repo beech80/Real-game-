@@ -4,6 +4,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { lookMaterial, setLookQuality, LK_NOISE } from './lookfx.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
@@ -22,7 +23,7 @@ export class Engine {
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.0;
     r.shadowMap.enabled = this.quality !== 'low'; setLookQuality(this.quality);
-    r.shadowMap.type = this.quality === 'high' ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+    r.shadowMap.type = (this.quality === 'high' || this.quality === 'ultra') ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     canvasHost.appendChild(r.domElement);
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(55, 1, 0.1, 1500);
@@ -41,21 +42,22 @@ export class Engine {
   setQuality(q, auto = false) {
     this.quality = q;
     if (!auto) { this.manualQuality = true; try { localStorage.setItem('real.quality', q); } catch (e) {} }
-    this.renderer.shadowMap.type = q === 'high' ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
+    this.renderer.shadowMap.type = (q === 'high' || q === 'ultra') ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     this.renderer.shadowMap.enabled = q !== 'low';
     setLookQuality(q);
     this.sun.castShadow = q !== 'low';
-    const s = q === 'high' ? 2048 : 1024;
-    this.sun.shadow.mapSize.set(s, s);
+    const s = q === 'ultra' ? 4096 : q === 'high' ? 2048 : 1024;
+    this.sun.shadow.mapSize.set(s, s); this.sun.shadow.radius = q === 'ultra' ? 3 : 1;
     if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; }
-    this.bloom.enabled = q === 'high' && this.halfOK || (q === 'medium' && this.halfOK && !matchMedia('(pointer: coarse)').matches);   // the glow costs a lot on phones
+    if (this.grade) this.grade.enabled = q !== 'low';
+    this.bloom.enabled = (q === 'high' || q === 'ultra') && this.halfOK || (q === 'medium' && this.halfOK && !matchMedia('(pointer: coarse)').matches);   // the glow costs a lot on phones
     this.resize();
   }
 
   resize() {
     const w = innerWidth, h = innerHeight;
     const phone = matchMedia('(pointer: coarse)').matches;
-    const maxDpr = this.quality === 'high' ? 2 : this.quality === 'medium' ? (phone ? 1.3 : 1.5) : 1.1;   // phones: fewer pixels for a steady frame rate (text is drawn by the page, so it stays sharp)
+    const maxDpr = this.quality === 'ultra' ? 2.5 : this.quality === 'high' ? 2 : this.quality === 'medium' ? (phone ? 1.3 : 1.5) : 1.1;   // phones: fewer pixels for a steady frame rate (text is drawn by the page, so it stays sharp)
     const dpr = Math.max(0.75, Math.min(devicePixelRatio || 1, maxDpr) * (this.resScale || 1));
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h);
@@ -71,7 +73,7 @@ export class Engine {
     this.scene.add(this.hemi);
     const sun = this.sun = new THREE.DirectionalLight(0xffd2a0, 2.6);
     sun.castShadow = this.quality !== 'low';
-    const s = this.quality === 'high' ? 2048 : 1024;
+    const s = this.quality === 'ultra' ? 4096 : this.quality === 'high' ? 2048 : 1024;
     sun.shadow.mapSize.set(s, s);
     const c = sun.shadow.camera;
     c.left = -32; c.right = 32; c.top = 32; c.bottom = -32; c.near = 1; c.far = 220;
@@ -126,6 +128,23 @@ export class Engine {
     this.bloom.enabled = this.quality !== 'low' && halfOK;   // bloom's internal targets are half-float
     this.composer.addPass(this.bloom);
     this.composer.addPass(new OutputPass());
+    this.grade = new ShaderPass({
+      uniforms: { tDiffuse: { value: null }, vibrance: { value: 0.22 }, contrast: { value: 1.06 }, vignette: { value: 0.32 }, warm: { value: 0.035 }, wet: { value: 0 } },
+      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `uniform sampler2D tDiffuse; uniform float vibrance, contrast, vignette, warm, wet; varying vec2 vUv;
+        void main() {
+          vec4 c = texture2D(tDiffuse, vUv); vec3 col = c.rgb;
+          float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
+          float sat = max(col.r, max(col.g, col.b)) - min(col.r, min(col.g, col.b));
+          col = mix(vec3(l), col, 1.0 + vibrance * (1.0 - sat));                       // vibrance: lift dull colours, leave bright ones
+          col = (col - 0.5) * contrast + 0.5;                                          // gentle contrast
+          col += warm * vec3(1.0, 0.45, -0.25) * (1.0 - l) - warm * vec3(0.3, 0.0, -0.4) * l;   // warm shadows, cool highlights
+          col = mix(col, col * vec3(0.86, 0.9, 1.0), wet);                            // rainy days: cooler and a little darker
+          vec2 d = vUv - 0.5; col *= 1.0 - vignette * smoothstep(0.35, 0.85, length(d * vec2(1.1, 1.0)));
+          gl_FragColor = vec4(clamp(col, 0.0, 1.0), c.a);
+        }` });
+    this.grade.enabled = this.quality !== 'low';
+    this.composer.addPass(this.grade);
   }
 
   // Keyframed palette for the time of day (hours 0..24). Sunset tuned to the REAL key art (purple/orange dusk).
@@ -184,8 +203,53 @@ export class Engine {
     if (this._grace > 0) { this._grace--; return null; }
     // first make the picture a little less sharp (hard to notice on a small screen); only then drop effects
     if (fps < 40 && (this.resScale || 1) > 0.7) { this.resScale = Math.max(0.7, (this.resScale || 1) - 0.15); this.resize(); this._grace = 1; return null; }
-    if (fps < 26) { this.setQuality(this.quality === 'high' ? 'medium' : 'low', true); this._grace = 1; return this.quality; }
+    if (fps < 26) { this.setQuality(this.quality === 'ultra' ? 'high' : this.quality === 'high' ? 'medium' : 'low', true); this._grace = 1; return this.quality; }
     return null;
+  }
+
+  /** weather and life in the air: rain on rainy days, a few drifting leaves outdoors. Follows the camera; never indoors. */
+  updateFx(dt, { indoor = false, weather = 'clear' } = {}) {
+    if (!this.fx) {
+      const g = new THREE.Group(); g.name = 'weatherfx'; this.scene.add(g);
+      // rain: short falling streaks in a box around the camera
+      const N = 1400, pos = new Float32Array(N * 6);
+      for (let i = 0; i < N; i++) { const x = (Math.random() - 0.5) * 60, y = Math.random() * 30, z = (Math.random() - 0.5) * 60; pos.set([x, y, z, x + 0.06, y - 1.1, z], i * 6); }
+      const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const rain = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: 0xdde8f5, transparent: true, opacity: 0.7, depthWrite: false, fog: true }));
+      rain.frustumCulled = false; g.add(rain);
+      // leaves: soft coloured flecks that drift and spin down
+      const L = 90, lp = new Float32Array(L * 3), lc = new Float32Array(L * 3), cols = [[0.86, 0.52, 0.18], [0.92, 0.75, 0.25], [0.45, 0.68, 0.3], [0.78, 0.33, 0.2]];
+      for (let i = 0; i < L; i++) { lp.set([(Math.random() - 0.5) * 50, Math.random() * 14, (Math.random() - 0.5) * 50], i * 3); lc.set(cols[i % 4], i * 3); }
+      const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(lp, 3)); lg.setAttribute('color', new THREE.BufferAttribute(lc, 3));
+      const leaves = new THREE.Points(lg, new THREE.PointsMaterial({ size: 0.16, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false }));
+      leaves.frustumCulled = false; g.add(leaves);
+      this.fx = { g, rain, leaves, wet: 0, t: 0 };
+    }
+    const F = this.fx, on = !indoor && this.quality !== 'low', raining = on && weather === 'rain';
+    F.t += dt; F.g.visible = on;
+    F.wet += ((raining ? 1 : 0) - F.wet) * Math.min(1, dt * 0.6);
+    if (this.grade) this.grade.uniforms.wet.value = F.wet * 0.9;
+    if (!on) return;
+    const c = this.camera.position;
+    F.rain.visible = F.wet > 0.05; F.rain.material.opacity = 0.7 * F.wet;
+    if (F.rain.visible) {   // fall, and wrap around the camera so the rain never runs out
+      const a = F.rain.geometry.attributes.position, v = a.array, fall = 22 * dt;
+      for (let i = 0; i < v.length; i += 6) {
+        v[i + 1] -= fall; v[i + 4] -= fall;
+        if (v[i + 4] < c.y - 6) { const x = c.x + (Math.random() - 0.5) * 60, z = c.z + (Math.random() - 0.5) * 60, y = c.y + 14 + Math.random() * 10; v[i] = x; v[i + 1] = y; v[i + 2] = z; v[i + 3] = x + 0.06; v[i + 4] = y - 1.1; v[i + 5] = z; }
+        else if (Math.abs(v[i] - c.x) > 32 || Math.abs(v[i + 2] - c.z) > 32) { v[i] = v[i + 3] = c.x + (Math.random() - 0.5) * 60; v[i + 2] = v[i + 5] = c.z + (Math.random() - 0.5) * 60; }
+      }
+      a.needsUpdate = true;
+    }
+    F.leaves.visible = !raining;
+    if (F.leaves.visible) {
+      const a = F.leaves.geometry.attributes.position, v = a.array;
+      for (let i = 0; i < v.length; i += 3) {
+        const k = i / 3; v[i] += (Math.sin(F.t * 0.8 + k) * 0.5 + 0.4) * dt; v[i + 1] -= (0.35 + (k % 5) * 0.06) * dt; v[i + 2] += Math.cos(F.t * 0.6 + k * 1.3) * 0.3 * dt;
+        if (v[i + 1] < c.y - 3 || Math.abs(v[i] - c.x) > 26 || Math.abs(v[i + 2] - c.z) > 26) { v[i] = c.x + (Math.random() - 0.5) * 50; v[i + 1] = c.y + 4 + Math.random() * 9; v[i + 2] = c.z + (Math.random() - 0.5) * 50; }
+      }
+      a.needsUpdate = true;
+    }
   }
 
   render() {

@@ -742,7 +742,7 @@ export function openPhone(G) {
           UI.toast(what === 'pre' ? `Pre-check: ${right} of ${n}. Now practise each skill.` : `Post-check: ${right} of ${n} (pre-check ${As.pre ? As.pre.right : '–'}).`, 'good', 3600);
         }, () => open('Assignment')),
         Settings: () => h('div', { class: 'act' },
-          h('div', { class: 'row' }, h('span', {}, 'Graphics'), ...['low', 'medium', 'high'].map((q) => h('button', { class: G.hooks.quality() === q ? 'primary sm' : 'ghost sm', onclick: () => { G.hooks.setQuality(q); open('Settings'); } }, q))),
+          h('div', { class: 'row' }, h('span', {}, 'Graphics'), ...['low', 'medium', 'high', 'ultra'].map((q) => h('button', { class: G.hooks.quality() === q ? 'primary sm' : 'ghost sm', onclick: () => { G.hooks.setQuality(q); open('Settings'); } }, q))),
           h('div', { class: 'row' }, h('span', {}, '🌎 Language / Idioma'), ...LANGS.map(([k, n]) => h('button', { class: lang() === k ? 'primary sm' : 'ghost sm', onclick: () => { setLang(k); s.settings = s.settings || {}; s.settings.lang = k; G.save(); open('Settings'); } }, n))),
           voiceBox(),
           h('div', { class: 'row' }, h('span', {}, `REAL v${VERSION}`), h('button', { class: 'ghost sm', onclick: () => { close(); whatsNew(true); } }, '🆕 What’s new')),
