@@ -3,8 +3,11 @@
 import { h, UI } from './ui.js';
 import { lang } from './i18n.js';
 
-export const VERSION = '1.16.0';
+export const VERSION = '1.17.0';
 export const NOTES = [
+  ['1.17.0', [
+    ['🌆', 'A city loading screen', 'While the game loads, big pictures of the city drift by with the place name and a helpful tip.'],
+  ]],
   ['1.16.0', [
     ['🎬', 'A more cinematic look', 'New color grading gives richer colors, gentle contrast and a soft film-like edge. Some days it rains, with a cooler, darker sky, and leaves drift through the air on the others.'],
     ['🧱', 'Real-world surfaces', 'Brick walls, stone sidewalks, asphalt roads, grass, wood floors and tiles now use photographed textures, so the city looks solid and real up close.'],
