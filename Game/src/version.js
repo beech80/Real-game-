@@ -3,8 +3,11 @@
 import { h, UI } from './ui.js';
 import { lang } from './i18n.js';
 
-export const VERSION = '1.18.0';
+export const VERSION = '1.18.1';
 export const NOTES = [
+  ['1.18.1', [
+    ['🔇', 'No talking voice', 'The game no longer reads out loud or talks over you. All the words stay on screen to read, and music and sounds still play.'],
+  ]],
   ['1.18.0', [
     ['🚗', 'Cars that drive like real ones', 'Cars turn at the crossing and flash their blinkers first, stop at red lights and for people, shine their headlights at night, and give a short friendly beep if you stand in the road. Midtown, the Opportunity District and The Heights have traffic and a traffic light too.'],
     ['☂️', 'A city that feels alive', 'On rainy days people open umbrellas and hurry along, and the streets turn shiny and wet. People stop to rest on benches, and every district has benches, bins and planters.'],
