@@ -31,7 +31,7 @@ function flashcards(G) {
     box.replaceChildren(h('p', { class: 'tip' }, `Card ${i + 1} of ${words.length}`),
       h('button', { class: 'flashcard' + (flipped ? ' back' : ''), onclick: () => { flipped = !flipped; render(); if (flipped && e) say(`${w} means ${e.meaning}`); } },
         flipped ? h('span', {}, e ? e.meaning : 'Use it in a sentence of your own!') : h('b', {}, w)),
-      h('div', { class: 'row' }, h('button', { class: 'ghost sm', onclick: () => say(w, { en: true }) }, '🔊 Say it'),
+      h('div', { class: 'row' }, h('button', { 'data-voice': 1, class: 'ghost sm', onclick: () => say(w, { en: true }) }, '🔊 Say it'),
         h('button', { class: 'ghost sm', onclick: () => { i = (i - 1 + words.length) % words.length; flipped = false; render(); } }, '‹ Back'),
         h('button', { class: 'primary sm', onclick: () => { i = (i + 1) % words.length; flipped = false; render(); } }, 'Next ›')),
       h('p', { class: 'tip' }, 'Say the word, guess what it means, then tap the card to check.'));
@@ -75,7 +75,7 @@ function calculator() {
   const drawOps = () => ops.replaceChildren(...['+', '−', '×', '÷'].map((o) => h('button', { class: o === op ? 'primary sm' : 'ghost sm', onclick: () => { op = o; drawOps(); go(); } }, o)));
   drawOps(); a.oninput = go; b.oninput = go;
   return h('div', { class: 'act' }, h('p', { class: 'lead' }, 'A calculator that shows how. Check your work, or see the steps for a money problem.'), a, ops, b, out,
-    h('button', { class: 'ghost sm', onclick: () => say(out.textContent) }, '🔊 Read the steps'));
+    h('button', { 'data-voice': 1, class: 'ghost sm', onclick: () => say(out.textContent) }, '🔊 Read the steps'));
 }
 
 // ---- ⏱️ focus timer with brain breaks
@@ -99,7 +99,7 @@ function notes(G) {
   const ta = h('textarea', { class: 'writebox', rows: 3, placeholder: 'Write a note: a thing you learned, a goal, a question for later…' });
   const wrap = h('div', {});
   const render = () => wrap.replaceChildren(...list.slice().reverse().map((n, i) => h('div', { class: 'bill' }, h('div', { class: 'readable' }, h('small', {}, `Day ${n.d}`), h('p', {}, n.t)),
-    h('div', {}, h('button', { class: 'say-btn', onclick: () => say(n.t) }, '🔊'), h('button', { class: 'ghost sm', onclick: () => { list.splice(list.length - 1 - i, 1); G.save(); render(); } }, '🗑️')))));
+    h('div', {}, h('button', { 'data-voice': 1, class: 'say-btn', onclick: () => say(n.t) }, '🔊'), h('button', { class: 'ghost sm', onclick: () => { list.splice(list.length - 1 - i, 1); G.save(); render(); } }, '🗑️')))));
   render();
   return h('div', { class: 'act' }, ta, h('button', { class: 'primary sm', onclick: () => { const t = ta.value.trim(); if (!t) return; list.push({ t, d: s.day, at: Date.now() }); if (list.length > 100) list.shift(); ta.value = ''; G.save(); render(); } }, 'Save note'), wrap);
 }

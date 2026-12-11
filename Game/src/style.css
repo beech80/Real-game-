@@ -1005,6 +1005,9 @@ body:has(#modal .modal) .toasts { top: calc(max(12px, env(safe-area-inset-top, 0
 @media (max-width: 600px) { .ls-tip { right: 20px; bottom: calc(max(22px, env(safe-area-inset-bottom)) + 44px); } .ls-brand { bottom: calc(max(20px, env(safe-area-inset-bottom)) + 96px); } #loading.cine #load-label { left: 20px; text-align: left; max-width: none; } #loading.cine .load-track { left: 20px; width: auto; } }
 @media (prefers-reduced-motion: reduce) { .ls-img { animation: none; transform: scale(1.05); } .ls-place.in { animation: none; opacity: 1; } .ls-spin { animation-duration: 3s; } }
 
+/* no spoken voice: hide the buttons that only read aloud */
+[data-voice], .say-btn, button.say, .big-say, #obj-say, #btn-voice, #btn-readtome { display: none !important; }
+
 /* ---------- photo mode (photo.js) ---------- */
 body.photo #root > *:not(#view) { visibility: hidden !important; }
 #photo-ui { position: fixed; inset: 0; z-index: 90; pointer-events: none; color: #fff; font-family: var(--f-head); }

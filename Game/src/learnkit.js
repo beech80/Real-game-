@@ -131,7 +131,7 @@ export function showMeHow(G, id, make, { title = 'Show me how' } = {}) {
     const hear = likes(G, 'hear') || (G.state.settings || {}).readAloud || heartOn(G);
     const show = () => {
       list.replaceChildren(...steps.slice(0, i + 1).map(([ic, name, els, said], k) => h('div', { class: 'smh-step' + (k === i ? ' now' : '') },
-        h('div', { class: 'smh-h' }, h('span', { class: 'smh-ic' }, ic), h('b', {}, name), h('button', { class: 'say-btn', 'aria-label': 'Read this step', onclick: () => speak(said) }, '🔊')), ...els.filter(Boolean))));
+        h('div', { class: 'smh-h' }, h('span', { class: 'smh-ic' }, ic), h('b', {}, name), h('button', { 'data-voice': 1, class: 'say-btn', 'aria-label': 'Read this step', onclick: () => speak(said) }, '🔊')), ...els.filter(Boolean))));
       nav.replaceChildren(i < steps.length - 1 ? h('button', { class: 'primary', onclick: () => { i++; show(); } }, 'Next step ›') : h('button', { class: 'primary', onclick: () => close(true) }, 'Now you try one!'),
         i < steps.length - 1 ? h('button', { class: 'ghost sm', onclick: () => { i = steps.length - 1; show(); } }, 'Show all steps') : null);
       if (hear) speak((i === 0 ? 'Let us do one together. ' : i === steps.length - 1 ? '' : '') + steps[i][3] + (i === steps.length - 1 && heartOn(G) ? ' Now you try one!' : ''));
@@ -229,7 +229,7 @@ export function runActivity(G, gen, ctx = 'world', title = 'Task', icon = '🧩'
     const saidBox = said ? h('div', { class: 'npc-said' }, h('b', {}, '💬 ' + said.speaker), h('p', { class: 'readable' }, said.text)) : null;
     const head = [saidBox, h('div', { class: 'lc-subj' }, `${SUBJECTS[sk.subj] ? SUBJECTS[sk.subj].icon + ' ' + SUBJECTS[sk.subj].name : ''} · ${sk.name || ''}`),
       visual(Q.v), Q.cursive ? h('div', { class: 'cursive-note' }, ...Q.cursive.map((l) => h('div', {}, l))) : null,
-      h('div', { class: 'qrow' }, h('p', { class: 'lead', 'data-en': '1' }, ...wordful(G, Q.q, sk.band || 1, hp.card)), h('button', { class: 'ghost sm say', 'aria-label': 'Read aloud', onclick: () => speak(Q.decode ? Q.q.replace(/[:“].*$/, '') + (Q.say ? '. ' + Q.say : '') : (Q.say ? Q.say + '. ' : '') + Q.q + (Q.o ? '. ' + Q.o.join('. ') : '')) }, '🔊'))];
+      h('div', { class: 'qrow' }, h('p', { class: 'lead', 'data-en': '1' }, ...wordful(G, Q.q, sk.band || 1, hp.card)), h('button', { 'data-voice': 1, class: 'ghost sm say', 'aria-label': 'Read aloud', onclick: () => speak(Q.decode ? Q.q.replace(/[:“].*$/, '') + (Q.say ? '. ' + Q.say : '') : (Q.say ? Q.say + '. ' : '') + Q.q + (Q.o ? '. ' + Q.o.join('. ') : '')) }, '🔊'))];
     let body, speakRow = null;
     if (Q.type === 'choice') {
       const optsShown = shuffle([...new Set(Q.o)]);
@@ -339,7 +339,7 @@ export function runActivity(G, gen, ctx = 'world', title = 'Task', icon = '🧩'
       if (!esBox.hidden) { esBox.hidden = true; return; }
       esBox.hidden = false; esBox.replaceChildren(h('small', {}, '🌎 …'));
       const T = await translateQuestion(Q, sampler);
-      esBox.replaceChildren(...(T ? [h('p', { class: 'readable es-q' }, '🌎 ', T.q), T.o && T.o.length ? h('ul', { class: 'es-o' }, ...T.o.map((o) => h('li', {}, o))) : null, h('button', { class: 'say-btn', onclick: () => speak(T.q + ' ' + (T.o || []).join('. ')) }, '🔊')]
+      esBox.replaceChildren(...(T ? [h('p', { class: 'readable es-q' }, '🌎 ', T.q), T.o && T.o.length ? h('ul', { class: 'es-o' }, ...T.o.map((o) => h('li', {}, o))) : null, h('button', { 'data-voice': 1, class: 'say-btn', onclick: () => speak(T.q + ' ' + (T.o || []).join('. ')) }, '🔊')]
         : [h('p', { class: 'readable' }, '🌎 ', skT(sk, 'objective')), h('p', { class: 'readable' }, skT(sk, 'explain'))]));
     } }, '🌎 En español') : null;
     hp.btn.addEventListener('click', () => { if (heartOn(G)) heartSays(G, 'hint', hp.box.textContent.replace(/^💡\s*/, '')); });

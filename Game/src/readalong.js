@@ -106,6 +106,7 @@ const mimeOf = (e) => (e[4] === 'o' ? 'audio/ogg; codecs=opus' : 'audio/mpeg');
 const packFiles = (m) => { const set = new Set(); if (OPUS && m.o) for (const id in m.o) set.add(`voice/h${m.o[id][0]}.ogg`); else for (const id in m.c) set.add(`voice/p${m.c[id][0]}.mp3`); return [...set].sort(); };   // the few old lines that exist only as MP3 are not worth saving every MP3 pack for
 export const naturalOn = () => true;   // Heart is the game's one voice
 export function loadNatural() {
+  if (!VOICE_ON) return Promise.resolve(null);
   if (NAT || natLoading || window.__REAL_OFFLINE) return natLoading;
   natLoading = fetch('voice/manifest.json').then((r) => (r.ok ? r : savedFile('voice/manifest.json'))).catch(() => savedFile('voice/manifest.json')).then((r) => (r && r.ok ? r.json() : null)).then((m) => { NAT = m && m.c ? m : null; if (NAT && !NAT.c) NAT.c = {}; return NAT; }).catch(() => null);
   natLoading.then((m) => { if (m && m.t) loadTimes(); });
@@ -293,7 +294,9 @@ function speechPieces(s) {
   return out;
 }
 const clean = (t) => speakable(t);
-export const canSpeak = () => ('speechSynthesis' in window || naturalReady()) && !window.__voiceOff;
+/** The game has no spoken voice: everything is read on screen. Set to true to bring Heart's voice back. */
+export const VOICE_ON = false;
+export const canSpeak = () => VOICE_ON && ('speechSynthesis' in window || naturalReady()) && !window.__voiceOff;
 let current = null, keep = null;
 export function stopReading() { try { speechSynthesis.cancel(); } catch (e) {} stopNatural(); clearInterval(keep); if (current) { current.done(); current = null; } }
 /** Say text, sentence by sentence, in the best voice. onWord(charIndex) is called as each word starts (charIndex in
@@ -301,7 +304,7 @@ export function stopReading() { try { speechSynthesis.cancel(); } catch (e) {} s
 /** fetch the recordings for text that is about to be read, so Heart starts at once when it is */
 export function prefetch(text, es = false) {
   try {
-    if (!NAT || window.__deviceOnly) return;
+    if (!VOICE_ON || !NAT || window.__deviceOnly) return;
     const sp = speakable(text, es); let n = 0;
     for (const s of speechSentences(sp)) { const e = entry(voiceId(sentKey(s, es))); if (e && n++ < 8) clip(e).catch(() => {}); }
   } catch (e) {}
@@ -375,7 +378,8 @@ export async function readEls(els, { rate } = {}) {
 }
 /** A 🔊 button that reads the given elements (a function so it finds the current text when tapped). */
 export function speakerBtn(getEls, label = 'Read to me') {
-  const b = h('button', { class: 'say-btn', type: 'button', 'aria-label': label, title: label, onclick: (e) => { e.stopPropagation(); if (b.classList.contains('on')) { stopReading(); b.classList.remove('on'); return; } b.classList.add('on'); readEls(getEls()).then(() => b.classList.remove('on')); } }, '🔊');
+  if (!VOICE_ON) return h('span', { hidden: true });
+  const b = h('button', { 'data-voice': 1, class: 'say-btn', type: 'button', 'aria-label': label, title: label, onclick: (e) => { e.stopPropagation(); if (b.classList.contains('on')) { stopReading(); b.classList.remove('on'); return; } b.classList.add('on'); readEls(getEls()).then(() => b.classList.remove('on')); } }, '🔊');
   return b;
 }
 /** Read text automatically if "Read to me" is on. */
@@ -479,11 +483,11 @@ export function wordCard(rawWord, sentence) {
     h('div', { class: 'wcard' },
       big,
       h('div', { class: 'row wc-btns' },
-        h('button', { class: 'primary', onclick: () => say(word, { rate: 0.75, en: true }) }, '🔊 Say it'),
+        h('button', { 'data-voice': 1, class: 'primary', onclick: () => say(word, { rate: 0.75, en: true }) }, '🔊 Say it'),
         parts.length > 1 ? h('button', { class: 'ghost', onclick: sound }, '🧩 Sound it out') : null,
         h('button', { class: 'ghost sm', onclick: () => say(word.toUpperCase().split('').join(', ') + '. ' + word, { rate: 0.7 }) }, '🔤 Spell it')),
-      sentence ? h('div', { class: 'wc-sent' }, h('p', { class: 'wc-sline' }, ...sentenceWith(sentence, word)), h('button', { class: 'primary sm', onclick: () => readSentence(sentence, word) }, '🔊 Say the whole sentence')) : null,
-      e ? h('p', { class: 'wc-mean' }, h('b', {}, 'Means: '), e.meaning, ' ', h('button', { class: 'say-btn', onclick: () => say(`${word} means ${e.meaning}`) }, '🔊')) : null,
+      sentence ? h('div', { class: 'wc-sent' }, h('p', { class: 'wc-sline' }, ...sentenceWith(sentence, word)), h('button', { 'data-voice': 1, class: 'primary sm', onclick: () => readSentence(sentence, word) }, '🔊 Say the whole sentence')) : null,
+      e ? h('p', { class: 'wc-mean' }, h('b', {}, 'Means: '), e.meaning, ' ', h('button', { 'data-voice': 1, class: 'say-btn', onclick: () => say(`${word} means ${e.meaning}`) }, '🔊')) : null,
       h('p', { class: 'wc-note' }, '📖 Saved to My Words'),
       h('button', { class: 'ghost sm', onclick: () => close() }, 'Close')));
   const close = () => { stopReading(); wrap.remove(); };
@@ -549,7 +553,7 @@ export function wordPractice(level = 1) {
     const hear = () => say(target, { rate: 0.75 }); let missed = false;
     box.replaceChildren(
       h('p', { class: 'lead' }, `Word ${round} of 8: listen, then tap the word you hear.`),
-      h('button', { class: 'primary big-say', onclick: hear }, '🔊 Hear the word'),
+      h('button', { 'data-voice': 1, class: 'primary big-say', onclick: hear }, '🔊 Hear the word'),
       h('div', { class: 'opts' }, opts.map((o) => h('button', { class: 'opt wp-opt', onclick: (e) => {
         if (o === target) { if (!missed) score++; e.currentTarget.classList.add('right'); say('Yes! ' + target); setTimeout(next, 1100); }
         else { missed = true; e.currentTarget.classList.add('wrong'); e.currentTarget.disabled = true; say(`That says ${o}. Listen again.`); setTimeout(hear, 1400); }
@@ -580,11 +584,11 @@ export function talkLog() {
       const p = h('p', { class: 'readable talk-t' }, ...(q ? sentenceWith(l.t, (l.t.match(new RegExp(`\\b${q}[a-z']*`, 'i')) || [q])[0]) : [l.t]));
       if (!q) markWords(p);
       return h('div', { class: 'talk-line' + (l.w === 'You' ? ' me' : '') }, h('div', { class: 'talk-who' }, h('b', {}, l.w), h('small', {}, l.d ? ` · Day ${l.d}` : '')), p,
-        h('button', { class: 'ghost sm', 'aria-label': 'Say the whole sentence', onclick: () => readSentence(l.t) }, '🔊 Say it all'));
+        h('button', { 'data-voice': 1, class: 'ghost sm', 'aria-label': 'Say the whole sentence', onclick: () => readSentence(l.t) }, '🔊 Say it all'));
     }) : [h('p', { class: 'tip' }, `Nobody has said “${q}” yet.`)]));
   };
   find.oninput = render;
-  box.append(h('p', { class: 'lead' }, 'Tap any word to learn it. Tap 🔊 to hear the whole sentence.'), find,
+  box.append(h('p', { class: 'lead' }, 'Tap any word to learn it.'), find,
     h('div', { class: 'chips' }, top.map((w) => h('button', { class: 'chip', onclick: () => { find.value = w; render(); } }, w))), list);
   render();
   return box;

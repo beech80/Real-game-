@@ -20,7 +20,7 @@ const TIPS = [
     () => (touch() ? 'Drag your thumb here to walk. Tap RUN to go faster.' : 'Walk with the arrow keys or W A S D. Hold Shift to run.'),
     () => (touch() ? 'Arrastra el dedo aquí para caminar. Toca RUN para ir más rápido.' : 'Camina con las flechas o W A S D. Mantén Shift para correr.'),
     (c) => c.playing, (c) => c.moved > 3],
-  ['goal', '#objective', 'This is your goal. It tells you what to do next. Tap 🔊 to hear it.', 'Esta es tu meta. Te dice qué hacer ahora. Toca 🔊 para escucharla.', (c) => c.playing && c.moved > 1],
+  ['goal', '#objective', 'This is your goal. It tells you what to do next.', 'Esta es tu meta. Te dice qué hacer ahora.', (c) => c.playing && c.moved > 1],
   ['map', '#minimap', 'This is your map. Walk toward the gold dot to reach your goal.', 'Este es tu mapa. Camina hacia el punto dorado para llegar a tu meta.', (c) => c.playing && c.seen.goal],
   ['interact', '#btn-interact', 'When you are close, tap here to talk or use things.', 'Cuando estés cerca, toca aquí para hablar o usar cosas.', (c) => c.playing],
   ['words', '#dialog .d-text', 'Tap any word to hear it, sound it out, and save it.', 'Toca cualquier palabra para escucharla y guardarla.', (c) => c.dialog],

@@ -88,7 +88,7 @@ try { const lh = document.getElementById('load-heart'); if (lh) lh.innerHTML = h
 // very weak devices (2 or fewer cores, or 2 GB or less memory) start at low graphics; they can change it in Settings
 try { if (!localStorage.getItem('real.quality') && ((navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2)) engine.setQuality('low', true); } catch (e) {}
 try { if (navigator.webdriver) document.documentElement.classList.add('autotest'); } catch (e) {}   // automated tests: buttons don't slide in
-setTimeout(() => { try { loadNatural(); } catch (e) {} }, 4000);   // the recorded narrator's list (small), so the first line read is already natural
+window.__noVoice = true;   // no spoken voice in the game (see VOICE_ON in readalong.js)   // the recorded narrator's list (small), so the first line read is already natural
 { const tb = document.getElementById('btn-lang'); if (tb) { const lab = () => { tb.textContent = lang() === 'es' ? '🌎 English' : '🌎 Español'; }; lab(); tb.onclick = () => { setLang(lang() === 'es' ? 'en' : 'es'); lab(); }; } }
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); window.__installPrompt = e; });   // offer Install from Settings › Play offline
 UI.onLine = (who, text) => logLine(who, text);   // the Talk log in the phone

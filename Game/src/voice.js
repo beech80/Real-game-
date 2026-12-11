@@ -14,7 +14,7 @@ export const Voice = {
   enabled: () => !window.__voiceOff,
   speak(text, who = '') {
     try {
-      if (!('speechSynthesis' in window) || window.__voiceOff || !text || !/[a-z0-9]/i.test(text)) return;
+      if (!('speechSynthesis' in window) || window.__voiceOff || window.__noVoice || !text || !/[a-z0-9]/i.test(text)) return;
       // characters never talk: the real player speaks their own answers. (Only the opt-in 'Read questions aloud' setting uses speech.)
       if (who !== '__readaloud') return;
       const me = '';

@@ -72,7 +72,7 @@ export function writingWorkshop(G) {
     const plan = (P) => {
       const boxes = P.plan.map((label) => h('textarea', { class: 'writebox plan-box', rows: 2, placeholder: label, 'aria-label': label }));
       body.replaceChildren(h('div', { class: 'act' }, h('div', { class: 'lc-subj' }, `✍️ Step 1 of 3 · Plan`), h('h3', {}, P.title), h('p', { class: 'lead readable' }, P.q),
-        h('button', { class: 'ghost sm', onclick: () => say(P.q) }, '🔊 Read the prompt'),
+        h('button', { 'data-voice': 1, class: 'ghost sm', onclick: () => say(P.q) }, '🔊 Read the prompt'),
         h('p', { class: 'tip' }, 'Jot a few words in each box. It doesn’t need to be full sentences.'),
         h('div', { class: 'plan-grid' }, ...P.plan.map((label, i) => h('label', { class: 'plan-cell' }, h('b', {}, label), boxes[i]))),
         h('div', { class: 'row' }, h('button', { class: 'ghost', onclick: menu }, '‹ Prompts'), h('button', { class: 'primary', onclick: () => draft(P, boxes.map((b) => b.value)) }, 'Start my draft ›'))));
@@ -105,13 +105,13 @@ export function writingWorkshop(G) {
       body.replaceChildren(h('div', { class: 'act' }, h('div', { class: 'lc-subj' }, `✍️ Step 2 of 3 · Draft and revise`), h('h3', {}, P.title), h('p', { class: 'tip readable' }, P.q),
         planTxt.some((p) => p.trim()) ? h('details', { open: true }, h('summary', {}, 'My plan'), h('ul', { class: 'list' }, ...P.plan.map((l, i) => planTxt[i] ? h('li', {}, h('b', {}, l + ': '), planTxt[i]) : null))) : null,
         h('p', { class: 'tip' }, 'Sentence starters (tap to add):'), starters, ta, count,
-        h('div', { class: 'row' }, h('button', { class: 'ghost sm', onclick: () => say(ta.value || 'Your draft is empty.') }, '🔊 Read my draft to me'), h('button', { class: 'primary', onclick: check }, '✅ Check my writing'), pub),
+        h('div', { class: 'row' }, h('button', { 'data-voice': 1, class: 'ghost sm', onclick: () => say(ta.value || 'Your draft is empty.') }, '🔊 Read my draft to me'), h('button', { class: 'primary', onclick: check }, '✅ Check my writing'), pub),
         fb, h('button', { class: 'ghost sm', onclick: () => plan(P) }, '‹ Back to my plan')));
     };
     const view = (f) => body.replaceChildren(h('div', { class: 'act' }, h('div', { class: 'lc-subj' }, `📁 Portfolio · ${f.date}`), h('h3', {}, f.title),
       h('div', { class: 'published readable' }, ...f.text.split(/\n\s*\n/).map((p) => h('p', {}, p))),
       h('p', { class: 'tip' }, `${f.words} words · ${f.met} of ${f.of} checks · revised ${f.rounds} time${f.rounds === 1 ? '' : 's'}${f.history && f.history.length > 1 ? ` · checks met each round: ${f.history.join(' → ')}` : ''}`),
-      h('div', { class: 'row' }, h('button', { class: 'ghost sm', onclick: () => say(f.text) }, '🔊 Read it to me'), h('button', { class: 'ghost', onclick: menu }, '‹ Workshop'))));
+      h('div', { class: 'row' }, h('button', { 'data-voice': 1, class: 'ghost sm', onclick: () => say(f.text) }, '🔊 Read it to me'), h('button', { class: 'ghost', onclick: menu }, '‹ Workshop'))));
     menu();
     return h('div');
   }, { icon: '✍️', cls: 'wide' });

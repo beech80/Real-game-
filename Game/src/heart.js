@@ -6,7 +6,7 @@ import { heartEl } from './art.js';
 import { h, UI } from './ui.js';
 import { SKILLS } from './edu.js';
 import { lookup, GLOSSARY } from './glossary.js';
-import { say, stopReading } from './readalong.js';
+import { say, stopReading, VOICE_ON } from './readalong.js';
 import { lang, skT } from './i18n.js';
 import { Voice, sampler } from './voice.js';
 export const KB = [];   // Heart's knowledge (heartkb.json), filled at start by learndata.js
@@ -30,7 +30,7 @@ const ES = {
 };
 const line = (k) => pick((lang() === 'es' ? ES : LINES)[k] || LINES[k]);
 const settings = (G) => (G && G.state && G.state.settings) || {};
-export const heartOn = (G) => settings(G).heart !== false && !window.__voiceOff;
+export const heartOn = (G) => VOICE_ON && settings(G).heart !== false && !window.__voiceOff;
 export function setHeart(G, on) { G.state.settings = G.state.settings || {}; G.state.settings.heart = !!on; G.save && G.save(); }
 
 // expressive pace: cheers a touch brighter and quicker, hints and reasons slower and calmer
@@ -102,7 +102,7 @@ export function askHeart(G, ctx = {}) {
       out.replaceChildren(h('div', { class: 'heart-row' }, heartEl('think'), h('p', { class: 'tip' }, '💭 …')));
       const smart = await smartAnswer(q, c, band), local = localAnswer(q, c);
       const ans = smart || local || (lang() === 'es' ? 'Buena pregunta. Abre 📚 Aprender y busca esa habilidad: ahí tienes la lección, un ejemplo paso a paso y práctica.' : 'Good question! Open 📚 Learn and find that skill. It has the lesson, each step shown, and practice.');
-      out.replaceChildren(h('div', { class: 'heart-row' }, heartEl('talk'), h('div', { class: 'heart-bubble readable' }, h('b', {}, 'Heart: '), ans)), h('button', { class: 'ghost sm', onclick: () => say(ans) }, '🔊 Again'));
+      out.replaceChildren(h('div', { class: 'heart-row' }, heartEl('talk'), h('div', { class: 'heart-bubble readable' }, h('b', {}, 'Heart: '), ans)), h('button', { 'data-voice': 1, class: 'ghost sm', onclick: () => say(ans) }, '🔊 Again'));
       say(ans);
       G.state.stats.askedHeart = (G.state.stats.askedHeart || 0) + 1;
     };
