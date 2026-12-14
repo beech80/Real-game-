@@ -1,0 +1,155 @@
+{
+  "id": "S01",
+  "goal": "Add a door that opens with an interact key and plays a sound",
+  "tasks": [
+    {
+      "id": "DOOR-001",
+      "title": "Door feature spec and data row",
+      "owner": "game-designer",
+      "status": "todo",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "door row validates and follows the spec (range 1.2 to 2.0 m)",
+        "open and close sounds named in data"
+      ],
+      "outputs": [
+        "knowledge/specs/door_test.md",
+        "knowledge/data/interactables.json"
+      ],
+      "estimate_hours": 3,
+      "sprint": "S01",
+      "milestone": "prototype",
+      "reviewer": "systems-designer"
+    },
+    {
+      "id": "DOOR-002",
+      "title": "Model the test door (frame and leaf hinged on the left)",
+      "owner": "artist-3d",
+      "status": "todo",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "leaf pivot on the hinge edge, no intersection with the frame",
+        "passes content validation",
+        "license record"
+      ],
+      "outputs": [
+        "assets/meshes/door_test/"
+      ],
+      "estimate_hours": 4,
+      "sprint": "S01",
+      "milestone": "prototype",
+      "tools": [
+        "sculta"
+      ],
+      "reviewer": "technical-artist"
+    },
+    {
+      "id": "DOOR-003",
+      "title": "Door open and close sounds",
+      "owner": "audio-designer",
+      "status": "todo",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "two WAVs that pass audio validation",
+        "license records for both"
+      ],
+      "outputs": [
+        "assets/audio/"
+      ],
+      "estimate_hours": 2,
+      "sprint": "S01",
+      "milestone": "prototype",
+      "reviewer": "game-designer"
+    },
+    {
+      "id": "DOOR-004",
+      "title": "Door in the Godot and ThreeDog prototypes",
+      "owner": "prototyper",
+      "status": "todo",
+      "depends_on": [
+        "DOOR-001",
+        "DOOR-002",
+        "DOOR-003"
+      ],
+      "acceptance_criteria": [
+        "the door loads from data in both engines",
+        "prototype manifest includes the door mesh and sounds"
+      ],
+      "outputs": [
+        "proto/"
+      ],
+      "estimate_hours": 3,
+      "sprint": "S01",
+      "milestone": "prototype",
+      "reviewer": "engine-tools-engineer"
+    },
+    {
+      "id": "DOOR-005",
+      "title": "Door in L_StudioTest through Unreal MCP",
+      "owner": "engine-tools-engineer",
+      "status": "todo",
+      "depends_on": [
+        "DOOR-001",
+        "DOOR-002",
+        "DOOR-003"
+      ],
+      "acceptance_criteria": [
+        "door assets validated before import",
+        "door placed from level data",
+        "PIE screenshot"
+      ],
+      "outputs": [
+        "knowledge/data/levels/",
+        "pipelines/content/import_manifests/"
+      ],
+      "estimate_hours": 3,
+      "sprint": "S01",
+      "milestone": "prototype",
+      "reviewer": "gameplay-engineer"
+    },
+    {
+      "id": "DOOR-006",
+      "title": "Playtest: open and close the door with the interact key",
+      "owner": "qa",
+      "status": "todo",
+      "depends_on": [
+        "DOOR-004"
+      ],
+      "acceptance_criteria": [
+        "E opens the door to 90 degrees and plays SND_Door_Open",
+        "E again closes it and plays SND_Door_Close",
+        "screenshots in every engine that can run here"
+      ],
+      "outputs": [
+        "knowledge/playtests/"
+      ],
+      "estimate_hours": 2,
+      "sprint": "S01",
+      "milestone": "prototype",
+      "reviewer": "producer"
+    },
+    {
+      "id": "DOOR-007",
+      "title": "Packaged Unreal build with the door",
+      "owner": "build-release",
+      "status": "todo",
+      "depends_on": [
+        "DOOR-004",
+        "DOOR-005",
+        "DOOR-006"
+      ],
+      "acceptance_criteria": [
+        "Win64 Shipping package builds and launches"
+      ],
+      "outputs": [
+        "docs/releases/"
+      ],
+      "estimate_hours": 2,
+      "sprint": "S01",
+      "milestone": "prototype",
+      "reviewer": "engine-tools-engineer"
+    }
+  ],
+  "milestone": "prototype",
+  "sprint": "S01"
+}

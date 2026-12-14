@@ -54,8 +54,8 @@
   },
   {
    "gate": "vectors.godot",
-   "status": "fail",
-   "detail": "se Error: Cannot infer the type of \"it\" variable because the value doesn't have a set type.\n          at: GDScript::reload (res://tests/run_vectors.gd:9)\nERROR: Failed to load script \"res://tests/run_vectors.gd\" with error \"Parse error\".\n   at: load (modules/gdscript/gdscript_resource_format.cpp:46)",
+   "status": "pass",
+   "detail": "all cases pass",
    "evidence": []
   },
   {
@@ -66,7 +66,7 @@
   },
   {
    "gate": "warnings.godot",
-   "status": "fail",
+   "status": "pass",
    "detail": "",
    "evidence": []
   },
@@ -80,8 +80,8 @@
   },
   {
    "gate": "smoke.godot",
-   "status": "fail",
-   "detail": "t::reload (res://scripts/main.gd:85)\n          GDScript backtrace (most recent call first):\n              [0] run (res://tests/smoke.gd:40)\nERROR: Failed to load script \"res://scripts/main.gd\" with error \"Parse error\".\n   at: load (modules/gdscript/gdscript_resource_format.cpp:46)\n   GDScript backtrace (most recent call first):\n       [0] run (res://tests/smoke.gd:40)\nsmoke: main.gd failed to load",
+   "status": "pass",
+   "detail": "ok",
    "evidence": [
     "studio/runs/evidence/godot/smoke.json"
    ]
@@ -105,14 +105,10 @@
    "evidence": []
   }
  ],
- "failed": [
-  "vectors.godot",
-  "warnings.godot",
-  "smoke.godot"
- ],
+ "failed": [],
  "blocked": [],
  "unwaived_blocked": [],
- "mergeable": false,
- "commit": "17edeec072c41e7f8b96ee7f516fd2f46628ed39",
- "attempt": 3
+ "mergeable": true,
+ "commit": "3c380048d5883d703a6de73ae2c39ccaf00b1c31",
+ "attempt": 1
 }

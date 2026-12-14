@@ -44,6 +44,8 @@ def _any(files: list[str], *pats: str) -> bool:
 
 def _run(cmd: list[str], cwd: Path, timeout: int = 600, env: dict | None = None) -> tuple[int, str]:
     e = {**os.environ, "STUDIO_ROOT": str(cwd), **(env or {})}
+    if _godot():
+        e.setdefault("GODOT_BIN", _godot())
     e.pop("CLAUDECODE", None)
     try:
         p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, env=e)

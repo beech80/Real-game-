@@ -29,12 +29,6 @@
    "evidence": []
   },
   {
-   "gate": "vectors.unreal",
-   "status": "blocked",
-   "detail": "Studio.Interactable.SharedVectors needs UnrealEditor-Cmd; no engine on this machine",
-   "evidence": []
-  },
-  {
    "gate": "warnings.python",
    "status": "pass",
    "detail": "",
@@ -66,13 +60,9 @@
   }
  ],
  "failed": [],
- "blocked": [
-  "vectors.unreal"
- ],
- "unwaived_blocked": [
-  "vectors.unreal"
- ],
- "mergeable": false,
- "commit": "e69838489ff527339de2c229fbf88dcef1259426",
+ "blocked": [],
+ "unwaived_blocked": [],
+ "mergeable": true,
+ "commit": "65bfdf86424b36e54099a3e67661f43f0fdb98cc",
  "attempt": 1
 }

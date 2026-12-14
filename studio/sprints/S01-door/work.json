@@ -1,0 +1,437 @@
+{
+ "strip": [],
+ "json_strip": [],
+ "tasks": {
+  "DOOR-001": {
+   "day": 1,
+   "attempts": [
+    {
+     "summary": "Wrote the door spec and added Door_Test_01 (first draft: interact range 3.0 m so it is easy to reach).",
+     "steps": [
+      {
+       "from_ref": [
+        "knowledge/specs/door_test.md"
+       ]
+      },
+      {
+       "json_rows": {
+        "file": "knowledge/data/interactables.json",
+        "key": "interactables",
+        "ids": [
+         "Door_Test_01"
+        ],
+        "id_field": "id",
+        "src": "sprint:work/DOOR-001/interactables_v1.json",
+        "indent": 2
+       }
+      }
+     ]
+    },
+    {
+     "summary": "Set the interact range to the design value 1.5 m, inside the 1.2 to 2.0 m rule in the spec.",
+     "steps": [
+      {
+       "json_rows": {
+        "file": "knowledge/data/interactables.json",
+        "key": "interactables",
+        "ids": [
+         "Door_Test_01"
+        ],
+        "id_field": "id",
+        "src": "ref",
+        "indent": 2
+       }
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "json": {
+       "file": "knowledge/data/interactables.json",
+       "list": "interactables",
+       "where": {
+        "id": "Door_Test_01"
+       },
+       "field": "interact_range_m",
+       "op": "<=",
+       "value": 2.0
+      }
+     },
+     {
+      "json": {
+       "file": "knowledge/data/interactables.json",
+       "list": "interactables",
+       "where": {
+        "id": "Door_Test_01"
+       },
+       "field": "interact_range_m",
+       "op": ">=",
+       "value": 1.2
+      }
+     },
+     {
+      "json": {
+       "file": "knowledge/data/interactables.json",
+       "list": "interactables",
+       "where": {
+        "id": "Door_Test_01"
+       },
+       "field": "open_axis",
+       "op": "==",
+       "value": "z"
+      }
+     }
+    ],
+    "reject_notes": "Interact range 3.0 m breaks the spec (1.2 to 2.0 m): the door would open through the wall of a 2 m corridor. Use the design value 1.5 m.",
+    "approve_notes": "Range 1.5 m inside the rule; hinge, axis and both sounds match the spec."
+   }
+  },
+  "DOOR-002": {
+   "day": 1,
+   "attempts": [
+    {
+     "summary": "Built frame and leaf in Sculta; leaf 2 cm shorter than the opening so it clears the head jamb; pivot on the left hinge edge.",
+     "steps": [
+      {
+       "from_ref": [
+        "assets/meshes/door_test/door_test.sculta"
+       ]
+      },
+      {
+       "run": [
+        "python3",
+        "-m",
+        "pipelines.connectors.sculta",
+        "build",
+        "assets/meshes/door_test/door_test.sculta",
+        "assets/meshes/door_test/SM_REAL_Door_Test.glb",
+        "assets/meshes/door_test/SM_REAL_Door_Test_preview.png",
+        "--task",
+        "DOOR-002"
+       ],
+       "timeout": 600
+      },
+      {
+       "json_rows": {
+        "file": "knowledge/asset-registry/registry.json",
+        "key": "assets",
+        "ids": [
+         "AST-0004"
+        ],
+        "id_field": "id",
+        "src": "ref",
+        "indent": 2
+       }
+      },
+      {
+       "evidence": [
+        "assets/meshes/door_test/SM_REAL_Door_Test_preview.png"
+       ]
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "run": [
+       "python3",
+       "-m",
+       "pipelines.content.validate",
+       "assets/meshes/door_test/SM_REAL_Door_Test.glb"
+      ]
+     },
+     {
+      "exists": "assets/meshes/door_test/SM_REAL_Door_Test_preview.png"
+     }
+    ],
+    "approve_notes": "Leaf is a separate part with its pivot on the hinge edge; no frame intersection; within budget."
+   }
+  },
+  "DOOR-003": {
+   "day": 1,
+   "attempts": [
+    {
+     "summary": "Synthesised SND_Door_Open and SND_Door_Close; recorded SND_Door_Open.",
+     "steps": [
+      {
+       "run": [
+        "python3",
+        "assets/audio/gen_sfx.py",
+        "SND_Door_Open",
+        "SND_Door_Close"
+       ]
+      },
+      {
+       "json_rows": {
+        "file": "knowledge/asset-registry/registry.json",
+        "key": "assets",
+        "ids": [
+         "AST-0005"
+        ],
+        "id_field": "id",
+        "src": "ref",
+        "indent": 2
+       }
+      }
+     ]
+    },
+    {
+     "summary": "Added the missing license record for SND_Door_Close.",
+     "steps": [
+      {
+       "json_rows": {
+        "file": "knowledge/asset-registry/registry.json",
+        "key": "assets",
+        "ids": [
+         "AST-0006"
+        ],
+        "id_field": "id",
+        "src": "ref",
+        "indent": 2
+       }
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "run": [
+       "python3",
+       "-m",
+       "pipelines.content.validate",
+       "assets/audio/SND_Door_Open.wav",
+       "assets/audio/SND_Door_Close.wav"
+      ]
+     }
+    ],
+    "approve_notes": "Open creak and close thud read clearly, no clipping, lengths match the 1 s swing."
+   }
+  },
+  "DOOR-004": {
+   "day": 3,
+   "attempts": [
+    {
+     "summary": "Rebuilt the prototype manifest from the registry so both engines load the door, its sounds and hinge from data.",
+     "steps": [
+      {
+       "from_ref": [
+        "proto/CHANGELOG.md"
+       ]
+      },
+      {
+       "run": [
+        "node",
+        "build.mjs"
+       ],
+       "cwd": "proto/threedog"
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "run": [
+       "node",
+       "tests/vectors.mjs"
+      ],
+      "cwd": "proto/threedog"
+     },
+     {
+      "contains": {
+       "file": "proto/threedog/src/manifest.json",
+       "text": "SM_REAL_Door_Test.glb"
+      }
+     },
+     {
+      "contains": {
+       "file": "proto/threedog/src/manifest.json",
+       "text": "SND_Door_Close"
+      }
+     }
+    ],
+    "approve_notes": "No door-specific code: the door comes entirely from shared data, as intended."
+   }
+  },
+  "DOOR-005": {
+   "day": 3,
+   "attempts": [
+    {
+     "summary": "Validated the door assets, added the door and its review camera to L_StudioTest (carrying over the crate placement from the held CRATE-007), wrote the import manifest, and ran import, placement and PIE through the gateway against the MOCK Unreal MCP server.",
+     "steps": [
+      {
+       "run": [
+        "python3",
+        "-m",
+        "pipelines.content.validate",
+        "assets/meshes/door_test/SM_REAL_Door_Test.glb",
+        "assets/audio/SND_Door_Open.wav",
+        "assets/audio/SND_Door_Close.wav"
+       ]
+      },
+      {
+       "run": [
+        "python3",
+        "-m",
+        "pipelines.content.registry",
+        "advance",
+        "AST-0004",
+        "validated"
+       ]
+      },
+      {
+       "run": [
+        "python3",
+        "-m",
+        "pipelines.content.registry",
+        "advance",
+        "AST-0005",
+        "validated"
+       ]
+      },
+      {
+       "run": [
+        "python3",
+        "-m",
+        "pipelines.content.registry",
+        "advance",
+        "AST-0006",
+        "validated"
+       ]
+      },
+      {
+       "from_ref": [
+        "knowledge/data/levels",
+        "pipelines/content/import_manifests/door_test.json"
+       ]
+      },
+      {
+       "run": [
+        "python3",
+        "-m",
+        "pipelines.connectors.unreal_mcp",
+        "flow",
+        "--mock",
+        "--task",
+        "DOOR-005",
+        "--assets",
+        "AST-0004,AST-0005,AST-0006",
+        "--place",
+        "Door_Test_01",
+        "--shot",
+        "studio/runs/evidence/unreal_mock/door_pie_MOCK.png"
+       ]
+      },
+      {
+       "evidence": [
+        "studio/runs/evidence/unreal_mock/door_pie_MOCK.png"
+       ]
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "json": {
+       "file": "knowledge/data/levels/L_StudioTest.json",
+       "list": "placements",
+       "where": {
+        "id": "Door_Test_01"
+       },
+       "field": "position_m",
+       "op": "==",
+       "value": [
+        2.2,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     {
+      "exists": "pipelines/content/import_manifests/door_test.json"
+     }
+    ],
+    "approve_notes": "Placement from data, 2.2 m clear of the crate. Every Unreal result here is from the mock; needs a UE editor run."
+   }
+  },
+  "DOOR-006": {
+   "day": 4,
+   "attempts": [
+    {
+     "summary": "Scripted playtest of the door in ThreeDog and Godot: E opens, E closes, both sounds, screenshots.",
+     "steps": [
+      {
+       "run": [
+        "python3",
+        "-m",
+        "studio.loop.playtest_runner",
+        "--id",
+        "PT-0002",
+        "--title",
+        "Test door: open and close with the interact key",
+        "--targets",
+        "Door_Test_01"
+       ],
+       "timeout": 900
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "contains": {
+       "file": "knowledge/playtests/PT-0002.md",
+       "text": "**Result:** pass"
+      }
+     },
+     {
+      "contains": {
+       "file": "knowledge/playtests/PT-0002.md",
+       "text": "the close sound"
+      }
+     }
+    ],
+    "approve_notes": "Covers open, close and both sounds in both prototype engines; Unreal PIE correctly marked blocked."
+   }
+  },
+  "DOOR-007": {
+   "day": 5,
+   "attempts": [
+    {
+     "summary": "Package Win64 Shipping.",
+     "steps": [
+      {
+       "run": [
+        "python3",
+        "Tools/unreal/build/build.py",
+        "package",
+        "--platform",
+        "Win64"
+       ],
+       "blocked_exit": 2
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": []
+   }
+  }
+ },
+ "review_notes": [
+  "## What could not be verified here",
+  "",
+  "- The door in Unreal: DOOR-005 ran only against the MOCK Unreal MCP server and is held; DOOR-007 (packaging) never started because it depends on it. A UE 5.9 workstation run, or your waiver, releases them.",
+  "## Seeded defects",
+  "",
+  "- DOOR-001 first draft used a 3.0 m interact range (spec: 1.2 to 2.0 m); the systems-designer review sent it back.",
+  "- DOOR-003 first submission had no license record for SND_Door_Close.wav; the license gate failed it.",
+  "These two mistakes were put in the replayed work on purpose so the sprint shows the loop catching and fixing defects."
+ ]
+}

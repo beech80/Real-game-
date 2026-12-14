@@ -1,0 +1,9 @@
+{
+ "id": "S01",
+ "goal": "Add a door that opens with an interact key and plays a sound",
+ "days": 5,
+ "start_date": "2026-12-21",
+ "integration_branch": "sprint/S01",
+ "replay": true,
+ "budget_usd": 150
+}

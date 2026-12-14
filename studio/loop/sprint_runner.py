@@ -159,6 +159,9 @@ class Runner:
     # ---- doing the owner's work (replay) --------------------------------------------------------------------
     def _env(self, ws: Path) -> dict:
         e = {**os.environ, "STUDIO_ROOT": str(ws), "STUDIO_AGENT": "replay"}
+        g = load().root / ".studio" / "bin" / "godot"  # tool binaries live in the main checkout, not in worktrees
+        if g.exists():
+            e.setdefault("GODOT_BIN", str(g))
         e.pop("CLAUDECODE", None)
         return e
 

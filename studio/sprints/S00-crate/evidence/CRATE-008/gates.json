@@ -1,0 +1,77 @@
+{
+ "task_id": "CRATE-008",
+ "files": [
+  "knowledge/playtests/PT-0001.md",
+  "knowledge/playtests/PT-0001/Crate_SciFi_01_threedog/Crate_SciFi_01_closed.png",
+  "knowledge/playtests/PT-0001/Crate_SciFi_01_threedog/Crate_SciFi_01_open.png",
+  "knowledge/playtests/PT-0001/Crate_SciFi_01_threedog/smoke.json"
+ ],
+ "results": [
+  {
+   "gate": "license",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "asset_validation",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "vectors.python",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "tests.studio",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "warnings.godot",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "smoke.threedog",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "smoke.godot",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "perf",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "unreal.compile",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "docs",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  }
+ ],
+ "failed": [],
+ "blocked": [],
+ "unwaived_blocked": [],
+ "mergeable": true,
+ "commit": "1960af482ecc6302d33d9a385ec2db7b3358a83a",
+ "attempt": 1
+}

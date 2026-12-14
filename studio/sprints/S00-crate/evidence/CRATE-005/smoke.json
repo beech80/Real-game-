@@ -2,7 +2,7 @@
  "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
  "checks": [
   {
-   "detail": "[\"Crate_SciFi_01\", \"Door_Test_01\"]",
+   "detail": "[\"Crate_SciFi_01\"]",
    "name": "loads every interactable from shared data",
    "ok": true
   },
@@ -14,6 +14,11 @@
   {
    "detail": "1",
    "name": "generated panel shader applied",
+   "ok": true
+  },
+  {
+   "detail": "[\"Crate_SciFi_01\"]",
+   "name": "target Crate_SciFi_01 is loaded",
    "ok": true
   },
   {
@@ -29,6 +34,11 @@
   {
    "detail": "[\"Crate_SciFi_01:open_started\", \"sound:SND_Crate_Open\", \"Crate_SciFi_01:opened\"]",
    "name": "the open sound fired",
+   "ok": true
+  },
+  {
+   "detail": "[\"closed\", 0.0]",
+   "name": "interact again closes it fully",
    "ok": true
   }
  ],

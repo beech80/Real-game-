@@ -57,7 +57,7 @@ def main(argv=None) -> int:
     folder.mkdir(parents=True, exist_ok=True)
     lines = [f"# {a.id}: {a.title}", "", "Scripted playtest by QA: a real E key press in each engine, fixed-step "
              "simulation, checks on state, angle, sound events and screenshots.", ""]
-    all_ok = True
+    all_ok, ran, blocked = True, [], []
     for target in a.targets.split(","):
         for engine, fn in (("ThreeDog (web, WebGL2)", run_threedog), ("Godot 4.7 (Vulkan)", run_godot)):
             key = "threedog" if engine.startswith("Three") else "godot"
@@ -67,7 +67,9 @@ def main(argv=None) -> int:
             lines += [f"## {target} in {engine}", ""]
             if rep.get("blocked"):
                 lines += [f"BLOCKED: {rep['blocked']}", ""]
+                blocked.append(f"{target} in {engine}")
                 continue
+            ran.append(f"{target} in {engine}")
             lines += ["| check | result | detail |", "|---|---|---|"]
             for c in rep["checks"]:
                 res = "BLOCKED" if c.get("blocked") else ("pass" if c["ok"] else "FAIL")
@@ -77,10 +79,11 @@ def main(argv=None) -> int:
             all_ok &= bool(rep.get("ok"))
     lines += ["## Unreal PIE", "", "BLOCKED: no Unreal Engine on this machine. On a UE workstation the same check runs "
               "through `UnrealMcpConnector.pie_smoke` (skill studio-pie-smoke).", "",
-              f"**Result:** {'pass' if all_ok else 'FAIL'} (prototype engines); Unreal not verified."]
+              f"**Result:** {'pass' if all_ok and ran else 'FAIL'} in {', '.join(ran) or 'no engine'}"
+              + (f"; BLOCKED (not run): {', '.join(blocked)}" if blocked else "") + "; Unreal not verified."]
     (root / a.out / f"{a.id}.md").write_text("\n".join(lines) + "\n")
     print(json.dumps({"ok": all_ok, "report": f"{a.out}/{a.id}.md"}))
-    return 0 if all_ok else 1
+    return 0 if all_ok and ran else 1
 
 
 if __name__ == "__main__":

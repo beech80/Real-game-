@@ -4,11 +4,11 @@ Sprint goal: Add a sci-fi supply crate with a glowing panel and an open animatio
 
 ## Done today (merged into `sprint/S00`)
 
-- nothing merged today
+- **CRATE-008** Playtest the crate (owner qa, reviewed by producer)
 
 ## Sent back today
 
-- **CRATE-005** failed gates ['vectors.godot', 'warnings.godot', 'smoke.godot']: back to prototyper
+- nothing
 
 ## Held or blocked
 
@@ -19,13 +19,7 @@ Sprint goal: Add a sci-fi supply crate with a glowing panel and an open animatio
 
 | gate | ok | fail | blocked |
 |---|---|---|---|
-| docs | 1 | 0 | 0 |
-| smoke.godot | 0 | 1 | 0 |
-| smoke.threedog | 1 | 0 | 0 |
-| vectors.godot | 0 | 1 | 0 |
-| vectors.python | 1 | 0 | 0 |
-| vectors.threedog | 1 | 0 | 0 |
-| warnings.godot | 0 | 1 | 0 |
+| (none) | | | |
 
 ## Budget
 
@@ -40,6 +34,7 @@ Sprint spend so far: $0.00 of $150.00 (0%); the Producer pauses work and asks yo
 - `APR-1b88238d` gate_waiver for CRATE-006:unreal.compile.Linux: no Unreal Engine 5.9 install found (set UE_ROOT); nothing was built or tested
 - `APR-f45e4d68` gate_waiver for CRATE-006:unreal.automation: no Unreal Engine 5.9 install found (set UE_ROOT); nothing was built or tested
 - `APR-85b96c27` gate_waiver for CRATE-007:unreal.editor: import/placement/PIE were exercised only against the MOCK Unreal MCP server; needs a UE 5.9 editor to verify
+- `APR-c14710f3` milestone_gate for S00: accept sprint S00: Add a sci-fi supply crate with a glowing panel and an open animation
 
 ## Status
 
@@ -49,12 +44,12 @@ Sprint spend so far: $0.00 of $150.00 (0%); the Producer pauses work and asks yo
 | CRATE-002 | artist-3d | done |
 | CRATE-003 | technical-artist | done |
 | CRATE-004 | audio-designer | done |
-| CRATE-005 | prototyper | changes_requested |
+| CRATE-005 | prototyper | done |
 | CRATE-006 | gameplay-engineer | blocked |
 | CRATE-007 | engine-tools-engineer | blocked |
-| CRATE-008 | qa | todo |
+| CRATE-008 | qa | done |
 | CRATE-009 | build-release | todo |
 
 ## Plan for tomorrow
 
-- CRATE-005: Crate in the Godot and ThreeDog prototypes from the same data (prototyper)
+- sprint review
