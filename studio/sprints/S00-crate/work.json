@@ -308,7 +308,7 @@
      {
       "contains": {
        "file": "proto/threedog/src/manifest.json",
-       "text": "Crate_SciFi_01"
+       "text": "SM_REAL_Crate_SciFi.glb"
       }
      }
     ],

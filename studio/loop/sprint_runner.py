@@ -228,8 +228,8 @@ class Runner:
                 out.append({"check": f"{c['contains']['file']} mentions {c['contains']['text']!r}",
                             "ok": f.exists() and c["contains"]["text"] in f.read_text(errors="replace")})
             elif "run" in c:
-                p = subprocess.run(c["run"], cwd=ws_or_ref, env=self._env(ws_or_ref), capture_output=True, text=True,
-                                   timeout=600)
+                p = subprocess.run(c["run"], cwd=ws_or_ref / c.get("cwd", "."), env=self._env(ws_or_ref),
+                                   capture_output=True, text=True, timeout=600)
                 out.append({"check": " ".join(c["run"]), "ok": p.returncode == 0, "tail": (p.stdout + p.stderr)[-300:]})
         return out
 
