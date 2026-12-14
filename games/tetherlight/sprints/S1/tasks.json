@@ -22,7 +22,7 @@
         "games/tetherlight/data/game.json",
         "games/tetherlight/CHANGELOG.md"
       ],
-      "status": "todo",
+      "status": "in_progress",
       "sprint": "S1",
       "milestone": "prototype",
       "priority": "P1",
