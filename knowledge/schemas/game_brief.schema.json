@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "game_brief.schema.json",
+  "title": "Game brief",
+  "description": "What the human director gives the studio to start a game. `python -m studio new-game <brief.json>` turns it into games/<slug>/.",
+  "type": "object",
+  "required": ["title", "genre", "pitch", "platforms", "art_style", "scope", "audience"],
+  "additionalProperties": false,
+  "properties": {
+    "title": {"type": "string", "minLength": 1, "maxLength": 80},
+    "slug": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,39}$", "description": "Folder and branch name; derived from the title if left out"},
+    "genre": {"type": "string", "minLength": 2},
+    "pitch": {"type": "string", "minLength": 10, "description": "One or two sentences: what the player does and why it is fun"},
+    "platforms": {"type": "array", "minItems": 1, "uniqueItems": true,
+                  "items": {"enum": ["web", "windows", "linux", "mac", "android", "ios", "console"]}},
+    "art_style": {"type": "string", "minLength": 2},
+    "scope": {"enum": ["jam", "small", "medium", "large"],
+              "description": "jam: about 1 week; small: about 1 month; medium: about 3 months; large: 6+ months"},
+    "audience": {"enum": ["children", "everyone", "teen", "mature"]},
+    "camera": {"enum": ["first_person", "third_person", "top_down", "side_view", "isometric"], "default": "third_person"},
+    "pillars": {"type": "array", "maxItems": 5, "items": {"type": "string"}},
+    "core_loop": {"type": "string"},
+    "references": {"type": "array", "items": {"type": "string"},
+                   "description": "Games or works for feel only. Nothing is copied from them: no names, characters, art, music or levels."},
+    "monetization": {"enum": ["none", "premium", "cosmetic_dlc"], "default": "none",
+                     "description": "No loot boxes or paid randomized items. Children's games: none or premium only."},
+    "engines": {"type": "array", "uniqueItems": true, "items": {"enum": ["godot", "web", "unreal"]},
+                "description": "Builds to keep. Defaults from the platforms: web -> web, desktop/mobile -> godot, console or large -> unreal"},
+    "budget_usd_per_sprint": {"type": "number", "minimum": 0, "default": 150},
+    "notes": {"type": "string"}
+  }
+}

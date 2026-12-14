@@ -9,6 +9,9 @@
   approve <id> --by NAME [--reject] [--note TEXT]   (humans only)
   unreal-catalog [--url URL]   list live Unreal MCP toolsets and resolved capabilities
   gates --task-id ID --files f1 f2 ...   run the merge gates for a set of changed files
+  new-game <brief.json> [--check]        turn a game brief into games/<slug>/ with a first sprint
+  task <action> --sprint DIR [TID]       live task pipeline (see studio/live.py)
+  sprint <day|review|land> --sprint DIR  live sprint days, review and landing
 """
 from __future__ import annotations
 
@@ -38,6 +41,9 @@ def main(argv=None) -> int:
     p = sub.add_parser("gates"); p.add_argument("--task-id", required=True); p.add_argument("--files", nargs="+")
     p.add_argument("--no-ledger", action="store_true")
     sub.add_parser("roster")
+    p = sub.add_parser("new-game"); p.add_argument("brief"); p.add_argument("--check", action="store_true")
+    from . import live
+    live.add_parsers(sub)
     a = ap.parse_args(argv)
     cfg = load()
 
@@ -90,6 +96,21 @@ def main(argv=None) -> int:
         rep = gates.run_all(a.task_id, a.files, None if a.no_ledger else Ledger(cfg.path("ledger")))
         print(json.dumps(rep, indent=1))
         return 0 if rep["mergeable"] else 1
+    if a.cmd == "new-game":
+        from .newgame import BriefError, new_game
+        try:
+            print(json.dumps(new_game(Path(a.brief), a.check), indent=1))
+        except BriefError as e:
+            print(f"brief refused: {e}", file=sys.stderr)
+            return 1
+        return 0
+    if a.cmd in ("task", "sprint"):
+        from .loop.pipeline import PipelineError
+        try:
+            return live.main_task(a) if a.cmd == "task" else live.main_sprint(a)
+        except PipelineError as e:
+            print(f"{a.cmd} {a.action}: {e}", file=sys.stderr)
+            return 3
     if a.cmd == "roster":
         for r in roles.roster().values():
             print(f"{r.id:<24} {r.discipline:<11} {r.model:<7} ${r.budget_usd:>5.0f}  {r.name}")

@@ -45,7 +45,7 @@
     },
     "reviewer": {
       "type": "string",
-      "description": "Role id of the reviewer. Must be a different discipline from the owner (set by the review router)."
+      "description": "Role id of the reviewer. Never the owner; the review router picks the domain reviewer."
     },
     "status": {
       "enum": [

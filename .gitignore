@@ -17,3 +17,7 @@ proto/threedog/dist/
 __pycache__/
 /proto/godot/addons/godot_ai/
 /proto/godot/.godot/
+/games/*/godot/.godot/
+/games/*/web/dist/
+/games/*/web/src/manifest.json
+/games/*/web/tests/out/

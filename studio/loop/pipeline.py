@@ -18,7 +18,7 @@ import shutil
 from pathlib import Path
 
 from .. import approvals, roles, workspace
-from ..budgets import BudgetGuard
+from ..budgets import BudgetGuard, usd_for_tokens
 from ..config import load
 from ..ledger import Ledger
 from ..tasks import TaskGraph
@@ -112,18 +112,19 @@ class Sprint:
         if rep["failed"]:
             self.graph.set_status(tid, "changes_requested")
             self.ledger.record("task_finished", t["owner"], tid, "fail", files_touched=files, tokens_in=tokens_in,
-                               tokens_out=tokens_out, summary=summary, failed_gates=rep["failed"])
+                               tokens_out=tokens_out, usd=usd_for_tokens(tokens_in, tokens_out), summary=summary, failed_gates=rep["failed"])
         else:
             self.graph.set_status(tid, "in_review")
             self.ledger.record("task_finished", t["owner"], tid, "ok", files_touched=files, tokens_in=tokens_in,
-                               tokens_out=tokens_out, summary=summary)
+                               tokens_out=tokens_out, usd=usd_for_tokens(tokens_in, tokens_out), summary=summary)
         t["evidence"] = [e for e in t.get("evidence", []) if e.get("kind") != "gate_report"] + [
             {"kind": "gate_report", "path": str((self.dir / "evidence" / tid / "gates.json").relative_to(load().root)),
              "note": f"attempt {rep['attempt']}: failed={rep['failed']} blocked={rep['blocked']}"}]
         self.save()
         return rep
 
-    def review(self, tid: str, reviewer: str, approve: bool, notes: str, checks: list[dict] | None = None) -> None:
+    def review(self, tid: str, reviewer: str, approve: bool, notes: str, checks: list[dict] | None = None,
+               tokens_in: int = 0, tokens_out: int = 0) -> None:
         t = self.graph.tasks[tid]
         if t["status"] != "in_review":
             raise PipelineError(f"{tid} is {t['status']}, not in_review")
@@ -131,7 +132,8 @@ class Sprint:
         roles.get(reviewer)
         self.st(tid)["reviews"].append({"attempt": self.st(tid)["attempts"], "reviewer": reviewer, "approve": approve,
                                         "notes": notes, "checks": checks or []})
-        self.ledger.record("review", reviewer, tid, "ok" if approve else "fail", notes=notes, checks=checks or [])
+        self.ledger.record("review", reviewer, tid, "ok" if approve else "fail", tokens_in=tokens_in, tokens_out=tokens_out,
+                           usd=usd_for_tokens(tokens_in, tokens_out), notes=notes, checks=checks or [])
         if not approve:
             self.graph.set_status(tid, "changes_requested")
         self.save()

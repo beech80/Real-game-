@@ -1,4 +1,4 @@
-"""Review router: every change is reviewed by an agent from a different discipline than its owner.
+"""Review router: every change is reviewed by an agent other than its owner, preferably the domain expert.
 
 Routing rules, in order:
 1. Changed paths decide the review kind (code, design, art, audio...) when they are known, else the task's outputs.
@@ -25,6 +25,9 @@ DEFAULT_REVIEWER = {
 }
 
 PATH_KIND = [
+    ("games/*/playtests/*", "qa"), ("games/*/art-bible*", "art"), ("games/*/assets/audio/*", "audio"),
+    ("games/*/assets/*", "art"), ("games/*/data/levels*", "design"), ("games/*/data/level_*", "design"),
+    ("games/*/data/*", "design"), ("games/*/GDD*", "design"), ("games/*/godot/*", "code"), ("games/*/web/*", "code"),
     ("Unreal/*/Source/*", "code"), ("studio/*", "code"), ("pipelines/*", "code"), ("Tools/*", "code"),
     ("proto/*", "code"), ("*.py", "code"), ("*.cpp", "code"), ("*.h", "code"), ("*.gd", "code"), ("*.js", "code"),
     ("knowledge/playtests/*", "qa"), ("knowledge/data/levels/*", "design"),

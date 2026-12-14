@@ -84,7 +84,8 @@ def gate_license(root: Path, files: list[str]) -> GateResult:
         missing = registry.unlicensed([f for f in files if (root / f).exists()])
     finally:
         os.environ.pop("STUDIO_ROOT", None)
-    relevant = [f for f in files if f.startswith(("assets/", "shaders/", "Unreal/REAL/Content/"))]
+    relevant = [f for f in files if f.startswith(("assets/", "shaders/", "Unreal/REAL/Content/"))
+                or re.match(r"games/[^/]+/(assets|godot|web)/", f)]
     if not relevant:
         return GateResult("license", "skipped")
     if missing:
@@ -224,7 +225,7 @@ def gate_python(root: Path, files: list[str]) -> list[GateResult]:
 
 
 def gate_godot_warnings(root: Path, files: list[str]) -> GateResult:
-    gd = [f for f in files if f.endswith(".gd")]
+    gd = [f for f in files if f.endswith(".gd") and f.startswith("proto/")]   # games/* have their own gate
     g = _godot()
     if not gd:
         return GateResult("warnings.godot", "skipped")
@@ -260,7 +261,8 @@ def gate_perf(root: Path, files: list[str]) -> GateResult:
 
 def gate_docs(root: Path, files: list[str]) -> GateResult:
     needs = _any(files, "studio/*", "pipelines/*", "knowledge/data/*", "Unreal/*/Source/*", "interop/*", "proto/*/src/*",
-                 "proto/*/scripts/*")
+                 "proto/*/scripts/*", "games/*/data/*",
+                 "games/*/godot/scripts/*", "games/*/web/src/*")
     if not needs:
         return GateResult("docs", "skipped")
     docs = [f for f in files if f.endswith(".md")]
@@ -268,8 +270,75 @@ def gate_docs(root: Path, files: list[str]) -> GateResult:
                       f"updated: {docs}" if docs else "code or data changed without a docs/README/spec/changelog update")
 
 
+def _game_slugs(files: list[str]) -> list[str]:
+    return sorted({f.split("/")[1] for f in files if f.startswith("games/") and f.count("/") >= 2})
+
+
+def gate_games(root: Path, files: list[str]) -> list[GateResult]:
+    """For every game a task touched (games/<slug>/...): data parses and has the required keys, the Godot project's
+    unit tests pass with no script warnings, and both builds boot and respond to input (smoke tests with screenshots)."""
+    res: list[GateResult] = []
+    for slug in _game_slugs(files):
+        g_dir = root / "games" / slug
+        if not g_dir.exists():
+            continue
+        ev = root / "studio/runs/evidence/games" / slug
+        bad = []
+        for f in sorted((g_dir / "data").glob("*.json")):
+            try:
+                json.loads(f.read_text())
+            except ValueError as e:
+                bad.append(f"{f.name}: {e}")
+        cfg = g_dir / "data/game.json"
+        if cfg.exists() and not bad:
+            miss = [k for k in ("title", "player") if k not in json.loads(cfg.read_text())]
+            bad += [f"game.json is missing '{k}'" for k in miss]
+        res.append(GateResult(f"game.{slug}.data", "fail" if bad else "pass", "; ".join(bad) or "data parses"))
+        proj = g_dir / "godot"
+        if proj.exists():
+            g = _godot()
+            if not g:
+                res.append(GateResult(f"game.{slug}.godot", "blocked", "no Godot binary"))
+            else:
+                godot_prepare(proj)
+                code, out = _run([g, "--headless", "--path", str(proj), "-s", "res://tests/run_tests.gd"], root)
+                warns = [l for l in out.splitlines() if re.search(r"(WARNING|SCRIPT ERROR|Parse Error).*res://", l)]
+                ok = code == 0 and not warns
+                res.append(GateResult(f"game.{slug}.godot_tests", "pass" if ok else "fail",
+                                      "\n".join(warns[:10] + out.strip().splitlines()[-6:])))
+                if not shutil.which("xvfb-run"):
+                    res.append(GateResult(f"game.{slug}.godot_smoke", "blocked", "needs xvfb-run"))
+                else:
+                    od = ev / "godot"
+                    od.mkdir(parents=True, exist_ok=True)
+                    env = {"VK_ICD_FILENAMES": "/opt/lavapipe/lvp_icd.json"} if Path("/opt/lavapipe/lvp_icd.json").exists() else {}
+                    code, out = _run(["xvfb-run", "-a", "-s", "-screen 0 1280x720x24", g, "--rendering-method", "mobile",
+                                      "--path", str(proj), "-s", "res://tests/smoke.gd", "--", str(od)], root,
+                                     timeout=300, env=env)
+                    rep = od / "smoke.json"
+                    ok = code == 0 and rep.exists() and json.loads(rep.read_text()).get("ok")
+                    res.append(GateResult(f"game.{slug}.godot_smoke", "pass" if ok else "fail",
+                                          "ok" if ok else out.strip()[-400:], [str(rep.relative_to(root))] if rep.exists() else []))
+        web = g_dir / "web"
+        if web.exists():
+            if not shutil.which("node"):
+                res.append(GateResult(f"game.{slug}.web_smoke", "blocked", "node not installed"))
+                continue
+            nm, main = web / "node_modules", load().root / "proto/threedog/node_modules"
+            if not nm.exists() and main.exists():
+                nm.symlink_to(main)
+            code, out = _run(["node", "build.mjs"], web)
+            od = ev / "web"
+            if code == 0:
+                code, out = _run(["node", "tests/smoke.mjs"], web, timeout=600, env={"SMOKE_OUT": str(od)})
+            rep = od / "smoke.json"
+            res.append(GateResult(f"game.{slug}.web_smoke", "pass" if code == 0 else "fail", out.strip()[-400:],
+                                  [str(rep.relative_to(root))] if rep.exists() else []))
+    return res or [GateResult("games", "skipped")]
+
+
 ALL = [gate_license, gate_data_refs, gate_assets, gate_shared_vectors, gate_python, gate_godot_warnings, gate_prototype_smoke,
-       gate_perf, gate_unreal, gate_docs]
+       gate_games, gate_perf, gate_unreal, gate_docs]
 
 
 def run_all(task_id: str, files: list[str], ledger: Ledger | None = None, root: Path | None = None,
