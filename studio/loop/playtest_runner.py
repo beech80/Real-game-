@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 from ..config import load
-from .gates import _ensure_node_modules, _godot
+from .gates import _ensure_node_modules, _godot, godot_prepare
 
 
 def run_threedog(root: Path, target: str, out: Path) -> dict:
@@ -35,6 +35,7 @@ def run_godot(root: Path, target: str, out: Path) -> dict:
     g = _godot()
     if not g or not shutil.which("xvfb-run"):
         return {"ok": None, "blocked": "needs Godot and xvfb-run", "checks": []}
+    godot_prepare(root / "proto/godot")
     env = {**os.environ}
     if Path("/opt/lavapipe/lvp_icd.json").exists():
         env["VK_ICD_FILENAMES"] = "/opt/lavapipe/lvp_icd.json"

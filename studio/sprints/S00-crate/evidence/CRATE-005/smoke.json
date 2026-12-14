@@ -1,0 +1,38 @@
+{
+ "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+ "checks": [
+  {
+   "detail": "[\"Crate_SciFi_01\", \"Door_Test_01\"]",
+   "name": "loads every interactable from shared data",
+   "ok": true
+  },
+  {
+   "detail": "[]",
+   "name": "no load errors",
+   "ok": true
+  },
+  {
+   "detail": "1",
+   "name": "generated panel shader applied",
+   "ok": true
+  },
+  {
+   "detail": "opening",
+   "name": "interact action starts opening the nearest interactable",
+   "ok": true
+  },
+  {
+   "detail": "[\"open\", 110.0]",
+   "name": "it reaches open with the full angle",
+   "ok": true
+  },
+  {
+   "detail": "[\"Crate_SciFi_01:open_started\", \"sound:SND_Crate_Open\", \"Crate_SciFi_01:opened\"]",
+   "name": "the open sound fired",
+   "ok": true
+  }
+ ],
+ "display": "X11",
+ "ok": true,
+ "renderer": "mobile"
+}

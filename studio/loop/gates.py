@@ -59,6 +59,14 @@ def _godot() -> str | None:
     return None
 
 
+def godot_prepare(project: Path) -> None:
+    """A fresh checkout has no .godot cache, so global class_name types are unknown and typed scripts fail to parse.
+    `godot --headless --import` builds the cache once (it is gitignored)."""
+    g = _godot()
+    if g and not (project / ".godot" / "global_script_class_cache.cfg").exists():
+        subprocess.run([g, "--headless", "--path", str(project), "--import"], capture_output=True, timeout=300)
+
+
 def _ensure_node_modules(root: Path) -> None:
     nm = root / "proto/threedog/node_modules"
     main = load().root / "proto/threedog/node_modules"
@@ -108,6 +116,7 @@ def gate_shared_vectors(root: Path, files: list[str]) -> list[GateResult]:
     if (root / "proto/godot/tests/run_vectors.gd").exists():
         g = _godot()
         if g:
+            godot_prepare(root / "proto/godot")
             code, out = _run([g, "--headless", "--path", str(root / "proto/godot"), "-s", "res://tests/run_vectors.gd"], root)
             bad = code != 0 or "SCRIPT ERROR" in out or "Parse Error" in out
             res.append(GateResult("vectors.godot", "fail" if bad else "pass",
@@ -139,6 +148,7 @@ def gate_prototype_smoke(root: Path, files: list[str]) -> list[GateResult]:
         if not g or not shutil.which("xvfb-run"):
             res.append(GateResult("smoke.godot", "blocked", "needs Godot + xvfb-run"))
         else:
+            godot_prepare(root / "proto/godot")
             out_dir = root / "studio/runs/evidence/godot"
             out_dir.mkdir(parents=True, exist_ok=True)
             env = {"VK_ICD_FILENAMES": "/opt/lavapipe/lvp_icd.json"} if Path("/opt/lavapipe/lvp_icd.json").exists() else {}
@@ -192,6 +202,7 @@ def gate_godot_warnings(root: Path, files: list[str]) -> GateResult:
         return GateResult("warnings.godot", "skipped")
     if not g:
         return GateResult("warnings.godot", "blocked", "no Godot binary")
+    godot_prepare(root / "proto/godot")
     code, out = _run([g, "--headless", "--path", str(root / "proto/godot"), "--check-only", "-s",
                       "res://tests/run_vectors.gd"], root)
     warns = [l for l in out.splitlines() if re.search(r"WARNING:.*res://", l)]

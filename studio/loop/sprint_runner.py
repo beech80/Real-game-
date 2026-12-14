@@ -168,11 +168,13 @@ class Runner:
         attempts = spec["attempts"]
         a = attempts[min(attempt - 1, len(attempts) - 1)]
         evidence = []
-        if (ws / "proto/threedog").exists() and not (ws / "proto/threedog/node_modules").exists():
+        def link_node_modules():
+            nm = ws / "proto/threedog/node_modules"
             main_nm = load().root / "proto/threedog/node_modules"
-            if main_nm.exists():
-                (ws / "proto/threedog/node_modules").symlink_to(main_nm)
+            if (ws / "proto/threedog").exists() and not nm.exists() and not nm.is_symlink() and main_nm.exists():
+                nm.symlink_to(main_nm)
         for step in a["steps"]:
+            link_node_modules()
             if "from_ref" in step:
                 for p in step["from_ref"]:
                     for f in ls_ref(self.snapshot, p):

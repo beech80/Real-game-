@@ -56,6 +56,8 @@ class GodotConnector(Connector):
             exe = godot_bin()
             if not exe:
                 return Outcome(False, data={"blocked": True}, error="BLOCKED: no Godot 4.7 binary (set GODOT_BIN)")
+            from studio.loop.gates import godot_prepare
+            godot_prepare(repo_path(PROJECT))
             base = ["--path", str(repo_path(PROJECT)), "-s", script, "--", *args]
             env = dict(os.environ)
             if display:
