@@ -36,7 +36,7 @@ class Sprint:
     """A sprint folder: sprint.json (goal, integration branch, days), tasks.json, state.json, ledger.jsonl, reports/."""
 
     def __init__(self, folder: Path, ledger: Ledger | None = None):
-        self.dir = Path(folder)
+        self.dir = Path(folder).resolve()
         self.meta = json.loads((self.dir / "sprint.json").read_text())
         self.graph = TaskGraph.load(self.dir / "tasks.json")
         self.ledger = ledger or Ledger(self.dir / "ledger.jsonl", run_id=self.meta["id"])
@@ -190,5 +190,13 @@ def brief_for_agent(sprint: Sprint, tid: str, ws: Path) -> str:
             f"do not commit, the pipeline commits for you.\nTask:\n{json.dumps(t, indent=1)}\n"
             + (f"\nThe last attempt failed these gates: {last_gates}. Fix them.\n" if last_gates else "")
             + (f"\nThe reviewer asked for changes: {last_review}\n" if last_review else "")
+            + "\nMerge gates that will run on your changes (they must pass; run them yourself first):\n"
+              "- docs: a code or data change needs a .md update in the same task (README, GDD, CHANGELOG...).\n"
+              "- license: every asset file needs a license record in knowledge/asset-registry/registry.json.\n"
+              "- games/<slug>/: data/*.json must parse; Godot: `$GODOT_BIN --headless --path games/<slug>/godot "
+              "-s res://tests/run_tests.gd` with no warnings, and tests/smoke.gd under xvfb-run; web: `node build.mjs` "
+              "then `node tests/smoke.mjs` in games/<slug>/web. Godot binary: $GODOT_BIN or .studio/bin/godot in the "
+              "main checkout; run `--headless --import` once on a fresh checkout.\n"
+              "- Never copy names, characters, art, music or levels from another game or creator.\n"
             + "\nFinish by listing the files you changed and the evidence for each acceptance criterion. If you cannot "
               "finish, say BLOCKED and why. Never claim a test passed that you did not run.")

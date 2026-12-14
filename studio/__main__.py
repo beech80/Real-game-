@@ -108,7 +108,7 @@ def main(argv=None) -> int:
         from .loop.pipeline import PipelineError
         try:
             return live.main_task(a) if a.cmd == "task" else live.main_sprint(a)
-        except PipelineError as e:
+        except (PipelineError, PermissionError) as e:
             print(f"{a.cmd} {a.action}: {e}", file=sys.stderr)
             return 3
     if a.cmd == "roster":

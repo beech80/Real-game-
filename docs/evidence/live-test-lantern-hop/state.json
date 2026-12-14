@@ -1,0 +1,154 @@
+{
+ "LANTER-001": {
+  "attempts": 1,
+  "gates": [
+   {
+    "attempt": 1,
+    "blocked": [],
+    "commit": "a21fc4c5b5d8f06aca448d175bc917162ce5bfe0",
+    "failed": [],
+    "mergeable": true,
+    "results": [
+     {
+      "detail": "data parses",
+      "gate": "game.lantern-hop.data",
+      "status": "pass"
+     },
+     {
+      "detail": "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org\n\nPASS test_game_data_loads\nPASS test_player_tuning_is_sane\nPASS test_level_has_a_start\ntests: all pass",
+      "gate": "game.lantern-hop.godot_tests",
+      "status": "pass"
+     },
+     {
+      "detail": "ok",
+      "gate": "game.lantern-hop.godot_smoke",
+      "status": "pass"
+     },
+     {
+      "detail": ":[{\"name\":\"game boots from shared data\",\"ok\":true,\"detail\":\"Lantern Hop\"},{\"name\":\"holding W moves the player forward\",\"ok\":true,\"detail\":{\"start\":[0,1,0],\"end\":[0,1,-4]}},{\"name\":\"the player stays on the floor\",\"ok\":true,\"detail\":[0,1,-4]},{\"name\":\"no page errors\",\"ok\":true,\"detail\":[]}],\"ok\":true}",
+      "gate": "game.lantern-hop.web_smoke",
+      "status": "pass"
+     },
+     {
+      "detail": "updated: ['games/lantern-hop/GDD.md']",
+      "gate": "docs",
+      "status": "pass"
+     }
+    ],
+    "unwaived_blocked": []
+   }
+  ],
+  "merged": "b8014905a5a166797719650c19cad4c2bd5bd2b8",
+  "reviews": [
+   {
+    "approve": true,
+    "attempt": 1,
+    "checks": [],
+    "notes": "rule 1 testable; jump 5.0 m/s ok",
+    "reviewer": "systems-designer"
+   }
+  ]
+ },
+ "LANTER-003": {
+  "attempts": 2,
+  "gates": [
+   {
+    "attempt": 1,
+    "blocked": [],
+    "commit": "809d46f7364b9c7a85713e35fae0a23f9636e490",
+    "failed": [],
+    "mergeable": true,
+    "results": [
+     {
+      "detail": "5 asset files have license records",
+      "gate": "license",
+      "status": "pass"
+     },
+     {
+      "detail": "data parses",
+      "gate": "game.lantern-hop.data",
+      "status": "pass"
+     },
+     {
+      "detail": "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org\n\nPASS test_game_data_loads\nPASS test_player_tuning_is_sane\nPASS test_level_has_a_start\ntests: all pass",
+      "gate": "game.lantern-hop.godot_tests",
+      "status": "pass"
+     },
+     {
+      "detail": "ok",
+      "gate": "game.lantern-hop.godot_smoke",
+      "status": "pass"
+     },
+     {
+      "detail": "name\":\"game boots from shared data\",\"ok\":true,\"detail\":\"Lantern Hop\"},{\"name\":\"holding W moves the player forward\",\"ok\":true,\"detail\":{\"start\":[0,1.459,0],\"end\":[0,1,-4]}},{\"name\":\"the player stays on the floor\",\"ok\":true,\"detail\":[0,1,-4]},{\"name\":\"no page errors\",\"ok\":true,\"detail\":[]}],\"ok\":true}",
+      "gate": "game.lantern-hop.web_smoke",
+      "status": "pass"
+     },
+     {
+      "detail": "updated: ['games/lantern-hop/CHANGELOG.md', 'games/lantern-hop/GDD.md']",
+      "gate": "docs",
+      "status": "pass"
+     }
+    ],
+    "unwaived_blocked": []
+   },
+   {
+    "attempt": 2,
+    "blocked": [],
+    "commit": "7821cedf02e0e3bb04e3c61128741d666ce62975",
+    "failed": [],
+    "mergeable": true,
+    "results": [
+     {
+      "detail": "5 asset files have license records",
+      "gate": "license",
+      "status": "pass"
+     },
+     {
+      "detail": "data parses",
+      "gate": "game.lantern-hop.data",
+      "status": "pass"
+     },
+     {
+      "detail": "Godot Engine v4.7.1.stable.official.a13da4feb - https://godotengine.org\n\nPASS test_game_data_loads\nPASS test_player_tuning_is_sane\nPASS test_level_has_a_start\ntests: all pass",
+      "gate": "game.lantern-hop.godot_tests",
+      "status": "pass"
+     },
+     {
+      "detail": "ok",
+      "gate": "game.lantern-hop.godot_smoke",
+      "status": "pass"
+     },
+     {
+      "detail": "name\":\"game boots from shared data\",\"ok\":true,\"detail\":\"Lantern Hop\"},{\"name\":\"holding W moves the player forward\",\"ok\":true,\"detail\":{\"start\":[0,1.459,2],\"end\":[0,1,-2]}},{\"name\":\"the player stays on the floor\",\"ok\":true,\"detail\":[0,1,-2]},{\"name\":\"no page errors\",\"ok\":true,\"detail\":[]}],\"ok\":true}",
+      "gate": "game.lantern-hop.web_smoke",
+      "status": "pass"
+     },
+     {
+      "detail": "updated: ['games/lantern-hop/CHANGELOG.md', 'games/lantern-hop/GDD.md']",
+      "gate": "docs",
+      "status": "pass"
+     }
+    ],
+    "unwaived_blocked": []
+   }
+  ],
+  "merged": "b93280918077d84925dab9572ac654721e919e62",
+  "reviews": [
+   {
+    "approve": false,
+    "attempt": 1,
+    "checks": [],
+    "notes": "CHANGELOG entry filed under S2; the sprint is S1. Minor: blocks 3-4 overhang the 20x20 floor by 1 m.",
+    "reviewer": "game-designer"
+   },
+   {
+    "approve": true,
+    "attempt": 2,
+    "checks": [],
+    "notes": "attempt 2: changelog under S1, all blocks inside floor; steps/gaps re-verified",
+    "reviewer": "game-designer"
+   }
+  ]
+ }
+}

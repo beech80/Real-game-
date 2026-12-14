@@ -1,0 +1,73 @@
+# REAL Studio: how this repo works
+
+This repo is two things:
+- **REAL**, the children's educational life-sim (three.js, `Game/`, `Documentation/`).
+- **REAL Studio**, an AI-agent game studio (`studio/`, `agents/`, `knowledge/`, `pipelines/`, `templates/`, `games/`).
+
+The human director gives game ideas. The main Claude session is the **Producer**. It turns an idea into a game and runs it sprint by sprint with role subagents (`.claude/agents/*.md`, generated from `agents/*.md`).
+
+## When the director gives a game idea
+
+1. **Brief.** Fill `knowledge/schemas/game_brief.schema.json`.
+   - Fields: title, genre, pitch, platforms, art_style, scope (jam, small, medium or large), audience, plus optional camera, pillars, core_loop, references and monetization.
+   - Ask at most 5 questions, only for what the idea leaves open; otherwise state assumptions.
+   - Write the brief to `games/_briefs/<slug>.json`.
+2. **Scaffold.**
+   - Run `python -m studio new-game games/_briefs/<slug>.json --check`, then the same without `--check`.
+   - This creates `games/<slug>/`: README, GDD, art bible, decision log, phase plan, `data/`, playable `godot/` and/or `web/` starter builds with tests, and `sprints/S1/` with six tasks.
+   - It also requests the **concept** milestone gate from the director.
+   - Commit the scaffold.
+3. **Run the sprint live.** Day by day:
+   - Start the day: `python -m studio sprint day N --begin --sprint games/<slug>/sprints/S1`. `task status` shows what is READY.
+   - For each ready task:
+     1. `task start` prints the owner brief. Launch the **owner role subagent** (Agent tool, `subagent_type` = the task's owner) with it.
+     2. `task submit --summary ... --tokens-in/--tokens-out` runs the real gates.
+     3. `task review-prompt` prints the review brief. Launch the **reviewer role subagent** (the task's `reviewer`, never the owner).
+     4. Record its verdict: `task review --by <reviewer> --approve|--reject --notes ...`.
+     5. `task merge`.
+   - Rejected or failed tasks go back to the same owner: `task start` again; the brief includes the reviewer's notes.
+   - End the day: `sprint day N --end` writes `reports/day-N.md`.
+4. **Sprint review.**
+   - `sprint review` writes `reports/sprint-review.md` and requests the sprint's milestone gate.
+   - Show the director the report, screenshots (`sprints/S1/evidence/`) and how to play.
+   - After they approve, `sprint land` merges `game/<slug>/S<n>` into the working branch.
+5. **Next sprint.** The Producer writes `sprints/S<n+1>/` (sprint.json plus tasks.json: owners, dependencies, acceptance criteria, outputs) from the GDD, the playtest and the director's notes. Every task's `reviewer` comes from `python -m studio plan <tasks.json>`.
+
+## Hard rules (from the director; never relax them)
+
+**Approvals**
+- Humans approve every milestone gate, hero art, story beats, monetization, and anything public, paid, destructive or irreversible.
+- `studio.approvals.decide` refuses inside an agent shell. Never try to work around it, and never approve on the director's behalf.
+- No agent approves its own work. A QA agent never verifies its own fixes.
+- Never fake, skip or weaken a test. Never edit a benchmark's expected results.
+- Anything that cannot run here is reported as **BLOCKED** with the reason. Blocked gates need the director's `gate_waiver`.
+
+**Budgets**
+- Token and cost budgets apply per agent and per sprint (`studio.json`).
+- At 80%, work pauses and the Producer asks the director.
+
+**Licensing and content**
+- Every asset (modeled, generated, bought or shader) needs a license record in `knowledge/asset-registry/registry.json`. The license gate enforces it.
+- Never copy assets, code, names, characters, art, music or levels from another game or creator without a license. References in a brief are for feel only.
+- No loot boxes. Monetization never targets children: children's games are free or premium only.
+- Sculta is GPL-3.0. It is a pipeline tool only and is never bundled in a game.
+
+**Security**
+- Secrets live only in environment variables or a vault.
+- Editor servers (Unreal MCP, Godot AI) stay loopback-only.
+- Never add allowed origins or external hosts without asking.
+- Godot AI telemetry stays off.
+
+**Repo hygiene**
+- Never commit `Binaries/`, `Intermediate/`, `Saved/`, `DerivedDataCache/`, `.godot/`, `node_modules`, or build output.
+- Console SDKs, store and paid-service connectors stay disabled (`pipelines/disabled/registry.py`) until the director grants access.
+
+## Conventions
+
+- Game data is engine-neutral JSON in `games/<slug>/data/` (Z-up, metres, SI units). Every build reads it; nothing is hard-coded.
+- Godot binary: `.studio/bin/godot` (or `$GODOT_BIN`). On a fresh checkout run `--headless --import` once.
+- Smoke tests run under `xvfb-run` with lavapipe: `VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json`.
+- Web builds share `proto/threedog/node_modules` via a symlink. Smoke tests use the preinstalled Playwright Chromium.
+- Unreal 5.9 is not installed in the cloud container, so Unreal compile, PIE and package are BLOCKED there. `Tools/unreal/build/build.py` runs them on a UE workstation (`UE_ROOT`).
+- Tests: `python -m pytest -q Tests/studio`.
+- Replay sprints (`studio/loop/sprint_runner.py`) re-run recorded agent work for demos and regression tests.
