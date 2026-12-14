@@ -42,6 +42,17 @@ TOOLSETS = {
         "RunTests": {"description": "Run tests.", "access": "Execute", "params": ["tests"]},
         "GetTestStatus": {"description": "Test status.", "access": "Read", "params": []},
         "GetTestResults": {"description": "Test results.", "access": "Read", "params": []}}},
+    "InterchangeTools": {"description": "Import source files as assets.", "tools": {
+        "import_assets": {"description": "Import files into a content folder.", "access": "Write",
+                          "params": ["files", "destination"]}}},
+    "StudioShaderImport": {"description": "MOCK of the studio plugin toolset.", "tools": {
+        "import_glsl_custom_node": {"description": "Material from a studio shader port.", "access": "Write",
+                                    "params": ["effect"]}}},
+    "StudioDataSpawn": {"description": "MOCK of the studio plugin toolset.", "tools": {
+        "spawn_interactables": {"description": "Spawn interactables from design data.", "access": "Write",
+                                "params": ["ids"]}}},
+    "StudioNaming": {"description": "MOCK of the studio plugin toolset.", "tools": {
+        "validate": {"description": "Naming violations.", "access": "Read", "params": ["path"]}}},
     "MockDebug": {"description": "Mock-only helpers for gateway tests.", "tools": {
         "slow": {"description": "Sleep for `seconds` on the game thread.", "access": "Write", "params": ["seconds"]},
         "ambiguous": {"description": "Return a result without isError.", "access": "Write", "params": []},
@@ -91,7 +102,8 @@ def dispatch(ts: str, tool: str, a: dict) -> dict:
     if ts not in TOOLSETS or tool not in TOOLSETS[ts]["tools"]:
         return _err(f"unknown tool {ts}.{tool}")
     S.calls.append(f"{ts}.{tool}")
-    creates = {("LevelTools", "create_level"), ("BlueprintTools", "create")}
+    creates = {("LevelTools", "create_level"), ("BlueprintTools", "create"), ("InterchangeTools", "import_assets"),
+               ("StudioShaderImport", "import_glsl_custom_node"), ("StudioDataSpawn", "spawn_interactables")}
     if (ts, tool) in creates and S.pie:
         return _err("asset creation is not allowed while PIE is running")
     if (ts, tool) == ("LevelTools", "create_level"):
@@ -117,6 +129,25 @@ def dispatch(ts: str, tool: str, a: dict) -> dict:
         if tool == "RunTests":
             S.tests_run += a.get("tests", [])
         return _ok({"tests": S.tests_run, "status": "Complete", "failures": 0, "mock": True})
+    if (ts, tool) == ("InterchangeTools", "import_assets"):
+        import os
+        made = []
+        for f in a.get("files", []):
+            if not os.path.isfile(f):
+                return _err(f"source file not found: {f}")
+            made.append(f"{a['destination']}/{os.path.splitext(os.path.basename(f))[0]}")
+        S.assets += made; return _ok({"imported": made, "mock": True})
+    if (ts, tool) == ("StudioShaderImport", "import_glsl_custom_node"):
+        path = f"/Game/REAL/Materials/M_REAL_{''.join(w.title() for w in a['effect'].split('_'))}"
+        S.assets.append(path); return _ok({"material": path, "mock": True})
+    if (ts, tool) == ("StudioDataSpawn", "spawn_interactables"):
+        if not any(x.startswith("/Game/REAL/Meshes/") for x in S.assets):
+            return _err("no meshes imported under /Game/REAL/Meshes")
+        for i in a.get("ids", []):
+            S.actors.append({"class": "StudioInteractable", "name": i})
+        return _ok({"labels": a.get("ids", []), "mock": True})
+    if (ts, tool) == ("StudioNaming", "validate"):
+        return _ok([x for x in S.assets if not x.rsplit("/", 1)[-1].split("_")[0] in ("SM", "SND", "M", "L", "BP", "T")])
     if (ts, tool) == ("MockDebug", "slow"):
         time.sleep(float(a.get("seconds", 0.1))); return _ok({"slept": a.get("seconds")})
     if (ts, tool) == ("MockDebug", "ambiguous"):

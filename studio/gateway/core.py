@@ -136,6 +136,14 @@ class AssetLocks:
             self._write(d)
             return mine
 
+    def release_some(self, task_id: str, assets: Iterable[str]) -> None:
+        with file_lock(self.path.with_suffix(".mutex")):
+            d = self._read()
+            for a in assets:
+                if d.get(a) == task_id:
+                    del d[a]
+            self._write(d)
+
     def holder(self, asset: str) -> str | None:
         return self._read().get(asset)
 

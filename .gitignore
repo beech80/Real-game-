@@ -15,3 +15,5 @@ __pycache__/
 node_modules/
 proto/threedog/dist/
 __pycache__/
+/proto/godot/addons/godot_ai/
+/proto/godot/.godot/
