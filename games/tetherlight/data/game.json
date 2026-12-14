@@ -1,0 +1,19 @@
+{
+  "title": "Tetherlight",
+  "genre": "one-thumb arcade orbit-slinger",
+  "camera": "top_down",
+  "camera_offset_m": [
+    0,
+    -0.5,
+    12
+  ],
+  "player": {
+    "speed_mps": 4.0,
+    "jump_mps": 4.5
+  },
+  "palette": {
+    "sky": "#1b2030",
+    "floor": "#3a3f4b",
+    "player": "#f2b84b"
+  }
+}

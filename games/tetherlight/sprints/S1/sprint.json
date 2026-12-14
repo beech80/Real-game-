@@ -1,0 +1,10 @@
+{
+ "id": "tetherlight-S1",
+ "game": "tetherlight",
+ "goal": "Tetherlight: a polished, playable phone-browser prototype with eight levels",
+ "days": 5,
+ "start_date": "2026-12-14",
+ "integration_branch": "game/tetherlight/S1",
+ "replay": false,
+ "budget_usd": 150
+}

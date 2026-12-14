@@ -1,0 +1,27 @@
+{
+  "id": "level_01",
+  "floor_size_m": [
+    20,
+    20
+  ],
+  "player_start_m": [
+    0,
+    0,
+    1
+  ],
+  "blocks": [
+    {
+      "position_m": [
+        0,
+        6,
+        0.5
+      ],
+      "size_m": [
+        2,
+        2,
+        1
+      ],
+      "color": "#7aa2f7"
+    }
+  ]
+}

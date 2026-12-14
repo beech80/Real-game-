@@ -1,0 +1,177 @@
+{
+  "id": "tetherlight-S1",
+  "goal": "Tetherlight: a polished, playable phone-browser prototype with eight levels",
+  "tasks": [
+    {
+      "id": "TETHER-001",
+      "title": "Core loop, controls and tuning in the GDD and game data",
+      "owner": "game-designer",
+      "depends_on": [],
+      "estimate_hours": 4,
+      "acceptance_criteria": [
+        "GDD.md specifies the rules precisely: tether (hold attaches to the nearest planet in range; orbit keeps the current radius; release flings along the tangent with the orbit speed), light drain and refill, stardust, hazards, beacon/win, fail, restart, level progression and an endless mode",
+        "every rule is numbered and testable (each will become a test)",
+        "data/game.json holds every tunable (speeds m/s, radii m, drain per s, ranges, timings) with units in the key names; gameplay is on the XY plane (Z-up data)",
+        "the design is original: nothing copied from another game"
+      ],
+      "inputs": [
+        "games/tetherlight/brief.json"
+      ],
+      "outputs": [
+        "games/tetherlight/GDD.md",
+        "games/tetherlight/data/game.json",
+        "games/tetherlight/CHANGELOG.md"
+      ],
+      "status": "todo",
+      "sprint": "S1",
+      "milestone": "prototype",
+      "priority": "P1",
+      "reviewer": "systems-designer"
+    },
+    {
+      "id": "TETHER-002",
+      "title": "Art bible and palette",
+      "owner": "creative-director",
+      "depends_on": [
+        "TETHER-001"
+      ],
+      "estimate_hours": 2,
+      "acceptance_criteria": [
+        "art-bible.md turns 'neon glow on deep-space black' into palette (hex), shapes, glow/bloom levels, trails, particles, motion and UI typography, readable on a phone in portrait",
+        "data/game.json 'palette' (and any visual tunables) mirrors the art bible",
+        "accessibility: key gameplay colours stay distinguishable for common colour-vision deficiencies; nothing relies on colour alone",
+        "hero art / key art / icon are listed as needing the director's approval, not decided"
+      ],
+      "inputs": [
+        "games/tetherlight/brief.json",
+        "games/tetherlight/GDD.md"
+      ],
+      "outputs": [
+        "games/tetherlight/art-bible.md",
+        "games/tetherlight/data/game.json",
+        "games/tetherlight/CHANGELOG.md"
+      ],
+      "status": "todo",
+      "sprint": "S1",
+      "milestone": "prototype",
+      "priority": "P1",
+      "reviewer": "technical-artist"
+    },
+    {
+      "id": "TETHER-003",
+      "title": "Eight handcrafted levels and endless-mode parameters",
+      "owner": "level-designer",
+      "depends_on": [
+        "TETHER-001"
+      ],
+      "estimate_hours": 4,
+      "acceptance_criteria": [
+        "data/levels.json holds 8 levels (start, planets with position/radius/tether range, stardust, hazards, beacon) on the XY plane in metres, with a gentle difficulty curve that teaches one idea per level",
+        "each level has a written solution (sequence of tethers) in GDD.md that is possible with the game.json tuning",
+        "data/levels.json also holds the endless-mode generator parameters",
+        "levels fit a portrait phone view (taller than wide) or define a camera follow region"
+      ],
+      "inputs": [
+        "games/tetherlight/GDD.md"
+      ],
+      "outputs": [
+        "games/tetherlight/data/levels.json",
+        "games/tetherlight/GDD.md",
+        "games/tetherlight/CHANGELOG.md"
+      ],
+      "status": "todo",
+      "sprint": "S1",
+      "milestone": "prototype",
+      "priority": "P1",
+      "reviewer": "game-designer"
+    },
+    {
+      "id": "TETHER-005",
+      "title": "Playable core loop in the web build (touch first)",
+      "owner": "gameplay-engineer",
+      "depends_on": [
+        "TETHER-001",
+        "TETHER-002",
+        "TETHER-003"
+      ],
+      "estimate_hours": 6,
+      "acceptance_criteria": [
+        "web/ plays every GDD rule from data/game.json and data/levels.json: hold anywhere (touch, mouse, Space) tethers, release flings, stardust, light, hazards, beacon, fail and instant restart, next level, endless mode",
+        "the simulation runs in the fixed step and is deterministic for the same inputs",
+        "portrait phone layout: fills the screen, no scrolling or zoom, safe areas respected, works in landscape too",
+        "the production bundle is minified and small enough for mobile (report its size)",
+        "tests: node unit tests for the orbit/fling math and rules (one per GDD rule) and tests/smoke.mjs that plays level 1 to the beacon with real pointer events in a phone-sized viewport and saves screenshots"
+      ],
+      "inputs": [
+        "games/tetherlight/GDD.md",
+        "games/tetherlight/data/"
+      ],
+      "outputs": [
+        "games/tetherlight/web/",
+        "games/tetherlight/CHANGELOG.md"
+      ],
+      "status": "todo",
+      "sprint": "S1",
+      "milestone": "prototype",
+      "priority": "P1",
+      "reviewer": "engine-tools-engineer"
+    },
+    {
+      "id": "TETHER-007",
+      "title": "Game feel: menus, HUD, glow, trails, procedural audio, haptics",
+      "owner": "ui-ux-designer",
+      "depends_on": [
+        "TETHER-005"
+      ],
+      "estimate_hours": 6,
+      "acceptance_criteria": [
+        "title screen, HUD (light meter, stardust, level), level-complete and fail screens, level select with saved progress (localStorage), all thumb-reachable in portrait",
+        "visual juice per the art bible: bloom/glow, comet trail, tether beam, particles on pickup/release/finish, subtle camera motion; stays at 60 fps target",
+        "procedural Web Audio sound effects and a calm generative ambient track (no audio files, so nothing to license), mute toggle, starts only after the first tap",
+        "haptics via navigator.vibrate on tether/pickup/fail where supported, off-switch in settings",
+        "existing tests still pass; smoke screenshots show the menus and HUD"
+      ],
+      "inputs": [
+        "games/tetherlight/art-bible.md",
+        "games/tetherlight/GDD.md"
+      ],
+      "outputs": [
+        "games/tetherlight/web/",
+        "games/tetherlight/CHANGELOG.md"
+      ],
+      "status": "todo",
+      "sprint": "S1",
+      "milestone": "prototype",
+      "priority": "P1",
+      "reviewer": "engine-tools-engineer"
+    },
+    {
+      "id": "TETHER-006",
+      "title": "Playtest every level on a phone-sized build",
+      "owner": "qa",
+      "depends_on": [
+        "TETHER-007"
+      ],
+      "estimate_hours": 2,
+      "acceptance_criteria": [
+        "playtests/PT-S1.md records each level played with scripted touch input in phone emulation (portrait), result, screenshots",
+        "each GDD rule marked pass/fail with evidence; bugs filed as a list for the Producer",
+        "frame time measured in the browser and reported; anything that could not run is reported as BLOCKED"
+      ],
+      "inputs": [
+        "games/tetherlight/GDD.md"
+      ],
+      "outputs": [
+        "games/tetherlight/playtests/",
+        "games/tetherlight/CHANGELOG.md"
+      ],
+      "status": "todo",
+      "sprint": "S1",
+      "milestone": "prototype",
+      "priority": "P1",
+      "reviewer": "producer"
+    }
+  ],
+  "milestone": "prototype",
+  "sprint": "S1"
+}
