@@ -13,3 +13,5 @@ __pycache__/
 /studio/runs/locks/
 /studio/runs/*.mutex
 node_modules/
+proto/threedog/dist/
+__pycache__/
