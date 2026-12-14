@@ -57,7 +57,7 @@ def changed_files(task_id: str, base: str) -> list[str]:
 def commit(ws: Path, message: str, author: str) -> str | None:
     """Commit the task's work. Run output (studio/runs: ledgers, change logs, evidence) is never part of a task diff."""
     git("add", "-A", "--", ".", ":!studio/runs", cwd=ws)
-    if not git("status", "--porcelain", cwd=ws):
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ws).returncode == 0:
         return None
     git("-c", f"user.name={author}", "-c", "user.email=agents@studio.local", "commit", "-q", "-m", message, cwd=ws)
     return git("rev-parse", "HEAD", cwd=ws)

@@ -1,0 +1,68 @@
+{
+ "task_id": "CRATE-003",
+ "files": [
+  "knowledge/asset-registry/registry.json",
+  "shaders/crate_panel/crate_panel.glsl",
+  "shaders/crate_panel/generated/crate_panel.gdshader",
+  "shaders/crate_panel/generated/crate_panel.unreal.hlsl",
+  "shaders/crate_panel/generated/crate_panel.unreal.json",
+  "shaders/crate_panel/generated/crate_panel.web.frag",
+  "shaders/crate_panel/generated/crate_panel.web.vert"
+ ],
+ "results": [
+  {
+   "gate": "license",
+   "status": "pass",
+   "detail": "6 asset files have license records",
+   "evidence": []
+  },
+  {
+   "gate": "asset_validation",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "vectors.python",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "tests.studio",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "warnings.godot",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "perf",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "unreal.compile",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "docs",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  }
+ ],
+ "failed": [],
+ "blocked": [],
+ "unwaived_blocked": [],
+ "mergeable": true,
+ "commit": "33438bab4885ebd692a67d702a3bf8a54b59ffa0",
+ "attempt": 1
+}

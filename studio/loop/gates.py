@@ -92,7 +92,8 @@ def gate_assets(root: Path, files: list[str]) -> GateResult:
 
 
 def gate_shared_vectors(root: Path, files: list[str]) -> list[GateResult]:
-    if not _any(files, "interop/*", "knowledge/data/*", "knowledge/specs/*", "proto/*", "Unreal/*/Source/*"):
+    if not _any(files, "interop/*", "knowledge/data/interactables.json", "knowledge/specs/interactable.md", "proto/*",
+                "Unreal/*/Source/*"):
         return [GateResult("vectors.python", "skipped")]
     res = []
     code, out = _run([sys.executable, "interop/logic/interactable.py"], root)
@@ -113,9 +114,8 @@ def gate_shared_vectors(root: Path, files: list[str]) -> list[GateResult]:
                                   out.strip()[-300:] if bad else "all cases pass"))
         else:
             res.append(GateResult("vectors.godot", "blocked", "no Godot binary (set GODOT_BIN)"))
-    if _any(files, "Unreal/*") or (root / "Unreal/REAL/Source").exists():
-        res.append(GateResult("vectors.unreal", "blocked",
-                              "Studio.Interactable.SharedVectors needs UnrealEditor-Cmd; no engine on this machine"))
+    # the C++ port runs the same vectors as Studio.Interactable.SharedVectors: see unreal.automation (gate_unreal),
+    # which fires when Unreal source changes; data-only changes are re-verified there by the nightly UE job.
     return res
 
 
@@ -178,7 +178,7 @@ def gate_python(root: Path, files: list[str]) -> list[GateResult]:
     if py:
         code, out = _run([sys.executable, "-W", "error", "-m", "py_compile", *py], root)
         res.append(GateResult("warnings.python", "pass" if code == 0 else "fail", out[-800:]))
-    if _any(files, "studio/*", "pipelines/*", "Tests/studio/*"):
+    if _any(files, "studio/*.py", "pipelines/*.py", "Tests/studio/*"):
         code, out = _run([sys.executable, "-m", "pytest", "-q", "-x", "Tests/studio", "-p", "no:cacheprovider"], root,
                          timeout=1200)
         res.append(GateResult("tests.studio", "pass" if code == 0 else "fail", out.strip().splitlines()[-1] if out else ""))

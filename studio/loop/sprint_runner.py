@@ -287,9 +287,9 @@ class Runner:
             todo = self.scheduled(day)
             for tid in todo:
                 self.run_task(tid)
-                # same-day follow-ups whose dependencies just merged
+            # same-day follow-ups: new tasks whose dependencies merged today (a task sent back waits for tomorrow)
             for tid in self.scheduled(day):
-                if tid not in todo:
+                if tid not in todo and self.sprint.graph.tasks[tid]["status"] in ("todo", "ready"):
                     self.run_task(tid)
             sp.ledger.record("note", "producer", None, "ok", kind="day_end", day=day)
             plan = [f"{tid}: {sp.graph.tasks[tid]['title']} ({sp.graph.tasks[tid]['owner']})"

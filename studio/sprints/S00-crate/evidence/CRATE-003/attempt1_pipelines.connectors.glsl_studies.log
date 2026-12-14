@@ -1,0 +1,21 @@
+python3 -m pipelines.connectors.glsl_studies port shaders/crate_panel/crate_panel.glsl
+
+{
+ "effect": "crate_panel",
+ "files": [
+  "shaders/crate_panel/generated/crate_panel.web.frag",
+  "shaders/crate_panel/generated/crate_panel.web.vert",
+  "shaders/crate_panel/generated/crate_panel.gdshader",
+  "shaders/crate_panel/generated/crate_panel.unreal.hlsl",
+  "shaders/crate_panel/generated/crate_panel.unreal.json"
+ ],
+ "license": "MIT (glsl-studies / shader-skills, Copyright (c) 2026 Gokay Aydogan \"gokayfem\")",
+ "uniforms": [
+  "uTint",
+  "uIntensity",
+  "uOpen"
+ ],
+ "source": [
+  "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/pattern/fn-068-hexGrid.glsl"
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "task_id": "CRATE-002",
+ "files": [
+  "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi.glb",
+  "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi_preview.png",
+  "assets/meshes/crate_scifi/crate_scifi.sculta",
+  "knowledge/asset-registry/registry.json"
+ ],
+ "results": [
+  {
+   "gate": "license",
+   "status": "pass",
+   "detail": "3 asset files have license records",
+   "evidence": []
+  },
+  {
+   "gate": "asset_validation",
+   "status": "pass",
+   "detail": "1 assets",
+   "evidence": []
+  },
+  {
+   "gate": "vectors.python",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "tests.studio",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "warnings.godot",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "perf",
+   "status": "pass",
+   "detail": "1 meshes within the prop triangle budget",
+   "evidence": []
+  },
+  {
+   "gate": "unreal.compile",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "docs",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  }
+ ],
+ "failed": [],
+ "blocked": [],
+ "unwaived_blocked": [],
+ "mergeable": true,
+ "commit": "7732c707149722c9bba5d588d88e41a4ad4d0670",
+ "attempt": 1
+}

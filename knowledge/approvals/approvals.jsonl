@@ -1,0 +1,1 @@
+{"detail": "Studio.Interactable.SharedVectors needs UnrealEditor-Cmd; no engine on this machine", "id": "APR-80b3280b", "kind": "gate_waiver", "requested_by": "build-release", "subject": "CRATE-001:vectors.unreal", "ts": "2026-12-14T14:47:22.905482Z", "type": "request"}
