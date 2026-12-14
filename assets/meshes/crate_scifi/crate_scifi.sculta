@@ -1,0 +1,18 @@
+# SM_REAL_Crate_SciFi: sci-fi supply crate. Z-up, metres, front faces -Y, lid hinged on the back (+Y) edge.
+# Built by artist-3d with Sculta (sculta-3d@0.4.7, GPL-3.0, pipeline tool only; the output mesh is studio-owned).
+# Parts: body (hull + trim straps), panel (glowing screen, MAT_Crate_Panel), lid (moving part, hinge_back).
+W = 1.0
+D = 0.7
+H = 0.5
+LID = 0.1
+_strap_l = box(0.06, D+0.02, H, at=(-0.42, 0, H/2)) | mat("MAT_Crate_Trim", color=(0.85,0.55,0.1), metallic=0.6, roughness=0.5)
+_strap_r = box(0.06, D+0.02, H, at=(0.42, 0, H/2)) | mat("MAT_Crate_Trim", color=(0.85,0.55,0.1), metallic=0.6, roughness=0.5)
+body = box(W, D, H, z0=0) | bevel(vertical, 0.04, segs=2) | mat("MAT_Crate_Hull", color=(0.18,0.2,0.23), metallic=0.8, roughness=0.45)
+body = body | add(_strap_l) | add(_strap_r) | cut(box(0.62, 0.06, 0.26), at=(0, -D/2, 0.24))
+panel = box(0.58, 0.02, 0.22, at=(0, -0.33, 0.24)) | mat("MAT_Crate_Panel", color=(0.05,0.4,0.5), emissive=(0.1,0.9,1.0), roughness=0.3)
+_handle = box(0.3, 0.05, 0.04, at=(0, -D/2-0.015, H+0.05)) | mat("MAT_Crate_Trim", color=(0.85,0.55,0.1), metallic=0.6, roughness=0.5)
+lid = box(W+0.02, D+0.02, LID, z0=H) | bevel(top_rim, 0.02) | mat("MAT_Crate_Hull", color=(0.18,0.2,0.23), metallic=0.8, roughness=0.45) | add(_handle)
+# UVs + tangents for every exported part (validation requires UVs; the panel shader reads UV0)
+body = body | unwrap()
+panel = panel | unwrap()
+lid = lid | unwrap()

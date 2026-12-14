@@ -1,0 +1,20 @@
+{
+  "name": "real-proto-threedog",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ThreeDog.js prototype: builds every interactable in knowledge/data from the shared data, assets and shaders.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "vectors": "node tests/vectors.mjs",
+    "smoke": "node tests/smoke.mjs",
+    "test": "node tests/vectors.mjs && node build.mjs && node tests/smoke.mjs"
+  },
+  "dependencies": {
+    "threedog": "3.2.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}

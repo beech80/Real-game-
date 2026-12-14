@@ -1,0 +1,10 @@
+{
+  "_comment": "Performance budgets checked by studio/loop/nightly_perf.py and the perf gate. Targets per platform profile; numbers are starting values and need Producer + Performance Engineer sign-off once real captures exist.",
+  "profiles": {
+    "Win64-High": {"frame_ms": 16.6, "game_ms": 8.0, "render_ms": 10.0, "gpu_ms": 14.0, "draw_calls": 3000, "triangles_m": 8.0, "memory_mb": 6000, "texture_pool_mb": 2500},
+    "Win64-Low":  {"frame_ms": 33.3, "game_ms": 12.0, "render_ms": 16.0, "gpu_ms": 30.0, "draw_calls": 2000, "triangles_m": 3.0, "memory_mb": 4000, "texture_pool_mb": 1200},
+    "Linux-High": {"frame_ms": 16.6, "game_ms": 8.0, "render_ms": 10.0, "gpu_ms": 14.0, "draw_calls": 3000, "triangles_m": 8.0, "memory_mb": 6000, "texture_pool_mb": 2500},
+    "Web-Proto":  {"frame_ms": 16.6, "draw_calls": 300, "triangles_m": 0.5, "memory_mb": 512}
+  },
+  "assets": {"prop_triangles_max": 20000, "hero_triangles_max": 120000, "texture_max_px": 4096, "shader_alu_max": 300}
+}

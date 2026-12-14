@@ -1,0 +1,82 @@
+{
+ "url": "http://127.0.0.1:44039/?threedog-headless",
+ "checks": [
+  {
+   "name": "loads every interactable from shared data",
+   "ok": true,
+   "detail": [
+    "Crate_SciFi_01",
+    "Door_Test_01"
+   ]
+  },
+  {
+   "name": "panel GLSL compiles as-is (WebGL2)",
+   "ok": true,
+   "detail": [
+    true
+   ]
+  },
+  {
+   "name": "panel shader output is lit (not black)",
+   "ok": true,
+   "detail": {
+    "mean_rgb": 111.7
+   }
+  },
+  {
+   "name": "E key starts opening the nearest interactable",
+   "ok": true,
+   "detail": [
+    [
+     "Crate_SciFi_01",
+     "opening",
+     0.021
+    ],
+    [
+     "Door_Test_01",
+     "closed",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "it reaches open with the full angle",
+   "ok": true,
+   "detail": [
+    [
+     "Crate_SciFi_01",
+     "open",
+     110
+    ],
+    [
+     "Door_Test_01",
+     "closed",
+     0
+    ]
+   ]
+  },
+  {
+   "name": "the open sound event fired",
+   "ok": true,
+   "detail": [
+    "Crate_SciFi_01:open_started",
+    "sound:SND_Crate_Open",
+    "Crate_SciFi_01:opened"
+   ]
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "renderer": {
+  "requested": "webgpu",
+  "backend": "webgl2",
+  "reason": "requestAdapter() returned no adapter",
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "tsl": true,
+  "compute": "transform-feedback"
+ },
+ "ok": true
+}

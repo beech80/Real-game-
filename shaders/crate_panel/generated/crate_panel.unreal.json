@@ -1,0 +1,51 @@
+{
+  "effect": "crate_panel",
+  "material": "M_REAL_CratePanel",
+  "custom_node": {
+    "output_type": "CMOT_Float3",
+    "inputs": [
+      "UV",
+      "Time",
+      "uTint",
+      "uIntensity",
+      "uOpen"
+    ],
+    "code_file": "crate_panel.unreal.hlsl"
+  },
+  "wiring": {
+    "UV": "TexCoord[0]",
+    "Time": "Time",
+    "uTint": "VectorParameter:uTint",
+    "uIntensity": "ScalarParameter:uIntensity",
+    "uOpen": "ScalarParameter:uOpen"
+  },
+  "parameters": {
+    "uTint": {
+      "type": "CMOT_Float3",
+      "default": [
+        0.1,
+        0.9,
+        1.0
+      ]
+    },
+    "uIntensity": {
+      "type": "CMOT_Float1",
+      "default": [
+        4.0
+      ]
+    },
+    "uOpen": {
+      "type": "CMOT_Float1",
+      "default": [
+        0.0
+      ]
+    }
+  },
+  "output": "EmissiveColor",
+  "shading_model": "Unlit",
+  "source": [
+    "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/pattern/fn-068-hexGrid.glsl"
+  ],
+  "license": "MIT (glsl-studies / shader-skills, Copyright (c) 2026 Gokay Aydogan \"gokayfem\")",
+  "cost": "~45 ALU per pixel, 0 texture fetches, no loops"
+}

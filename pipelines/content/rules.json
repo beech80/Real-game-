@@ -1,0 +1,18 @@
+{
+  "_comment": "Asset validation rules (technical-artist owns this file). Units: metres in glTF (Unreal Interchange converts to cm: 1 uu = 1 cm).",
+  "naming": {
+    "mesh_file": "^(SM|SK)_REAL_[A-Z][A-Za-z0-9]+(_[A-Za-z0-9]+)*\\.(glb|fbx)$",
+    "material": "^MAT_[A-Z][A-Za-z0-9]+(_[A-Za-z0-9]+)*$",
+    "audio_file": "^SND_[A-Z][A-Za-z0-9]+(_[A-Za-z0-9]+)*\\.wav$",
+    "node": "^[a-z][a-z0-9_]*$"
+  },
+  "scale": {"min_m": 0.05, "max_m": 50.0},
+  "pivot": {"base_tolerance_m": 0.01, "center_tolerance_m": 0.05},
+  "polycount": {"prop_small": 5000, "prop": 20000, "hero_prop": 80000, "architecture": 50000},
+  "uv": {"required": true},
+  "normals": {"required": true},
+  "lod": {"nanite_above_tris": 20000, "lods_below_nanite": 3},
+  "collision": {"props": "simple_box_or_ucx", "architecture": "complex_as_simple"},
+  "textures": {"max_size": 2048, "hero_max_size": 4096, "power_of_two": true, "texel_density_px_per_m": 512},
+  "audio": {"sample_rate": 48000, "channels": [1, 2], "bits": 16, "peak_dbfs_max": -0.5, "max_seconds": 30}
+}

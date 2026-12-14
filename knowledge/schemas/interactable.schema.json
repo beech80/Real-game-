@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://real-studio.local/schema/interactable.schema.json",
+  "title": "Interactable objects (doors, crates, lids). Engine-neutral design data: Unreal, Godot and ThreeDog import it; nobody edits it inside an engine.",
+  "type": "object",
+  "required": ["version", "interactables"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "interactables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "display_name", "mesh", "pivot", "open_axis", "open_amount", "open_seconds", "interact_range_m", "input_action", "sounds"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Z][A-Za-z0-9_]+$"},
+          "kind": {"enum": ["door", "crate"]},
+          "display_name": {"type": "string", "description": "String-table key, not literal text"},
+          "mesh": {"type": "object", "required": ["asset_id"], "properties": {"asset_id": {"type": "string"}, "moving_part": {"type": "string"}}},
+          "pivot": {"enum": ["hinge_left", "hinge_right", "hinge_back"]},
+          "open_axis": {"enum": ["z", "x", "y"], "description": "Rotation axis in Z-up engine space"},
+          "open_amount": {"type": "number", "description": "Degrees", "minimum": 1, "maximum": 180},
+          "open_seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 10},
+          "auto_close_seconds": {"type": "number", "minimum": 0},
+          "interact_range_m": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
+          "input_action": {"type": "string", "description": "Enhanced Input action id (IA_Interact)"},
+          "locked": {"type": "boolean"},
+          "sounds": {"type": "object", "required": ["open"], "properties": {"open": {"type": "string"}, "close": {"type": "string"}, "locked": {"type": "string"}}},
+          "material_overrides": {"type": "object", "additionalProperties": {"type": "string"}},
+          "telemetry_event": {"type": "string"}
+        }
+      }
+    }
+  }
+}

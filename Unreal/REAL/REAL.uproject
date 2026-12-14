@@ -1,0 +1,28 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "",
+	"Description": "REAL (studio project). C++ project operated by agents through Unreal MCP (experimental) via the studio gateway.",
+	"Modules": [
+		{ "Name": "REAL", "Type": "Runtime", "LoadingPhase": "Default", "AdditionalDependencies": ["Engine", "EnhancedInput"] }
+	],
+	"Plugins": [
+		{ "Name": "ModelContextProtocol", "Enabled": true },
+		{ "Name": "AllToolsets", "Enabled": true },
+		{ "Name": "PythonScriptPlugin", "Enabled": true },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true },
+		{ "Name": "GameplayAbilities", "Enabled": true },
+		{ "Name": "EnhancedInput", "Enabled": true },
+		{ "Name": "CommonUI", "Enabled": true },
+		{ "Name": "StateTree", "Enabled": true },
+		{ "Name": "GameplayStateTree", "Enabled": true },
+		{ "Name": "PCG", "Enabled": true },
+		{ "Name": "Niagara", "Enabled": true },
+		{ "Name": "Metasound", "Enabled": true },
+		{ "Name": "DataValidation", "Enabled": true },
+		{ "Name": "Interchange", "Enabled": true },
+		{ "Name": "Gauntlet", "Enabled": true },
+		{ "Name": "StudioToolsets", "Enabled": true }
+	],
+	"TargetPlatforms": ["Windows", "Linux"]
+}

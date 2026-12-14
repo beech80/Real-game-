@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "interactables": [
+    {
+      "id": "Crate_SciFi_01",
+      "kind": "crate",
+      "display_name": "STR_Interactable_SupplyCrate",
+      "mesh": {"asset_id": "AST-0001", "moving_part": "lid"},
+      "pivot": "hinge_back",
+      "open_axis": "x",
+      "open_amount": 110,
+      "open_seconds": 0.8,
+      "auto_close_seconds": 0,
+      "interact_range_m": 1.2,
+      "input_action": "IA_Interact",
+      "locked": false,
+      "sounds": {"open": "SND_Crate_Open"},
+      "material_overrides": {"MAT_Crate_Panel": "crate_panel"},
+      "telemetry_event": "crate_opened"
+    },
+    {
+      "id": "Door_Test_01",
+      "kind": "door",
+      "display_name": "STR_Interactable_Door",
+      "mesh": {"asset_id": "AST-0004", "moving_part": "leaf"},
+      "pivot": "hinge_left",
+      "open_axis": "z",
+      "open_amount": 90,
+      "open_seconds": 1.0,
+      "auto_close_seconds": 0,
+      "interact_range_m": 1.5,
+      "input_action": "IA_Interact",
+      "locked": false,
+      "sounds": {"open": "SND_Door_Open", "close": "SND_Door_Close"},
+      "telemetry_event": "door_opened"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "spec": "knowledge/specs/interactable.md",
+  "version": 1,
+  "tolerance": 0.0001,
+  "_note": "Expected values are derived by hand from the spec (smoothstep angles worked out exactly). Never edit an expected value to make an implementation pass.",
+  "cases": [
+    {"name": "door_opens_and_closes",
+     "config": {"interact_range_m": 1.5, "open_seconds": 1.0, "open_amount": 90},
+     "steps": [
+       {"op": "interact", "distance": 1.0, "expect": {"state": "opening", "progress": 0.0, "angle": 0.0, "events": ["open_started"]}},
+       {"op": "tick", "dt": 0.5, "expect": {"state": "opening", "progress": 0.5, "angle": 45.0, "events": []}},
+       {"op": "tick", "dt": 0.5, "expect": {"state": "open", "progress": 1.0, "angle": 90.0, "events": ["opened"]}},
+       {"op": "interact", "distance": 1.0, "expect": {"state": "closing", "progress": 1.0, "angle": 90.0, "events": ["close_started"]}},
+       {"op": "tick", "dt": 0.25, "expect": {"state": "closing", "progress": 0.75, "angle": 75.9375, "events": []}},
+       {"op": "tick", "dt": 1.0, "expect": {"state": "closed", "progress": 0.0, "angle": 0.0, "events": ["closed"]}}
+     ]},
+    {"name": "range_is_inclusive",
+     "config": {"interact_range_m": 1.5, "open_seconds": 1.0, "open_amount": 90},
+     "steps": [
+       {"op": "interact", "distance": 2.0, "expect": {"state": "closed", "progress": 0.0, "events": ["out_of_range"]}},
+       {"op": "interact", "distance": 1.5, "expect": {"state": "opening", "progress": 0.0, "events": ["open_started"]}}
+     ]},
+    {"name": "locked_door_does_not_move",
+     "config": {"interact_range_m": 1.5, "open_seconds": 1.0, "open_amount": 90, "locked": true},
+     "steps": [
+       {"op": "interact", "distance": 0.5, "expect": {"state": "closed", "progress": 0.0, "events": ["locked"]}},
+       {"op": "tick", "dt": 1.0, "expect": {"state": "closed", "progress": 0.0, "events": []}}
+     ]},
+    {"name": "no_retrigger_mid_motion",
+     "config": {"interact_range_m": 1.5, "open_seconds": 1.0, "open_amount": 90},
+     "steps": [
+       {"op": "interact", "distance": 1.0, "expect": {"state": "opening", "progress": 0.0, "events": ["open_started"]}},
+       {"op": "tick", "dt": 0.3, "expect": {"state": "opening", "progress": 0.3, "angle": 19.44, "events": []}},
+       {"op": "interact", "distance": 1.0, "expect": {"state": "opening", "progress": 0.3, "events": ["ignored_busy"]}}
+     ]},
+    {"name": "auto_close",
+     "config": {"interact_range_m": 1.5, "open_seconds": 0.5, "open_amount": 90, "auto_close_seconds": 1.0},
+     "steps": [
+       {"op": "interact", "distance": 1.0, "expect": {"state": "opening", "progress": 0.0, "events": ["open_started"]}},
+       {"op": "tick", "dt": 0.5, "expect": {"state": "open", "progress": 1.0, "events": ["opened"]}},
+       {"op": "tick", "dt": 0.6, "expect": {"state": "open", "progress": 1.0, "events": []}},
+       {"op": "tick", "dt": 0.4, "expect": {"state": "closing", "progress": 1.0, "events": ["close_started"]}},
+       {"op": "tick", "dt": 0.25, "expect": {"state": "closing", "progress": 0.5, "angle": 45.0, "events": []}}
+     ]},
+    {"name": "crate_lid",
+     "config": {"interact_range_m": 1.2, "open_seconds": 0.8, "open_amount": 110},
+     "steps": [
+       {"op": "interact", "distance": 1.2, "expect": {"state": "opening", "progress": 0.0, "events": ["open_started"]}},
+       {"op": "tick", "dt": 0.4, "expect": {"state": "opening", "progress": 0.5, "angle": 55.0, "events": []}},
+       {"op": "tick", "dt": 0.4, "expect": {"state": "open", "progress": 1.0, "angle": 110.0, "events": ["opened"]}}
+     ]}
+  ]
+}

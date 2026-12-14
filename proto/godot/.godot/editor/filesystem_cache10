@@ -1,0 +1,10 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1797257545
+main.tscn::PackedScene::-1::1797257545::0::1::::<><><>0<>0<><>::res://scripts/main.gd
+::res://scripts/::1797257584
+interactable.gd::GDScript::8368019440505397620::1797257545::0::1::::StudioInteractable<>RefCounted<><>0<>0<><>::
+main.gd::GDScript::1384363801516015558::1797257584::0::1::::<>Node3D<><>0<>0<><>::
+shared.gd::GDScript::7958321551300927928::1797257545::0::1::::StudioShared<>RefCounted<><>0<>0<><>::
+::res://tests/::1797257584
+run_vectors.gd::GDScript::1711245260772214849::1797257545::0::1::::<>SceneTree<><>0<>0<><>::
+smoke.gd::GDScript::8066984295474932625::1797257584::0::1::::<>SceneTree<><>0<>0<><>::

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://real-studio.local/schema/test_vectors.schema.json",
+  "title": "Shared test vectors: every engine's implementation of a rule must produce these results",
+  "type": "object",
+  "required": ["spec", "version", "tolerance", "cases"],
+  "properties": {
+    "spec": {"type": "string"},
+    "version": {"type": "integer"},
+    "tolerance": {"type": "number"},
+    "cases": {"type": "array", "items": {
+      "type": "object", "required": ["name", "config", "steps"],
+      "properties": {
+        "name": {"type": "string"},
+        "config": {"type": "object"},
+        "steps": {"type": "array", "items": {
+          "type": "object", "required": ["op", "expect"],
+          "properties": {
+            "op": {"enum": ["interact", "tick"]},
+            "distance": {"type": "number"},
+            "dt": {"type": "number"},
+            "expect": {"type": "object", "required": ["state", "progress", "events"],
+              "properties": {"state": {"enum": ["closed", "opening", "open", "closing"]}, "progress": {"type": "number"}, "angle": {"type": "number"}, "events": {"type": "array", "items": {"type": "string"}}}}
+          }}}
+      }}}
+  }
+}

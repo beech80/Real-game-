@@ -1,0 +1,15 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0",
+	"FriendlyName": "Studio Toolsets",
+	"Description": "Python toolsets and Agent Skills for the studio's agents, exposed through Unreal MCP. UNVERIFIED: written without a UE 5.9 editor; the first live session must run the toolset tests (Tools/unreal/build/build.py toolset-tests).",
+	"Category": "Studio",
+	"CanContainContent": true,
+	"IsBetaVersion": true,
+	"Plugins": [
+		{ "Name": "PythonScriptPlugin", "Enabled": true },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true },
+		{ "Name": "ToolsetRegistry", "Enabled": true }
+	]
+}

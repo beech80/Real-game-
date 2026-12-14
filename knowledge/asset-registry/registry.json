@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "AST-0001",
+      "name": "SM_REAL_Crate_SciFi",
+      "kind": "mesh",
+      "paths": [
+        "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi.glb",
+        "assets/meshes/crate_scifi/crate_scifi.sculta",
+        "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi_preview.png"
+      ],
+      "source": "sculta",
+      "source_ref": "assets/meshes/crate_scifi/crate_scifi.sculta",
+      "license": "Proprietary-Studio",
+      "author": "artist-3d",
+      "prompt": "python -m pipelines.connectors.sculta build crate_scifi.sculta",
+      "tool": "sculta-3d@0.4.7 (GPL-3.0 pipeline tool; output is studio-owned, tool not bundled)",
+      "status": "built",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "AST-0002",
+      "name": "crate_panel",
+      "kind": "shader",
+      "paths": [
+        "shaders/crate_panel/crate_panel.glsl"
+      ],
+      "source": "glsl-studies",
+      "source_ref": "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/pattern/fn-068-hexGrid.glsl",
+      "license": "MIT",
+      "license_url": "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/LICENSE",
+      "attribution": "hexGrid, pcgHash, uintToUnit, hash12 from Shader Skills / GLSL Studies, Copyright (c) 2026 Gokay Aydogan (MIT)",
+      "author": "technical-artist",
+      "tool": "pipelines/connectors/glsl_studies/port.py",
+      "status": "built",
+      "shippable": true,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "AST-0003",
+      "name": "SND_Crate_Open",
+      "kind": "audio",
+      "paths": [
+        "assets/audio/SND_Crate_Open.wav"
+      ],
+      "source": "studio-script",
+      "source_ref": "assets/audio/gen_sfx.py",
+      "license": "Proprietary-Studio",
+      "author": "audio-designer",
+      "prompt": "python assets/audio/gen_sfx.py SND_Crate_Open",
+      "status": "built",
+      "shippable": true,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "AST-0004",
+      "name": "SM_REAL_Door_Test",
+      "kind": "mesh",
+      "paths": [
+        "assets/meshes/door_test/SM_REAL_Door_Test.glb",
+        "assets/meshes/door_test/door_test.sculta",
+        "assets/meshes/door_test/SM_REAL_Door_Test_preview.png"
+      ],
+      "source": "sculta",
+      "source_ref": "assets/meshes/door_test/door_test.sculta",
+      "license": "Proprietary-Studio",
+      "author": "artist-3d",
+      "tool": "sculta-3d@0.4.7 (GPL-3.0 pipeline tool; output is studio-owned)",
+      "status": "built",
+      "shippable": true,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "AST-0005",
+      "name": "SND_Door_Open",
+      "kind": "audio",
+      "paths": [
+        "assets/audio/SND_Door_Open.wav"
+      ],
+      "source": "studio-script",
+      "source_ref": "assets/audio/gen_sfx.py",
+      "license": "Proprietary-Studio",
+      "author": "audio-designer",
+      "prompt": "python assets/audio/gen_sfx.py SND_Door_Open",
+      "status": "built",
+      "shippable": true,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "AST-0006",
+      "name": "SND_Door_Close",
+      "kind": "audio",
+      "paths": [
+        "assets/audio/SND_Door_Close.wav"
+      ],
+      "source": "studio-script",
+      "source_ref": "assets/audio/gen_sfx.py",
+      "license": "Proprietary-Studio",
+      "author": "audio-designer",
+      "prompt": "python assets/audio/gen_sfx.py SND_Door_Close",
+      "status": "built",
+      "shippable": true,
+      "date": "2026-12-14"
+    },
+    {
+      "id": "AST-0007",
+      "name": "gen_sfx",
+      "kind": "data",
+      "paths": [
+        "assets/audio/gen_sfx.py"
+      ],
+      "source": "studio-script",
+      "license": "Proprietary-Studio",
+      "author": "audio-designer",
+      "status": "built",
+      "shippable": false,
+      "date": "2026-12-14"
+    }
+  ]
+}

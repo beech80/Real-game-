@@ -1,0 +1,1 @@
+{"kind": "sound", "format": "wav", "destination": "/Game/REAL/Audio", "sample_rate": 48000, "bit_depth": 16, "compression_quality": 80, "sound_class": "SFX", "attenuation": "ATT_REAL_SFX_Default"}
