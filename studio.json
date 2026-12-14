@@ -1,0 +1,51 @@
+{
+  "studio_name": "REAL Studio",
+  "project_name": "REAL",
+  "source_control": "git+lfs",
+  "code_review": "github",
+  "ci": "github-actions",
+  "platforms": {
+    "primary": "Win64",
+    "targets": ["Win64", "Linux", "Web"],
+    "disabled_until_human_access": ["PS5", "XSX", "Switch2"]
+  },
+  "paths": {
+    "unreal_project": "Unreal/REAL/REAL.uproject",
+    "ledger": "studio/runs/ledger.jsonl",
+    "editor_changes": "studio/runs/editor_changes.jsonl",
+    "state": "studio/runs/state.json",
+    "dashboard": "studio/runs/dashboard.md",
+    "asset_registry": "knowledge/asset-registry/registry.json",
+    "decision_log": "knowledge/decision-log.md",
+    "workspaces": ".studio/workspaces",
+    "bin": ".studio/bin"
+  },
+  "editors": {
+    "unreal": {"transport": "http", "url": "http://127.0.0.1:8000/mcp", "max_call_seconds": 120},
+    "blender": {"transport": "stdio", "command": ["uvx", "mifblender-mcp"], "max_call_seconds": 120},
+    "godot": {"transport": "stdio", "command": ["uvx", "godot-ai"], "max_call_seconds": 120},
+    "sculta": {"transport": "stdio", "command": ["npx", "-y", "-p", "sculta-3d@0.4.7", "sculta-mcp"], "max_call_seconds": 120}
+  },
+  "allowed_hosts": [
+    "127.0.0.1", "localhost",
+    "github.com", "api.github.com", "objects.githubusercontent.com", "release-assets.githubusercontent.com",
+    "registry.npmjs.org", "pypi.org", "files.pythonhosted.org",
+    "api.anthropic.com"
+  ],
+  "budgets": {
+    "pause_at_fraction": 0.8,
+    "sprint_usd": 150.0,
+    "per_agent_usd": {
+      "default": 10.0,
+      "producer": 15.0,
+      "gameplay-engineer": 25.0,
+      "engine-tools-engineer": 25.0,
+      "qa": 15.0
+    },
+    "usd_per_mtok": {"input": 5.0, "output": 25.0}
+  },
+  "human_approval_required": [
+    "milestone_gate", "hero_art", "story_beat", "monetization", "publish", "spend_money",
+    "delete", "irreversible", "agent_access_change", "gate_waiver"
+  ]
+}

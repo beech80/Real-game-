@@ -1,0 +1,24 @@
+{
+  "_comment": "Regexes that map studio capabilities onto live Unreal MCP tools found with list_toolsets/describe_toolset. Never hard-code a tool name in agent code: add or fix a regex here. NOT YET VERIFIED against a real UE 5.9 editor: the first live session must run `python -m studio.cli unreal catalog` and correct any capability reported missing.",
+  "capabilities": {
+    "save_all": [{"toolset": "Asset|Editor|Level|Package", "tool": "save.*(all|dirty)"}],
+    "is_pie_running": [{"toolset": "PIE|Play|Editor|Level", "tool": "(is.*pie|is.*play|pie.*(state|status)|get.*play)", "read_only": true}],
+    "start_pie": [{"toolset": "PIE|Play|Editor|Level", "tool": "(start|begin|run).*(pie|play)"}],
+    "stop_pie": [{"toolset": "PIE|Play|Editor|Level", "tool": "(stop|end).*(pie|play)"}],
+    "create_level": [{"toolset": "Level|World", "tool": "(create|new).*(level|map)"}],
+    "spawn_actor": [{"toolset": "Actor|Level|Editor", "tool": "spawn.*actor|add.*actor"}],
+    "create_blueprint": [{"toolset": "Blueprint", "tool": "^create$|create.*blueprint"}],
+    "screenshot": [{"toolset": "Screenshot|Viewport|Capture|Editor|Studio", "tool": "screenshot|capture.*(image|viewport)"}],
+    "discover_tests": [{"toolset": "AutomationTest", "tool": "DiscoverTests", "read_only": true}],
+    "run_tests": [{"toolset": "AutomationTest", "tool": "RunTests"}],
+    "test_status": [{"toolset": "AutomationTest", "tool": "GetTestStatus", "read_only": true}],
+    "test_results": [{"toolset": "AutomationTest", "tool": "GetTestResults", "read_only": true}],
+    "import_asset": [{"toolset": "Asset|Interchange|Import", "tool": "import"}],
+    "list_skills": [{"toolset": "AgentSkill", "tool": "ListSkills", "read_only": true}],
+    "studio_level_stats": [{"toolset": "StudioLevelStats", "tool": "level_stats", "read_only": true}],
+    "studio_naming": [{"toolset": "StudioNaming", "tool": "validate", "read_only": true}],
+    "studio_smoke": [{"toolset": "StudioSmokeTest", "tool": "run_pie_smoke"}],
+    "studio_shader_import": [{"toolset": "StudioShaderImport", "tool": "import_glsl_custom_node"}],
+    "compile_live_coding": [{"toolset": "LiveCoding", "tool": "CompileLiveCoding"}]
+  }
+}

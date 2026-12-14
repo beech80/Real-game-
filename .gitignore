@@ -8,3 +8,8 @@ __pycache__/
 /Renders/Characters/*/expr_*.png
 /Renders/Characters/*/anim_*.png
 /Renders/Characters/*/deform_*.png
+# studio runtime (binaries, per-task worktrees, locks)
+/.studio/
+/studio/runs/locks/
+/studio/runs/*.mutex
+node_modules/

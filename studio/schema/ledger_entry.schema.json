@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://real-studio.local/schema/ledger_entry.schema.json",
+  "title": "Run ledger entry (one JSON object per line in studio/runs/ledger.jsonl)",
+  "type": "object",
+  "required": ["ts", "run_id", "event", "agent"],
+  "properties": {
+    "ts": {"type": "string", "description": "UTC ISO-8601"},
+    "run_id": {"type": "string"},
+    "event": {"enum": ["task_created", "task_assigned", "task_started", "task_finished", "task_blocked", "review", "gate", "merge", "tool_call", "budget", "approval_request", "approval", "report", "note"]},
+    "agent": {"type": "string"},
+    "task_id": {"type": "string"},
+    "result": {"enum": ["ok", "fail", "blocked", "skipped", "pending"]},
+    "files_touched": {"type": "array", "items": {"type": "string"}},
+    "tokens_in": {"type": "integer"},
+    "tokens_out": {"type": "integer"},
+    "usd": {"type": "number"},
+    "detail": {}
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://real-studio.local/schema/task.schema.json",
+  "title": "Studio task",
+  "type": "object",
+  "required": ["id", "title", "owner", "status", "acceptance_criteria"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[A-Z][A-Z0-9]*-[0-9]{3,}$"},
+    "title": {"type": "string", "minLength": 3},
+    "description": {"type": "string"},
+    "milestone": {"enum": ["concept", "pitch", "prototype", "vertical_slice", "alpha", "beta", "release_candidate", "gold", "live"]},
+    "sprint": {"type": "string"},
+    "owner": {"type": "string", "description": "Role id from /agents, e.g. gameplay-engineer"},
+    "reviewer": {"type": "string", "description": "Role id of the reviewer. Must be a different discipline from the owner (set by the review router)."},
+    "status": {"enum": ["todo", "ready", "in_progress", "in_review", "changes_requested", "blocked", "done", "cancelled"]},
+    "depends_on": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "acceptance_criteria": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "inputs": {"type": "array", "items": {"type": "string"}, "description": "Knowledge files and data the owner reads"},
+    "outputs": {"type": "array", "items": {"type": "string"}, "description": "Repo paths the task may write"},
+    "asset_locks": {"type": "array", "items": {"type": "string"}, "description": "Editor asset paths locked for the task's lifetime"},
+    "tools": {"type": "array", "items": {"type": "string"}, "description": "Connectors the task needs, e.g. unreal_mcp, sculta"},
+    "estimate_hours": {"type": "number", "minimum": 0},
+    "budget_usd": {"type": "number", "minimum": 0},
+    "priority": {"enum": ["P0", "P1", "P2", "P3"]},
+    "approvals_required": {"type": "array", "items": {"type": "string"}},
+    "blocked_reason": {"type": "string"},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "path"],
+        "properties": {
+          "kind": {"enum": ["screenshot", "test_result", "perf_capture", "diff", "log", "video", "report", "review"]},
+          "path": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    }
+  }
+}

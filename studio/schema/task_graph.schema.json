@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://real-studio.local/schema/task_graph.schema.json",
+  "title": "Studio task graph",
+  "type": "object",
+  "required": ["id", "goal", "tasks"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string"},
+    "goal": {"type": "string"},
+    "milestone": {"type": "string"},
+    "sprint": {"type": "string"},
+    "created": {"type": "string"},
+    "tasks": {"type": "array", "minItems": 1, "items": {"$ref": "task.schema.json"}}
+  }
+}
