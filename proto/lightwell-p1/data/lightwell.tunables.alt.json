@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "units": "Z-up, metres, seconds (loader converts to three.js Y-up in render.js only)",
+  "sim": {
+    "step": 0.016666666666666666,
+    "maxCatchupSteps": 6
+  },
+  "lives": 3,
+  "well": {
+    "sizeX": 6.4,
+    "sizeY": 14,
+    "depth": 110,
+    "windowEvery": 3,
+    "windowW": 1.2,
+    "windowH": 1.5,
+    "hang": 0.35,
+    "endColumns": [
+      -2.1,
+      0,
+      2.1
+    ],
+    "sideColumns": [
+      -5.6,
+      -2.8,
+      0,
+      2.8,
+      5.6
+    ],
+    "thumbWallWeight": 0.6,
+    "otherWallWeight": 1
+  },
+  "camera": {
+    "z": 7,
+    "margin": 0.08,
+    "tipDeg": 10,
+    "tipSeconds": 0.6
+  },
+  "zombies": {
+    "climber": {
+      "speed": 3,
+      "hp": 2,
+      "height": 1.7,
+      "width": 0.55,
+      "headR": 0.26,
+      "thickness": 0.4
+    },
+    "sprinter": {
+      "speed": 3,
+      "hp": 1,
+      "height": 1.7,
+      "width": 0.4,
+      "headR": 0.24,
+      "thickness": 0.3
+    },
+    "brute": {
+      "speed": 0.75,
+      "hp": 10,
+      "height": 2,
+      "width": 0.9,
+      "headR": 0.3,
+      "thickness": 0.6
+    },
+    "bodyDamage": 1,
+    "headDamage": 2,
+    "spawnDepthMin": 26,
+    "spawnDepthMax": 34,
+    "stackSpacing": 2.5,
+    "maxAlive": 60,
+    "clearGap": 0.1,
+    "handsUp": 0.3,
+    "sprinterScreechDepth": 22
+  },
+  "grab": {
+    "rimDepth": 0.3,
+    "duration": 1
+  },
+  "opening": {
+    "left": {
+      "wall": "L",
+      "lat": 0,
+      "depths": [
+        3,
+        5.5,
+        8
+      ]
+    },
+    "right": {
+      "wall": "R",
+      "lat": 0,
+      "depths": [
+        9,
+        11
+      ]
+    }
+  },
+  "fall": {
+    "g": 9.81,
+    "spinMin": 2,
+    "spinMax": 5,
+    "driftMax": 0.6,
+    "knockLateral": 0.7,
+    "removeDepth": 45,
+    "bruteStopMass": 4,
+    "bruteAddMass": 3,
+    "speedOfSound": 343,
+    "counterSeconds": 1.2
+  },
+  "gun": {
+    "minGapMs": 125,
+    "tapBufferMs": 60,
+    "holdRate": 7,
+    "holdThresholdMs": 180,
+    "spreadBase": 0.5,
+    "spreadPerShot": 0.3,
+    "spreadMax": 2,
+    "spreadRecover": 6,
+    "magazine": 12,
+    "reloadSeconds": 0.9,
+    "kickDeg": 0.35,
+    "kickRecoverMs": 90,
+    "reticleOffsetPx": 64,
+    "assistPx": 36,
+    "assistHeadPx": 18
+  },
+  "feel": {
+    "flashMs": 50,
+    "hitstopBodyMs": 40,
+    "hitstopHeadMs": 60,
+    "hitstopChain3Ms": 20,
+    "hitstopBruteMs": 110,
+    "hitstopCapMs": 160,
+    "shakePx": 12,
+    "shakeDeg": 1.5,
+    "traumaDecay": 2,
+    "traumaShot": 0.06,
+    "traumaKill": 0.12,
+    "traumaHead": 0.18,
+    "traumaBrute": 0.45,
+    "traumaLife": 0.7,
+    "tracerMs": 45,
+    "dustKill": 24,
+    "dustHead": 40,
+    "dustLife": 0.6,
+    "restartLockMs": 350
+  },
+  "waves": [
+    {
+      "start": 2,
+      "climbers": 6,
+      "sprinters": 0,
+      "brutes": 0,
+      "stack": [
+        3,
+        3
+      ]
+    },
+    {
+      "start": 12,
+      "climbers": 10,
+      "sprinters": 2,
+      "brutes": 0,
+      "stack": [
+        2,
+        4
+      ]
+    },
+    {
+      "start": 24,
+      "climbers": 12,
+      "sprinters": 3,
+      "brutes": 1,
+      "stack": [
+        2,
+        4
+      ]
+    },
+    {
+      "start": 36,
+      "climbers": 16,
+      "sprinters": 5,
+      "brutes": 1,
+      "stack": [
+        3,
+        5
+      ]
+    },
+    {
+      "start": 48,
+      "climbers": 20,
+      "sprinters": 6,
+      "brutes": 2,
+      "stack": [
+        4,
+        6
+      ]
+    }
+  ],
+  "endless": {
+    "firstStart": 60,
+    "every": 12,
+    "growth": 1.2,
+    "bruteEveryWaves": 2,
+    "speedPerWave": 0.03,
+    "speedCap": 0.3,
+    "stack": [
+      4,
+      6
+    ]
+  },
+  "spawnStagger": 0.3,
+  "score": {
+    "perLink": 100,
+    "head": 50
+  },
+  "look": {
+    "wall": "#5E5A63",
+    "windowLit": "#FFC46B",
+    "windowDark": "#1A1820",
+    "windowTv": "#6FA8FF",
+    "windowLitFrac": 0.3,
+    "windowTvFrac": 0.05,
+    "fog": "#3A2232",
+    "fogDensity": 0.0297,
+    "glow": "#F07A3A",
+    "climberBody": "#9DB5A8",
+    "climberHead": "#C9D6C4",
+    "eyeSocket": "#101014",
+    "sprinterBody": "#B7AE93",
+    "sprinterEyes": "#FF4A5E",
+    "bruteBody": "#6E7F78",
+    "bruteBand": "#D9D2BF",
+    "headlamp": "#FFF1D6",
+    "headlampAngleDeg": 55,
+    "headlampPenumbra": 0.6,
+    "headlampDistance": 45,
+    "headlampIntensity": 260,
+    "hemiSky": "#3A3550",
+    "hemiGround": "#F07A3A",
+    "hemiIntensity": 0.6,
+    "muzzle": "#FFE08A",
+    "tracer": "#FFF4C2",
+    "dust": "#E6D8BC",
+    "danger": "#E0303F",
+    "dprCap": 2
+  },
+  "audio": {
+    "maxVoices": 24,
+    "thudsPerSecond": 4
+  }
+}
