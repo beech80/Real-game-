@@ -76,9 +76,21 @@ def unlicensed(paths: list[str]) -> list[str]:
                  ".sculta")
     out = []
     for p in paths:
-        if not p.endswith(asset_ext) or "/generated/" in p or p.startswith(("Tests/", "studio/", "Renders/")):
+        if not p.endswith(asset_ext) or "/generated/" in p or p.startswith(("Tests/", "studio/", "Renders/", "knowledge/playtests/")):
             continue
         rec = find_by_path(p)
         if not rec or not rec.get("license"):
             out.append(p)
     return out
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) == 4 and sys.argv[1] == "advance":
+        print(json.dumps(advance(sys.argv[2], sys.argv[3]), indent=1))
+    elif len(sys.argv) == 2 and sys.argv[1] == "unlicensed-all":
+        paths = [p for r in load_registry()["assets"] for p in r["paths"]]
+        print(json.dumps(unlicensed(paths)))
+    else:
+        print("usage: python -m pipelines.content.registry advance <AST-id> <status>")
+        sys.exit(2)

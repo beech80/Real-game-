@@ -6,6 +6,10 @@
    `uvx godot-ai@4.6.1 attach --disable-telemetry`. Its HTTP endpoint requires a private credential, so the studio
    never talks to it directly. Telemetry is always disabled. The editor plugin is installed from a pinned commit into
    proto/godot/addons/godot_ai (gitignored) by install_plugin().
+   The plugin is enabled only in a local, gitignored copy of the settings (override.cfg is not enough for editor
+   plugins, so install_plugin() writes them and restore_project() puts project.godot back): the committed project must
+   never reference the gitignored addon. Opening the editor with the plugin rewrites project.godot (adds an autoload),
+   which the docs gate and review catch if it is ever committed.
    STATUS: the bridge and the plugin-spawned backend start here, but a headless editor never registered a session
    (2 attempts). Live editor control is BLOCKED until tried in a visible editor on a workstation.
 """
@@ -81,6 +85,13 @@ class GodotConnector(Connector):
             shutil.copytree(cache / "plugin" / "addons" / "godot_ai", dst)
             return Outcome(True, data={"commit": PLUGIN_COMMIT, "license": "MIT"}, files=[])
         return self.run("install_plugin", do)
+
+    def restore_project(self) -> Outcome:
+        """Undo the plugin's edits to project.godot after an editor session (autoload/editor_plugins entries)."""
+        def do():
+            subprocess.run(["git", "checkout", "--", f"{PROJECT}/project.godot"], cwd=load().root, check=True)
+            return Outcome(True, files=[f"{PROJECT}/project.godot"])
+        return self.run("restore_project", do)
 
     def editor(self) -> EditorGateway:
         if self.gw is None:

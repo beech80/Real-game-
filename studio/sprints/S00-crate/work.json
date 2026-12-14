@@ -1,0 +1,535 @@
+{
+ "strip": [
+  "knowledge/specs/interactable.md",
+  "knowledge/specs/crate_scifi.md",
+  "knowledge/specs/door_test.md",
+  "knowledge/schemas/interactable.schema.json",
+  "knowledge/schemas/test_vectors.schema.json",
+  "interop",
+  "knowledge/data/interactables.json",
+  "knowledge/data/levels",
+  "knowledge/playtests",
+  "assets/meshes",
+  "assets/audio",
+  "shaders",
+  "proto",
+  "Unreal/REAL/README.md",
+  "pipelines/content/import_manifests",
+  "Unreal/REAL/Source/REAL/Public/StudioInteractable.h",
+  "Unreal/REAL/Source/REAL/Public/StudioInteractableSM.h",
+  "Unreal/REAL/Source/REAL/Public/StudioInteractorComponent.h",
+  "Unreal/REAL/Source/REAL/Private/StudioInteractable.cpp",
+  "Unreal/REAL/Source/REAL/Private/StudioInteractableSM.cpp",
+  "Unreal/REAL/Source/REAL/Private/StudioInteractorComponent.cpp",
+  "Unreal/REAL/Source/REAL/Private/Tests"
+ ],
+ "json_strip": [
+  {
+   "file": "knowledge/asset-registry/registry.json",
+   "key": "assets",
+   "ids": [
+    "AST-0001",
+    "AST-0002",
+    "AST-0003",
+    "AST-0004",
+    "AST-0005",
+    "AST-0006",
+    "AST-0007"
+   ]
+  }
+ ],
+ "tasks": {
+  "CRATE-001": {
+   "day": 1,
+   "attempts": [
+    {
+     "summary": "Wrote the crate feature spec and the shared interactable spec, schema, reference logic and test vectors; added the Crate_SciFi_01 row.",
+     "steps": [
+      {
+       "from_ref": [
+        "knowledge/specs/interactable.md",
+        "knowledge/specs/crate_scifi.md",
+        "knowledge/schemas/interactable.schema.json",
+        "knowledge/schemas/test_vectors.schema.json",
+        "interop"
+       ]
+      },
+      {
+       "json_rows": {
+        "file": "knowledge/data/interactables.json",
+        "key": "interactables",
+        "ids": [
+         "Crate_SciFi_01"
+        ],
+        "id_field": "id",
+        "src": "ref",
+        "indent": 2
+       }
+      },
+      {
+       "run": [
+        "python3",
+        "interop/logic/interactable.py"
+       ]
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "json": {
+       "file": "knowledge/data/interactables.json",
+       "list": "interactables",
+       "where": {
+        "id": "Crate_SciFi_01"
+       },
+       "field": "open_amount",
+       "op": "<=",
+       "value": 120
+      }
+     },
+     {
+      "run": [
+       "python3",
+       "interop/logic/interactable.py"
+      ]
+     }
+    ],
+    "approve_notes": "Data matches the spec; vectors cover range, lock, retrigger and auto-close; implementable as written."
+   }
+  },
+  "CRATE-002": {
+   "day": 1,
+   "attempts": [
+    {
+     "summary": "Built the crate in Sculta from crate_scifi.sculta: body with front recess, emissive panel part, lid hinged at the back; exported glTF and a preview.",
+     "steps": [
+      {
+       "from_ref": [
+        "assets/meshes/crate_scifi/crate_scifi.sculta"
+       ]
+      },
+      {
+       "run": [
+        "python3",
+        "-m",
+        "pipelines.connectors.sculta",
+        "build",
+        "assets/meshes/crate_scifi/crate_scifi.sculta",
+        "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi.glb",
+        "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi_preview.png",
+        "--task",
+        "CRATE-002"
+       ],
+       "timeout": 600
+      },
+      {
+       "json_rows": {
+        "file": "knowledge/asset-registry/registry.json",
+        "key": "assets",
+        "ids": [
+         "AST-0001"
+        ],
+        "id_field": "id",
+        "src": "ref",
+        "indent": 2
+       }
+      },
+      {
+       "evidence": [
+        "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi_preview.png"
+       ]
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "exists": "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi_preview.png"
+     },
+     {
+      "run": [
+       "python3",
+       "-m",
+       "pipelines.content.validate",
+       "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi.glb"
+      ]
+     }
+    ],
+    "approve_notes": "Pivot at base centre, lid hinge on the back edge, panel is its own material slot for the shader; within the prop triangle budget."
+   }
+  },
+  "CRATE-003": {
+   "day": 1,
+   "attempts": [
+    {
+     "summary": "Picked fn-068 hexGrid (MIT) from GLSL Studies, wrote one studio source with attribution, generated web, Godot and Unreal variants.",
+     "steps": [
+      {
+       "from_ref": [
+        "shaders/crate_panel/crate_panel.glsl"
+       ]
+      },
+      {
+       "run": [
+        "python3",
+        "-m",
+        "pipelines.connectors.glsl_studies",
+        "port",
+        "shaders/crate_panel/crate_panel.glsl"
+       ]
+      },
+      {
+       "json_rows": {
+        "file": "knowledge/asset-registry/registry.json",
+        "key": "assets",
+        "ids": [
+         "AST-0002"
+        ],
+        "id_field": "id",
+        "src": "ref",
+        "indent": 2
+       }
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "contains": {
+       "file": "shaders/crate_panel/crate_panel.glsl",
+       "text": "@license MIT"
+      }
+     },
+     {
+      "exists": "shaders/crate_panel/generated/crate_panel.unreal.hlsl"
+     },
+     {
+      "exists": "shaders/crate_panel/generated/crate_panel.gdshader"
+     }
+    ],
+    "approve_notes": "Licence and source recorded; one source of truth; no texture reads, cheap enough for a prop."
+   }
+  },
+  "CRATE-004": {
+   "day": 1,
+   "attempts": [
+    {
+     "summary": "Synthesised SND_Crate_Open (studio-owned, deterministic) and recorded it and its generator.",
+     "steps": [
+      {
+       "from_ref": [
+        "assets/audio/gen_sfx.py"
+       ]
+      },
+      {
+       "run": [
+        "python3",
+        "assets/audio/gen_sfx.py",
+        "SND_Crate_Open"
+       ]
+      },
+      {
+       "json_rows": {
+        "file": "knowledge/asset-registry/registry.json",
+        "key": "assets",
+        "ids": [
+         "AST-0003",
+         "AST-0007"
+        ],
+        "id_field": "id",
+        "src": "ref",
+        "indent": 2
+       }
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "run": [
+       "python3",
+       "-m",
+       "pipelines.content.validate",
+       "assets/audio/SND_Crate_Open.wav"
+      ]
+     }
+    ],
+    "approve_notes": "Clean onset, no clipping, length fits the 0.8 s lid motion."
+   }
+  },
+  "CRATE-005": {
+   "day": 2,
+   "attempts": [
+    {
+     "summary": "ThreeDog and Godot prototypes load the crate, its sound and the generated panel shader from shared data; E opens it.",
+     "steps": [
+      {
+       "from_ref": [
+        "proto/threedog/src",
+        "proto/threedog/tests",
+        "proto/threedog/build.mjs",
+        "proto/threedog/package.json",
+        "proto/threedog/package-lock.json",
+        "proto/threedog/README.md",
+        "proto/godot",
+        "proto/README.md"
+       ]
+      },
+      {
+       "from_sprint": {
+        "src": "work/proto_CHANGELOG_S00.md",
+        "dst": "proto/CHANGELOG.md"
+       }
+      },
+      {
+       "run": [
+        "node",
+        "build.mjs"
+       ],
+       "cwd": "proto/threedog"
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "run": [
+       "node",
+       "tests/vectors.mjs"
+      ],
+      "cwd": "proto/threedog"
+     },
+     {
+      "contains": {
+       "file": "proto/threedog/src/manifest.json",
+       "text": "Crate_SciFi_01"
+      }
+     }
+    ],
+    "approve_notes": "Both prototypes read knowledge/data, nothing hard-coded; same state machine as the spec."
+   }
+  },
+  "CRATE-006": {
+   "day": 2,
+   "attempts": [
+    {
+     "summary": "C++ port of the interactable state machine, AStudioInteractable actor, interactor component bound to IA_Interact, and an automation spec that runs the shared vectors.",
+     "steps": [
+      {
+       "from_ref": [
+        "Unreal/REAL/Source/REAL/Public/StudioInteractable.h",
+        "Unreal/REAL/Source/REAL/Public/StudioInteractableSM.h",
+        "Unreal/REAL/Source/REAL/Public/StudioInteractorComponent.h",
+        "Unreal/REAL/Source/REAL/Private/StudioInteractable.cpp",
+        "Unreal/REAL/Source/REAL/Private/StudioInteractableSM.cpp",
+        "Unreal/REAL/Source/REAL/Private/StudioInteractorComponent.cpp",
+        "Unreal/REAL/Source/REAL/Private/Tests",
+        "Unreal/REAL/README.md"
+       ]
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "contains": {
+       "file": "Unreal/REAL/Source/REAL/Private/Tests/StudioInteractableSpec.cpp",
+       "text": "interop/test_vectors/interactable.json"
+      }
+     }
+    ],
+    "approve_notes": "Reads the shared vectors rather than re-encoding them; distances converted cm to m at the actor boundary. Cannot be compiled here."
+   }
+  },
+  "CRATE-007": {
+   "day": 2,
+   "attempts": [
+    {
+     "summary": "Validated the crate assets, wrote the import manifest and the L_StudioTest layout, and ran import, material, placement and PIE through the gateway (against the MOCK Unreal MCP server only).",
+     "steps": [
+      {
+       "run": [
+        "python3",
+        "-m",
+        "pipelines.content.validate",
+        "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi.glb",
+        "assets/audio/SND_Crate_Open.wav"
+       ]
+      },
+      {
+       "run": [
+        "python3",
+        "-m",
+        "pipelines.content.registry",
+        "advance",
+        "AST-0001",
+        "validated"
+       ]
+      },
+      {
+       "run": [
+        "python3",
+        "-m",
+        "pipelines.content.registry",
+        "advance",
+        "AST-0003",
+        "validated"
+       ]
+      },
+      {
+       "from_ref": [
+        "pipelines/content/import_manifests/crate_scifi.json",
+        "knowledge/data/levels/README.md"
+       ]
+      },
+      {
+       "from_sprint": {
+        "src": "work/levels_CHANGELOG_S00.md",
+        "dst": "knowledge/data/levels/CHANGELOG.md"
+       }
+      },
+      {
+       "json_rows": {
+        "file": "knowledge/data/levels/L_StudioTest.json",
+        "key": "placements",
+        "ids": [
+         "Crate_SciFi_01"
+        ],
+        "id_field": "id",
+        "src": "ref",
+        "indent": 2
+       }
+      },
+      {
+       "json_rows": {
+        "file": "knowledge/data/levels/L_StudioTest.json",
+        "key": "cameras",
+        "ids": [
+         "CAM_Crate_Front"
+        ],
+        "id_field": "label",
+        "src": "ref",
+        "indent": 2
+       }
+      },
+      {
+       "run": [
+        "python3",
+        "-m",
+        "pipelines.connectors.unreal_mcp",
+        "flow",
+        "--mock",
+        "--task",
+        "CRATE-007",
+        "--assets",
+        "AST-0001,AST-0003",
+        "--shader",
+        "crate_panel",
+        "--place",
+        "Crate_SciFi_01",
+        "--shot",
+        "studio/runs/evidence/unreal_mock/crate_pie_MOCK.png"
+       ]
+      },
+      {
+       "evidence": [
+        "studio/runs/evidence/unreal_mock/crate_pie_MOCK.png"
+       ]
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "json": {
+       "file": "knowledge/data/levels/L_StudioTest.json",
+       "list": "placements",
+       "where": {
+        "id": "Crate_SciFi_01"
+       },
+       "field": "yaw_deg",
+       "op": "==",
+       "value": 0
+      }
+     },
+     {
+      "exists": "pipelines/content/import_manifests/crate_scifi.json"
+     }
+    ],
+    "approve_notes": "Placement comes from level data, assets validated before import. Placement needs AStudioInteractable (CRATE-006) and every Unreal result so far is from the mock."
+   }
+  },
+  "CRATE-008": {
+   "day": 3,
+   "attempts": [
+    {
+     "summary": "Scripted playtest of the crate in ThreeDog and Godot: real E press, open angle, sound event, screenshots.",
+     "steps": [
+      {
+       "run": [
+        "python3",
+        "-m",
+        "studio.loop.playtest_runner",
+        "--id",
+        "PT-0001",
+        "--title",
+        "Sci-fi supply crate",
+        "--targets",
+        "Crate_SciFi_01"
+       ],
+       "timeout": 900
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": [
+     {
+      "contains": {
+       "file": "knowledge/playtests/PT-0001.md",
+       "text": "**Result:** pass"
+      }
+     }
+    ],
+    "approve_notes": "Covers the acceptance criteria for both prototype engines; Unreal PIE correctly marked blocked."
+   }
+  },
+  "CRATE-009": {
+   "day": 4,
+   "attempts": [
+    {
+     "summary": "Package Win64 Shipping.",
+     "steps": [
+      {
+       "run": [
+        "python3",
+        "Tools/unreal/build/build.py",
+        "package",
+        "--platform",
+        "Win64"
+       ],
+       "blocked_exit": 2
+      }
+     ]
+    }
+   ],
+   "review": {
+    "checks": []
+   }
+  }
+ },
+ "review_notes": [
+  "## What could not be verified here",
+  "",
+  "- Unreal compile (Win64, Linux), the C++ automation test, import/placement/PIE in a real editor and the packaged build: no Unreal Engine in this environment. CRATE-006 and CRATE-007 are held, not merged; CRATE-009 never started because it depends on them.",
+  "- Unreal results in CRATE-007 come from the MOCK server (screenshot stamped MOCK)."
+ ]
+}

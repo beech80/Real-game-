@@ -1,0 +1,13 @@
+{
+  "level": "L_StudioTest",
+  "engine_paths": {"unreal": "/Game/REAL/Maps/L_StudioTest"},
+  "player_start": {"position_m": [0.0, 1.0, 0.0], "yaw_deg": -90},
+  "placements": [
+    {"id": "Crate_SciFi_01", "position_m": [0.0, 0.0, 0.0], "yaw_deg": 0},
+    {"id": "Door_Test_01", "position_m": [2.2, 0.0, 0.0], "yaw_deg": 0}
+  ],
+  "cameras": [
+    {"label": "CAM_Crate_Front", "position_m": [0.0, 3.2, 1.6], "look_at_m": [0.0, 0.0, 0.4]},
+    {"label": "CAM_Door_Front", "position_m": [2.2, 3.6, 1.6], "look_at_m": [2.2, 0.0, 1.1]}
+  ]
+}

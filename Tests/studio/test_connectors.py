@@ -120,3 +120,8 @@ def test_connector_secrets_and_hosts(studio_root, monkeypatch):
     with pytest.raises(PermissionError):
         check_host("https://evil.example.net/x")
     check_host("https://api.github.com/repos")
+
+
+def test_committed_godot_project_does_not_need_the_editor_plugin():
+    txt = (ROOT / "proto/godot/project.godot").read_text()
+    assert "addons/godot_ai" not in txt, "project.godot references the gitignored Godot AI addon"

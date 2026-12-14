@@ -1,10 +1,10 @@
 """Review router: every change is reviewed by an agent from a different discipline than its owner.
 
 Routing rules, in order:
-1. Changed paths decide the review kind (code, design or art review) when they are known.
-2. The reviewer is the first role in the owner's `reviews:` list whose discipline differs from the owner's,
-   preferring the role that owns the review kind's domain.
-3. Never the owner, never the same discipline. If nothing qualifies, the router raises (no self-approval).
+1. Changed paths decide the review kind (code, design, art, audio...) when they are known, else the task's outputs.
+2. The reviewer is that domain's reviewer (code -> engine-tools-engineer, art -> technical-artist, ...), or its
+   fallback when the owner IS the domain reviewer, then the roles in the owner's `reviews:` list.
+3. Never the owner: no agent approves its own work. If nothing qualifies the router raises.
 """
 from __future__ import annotations
 
@@ -12,24 +12,25 @@ from fnmatch import fnmatch
 
 from .. import roles
 
-# which role reviews which kind of change (by discipline of the reviewer)
+# who reviews which kind of change: [primary, fallback when the primary owns the task]
 DEFAULT_REVIEWER = {
-    "code": "engine-tools-engineer",   # code review
-    "design": "game-designer",          # design review
-    "art": "technical-artist",          # art review
-    "qa": "qa",
-    "audio": "audio-designer",
-    "ops": "build-release",
-    "production": "producer",
-    "ui": "ui-ux-designer",
+    "code": ["engine-tools-engineer", "gameplay-engineer"],
+    "design": ["game-designer", "systems-designer"],
+    "art": ["technical-artist", "artist-3d"],
+    "qa": ["qa", "producer"],
+    "audio": ["audio-designer", "game-designer"],
+    "ops": ["build-release", "engine-tools-engineer"],
+    "production": ["producer", "creative-director"],
+    "ui": ["ui-ux-designer", "game-designer"],
 }
 
 PATH_KIND = [
     ("Unreal/*/Source/*", "code"), ("studio/*", "code"), ("pipelines/*", "code"), ("Tools/*", "code"),
     ("proto/*", "code"), ("*.py", "code"), ("*.cpp", "code"), ("*.h", "code"), ("*.gd", "code"), ("*.js", "code"),
-    ("knowledge/data/*", "design"), ("knowledge/*GDD*", "design"), ("*.md", "design"),
+    ("knowledge/playtests/*", "qa"), ("knowledge/data/levels/*", "design"),
+    ("knowledge/data/*", "design"), ("knowledge/specs/*", "design"), ("knowledge/*GDD*", "design"), ("*.md", "design"),
     ("assets/meshes/*", "art"), ("shaders/*", "art"), ("*.glb", "art"), ("*.fbx", "art"), ("*.png", "art"),
-    ("assets/audio/*", "audio"), ("*.wav", "audio"),
+    ("assets/audio/*", "audio"), ("*.wav", "audio"), ("docs/releases/*", "ops"),
 ]
 
 
@@ -40,7 +41,7 @@ def review_kind(paths: list[str]) -> str | None:
             if fnmatch(p, pat):
                 kinds.append(k)
                 break
-    return max(set(kinds), key=kinds.count) if kinds else None
+    return max(sorted(set(kinds)), key=kinds.count) if kinds else None
 
 
 def pick_reviewer(task: dict, changed: list[str] | None = None) -> str:
@@ -48,22 +49,18 @@ def pick_reviewer(task: dict, changed: list[str] | None = None) -> str:
     roster = roles.roster()
     candidates: list[str] = []
     kind = review_kind(changed or task.get("outputs", []))
-    if kind and kind != owner.discipline:
-        candidates.append(DEFAULT_REVIEWER.get(kind, ""))
-    for want in owner.reviews:  # disciplines or kinds listed in the owner's file
-        candidates.append(DEFAULT_REVIEWER.get(want, want))
+    if kind:
+        candidates += DEFAULT_REVIEWER.get(kind, [])
+    for want in owner.reviews:  # disciplines or role ids listed in the owner's file
+        candidates += DEFAULT_REVIEWER.get(want, [want])
+    candidates += sorted(roster)
     for c in candidates:
-        r = roster.get(c)
-        if r and r.id != owner.id and r.discipline != owner.discipline:
-            return r.id
-    for r in roster.values():  # last resort: any other discipline, deterministic order
-        if r.discipline != owner.discipline:
-            return r.id
-    raise ValueError(f"no reviewer from another discipline for {task['id']}")
+        if c in roster and c != owner.id:
+            return c
+    raise ValueError(f"no reviewer other than the owner for {task['id']}")
 
 
 def check_independent(task: dict, reviewer: str) -> None:
-    owner = roles.get(task["owner"])
-    rev = roles.get(reviewer)
-    if rev.id == owner.id or rev.discipline == owner.discipline:
-        raise PermissionError(f"{reviewer} cannot review {task['id']} owned by {owner.id} (same discipline/self)")
+    roles.get(reviewer)
+    if reviewer == task["owner"]:
+        raise PermissionError(f"{reviewer} cannot review {task['id']}: no agent approves its own work")

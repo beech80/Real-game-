@@ -1,0 +1,2 @@
+{"manifest": "crate_scifi", "assets": ["AST-0001", "AST-0003"], "shaders": ["crate_panel"],
+ "presets": {"mesh": "static_prop", "audio": "sound"}, "level": "L_StudioTest", "place": ["Crate_SciFi_01"]}

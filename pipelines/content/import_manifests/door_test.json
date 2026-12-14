@@ -1,0 +1,2 @@
+{"manifest": "door_test", "assets": ["AST-0004", "AST-0005", "AST-0006"], "shaders": [],
+ "presets": {"mesh": "static_prop", "audio": "sound"}, "level": "L_StudioTest", "place": ["Door_Test_01"]}

@@ -4,6 +4,7 @@
 extends SceneTree
 
 var out_dir := "user://"
+var target := ""  # optional 2nd user arg: interactable id to walk to (default: the first one)
 var checks: Array = []
 
 func check(name: String, ok: bool, detail: Variant) -> void:
@@ -26,6 +27,8 @@ func _init() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() > 0:
 		out_dir = args[0]
+	if args.size() > 1:
+		target = args[1]
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	# watchdog: a script error must fail the run, never hang it
 	create_timer(90.0).timeout.connect(func():
@@ -50,16 +53,32 @@ func run() -> void:
 				if mi.get_surface_override_material(s) is ShaderMaterial:
 					shaders += 1
 	check("generated panel shader applied", shaders > 0, shaders)
-	await shot("closed.png")
+	var ids: Array = scene.things.map(func(t): return t.cfg.id)
+	var idx := 0 if target == "" else ids.find(target)
+	check("target %s is loaded" % (target if target != "" else ids[0]), idx >= 0, ids)
+	if idx < 0:
+		idx = 0
+	var first: Dictionary = scene.things[idx]
+	scene.player_pos = Vector3(first.root.position.x, 0, 0.9)
+	var pre := "" if target == "" else target + "_"
+	var n_frames := int(ceil(float(first.cfg.open_seconds) * 60.0)) + 10
+	await shot(pre + "closed.png")
 	Input.action_press("interact")
 	await frames(1)
 	Input.action_release("interact")
-	var first: Dictionary = scene.things[0]
 	check("interact action starts opening the nearest interactable", first.sm.state == "opening", first.sm.state)
-	await frames(70)
+	await frames(n_frames)
 	check("it reaches open with the full angle", first.sm.state == "open" and is_equal_approx(first.sm.angle(), float(first.cfg.open_amount)), [first.sm.state, first.sm.angle()])
-	check("the open sound fired", scene.events_log.any(func(e): return e.begins_with("sound:")), scene.events_log)
-	await shot("open.png")
+	check("the open sound fired", scene.events_log.has("sound:%s" % first.cfg.sounds.open), scene.events_log)
+	await shot(pre + "open.png")
+	if float(first.cfg.get("auto_close_seconds", 0)) == 0.0:
+		Input.action_press("interact")
+		await frames(1)
+		Input.action_release("interact")
+		await frames(n_frames)
+		check("interact again closes it fully", first.sm.state == "closed" and absf(first.sm.angle()) < 0.01, [first.sm.state, first.sm.angle()])
+		if first.cfg.sounds.has("close"):
+			check("the close sound fired", scene.events_log.has("sound:%s" % first.cfg.sounds.close), scene.events_log)
 	var ok := checks.all(func(c): return c.ok or c.get("blocked", false))
 	var f := FileAccess.open(out_dir.path_join("smoke.json"), FileAccess.WRITE)
 	f.store_string(JSON.stringify({"ok": ok, "renderer": RenderingServer.get_current_rendering_method(), "display": DisplayServer.get_name(), "adapter": RenderingServer.get_video_adapter_name(), "checks": checks}, " "))

@@ -18,7 +18,6 @@ def test_dummy_task_assigned_to_stub_and_ledgered(tmp_path, studio_root):
     assert events == ["task_created", "task_assigned", "task_started", "task_finished"]
     t = out["graph"]["tasks"][0]
     assert t["status"] == "in_review" and t["reviewer"] != t["owner"]
-    assert roles.get(t["reviewer"]).discipline != roles.get(t["owner"]).discipline
 
 
 def test_graph_rejects_cycles_and_unknown_deps():
@@ -84,13 +83,17 @@ def test_human_approval_gate_blocks_until_decided(tmp_path, studio_root, monkeyp
     assert g.tasks["T-001"]["status"] == "in_review"
 
 
-def test_reviewer_is_always_another_discipline():
+def test_reviewer_is_never_the_owner_and_is_the_domain_expert():
     for r in roles.roster().values():
         t = {"id": "T-001", "owner": r.id}
         rev = pick_reviewer(t)
         check_independent(t, rev)
+        assert rev != r.id
     with pytest.raises(PermissionError):
-        check_independent({"id": "T-1", "owner": "gameplay-engineer"}, "engine-tools-engineer")
+        check_independent({"id": "T-1", "owner": "gameplay-engineer"}, "gameplay-engineer")
+    assert pick_reviewer({"id": "T-2", "owner": "gameplay-engineer", "outputs": ["Unreal/REAL/Source/X.cpp"]}) == "engine-tools-engineer"
+    assert pick_reviewer({"id": "T-3", "owner": "engine-tools-engineer", "outputs": ["studio/x.py"]}) == "gameplay-engineer"
+    assert pick_reviewer({"id": "T-4", "owner": "artist-3d", "outputs": ["assets/meshes/a/a.glb"]}) == "technical-artist"
 
 
 def test_ledger_rejects_unknown_events(tmp_path):

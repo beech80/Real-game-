@@ -1,0 +1,198 @@
+{
+  "id": "S00",
+  "goal": "Add a sci-fi supply crate with a glowing panel and an open animation",
+  "tasks": [
+    {
+      "id": "CRATE-001",
+      "title": "Spec and shared data for the supply crate",
+      "owner": "game-designer",
+      "status": "todo",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "crate row in knowledge/data validates against the interactable schema",
+        "shared test vectors pass in Python"
+      ],
+      "outputs": [
+        "knowledge/specs/crate_scifi.md",
+        "knowledge/data/interactables.json",
+        "interop/"
+      ],
+      "estimate_hours": 3,
+      "sprint": "S00",
+      "milestone": "prototype",
+      "reviewer": "systems-designer"
+    },
+    {
+      "id": "CRATE-002",
+      "title": "Model the crate in Sculta (body, glowing panel, hinged lid)",
+      "owner": "artist-3d",
+      "status": "todo",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "watertight parts, pivot at base, lid hinge at the back",
+        "passes content validation",
+        "license record exists"
+      ],
+      "outputs": [
+        "assets/meshes/crate_scifi/"
+      ],
+      "estimate_hours": 5,
+      "sprint": "S00",
+      "milestone": "prototype",
+      "tools": [
+        "sculta"
+      ],
+      "reviewer": "technical-artist"
+    },
+    {
+      "id": "CRATE-003",
+      "title": "Port a GLSL Studies hex-grid glow to the panel shader",
+      "owner": "technical-artist",
+      "status": "todo",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "source effect is MIT and attributed",
+        "web, Godot and Unreal variants generated from one source"
+      ],
+      "outputs": [
+        "shaders/crate_panel/"
+      ],
+      "estimate_hours": 4,
+      "sprint": "S00",
+      "milestone": "prototype",
+      "tools": [
+        "glsl_studies"
+      ],
+      "reviewer": "artist-3d"
+    },
+    {
+      "id": "CRATE-004",
+      "title": "Crate open sound",
+      "owner": "audio-designer",
+      "status": "todo",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "48 kHz WAV, peak below 0 dBFS, license record"
+      ],
+      "outputs": [
+        "assets/audio/"
+      ],
+      "estimate_hours": 2,
+      "sprint": "S00",
+      "milestone": "prototype",
+      "reviewer": "game-designer"
+    },
+    {
+      "id": "CRATE-005",
+      "title": "Crate in the Godot and ThreeDog prototypes from the same data",
+      "owner": "prototyper",
+      "status": "todo",
+      "depends_on": [
+        "CRATE-001",
+        "CRATE-002",
+        "CRATE-003",
+        "CRATE-004"
+      ],
+      "acceptance_criteria": [
+        "E opens the crate in both engines",
+        "panel shader renders lit",
+        "vectors pass in JS and GDScript"
+      ],
+      "outputs": [
+        "proto/"
+      ],
+      "estimate_hours": 6,
+      "sprint": "S00",
+      "milestone": "prototype",
+      "reviewer": "engine-tools-engineer"
+    },
+    {
+      "id": "CRATE-006",
+      "title": "AStudioInteractable and interactor in Unreal C++",
+      "owner": "gameplay-engineer",
+      "status": "todo",
+      "depends_on": [
+        "CRATE-001"
+      ],
+      "acceptance_criteria": [
+        "C++ port passes the shared vectors as an automation test",
+        "compiles for Win64 and Linux"
+      ],
+      "outputs": [
+        "Unreal/REAL/Source/REAL/"
+      ],
+      "estimate_hours": 6,
+      "sprint": "S00",
+      "milestone": "prototype",
+      "reviewer": "engine-tools-engineer"
+    },
+    {
+      "id": "CRATE-007",
+      "title": "Import, material and placement in Unreal through Unreal MCP",
+      "owner": "engine-tools-engineer",
+      "status": "todo",
+      "depends_on": [
+        "CRATE-002",
+        "CRATE-003",
+        "CRATE-004"
+      ],
+      "acceptance_criteria": [
+        "assets validated before import",
+        "M_REAL_CratePanel built from the generated Custom node",
+        "crate placed in L_StudioTest from level data",
+        "PIE screenshot"
+      ],
+      "outputs": [
+        "knowledge/data/levels/",
+        "pipelines/content/import_manifests/"
+      ],
+      "estimate_hours": 4,
+      "sprint": "S00",
+      "milestone": "prototype",
+      "reviewer": "gameplay-engineer"
+    },
+    {
+      "id": "CRATE-008",
+      "title": "Playtest the crate",
+      "owner": "qa",
+      "status": "todo",
+      "depends_on": [
+        "CRATE-005"
+      ],
+      "acceptance_criteria": [
+        "real E press opens the crate in each engine, screenshots attached"
+      ],
+      "outputs": [
+        "knowledge/playtests/"
+      ],
+      "estimate_hours": 2,
+      "sprint": "S00",
+      "milestone": "prototype",
+      "reviewer": "producer"
+    },
+    {
+      "id": "CRATE-009",
+      "title": "Packaged Unreal build",
+      "owner": "build-release",
+      "status": "todo",
+      "depends_on": [
+        "CRATE-005",
+        "CRATE-006",
+        "CRATE-007",
+        "CRATE-008"
+      ],
+      "acceptance_criteria": [
+        "Win64 Shipping package builds and launches"
+      ],
+      "outputs": [
+        "docs/releases/"
+      ],
+      "estimate_hours": 2,
+      "sprint": "S00",
+      "milestone": "prototype",
+      "reviewer": "engine-tools-engineer"
+    }
+  ],
+  "milestone": "prototype",
+  "sprint": "S00"
+}

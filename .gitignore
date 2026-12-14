@@ -12,7 +12,7 @@ __pycache__/
 /.studio/
 /studio/runs/locks/
 /studio/runs/*.mutex
-node_modules/
+node_modules
 proto/threedog/dist/
 __pycache__/
 /proto/godot/addons/godot_ai/

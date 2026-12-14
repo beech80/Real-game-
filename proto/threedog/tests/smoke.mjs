@@ -24,7 +24,7 @@ const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
 const errors = [];
 page.on('pageerror', e => errors.push(String(e)));
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-const result = { url, checks: [] };
+const result = { url, target: process.env.SMOKE_TARGET || null, checks: [] };
 const check = (name, ok, detail) => { result.checks.push({ name, ok: !!ok, detail }); };
 try {
   await page.goto(url);
@@ -36,16 +36,31 @@ try {
   await step(5);
   const lit = await page.evaluate(() => { const px = proto.panels[0].pixels; let s = 0; for (let i = 0; i < px.length; i += 4) s += px[i] + px[i + 1] + px[i + 2]; return s / (px.length / 4) / 3; });
   check('panel shader output is lit (not black)', lit > 20, { mean_rgb: +lit.toFixed(1) });
-  await page.screenshot({ path: join(out, 'closed.png') });
+  // SMOKE_TARGET=<interactable id> walks the stand-in player to that interactable (default: the first one)
+  const target = process.env.SMOKE_TARGET || info.things[0];
+  const idx = info.things.indexOf(target);
+  check(`target ${target} is loaded`, idx >= 0, info.things);
+  const cfg = await page.evaluate((i) => { const t = proto.things[i]; proto.player.set(t.root.position.x, 0, 0.9); return t.cfg; }, idx);
+  const pre = process.env.SMOKE_TARGET ? `${target}_` : '';
+  const pressE = async () => { await page.keyboard.down('KeyE'); await step(1); await page.keyboard.up('KeyE'); };
+  const stateOf = () => page.evaluate((i) => ({ s: [proto.things[i].cfg.id, proto.things[i].sm.state, +proto.things[i].sm.angle.toFixed(2)], log: proto.log.slice() }), idx);
+  const frames = Math.ceil(cfg.open_seconds * 60) + 10;
+  await page.screenshot({ path: join(out, `${pre}closed.png`) });
   // a real key press, read by engine.input in the fixed step (as a player would)
-  await page.keyboard.down('KeyE'); await step(1); await page.keyboard.up('KeyE');
-  const s1 = await page.evaluate(() => proto.things.map(t => [t.cfg.id, t.sm.state, +t.sm.progress.toFixed(3)]));
-  check('E key starts opening the nearest interactable', s1[0][1] === 'opening', s1);
-  await step(70);
-  const s2 = await page.evaluate(() => ({ s: proto.things.map(t => [t.cfg.id, t.sm.state, +t.sm.angle.toFixed(2)]), log: proto.log.slice() }));
-  check('it reaches open with the full angle', s2.s[0][1] === 'open', s2.s);
-  check('the open sound event fired', s2.log.some(l => l.startsWith('sound:')), s2.log);
-  await page.screenshot({ path: join(out, 'open.png') });
+  await pressE();
+  const s1 = await stateOf();
+  check('E key starts opening the nearest interactable', s1.s[1] === 'opening', s1.s);
+  await step(frames);
+  const s2 = await stateOf();
+  check('it reaches open with the full angle', s2.s[1] === 'open' && Math.abs(s2.s[2] - cfg.open_amount) < 0.01, s2.s);
+  check('the open sound event fired', s2.log.includes(`sound:${cfg.sounds.open}`), s2.log);
+  await page.screenshot({ path: join(out, `${pre}open.png`) });
+  if (!cfg.auto_close_seconds) {
+    await pressE(); await step(frames);
+    const s3 = await stateOf();
+    check('E again closes it fully', s3.s[1] === 'closed' && Math.abs(s3.s[2]) < 0.01, s3.s);
+    if (cfg.sounds.close) check('the close sound event fired', s3.log.includes(`sound:${cfg.sounds.close}`), s3.log);
+  }
   check('no page errors', errors.length === 0, errors.slice(0, 5));
   result.renderer = info.renderer;
 } catch (e) {

@@ -1,0 +1,9 @@
+{
+ "id": "S00",
+ "goal": "Add a sci-fi supply crate with a glowing panel and an open animation",
+ "days": 4,
+ "start_date": "2026-12-14",
+ "integration_branch": "sprint/S00",
+ "replay": true,
+ "budget_usd": 150
+}

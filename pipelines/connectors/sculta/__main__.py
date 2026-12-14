@@ -4,19 +4,20 @@ import json
 import sys
 from dataclasses import asdict
 
-from studio.config import load
 from studio.ledger import Ledger
 
 from .connector import BuildRequest, ScultaConnector
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    task = None
+    task, ledger = None, None
+    if "--ledger" in a:
+        i = a.index("--ledger"); ledger = Ledger(a[i + 1]); del a[i:i + 2]
     if "--task" in a:
         i = a.index("--task"); task = a[i + 1]; del a[i:i + 2]
     if not a or a[0] != "build" or len(a) < 3:
         print(__doc__); sys.exit(2)
-    c = ScultaConnector(ledger=Ledger(load().path("ledger")), task_id=task)
+    c = ScultaConnector(ledger=ledger, task_id=task)
     try:
         out = c.build(BuildRequest(a[1], a[2], a[3] if len(a) > 3 else None))
     finally:

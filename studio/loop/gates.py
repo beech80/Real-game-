@@ -153,9 +153,12 @@ def gate_prototype_smoke(root: Path, files: list[str]) -> list[GateResult]:
 
 
 def gate_unreal(root: Path, files: list[str]) -> list[GateResult]:
-    if not _any(files, "Unreal/*"):
-        return [GateResult("unreal.compile", "skipped")]
     res = []
+    if _any(files, "knowledge/data/levels/*", "pipelines/content/import_manifests/*"):
+        res.append(GateResult("unreal.editor", "blocked", "import/placement/PIE were exercised only against the MOCK "
+                                                         "Unreal MCP server; needs a UE 5.9 editor to verify"))
+    if not _any(files, "Unreal/*"):
+        return res or [GateResult("unreal.compile", "skipped")]
     build = root / "Tools/unreal/build/build.py"
     if not build.exists():
         build = load().root / "Tools/unreal/build/build.py"

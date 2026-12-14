@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-14",
+ "assets": [
+  {
+   "asset": "AST-0001",
+   "path": "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi.glb",
+   "triangles": 248,
+   "limit": 20000
+  },
+  {
+   "asset": "AST-0004",
+   "path": "assets/meshes/door_test/SM_REAL_Door_Test.glb",
+   "triangles": 542,
+   "limit": 20000
+  }
+ ],
+ "over_budget": [],
+ "unreal": {
+  "status": "blocked",
+  "reason": "no Unreal Engine 5.9 install found (set UE_ROOT)"
+ }
+}

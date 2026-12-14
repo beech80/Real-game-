@@ -30,7 +30,11 @@ def _sparse_dirs(task: dict) -> list[str]:
     return sorted(d for d in dirs if d and d != ".")
 
 
-def create(task: dict, base: str) -> Path:
+STUDIO_DIRS = ["studio", "agents", "knowledge", "interop", "proto", "assets", "shaders", "pipelines", "Tools/unreal",
+               "Tests/studio", "Unreal", "docs", "games", "templates"]
+
+
+def create(task: dict, base: str, sparse: list[str] | None = None) -> Path:
     root = load().root
     ws = load().path("workspaces") / task["id"]
     br = branch_for(task["id"])
@@ -40,7 +44,7 @@ def create(task: dict, base: str) -> Path:
     exists = git("branch", "--list", br)
     git("worktree", "add", "--no-checkout", *(["-b", br] if not exists else []), str(ws), base if not exists else br)
     git("sparse-checkout", "init", "--cone", cwd=ws)
-    git("sparse-checkout", "set", *_sparse_dirs(task), cwd=ws)
+    git("sparse-checkout", "set", *(sparse or _sparse_dirs(task)), cwd=ws)
     git("checkout", br, cwd=ws)
     return ws
 
@@ -51,7 +55,8 @@ def changed_files(task_id: str, base: str) -> list[str]:
 
 
 def commit(ws: Path, message: str, author: str) -> str | None:
-    git("add", "-A", cwd=ws)
+    """Commit the task's work. Run output (studio/runs: ledgers, change logs, evidence) is never part of a task diff."""
+    git("add", "-A", "--", ".", ":!studio/runs", cwd=ws)
     if not git("status", "--porcelain", cwd=ws):
         return None
     git("-c", f"user.name={author}", "-c", "user.email=agents@studio.local", "commit", "-q", "-m", message, cwd=ws)
