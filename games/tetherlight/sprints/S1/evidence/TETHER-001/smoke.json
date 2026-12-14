@@ -1,0 +1,41 @@
+{
+ "url": "http://127.0.0.1:38041/?threedog-headless",
+ "checks": [
+  {
+   "name": "game boots from shared data",
+   "ok": true,
+   "detail": "Tetherlight"
+  },
+  {
+   "name": "holding W moves the player forward",
+   "ok": true,
+   "detail": {
+    "start": [
+     0,
+     1,
+     0
+    ],
+    "end": [
+     0,
+     1,
+     -4
+    ]
+   }
+  },
+  {
+   "name": "the player stays on the floor",
+   "ok": true,
+   "detail": [
+    0,
+    1,
+    -4
+   ]
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "ok": true
+}

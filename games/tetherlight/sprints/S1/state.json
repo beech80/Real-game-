@@ -1,7 +1,33 @@
 {
  "TETHER-001": {
   "attempts": 1,
-  "gates": [],
+  "gates": [
+   {
+    "attempt": 1,
+    "blocked": [],
+    "commit": "63d44d00e94444b9b5298720b510a0d61d905e89",
+    "failed": [],
+    "mergeable": true,
+    "results": [
+     {
+      "detail": "data parses",
+      "gate": "game.tetherlight.data",
+      "status": "pass"
+     },
+     {
+      "detail": ":[{\"name\":\"game boots from shared data\",\"ok\":true,\"detail\":\"Tetherlight\"},{\"name\":\"holding W moves the player forward\",\"ok\":true,\"detail\":{\"start\":[0,1,0],\"end\":[0,1,-4]}},{\"name\":\"the player stays on the floor\",\"ok\":true,\"detail\":[0,1,-4]},{\"name\":\"no page errors\",\"ok\":true,\"detail\":[]}],\"ok\":true}",
+      "gate": "game.tetherlight.web_smoke",
+      "status": "pass"
+     },
+     {
+      "detail": "updated: ['games/tetherlight/CHANGELOG.md', 'games/tetherlight/GDD.md']",
+      "gate": "docs",
+      "status": "pass"
+     }
+    ],
+    "unwaived_blocked": []
+   }
+  ],
   "merged": null,
   "reviews": []
  }

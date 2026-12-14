@@ -56,7 +56,7 @@ def critique_brief(sp: Sprint, tid: str, critic: str) -> str:
             f"Game: {b.get('title', '?')} ({b.get('genre', '?')}), platforms {b.get('platforms')}, milestone "
             f"{t.get('milestone')}. Reference games for the quality bar (feel only, nothing is copied): {refs}.\n"
             f"Task:\n{json.dumps({k: t[k] for k in ('id', 'title', 'acceptance_criteria', 'outputs')}, indent=1)}\n"
-            "Read docs/quality-bar.md. Judge the work against the references and answer plainly: is this as good as "
+            f"Read {load().root / 'docs/quality-bar.md'}. Judge the work against the references and answer plainly: is this as good as "
             "the best game in this genre, for what this task is at this milestone? Name concrete gaps (what a player "
             "would notice), each with a fix and its rough cost, and say which gaps block this task and which are polish "
             "for later passes. Approve only if the work is the best this task can be at this milestone; first versions "
