@@ -6,7 +6,7 @@
       "id": "DOOR-001",
       "title": "Door feature spec and data row",
       "owner": "game-designer",
-      "status": "changes_requested",
+      "status": "done",
       "depends_on": [
         "DOOR-002",
         "DOOR-003"
@@ -27,7 +27,7 @@
         {
           "kind": "gate_report",
           "path": "studio/sprints/S01-door/evidence/DOOR-001/gates.json",
-          "note": "attempt 4: failed=['vectors.python'] blocked=[]"
+          "note": "attempt 2: failed=[] blocked=[]"
         }
       ]
     },
@@ -94,7 +94,7 @@
       "id": "DOOR-004",
       "title": "Door in the Godot and ThreeDog prototypes",
       "owner": "prototyper",
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "DOOR-001",
         "DOOR-002",
@@ -110,13 +110,20 @@
       "estimate_hours": 3,
       "sprint": "S01",
       "milestone": "prototype",
-      "reviewer": "engine-tools-engineer"
+      "reviewer": "engine-tools-engineer",
+      "evidence": [
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S01-door/evidence/DOOR-004/gates.json",
+          "note": "attempt 1: failed=[] blocked=[]"
+        }
+      ]
     },
     {
       "id": "DOOR-005",
       "title": "Door in L_StudioTest through Unreal MCP",
       "owner": "engine-tools-engineer",
-      "status": "todo",
+      "status": "blocked",
       "depends_on": [
         "DOOR-001",
         "DOOR-002",
@@ -134,13 +141,26 @@
       "estimate_hours": 3,
       "sprint": "S01",
       "milestone": "prototype",
-      "reviewer": "gameplay-engineer"
+      "reviewer": "gameplay-engineer",
+      "evidence": [
+        {
+          "kind": "artifact",
+          "path": "studio/sprints/S01-door/evidence/DOOR-005/door_pie_MOCK.png",
+          "note": "produced by the task"
+        },
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S01-door/evidence/DOOR-005/gates.json",
+          "note": "attempt 1: failed=[] blocked=['unreal.editor']"
+        }
+      ],
+      "blocked_reason": "merge held: gates could not run here ['unreal.editor']; needs a UE workstation run or your waiver"
     },
     {
       "id": "DOOR-006",
       "title": "Playtest: open and close the door with the interact key",
       "owner": "qa",
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "DOOR-004"
       ],
@@ -155,7 +175,14 @@
       "estimate_hours": 2,
       "sprint": "S01",
       "milestone": "prototype",
-      "reviewer": "producer"
+      "reviewer": "producer",
+      "evidence": [
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S01-door/evidence/DOOR-006/gates.json",
+          "note": "attempt 1: failed=[] blocked=[]"
+        }
+      ]
     },
     {
       "id": "DOOR-007",

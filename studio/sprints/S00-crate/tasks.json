@@ -6,7 +6,7 @@
       "id": "CRATE-001",
       "title": "Spec and shared data for the supply crate",
       "owner": "game-designer",
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "CRATE-002",
         "CRATE-004"
@@ -23,13 +23,20 @@
       "estimate_hours": 3,
       "sprint": "S00",
       "milestone": "prototype",
-      "reviewer": "systems-designer"
+      "reviewer": "systems-designer",
+      "evidence": [
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S00-crate/evidence/CRATE-001/gates.json",
+          "note": "attempt 1: failed=[] blocked=[]"
+        }
+      ]
     },
     {
       "id": "CRATE-002",
       "title": "Model the crate in Sculta (body, glowing panel, hinged lid)",
       "owner": "artist-3d",
-      "status": "todo",
+      "status": "done",
       "depends_on": [],
       "acceptance_criteria": [
         "watertight parts, pivot at base, lid hinge at the back",
@@ -45,13 +52,25 @@
       "tools": [
         "sculta"
       ],
-      "reviewer": "technical-artist"
+      "reviewer": "technical-artist",
+      "evidence": [
+        {
+          "kind": "artifact",
+          "path": "studio/sprints/S00-crate/evidence/CRATE-002/SM_REAL_Crate_SciFi_preview.png",
+          "note": "produced by the task"
+        },
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S00-crate/evidence/CRATE-002/gates.json",
+          "note": "attempt 1: failed=[] blocked=[]"
+        }
+      ]
     },
     {
       "id": "CRATE-003",
       "title": "Port a GLSL Studies hex-grid glow to the panel shader",
       "owner": "technical-artist",
-      "status": "todo",
+      "status": "done",
       "depends_on": [],
       "acceptance_criteria": [
         "source effect is MIT and attributed",
@@ -66,13 +85,20 @@
       "tools": [
         "glsl_studies"
       ],
-      "reviewer": "artist-3d"
+      "reviewer": "artist-3d",
+      "evidence": [
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S00-crate/evidence/CRATE-003/gates.json",
+          "note": "attempt 1: failed=[] blocked=[]"
+        }
+      ]
     },
     {
       "id": "CRATE-004",
       "title": "Crate open sound",
       "owner": "audio-designer",
-      "status": "todo",
+      "status": "done",
       "depends_on": [],
       "acceptance_criteria": [
         "48 kHz WAV, peak below 0 dBFS, license record"
@@ -83,13 +109,20 @@
       "estimate_hours": 2,
       "sprint": "S00",
       "milestone": "prototype",
-      "reviewer": "game-designer"
+      "reviewer": "game-designer",
+      "evidence": [
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S00-crate/evidence/CRATE-004/gates.json",
+          "note": "attempt 1: failed=[] blocked=[]"
+        }
+      ]
     },
     {
       "id": "CRATE-005",
       "title": "Crate in the Godot and ThreeDog prototypes from the same data",
       "owner": "prototyper",
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "CRATE-001",
         "CRATE-002",
@@ -107,13 +140,20 @@
       "estimate_hours": 6,
       "sprint": "S00",
       "milestone": "prototype",
-      "reviewer": "engine-tools-engineer"
+      "reviewer": "engine-tools-engineer",
+      "evidence": [
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S00-crate/evidence/CRATE-005/gates.json",
+          "note": "attempt 1: failed=[] blocked=[]"
+        }
+      ]
     },
     {
       "id": "CRATE-006",
       "title": "AStudioInteractable and interactor in Unreal C++",
       "owner": "gameplay-engineer",
-      "status": "todo",
+      "status": "blocked",
       "depends_on": [
         "CRATE-001"
       ],
@@ -127,13 +167,21 @@
       "estimate_hours": 6,
       "sprint": "S00",
       "milestone": "prototype",
-      "reviewer": "engine-tools-engineer"
+      "reviewer": "engine-tools-engineer",
+      "evidence": [
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S00-crate/evidence/CRATE-006/gates.json",
+          "note": "attempt 1: failed=[] blocked=['perf', 'unreal.compile.Win64', 'unreal.compile.Linux', 'unreal.automation']"
+        }
+      ],
+      "blocked_reason": "merge held: gates could not run here ['perf', 'unreal.compile.Win64', 'unreal.compile.Linux', 'unreal.automation']; needs a UE workstation run or your waiver"
     },
     {
       "id": "CRATE-007",
       "title": "Import, material and placement in Unreal through Unreal MCP",
       "owner": "engine-tools-engineer",
-      "status": "todo",
+      "status": "blocked",
       "depends_on": [
         "CRATE-001",
         "CRATE-002",
@@ -153,13 +201,26 @@
       "estimate_hours": 4,
       "sprint": "S00",
       "milestone": "prototype",
-      "reviewer": "gameplay-engineer"
+      "reviewer": "gameplay-engineer",
+      "evidence": [
+        {
+          "kind": "artifact",
+          "path": "studio/sprints/S00-crate/evidence/CRATE-007/crate_pie_MOCK.png",
+          "note": "produced by the task"
+        },
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S00-crate/evidence/CRATE-007/gates.json",
+          "note": "attempt 1: failed=[] blocked=['unreal.editor']"
+        }
+      ],
+      "blocked_reason": "merge held: gates could not run here ['unreal.editor']; needs a UE workstation run or your waiver"
     },
     {
       "id": "CRATE-008",
       "title": "Playtest the crate",
       "owner": "qa",
-      "status": "todo",
+      "status": "done",
       "depends_on": [
         "CRATE-005"
       ],
@@ -172,7 +233,14 @@
       "estimate_hours": 2,
       "sprint": "S00",
       "milestone": "prototype",
-      "reviewer": "producer"
+      "reviewer": "producer",
+      "evidence": [
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S00-crate/evidence/CRATE-008/gates.json",
+          "note": "attempt 1: failed=[] blocked=[]"
+        }
+      ]
     },
     {
       "id": "CRATE-009",

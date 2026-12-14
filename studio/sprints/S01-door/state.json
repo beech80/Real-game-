@@ -1,0 +1,481 @@
+{
+ "DOOR-001": {
+  "attempts": 2,
+  "gates": [
+   {
+    "attempt": 1,
+    "blocked": [],
+    "commit": "76d8a70d5ba60d1ed933c29ae37da263a925ea5c",
+    "failed": [],
+    "mergeable": true,
+    "results": [
+     {
+      "detail": "every reference resolves",
+      "gate": "data_refs",
+      "status": "pass"
+     },
+     {
+      "detail": "python: all vectors pass",
+      "gate": "vectors.python",
+      "status": "pass"
+     },
+     {
+      "detail": "threedog(js): all 6 vector cases pass",
+      "gate": "vectors.threedog",
+      "status": "pass"
+     },
+     {
+      "detail": "all cases pass",
+      "gate": "vectors.godot",
+      "status": "pass"
+     },
+     {
+      "detail": "\": []\n  }\n ],\n \"renderer\": {\n  \"requested\": \"webgpu\",\n  \"backend\": \"webgl2\",\n  \"reason\": \"requestAdapter() returned no adapter\",\n  \"gpu\": \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\n  \"tsl\": true,\n  \"compute\": \"transform-feedback\"\n },\n \"ok\": true\n}",
+      "gate": "smoke.threedog",
+      "status": "pass"
+     },
+     {
+      "detail": "ok",
+      "gate": "smoke.godot",
+      "status": "pass"
+     },
+     {
+      "detail": "updated: ['knowledge/specs/door_test.md']",
+      "gate": "docs",
+      "status": "pass"
+     }
+    ],
+    "unwaived_blocked": []
+   },
+   {
+    "attempt": 2,
+    "blocked": [],
+    "commit": "82ffb72e053d339950816650df8668ab707f6a3a",
+    "failed": [],
+    "mergeable": true,
+    "results": [
+     {
+      "detail": "every reference resolves",
+      "gate": "data_refs",
+      "status": "pass"
+     },
+     {
+      "detail": "python: all vectors pass",
+      "gate": "vectors.python",
+      "status": "pass"
+     },
+     {
+      "detail": "threedog(js): all 6 vector cases pass",
+      "gate": "vectors.threedog",
+      "status": "pass"
+     },
+     {
+      "detail": "all cases pass",
+      "gate": "vectors.godot",
+      "status": "pass"
+     },
+     {
+      "detail": "\": []\n  }\n ],\n \"renderer\": {\n  \"requested\": \"webgpu\",\n  \"backend\": \"webgl2\",\n  \"reason\": \"requestAdapter() returned no adapter\",\n  \"gpu\": \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\n  \"tsl\": true,\n  \"compute\": \"transform-feedback\"\n },\n \"ok\": true\n}",
+      "gate": "smoke.threedog",
+      "status": "pass"
+     },
+     {
+      "detail": "ok",
+      "gate": "smoke.godot",
+      "status": "pass"
+     },
+     {
+      "detail": "updated: ['knowledge/specs/door_test.md']",
+      "gate": "docs",
+      "status": "pass"
+     }
+    ],
+    "unwaived_blocked": []
+   }
+  ],
+  "merged": "f409cbb4fe2250bc35f32a72bf2087824084ac41",
+  "reviews": [
+   {
+    "approve": false,
+    "attempt": 1,
+    "checks": [
+     {
+      "actual": 3.0,
+      "check": "knowledge/data/interactables.json {'id': 'Door_Test_01'} interact_range_m <= 2.0",
+      "ok": false
+     },
+     {
+      "actual": 3.0,
+      "check": "knowledge/data/interactables.json {'id': 'Door_Test_01'} interact_range_m >= 1.2",
+      "ok": true
+     },
+     {
+      "actual": "z",
+      "check": "knowledge/data/interactables.json {'id': 'Door_Test_01'} open_axis == z",
+      "ok": true
+     }
+    ],
+    "notes": "Interact range 3.0 m breaks the spec (1.2 to 2.0 m): the door would open through the wall of a 2 m corridor. Use the design value 1.5 m.",
+    "reviewer": "systems-designer"
+   },
+   {
+    "approve": true,
+    "attempt": 2,
+    "checks": [
+     {
+      "actual": 1.5,
+      "check": "knowledge/data/interactables.json {'id': 'Door_Test_01'} interact_range_m <= 2.0",
+      "ok": true
+     },
+     {
+      "actual": 1.5,
+      "check": "knowledge/data/interactables.json {'id': 'Door_Test_01'} interact_range_m >= 1.2",
+      "ok": true
+     },
+     {
+      "actual": "z",
+      "check": "knowledge/data/interactables.json {'id': 'Door_Test_01'} open_axis == z",
+      "ok": true
+     }
+    ],
+    "notes": "Range 1.5 m inside the rule; hinge, axis and both sounds match the spec.",
+    "reviewer": "systems-designer"
+   }
+  ]
+ },
+ "DOOR-002": {
+  "attempts": 1,
+  "gates": [
+   {
+    "attempt": 1,
+    "blocked": [],
+    "commit": "31084abb0fda5ff5a0f08daee8c3bf90961664a5",
+    "failed": [],
+    "mergeable": true,
+    "results": [
+     {
+      "detail": "3 asset files have license records",
+      "gate": "license",
+      "status": "pass"
+     },
+     {
+      "detail": "every reference resolves",
+      "gate": "data_refs",
+      "status": "pass"
+     },
+     {
+      "detail": "1 assets",
+      "gate": "asset_validation",
+      "status": "pass"
+     },
+     {
+      "detail": "\": []\n  }\n ],\n \"renderer\": {\n  \"requested\": \"webgpu\",\n  \"backend\": \"webgl2\",\n  \"reason\": \"requestAdapter() returned no adapter\",\n  \"gpu\": \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\n  \"tsl\": true,\n  \"compute\": \"transform-feedback\"\n },\n \"ok\": true\n}",
+      "gate": "smoke.threedog",
+      "status": "pass"
+     },
+     {
+      "detail": "ok",
+      "gate": "smoke.godot",
+      "status": "pass"
+     },
+     {
+      "detail": "1 meshes within the prop triangle budget",
+      "gate": "perf",
+      "status": "pass"
+     }
+    ],
+    "unwaived_blocked": []
+   }
+  ],
+  "merged": "a16ac4388ded35355e2cc184af6170d9682964a7",
+  "reviews": [
+   {
+    "approve": true,
+    "attempt": 1,
+    "checks": [
+     {
+      "check": "python3 -m pipelines.content.validate assets/meshes/door_test/SM_REAL_Door_Test.glb",
+      "ok": true,
+      "tail": "true,\n    \"detail\": \"simple_box_or_ucx (generated by the import preset)\"\n   },\n   {\n    \"check\": \"textures\",\n    \"ok\": true,\n    \"detail\": \"no textures (procedural/flat materials)\"\n   },\n   {\n    \"check\": \"license\",\n    \"ok\": true,\n    \"detail\": \"AST-0004: Proprietary-Studio (sculta)\"\n   }\n  ]\n }\n]\n"
+     },
+     {
+      "check": "exists assets/meshes/door_test/SM_REAL_Door_Test_preview.png",
+      "ok": true
+     }
+    ],
+    "notes": "Leaf is a separate part with its pivot on the hinge edge; no frame intersection; within budget.",
+    "reviewer": "technical-artist"
+   }
+  ]
+ },
+ "DOOR-003": {
+  "attempts": 2,
+  "gates": [
+   {
+    "attempt": 1,
+    "blocked": [],
+    "commit": "bfeeaa85114d1f6f39e213cbce979efb96663077",
+    "failed": [
+     "license",
+     "asset_validation"
+    ],
+    "mergeable": false,
+    "results": [
+     {
+      "detail": "no license record in the asset registry for: ['assets/audio/SND_Door_Close.wav']",
+      "gate": "license",
+      "status": "fail"
+     },
+     {
+      "detail": "every reference resolves",
+      "gate": "data_refs",
+      "status": "pass"
+     },
+     {
+      "detail": "00 Hz, 1 ch, 16-bit\"\n   },\n   {\n    \"check\": \"peak\",\n    \"ok\": true,\n    \"detail\": \"peak -1.01 dBFS\"\n   },\n   {\n    \"check\": \"length\",\n    \"ok\": true,\n    \"detail\": \"1.10 s\"\n   },\n   {\n    \"check\": \"license\",\n    \"ok\": true,\n    \"detail\": \"AST-0005: Proprietary-Studio (studio-script)\"\n   }\n  ]\n }\n]\n",
+      "gate": "asset_validation",
+      "status": "fail"
+     },
+     {
+      "detail": "\": []\n  }\n ],\n \"renderer\": {\n  \"requested\": \"webgpu\",\n  \"backend\": \"webgl2\",\n  \"reason\": \"requestAdapter() returned no adapter\",\n  \"gpu\": \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\n  \"tsl\": true,\n  \"compute\": \"transform-feedback\"\n },\n \"ok\": true\n}",
+      "gate": "smoke.threedog",
+      "status": "pass"
+     },
+     {
+      "detail": "ok",
+      "gate": "smoke.godot",
+      "status": "pass"
+     }
+    ],
+    "unwaived_blocked": []
+   },
+   {
+    "attempt": 2,
+    "blocked": [],
+    "commit": "6169a42fa4c467ac5018c6f340e8c39f8e07ae48",
+    "failed": [],
+    "mergeable": true,
+    "results": [
+     {
+      "detail": "2 asset files have license records",
+      "gate": "license",
+      "status": "pass"
+     },
+     {
+      "detail": "every reference resolves",
+      "gate": "data_refs",
+      "status": "pass"
+     },
+     {
+      "detail": "2 assets",
+      "gate": "asset_validation",
+      "status": "pass"
+     },
+     {
+      "detail": "\": []\n  }\n ],\n \"renderer\": {\n  \"requested\": \"webgpu\",\n  \"backend\": \"webgl2\",\n  \"reason\": \"requestAdapter() returned no adapter\",\n  \"gpu\": \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\n  \"tsl\": true,\n  \"compute\": \"transform-feedback\"\n },\n \"ok\": true\n}",
+      "gate": "smoke.threedog",
+      "status": "pass"
+     },
+     {
+      "detail": "ok",
+      "gate": "smoke.godot",
+      "status": "pass"
+     }
+    ],
+    "unwaived_blocked": []
+   }
+  ],
+  "merged": "96ca463a813e3ebbcf7ff029de647b2dd6bc004a",
+  "reviews": [
+   {
+    "approve": true,
+    "attempt": 2,
+    "checks": [
+     {
+      "check": "python3 -m pipelines.content.validate assets/audio/SND_Door_Open.wav assets/audio/SND_Door_Close.wav",
+      "ok": true,
+      "tail": "00 Hz, 1 ch, 16-bit\"\n   },\n   {\n    \"check\": \"peak\",\n    \"ok\": true,\n    \"detail\": \"peak -1.01 dBFS\"\n   },\n   {\n    \"check\": \"length\",\n    \"ok\": true,\n    \"detail\": \"0.60 s\"\n   },\n   {\n    \"check\": \"license\",\n    \"ok\": true,\n    \"detail\": \"AST-0006: Proprietary-Studio (studio-script)\"\n   }\n  ]\n }\n]\n"
+     }
+    ],
+    "notes": "Open creak and close thud read clearly, no clipping, lengths match the 1 s swing.",
+    "reviewer": "game-designer"
+   }
+  ]
+ },
+ "DOOR-004": {
+  "attempts": 1,
+  "gates": [
+   {
+    "attempt": 1,
+    "blocked": [],
+    "commit": "5bc8b8406248f9b34362302a3fced3a607122c7e",
+    "failed": [],
+    "mergeable": true,
+    "results": [
+     {
+      "detail": "python: all vectors pass",
+      "gate": "vectors.python",
+      "status": "pass"
+     },
+     {
+      "detail": "threedog(js): all 6 vector cases pass",
+      "gate": "vectors.threedog",
+      "status": "pass"
+     },
+     {
+      "detail": "all cases pass",
+      "gate": "vectors.godot",
+      "status": "pass"
+     },
+     {
+      "detail": "\": []\n  }\n ],\n \"renderer\": {\n  \"requested\": \"webgpu\",\n  \"backend\": \"webgl2\",\n  \"reason\": \"requestAdapter() returned no adapter\",\n  \"gpu\": \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\n  \"tsl\": true,\n  \"compute\": \"transform-feedback\"\n },\n \"ok\": true\n}",
+      "gate": "smoke.threedog",
+      "status": "pass"
+     },
+     {
+      "detail": "ok",
+      "gate": "smoke.godot",
+      "status": "pass"
+     },
+     {
+      "detail": "updated: ['proto/CHANGELOG.md']",
+      "gate": "docs",
+      "status": "pass"
+     }
+    ],
+    "unwaived_blocked": []
+   }
+  ],
+  "merged": "f5b5afb854361cdf1f74b97845ab7c0e66796dbe",
+  "reviews": [
+   {
+    "approve": true,
+    "attempt": 1,
+    "checks": [
+     {
+      "check": "node tests/vectors.mjs",
+      "ok": true,
+      "tail": "threedog(js): all 6 vector cases pass\n"
+     },
+     {
+      "check": "proto/threedog/src/manifest.json mentions 'SM_REAL_Door_Test.glb'",
+      "ok": true
+     },
+     {
+      "check": "proto/threedog/src/manifest.json mentions 'SND_Door_Close'",
+      "ok": true
+     }
+    ],
+    "notes": "No door-specific code: the door comes entirely from shared data, as intended.",
+    "reviewer": "engine-tools-engineer"
+   }
+  ]
+ },
+ "DOOR-005": {
+  "attempts": 1,
+  "gates": [
+   {
+    "attempt": 1,
+    "blocked": [
+     "unreal.editor"
+    ],
+    "commit": "a25d1780b37c0fea5c2cf129c36e6c42744b8ef0",
+    "failed": [],
+    "mergeable": false,
+    "results": [
+     {
+      "detail": "every reference resolves",
+      "gate": "data_refs",
+      "status": "pass"
+     },
+     {
+      "detail": "\": []\n  }\n ],\n \"renderer\": {\n  \"requested\": \"webgpu\",\n  \"backend\": \"webgl2\",\n  \"reason\": \"requestAdapter() returned no adapter\",\n  \"gpu\": \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\n  \"tsl\": true,\n  \"compute\": \"transform-feedback\"\n },\n \"ok\": true\n}",
+      "gate": "smoke.threedog",
+      "status": "pass"
+     },
+     {
+      "detail": "ok",
+      "gate": "smoke.godot",
+      "status": "pass"
+     },
+     {
+      "detail": "import/placement/PIE were exercised only against the MOCK Unreal MCP server; needs a UE 5.9 editor to verify",
+      "gate": "unreal.editor",
+      "status": "blocked"
+     },
+     {
+      "detail": "updated: ['knowledge/data/levels/CHANGELOG.md', 'knowledge/data/levels/README.md']",
+      "gate": "docs",
+      "status": "pass"
+     }
+    ],
+    "unwaived_blocked": [
+     "unreal.editor"
+    ]
+   }
+  ],
+  "merged": null,
+  "reviews": [
+   {
+    "approve": true,
+    "attempt": 1,
+    "checks": [
+     {
+      "actual": [
+       2.2,
+       0.0,
+       0.0
+      ],
+      "check": "knowledge/data/levels/L_StudioTest.json {'id': 'Door_Test_01'} position_m == [2.2, 0.0, 0.0]",
+      "ok": true
+     },
+     {
+      "check": "exists pipelines/content/import_manifests/door_test.json",
+      "ok": true
+     }
+    ],
+    "notes": "Placement from data, 2.2 m clear of the crate. Every Unreal result here is from the mock; needs a UE editor run.",
+    "reviewer": "gameplay-engineer"
+   }
+  ]
+ },
+ "DOOR-006": {
+  "attempts": 1,
+  "gates": [
+   {
+    "attempt": 1,
+    "blocked": [],
+    "commit": "ef91dd253e083a167409ea277e781acfd6e47ce1",
+    "failed": [],
+    "mergeable": true,
+    "results": [],
+    "unwaived_blocked": []
+   }
+  ],
+  "merged": "796a5ec39f4bec47ba10e95ec4612da39ae2da1f",
+  "reviews": [
+   {
+    "approve": true,
+    "attempt": 1,
+    "checks": [
+     {
+      "check": "knowledge/playtests/PT-0002.md mentions '**Result:** pass'",
+      "ok": true
+     },
+     {
+      "check": "knowledge/playtests/PT-0002.md mentions 'the close sound'",
+      "ok": true
+     }
+    ],
+    "notes": "Covers open, close and both sounds in both prototype engines; Unreal PIE correctly marked blocked.",
+    "reviewer": "producer"
+   }
+  ]
+ },
+ "DOOR-007": {
+  "attempts": 0,
+  "gates": [],
+  "merged": null,
+  "reviews": []
+ }
+}

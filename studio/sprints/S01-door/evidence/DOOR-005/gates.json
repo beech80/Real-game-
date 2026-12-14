@@ -1,0 +1,92 @@
+{
+ "task_id": "DOOR-005",
+ "files": [
+  "knowledge/asset-registry/registry.json",
+  "knowledge/data/levels/CHANGELOG.md",
+  "knowledge/data/levels/L_StudioTest.json",
+  "knowledge/data/levels/README.md",
+  "pipelines/content/import_manifests/door_test.json"
+ ],
+ "results": [
+  {
+   "gate": "license",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "data_refs",
+   "status": "pass",
+   "detail": "every reference resolves",
+   "evidence": []
+  },
+  {
+   "gate": "asset_validation",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "vectors.python",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "tests.studio",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "warnings.godot",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "smoke.threedog",
+   "status": "pass",
+   "detail": "_SciFi_01\",\n    \"closed\",\n    0\n   ]\n  },\n  {\n   \"name\": \"no page errors\",\n   \"ok\": true,\n   \"detail\": []\n  }\n ],\n \"renderer\": {\n  \"requested\": \"webgpu\",\n  \"backend\": \"webgl2\",\n  \"reason\": \"requestAdapter() returned no adapter\",\n  \"gpu\": \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\n  \"tsl\": true,\n  \"compute\": \"transform-feedback\"\n },\n \"ok\": true\n}",
+   "evidence": [
+    "studio/runs/evidence/threedog/smoke.json"
+   ]
+  },
+  {
+   "gate": "smoke.godot",
+   "status": "pass",
+   "detail": "ok",
+   "evidence": [
+    "studio/runs/evidence/godot/smoke.json"
+   ]
+  },
+  {
+   "gate": "perf",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "unreal.editor",
+   "status": "blocked",
+   "detail": "import/placement/PIE were exercised only against the MOCK Unreal MCP server; needs a UE 5.9 editor to verify",
+   "evidence": []
+  },
+  {
+   "gate": "docs",
+   "status": "pass",
+   "detail": "updated: ['knowledge/data/levels/CHANGELOG.md', 'knowledge/data/levels/README.md']",
+   "evidence": []
+  }
+ ],
+ "failed": [],
+ "blocked": [
+  "unreal.editor"
+ ],
+ "unwaived_blocked": [
+  "unreal.editor"
+ ],
+ "mergeable": false,
+ "commit": "a25d1780b37c0fea5c2cf129c36e6c42744b8ef0",
+ "attempt": 1
+}

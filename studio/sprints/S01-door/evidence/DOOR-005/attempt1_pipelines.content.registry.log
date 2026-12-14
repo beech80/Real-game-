@@ -1,0 +1,18 @@
+python3 -m pipelines.content.registry advance AST-0006 validated
+
+{
+ "id": "AST-0006",
+ "name": "SND_Door_Close",
+ "kind": "audio",
+ "paths": [
+  "assets/audio/SND_Door_Close.wav"
+ ],
+ "source": "studio-script",
+ "source_ref": "assets/audio/gen_sfx.py",
+ "license": "Proprietary-Studio",
+ "author": "audio-designer",
+ "prompt": "python assets/audio/gen_sfx.py SND_Door_Close",
+ "status": "validated",
+ "shippable": true,
+ "date": "2026-12-14"
+}

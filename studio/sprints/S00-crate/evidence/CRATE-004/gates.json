@@ -1,0 +1,70 @@
+{
+ "task_id": "CRATE-004",
+ "files": [
+  "assets/audio/SND_Crate_Open.wav",
+  "assets/audio/gen_sfx.py",
+  "knowledge/asset-registry/registry.json"
+ ],
+ "results": [
+  {
+   "gate": "license",
+   "status": "pass",
+   "detail": "2 asset files have license records",
+   "evidence": []
+  },
+  {
+   "gate": "data_refs",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "asset_validation",
+   "status": "pass",
+   "detail": "1 assets",
+   "evidence": []
+  },
+  {
+   "gate": "vectors.python",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "warnings.python",
+   "status": "pass",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "warnings.godot",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "perf",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "unreal.compile",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "docs",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  }
+ ],
+ "failed": [],
+ "blocked": [],
+ "unwaived_blocked": [],
+ "mergeable": true,
+ "commit": "5821e62f39ad086577af23dbac948c29cd4d90d7",
+ "attempt": 1
+}

@@ -1,0 +1,98 @@
+{
+ "url": "http://127.0.0.1:37587/?threedog-headless",
+ "target": "Door_Test_01",
+ "checks": [
+  {
+   "name": "loads every interactable from shared data",
+   "ok": true,
+   "detail": [
+    "Crate_SciFi_01",
+    "Door_Test_01"
+   ]
+  },
+  {
+   "name": "panel GLSL compiles as-is (WebGL2)",
+   "ok": true,
+   "detail": [
+    true
+   ]
+  },
+  {
+   "name": "panel shader output is lit (not black)",
+   "ok": true,
+   "detail": {
+    "mean_rgb": 111.7
+   }
+  },
+  {
+   "name": "target Door_Test_01 is loaded",
+   "ok": true,
+   "detail": [
+    "Crate_SciFi_01",
+    "Door_Test_01"
+   ]
+  },
+  {
+   "name": "E key starts opening the nearest interactable",
+   "ok": true,
+   "detail": [
+    "Door_Test_01",
+    "opening",
+    0.07
+   ]
+  },
+  {
+   "name": "it reaches open with the full angle",
+   "ok": true,
+   "detail": [
+    "Door_Test_01",
+    "open",
+    90
+   ]
+  },
+  {
+   "name": "the open sound event fired",
+   "ok": true,
+   "detail": [
+    "Door_Test_01:open_started",
+    "sound:SND_Door_Open",
+    "Door_Test_01:opened"
+   ]
+  },
+  {
+   "name": "E again closes it fully",
+   "ok": true,
+   "detail": [
+    "Door_Test_01",
+    "closed",
+    0
+   ]
+  },
+  {
+   "name": "the close sound event fired",
+   "ok": true,
+   "detail": [
+    "Door_Test_01:open_started",
+    "sound:SND_Door_Open",
+    "Door_Test_01:opened",
+    "Door_Test_01:close_started",
+    "sound:SND_Door_Close",
+    "Door_Test_01:closed"
+   ]
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "renderer": {
+  "requested": "webgpu",
+  "backend": "webgl2",
+  "reason": "requestAdapter() returned no adapter",
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "tsl": true,
+  "compute": "transform-feedback"
+ },
+ "ok": true
+}

@@ -1,0 +1,3 @@
+node build.mjs
+
+built dist/ (2 meshes, 3 sounds, 1 shaders)

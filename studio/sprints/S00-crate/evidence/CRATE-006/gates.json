@@ -1,0 +1,121 @@
+{
+ "task_id": "CRATE-006",
+ "files": [
+  "Unreal/REAL/README.md",
+  "Unreal/REAL/Source/REAL/Private/StudioInteractable.cpp",
+  "Unreal/REAL/Source/REAL/Private/StudioInteractableSM.cpp",
+  "Unreal/REAL/Source/REAL/Private/StudioInteractorComponent.cpp",
+  "Unreal/REAL/Source/REAL/Private/Tests/StudioInteractableSpec.cpp",
+  "Unreal/REAL/Source/REAL/Public/StudioInteractable.h",
+  "Unreal/REAL/Source/REAL/Public/StudioInteractableSM.h",
+  "Unreal/REAL/Source/REAL/Public/StudioInteractorComponent.h"
+ ],
+ "results": [
+  {
+   "gate": "license",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "data_refs",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "asset_validation",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "vectors.python",
+   "status": "pass",
+   "detail": "python: all vectors pass",
+   "evidence": []
+  },
+  {
+   "gate": "vectors.threedog",
+   "status": "pass",
+   "detail": "threedog(js): all 6 vector cases pass",
+   "evidence": []
+  },
+  {
+   "gate": "vectors.godot",
+   "status": "pass",
+   "detail": "all cases pass",
+   "evidence": []
+  },
+  {
+   "gate": "tests.studio",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "warnings.godot",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "smoke.threedog",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "smoke.godot",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "perf",
+   "status": "blocked",
+   "detail": "asset budgets ok (0 meshes); frame-time capture needs an Unreal build on the perf machine",
+   "evidence": []
+  },
+  {
+   "gate": "unreal.compile.Win64",
+   "status": "blocked",
+   "detail": "no Unreal Engine 5.9 install found (set UE_ROOT); nothing was built or tested",
+   "evidence": []
+  },
+  {
+   "gate": "unreal.compile.Linux",
+   "status": "blocked",
+   "detail": "no Unreal Engine 5.9 install found (set UE_ROOT); nothing was built or tested",
+   "evidence": []
+  },
+  {
+   "gate": "unreal.automation",
+   "status": "blocked",
+   "detail": "no Unreal Engine 5.9 install found (set UE_ROOT); nothing was built or tested",
+   "evidence": []
+  },
+  {
+   "gate": "docs",
+   "status": "pass",
+   "detail": "updated: ['Unreal/REAL/README.md']",
+   "evidence": []
+  }
+ ],
+ "failed": [],
+ "blocked": [
+  "perf",
+  "unreal.compile.Win64",
+  "unreal.compile.Linux",
+  "unreal.automation"
+ ],
+ "unwaived_blocked": [
+  "perf",
+  "unreal.compile.Win64",
+  "unreal.compile.Linux",
+  "unreal.automation"
+ ],
+ "mergeable": false,
+ "commit": "eeec8b2bdeb54903026fc2e0fb8cf860fa3ea713",
+ "attempt": 1
+}

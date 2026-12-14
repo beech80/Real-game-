@@ -1,0 +1,53 @@
+{
+ "adapter": "llvmpipe (LLVM 20.1.2, 256 bits)",
+ "checks": [
+  {
+   "detail": "[\"Crate_SciFi_01\", \"Door_Test_01\"]",
+   "name": "loads every interactable from shared data",
+   "ok": true
+  },
+  {
+   "detail": "[]",
+   "name": "no load errors",
+   "ok": true
+  },
+  {
+   "detail": "1",
+   "name": "generated panel shader applied",
+   "ok": true
+  },
+  {
+   "detail": "[\"Crate_SciFi_01\", \"Door_Test_01\"]",
+   "name": "target Door_Test_01 is loaded",
+   "ok": true
+  },
+  {
+   "detail": "opening",
+   "name": "interact action starts opening the nearest interactable",
+   "ok": true
+  },
+  {
+   "detail": "[\"open\", 90.0]",
+   "name": "it reaches open with the full angle",
+   "ok": true
+  },
+  {
+   "detail": "[\"Door_Test_01:open_started\", \"sound:SND_Door_Open\", \"Door_Test_01:opened\"]",
+   "name": "the open sound fired",
+   "ok": true
+  },
+  {
+   "detail": "[\"closed\", 0.0]",
+   "name": "interact again closes it fully",
+   "ok": true
+  },
+  {
+   "detail": "[\"Door_Test_01:open_started\", \"sound:SND_Door_Open\", \"Door_Test_01:opened\", \"Door_Test_01:close_started\", \"sound:SND_Door_Close\", \"Door_Test_01:closed\"]",
+   "name": "the close sound fired",
+   "ok": true
+  }
+ ],
+ "display": "X11",
+ "ok": true,
+ "renderer": "mobile"
+}

@@ -1,0 +1,86 @@
+{
+ "task_id": "DOOR-003",
+ "files": [
+  "assets/audio/SND_Door_Close.wav",
+  "assets/audio/SND_Door_Open.wav",
+  "knowledge/asset-registry/registry.json"
+ ],
+ "results": [
+  {
+   "gate": "license",
+   "status": "pass",
+   "detail": "2 asset files have license records",
+   "evidence": []
+  },
+  {
+   "gate": "data_refs",
+   "status": "pass",
+   "detail": "every reference resolves",
+   "evidence": []
+  },
+  {
+   "gate": "asset_validation",
+   "status": "pass",
+   "detail": "2 assets",
+   "evidence": []
+  },
+  {
+   "gate": "vectors.python",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "tests.studio",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "warnings.godot",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "smoke.threedog",
+   "status": "pass",
+   "detail": "_SciFi_01\",\n    \"closed\",\n    0\n   ]\n  },\n  {\n   \"name\": \"no page errors\",\n   \"ok\": true,\n   \"detail\": []\n  }\n ],\n \"renderer\": {\n  \"requested\": \"webgpu\",\n  \"backend\": \"webgl2\",\n  \"reason\": \"requestAdapter() returned no adapter\",\n  \"gpu\": \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\n  \"tsl\": true,\n  \"compute\": \"transform-feedback\"\n },\n \"ok\": true\n}",
+   "evidence": [
+    "studio/runs/evidence/threedog/smoke.json"
+   ]
+  },
+  {
+   "gate": "smoke.godot",
+   "status": "pass",
+   "detail": "ok",
+   "evidence": [
+    "studio/runs/evidence/godot/smoke.json"
+   ]
+  },
+  {
+   "gate": "perf",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "unreal.compile",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "docs",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  }
+ ],
+ "failed": [],
+ "blocked": [],
+ "unwaived_blocked": [],
+ "mergeable": true,
+ "commit": "6169a42fa4c467ac5018c6f340e8c39f8e07ae48",
+ "attempt": 2
+}

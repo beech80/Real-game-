@@ -1,0 +1,74 @@
+{
+ "task_id": "CRATE-001",
+ "files": [
+  "interop/logic/interactable.py",
+  "interop/test_vectors/interactable.json",
+  "knowledge/data/interactables.json",
+  "knowledge/schemas/interactable.schema.json",
+  "knowledge/schemas/test_vectors.schema.json",
+  "knowledge/specs/crate_scifi.md",
+  "knowledge/specs/interactable.md"
+ ],
+ "results": [
+  {
+   "gate": "license",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "data_refs",
+   "status": "pass",
+   "detail": "every reference resolves",
+   "evidence": []
+  },
+  {
+   "gate": "asset_validation",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "vectors.python",
+   "status": "pass",
+   "detail": "python: all vectors pass",
+   "evidence": []
+  },
+  {
+   "gate": "warnings.python",
+   "status": "pass",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "warnings.godot",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "perf",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "unreal.compile",
+   "status": "skipped",
+   "detail": "",
+   "evidence": []
+  },
+  {
+   "gate": "docs",
+   "status": "pass",
+   "detail": "updated: ['knowledge/specs/crate_scifi.md', 'knowledge/specs/interactable.md']",
+   "evidence": []
+  }
+ ],
+ "failed": [],
+ "blocked": [],
+ "unwaived_blocked": [],
+ "mergeable": true,
+ "commit": "13f40dce9599d5175af489662b11879e71637234",
+ "attempt": 1
+}

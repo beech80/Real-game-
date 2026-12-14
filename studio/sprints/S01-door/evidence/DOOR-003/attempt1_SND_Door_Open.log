@@ -1,0 +1,4 @@
+python3 assets/audio/gen_sfx.py SND_Door_Open SND_Door_Close
+
+/home/user/Real-game-/.studio/workspaces/DOOR-003/assets/audio/SND_Door_Open.wav
+/home/user/Real-game-/.studio/workspaces/DOOR-003/assets/audio/SND_Door_Close.wav
