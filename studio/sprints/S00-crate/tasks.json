@@ -6,7 +6,7 @@
       "id": "CRATE-001",
       "title": "Spec and shared data for the supply crate",
       "owner": "game-designer",
-      "status": "todo",
+      "status": "in_progress",
       "depends_on": [],
       "acceptance_criteria": [
         "crate row in knowledge/data validates against the interactable schema",

@@ -5,5 +5,8 @@
  "start_date": "2026-12-14",
  "integration_branch": "sprint/S00",
  "replay": true,
- "budget_usd": 150
+ "budget_usd": 150,
+ "snapshot": "48ef8807eaba009ccdfcd7e41675cc15c81167ba",
+ "base_branch": "sprint/S00-base",
+ "base_commit": "e19c0be7ab81c3ecc1536764cf20262ccafb8018"
 }

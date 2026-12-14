@@ -87,6 +87,22 @@ class Runner:
                              microsecond=now.microsecond).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
         self.sprint.ledger.clock = clock
 
+    @staticmethod
+    def reset(sprint_dir: Path) -> list[str]:
+        """Delete this sprint's base, integration and task branches and worktrees (local only)."""
+        d = Path(sprint_dir).resolve()
+        meta = json.loads((d / "sprint.json").read_text())
+        g = TaskGraph.load(d / "tasks.json")
+        gone = []
+        for tid in g.tasks:
+            workspace.remove(tid)
+        git("worktree", "prune")
+        for br in [f"sprint/{meta['id']}-base", meta["integration_branch"]] + [workspace.branch_for(t) for t in g.tasks]:
+            if git("branch", "--list", br):
+                git("branch", "-D", br)
+                gone.append(br)
+        return gone
+
     # ---- prepare --------------------------------------------------------------------------------------------
     @staticmethod
     def prepare(sprint_dir: Path, snapshot: str, base_from: str | None) -> dict:
@@ -294,11 +310,14 @@ class Runner:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["prepare", "run"])
+    ap.add_argument("cmd", choices=["prepare", "run", "reset"])
     ap.add_argument("sprint_dir")
     ap.add_argument("--snapshot", default="HEAD")
     ap.add_argument("--base-from")
     a = ap.parse_args(argv)
+    if a.cmd == "reset":
+        print(json.dumps(Runner.reset(Path(a.sprint_dir))))
+        return 0
     if a.cmd == "prepare":
         print(json.dumps(Runner.prepare(Path(a.sprint_dir), a.snapshot, a.base_from), indent=1))
     else:
