@@ -36,6 +36,7 @@ def main(argv=None) -> int:
     p.add_argument("--reject", action="store_true"); p.add_argument("--note", default="")
     p = sub.add_parser("unreal-catalog"); p.add_argument("--url")
     p = sub.add_parser("gates"); p.add_argument("--task-id", required=True); p.add_argument("--files", nargs="+")
+    p.add_argument("--no-ledger", action="store_true")
     sub.add_parser("roster")
     a = ap.parse_args(argv)
     cfg = load()
@@ -86,7 +87,7 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "gates":
         from .loop import gates
-        rep = gates.run_all(a.task_id, a.files, Ledger(cfg.path("ledger")))
+        rep = gates.run_all(a.task_id, a.files, None if a.no_ledger else Ledger(cfg.path("ledger")))
         print(json.dumps(rep, indent=1))
         return 0 if rep["mergeable"] else 1
     if a.cmd == "roster":

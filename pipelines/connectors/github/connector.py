@@ -36,9 +36,9 @@ class GitHubConnector(Connector):
     def workflow_runs(self, branch: str) -> Outcome:
         return self.run("workflow_runs", lambda: self._gh([f"repos/{self.repo}/actions/runs?branch={branch}&per_page=5"]))
 
-    def open_pr(self, head: str, base: str, title: str, body: str, approval_id: str | None) -> Outcome:
-        """Publishes: requires an approved 'publish' record naming this branch."""
-        if not approval_id or not approvals.is_approved(approval_id):
+    def open_pr(self, head: str, base: str, title: str, body: str) -> Outcome:
+        """Publishes: requires an approved human record of kind 'publish' for subject 'pr:<head>'."""
+        if not approvals.is_approved("publish", f"pr:{head}"):
             return Outcome(False, error="needs human approval (kind publish) before opening a pull request")
         return self.run("open_pr", lambda: self._gh(["-X", "POST", f"repos/{self.repo}/pulls", "-f", f"head={head}",
                                                      "-f", f"base={base}", "-f", f"title={title}", "-f", f"body={body}"]),

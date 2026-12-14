@@ -108,7 +108,7 @@ def test_disabled_connectors_refuse():
 
 def test_github_publish_needs_approval(studio_root):
     from pipelines.connectors.github.connector import GitHubConnector
-    out = GitHubConnector("owner/repo").open_pr("a", "b", "t", "body", approval_id=None)
+    out = GitHubConnector("owner/repo").open_pr("a", "b", "t", "body")
     assert not out.ok and "approval" in out.error
 
 
