@@ -99,6 +99,9 @@ class Sprint:
             self.save()
             return {"mergeable": False, "failed": ["no_changes"], "results": []}
         rep = gates.run_all(tid, files, self.ledger, root=ws)
+        # gates must never change the work under test (builds regenerate tracked files): restore the worktree
+        workspace.git("checkout", "--", ".", cwd=ws)
+        workspace.git("clean", "-fdq", "--", ".", ":!studio/runs", cwd=ws)
         rep["commit"] = sha or workspace.git("rev-parse", "HEAD", cwd=ws)
         rep["attempt"] = self.st(tid)["attempts"]
         self._keep_evidence(tid, ws, rep)

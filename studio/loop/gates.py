@@ -92,6 +92,32 @@ def gate_license(root: Path, files: list[str]) -> GateResult:
     return GateResult("license", "pass", f"{len(relevant)} asset files have license records")
 
 
+def gate_data_refs(root: Path, files: list[str]) -> GateResult:
+    """Design data may only reference assets that exist in the registry (and on disk) in this checkout."""
+    data = root / "knowledge/data/interactables.json"
+    if not _any(files, "knowledge/data/*", "knowledge/asset-registry/*") or not data.exists():
+        return GateResult("data_refs", "skipped")
+    reg_file = root / "knowledge/asset-registry/registry.json"
+    reg = json.loads(reg_file.read_text())["assets"] if reg_file.exists() else []
+    by_id = {r["id"]: r for r in reg}
+    names = {r["name"] for r in reg}
+    bad = []
+    for row in json.loads(data.read_text())["interactables"]:
+        rec = by_id.get(row["mesh"]["asset_id"])
+        if rec is None or not any((root / p).exists() for p in rec["paths"]):
+            bad.append(f"{row['id']}: mesh {row['mesh']['asset_id']} is not in this branch")
+        for s in row.get("sounds", {}).values():
+            if s not in names:
+                bad.append(f"{row['id']}: sound {s} is not in the registry")
+    lv = root / "knowledge/data/levels"
+    ids = {r["id"] for r in json.loads(data.read_text())["interactables"]}
+    for f in lv.glob("*.json") if lv.exists() else []:
+        for pl in json.loads(f.read_text()).get("placements", []):
+            if pl["id"] not in ids:
+                bad.append(f"{f.name}: places unknown interactable {pl['id']}")
+    return GateResult("data_refs", "fail" if bad else "pass", "; ".join(bad) or "every reference resolves")
+
+
 def gate_assets(root: Path, files: list[str]) -> GateResult:
     targets = [f for f in files if f.endswith((".glb", ".wav")) and (root / f).exists()]
     if not targets:
@@ -242,7 +268,7 @@ def gate_docs(root: Path, files: list[str]) -> GateResult:
                       f"updated: {docs}" if docs else "code or data changed without a docs/README/spec/changelog update")
 
 
-ALL = [gate_license, gate_assets, gate_shared_vectors, gate_python, gate_godot_warnings, gate_prototype_smoke,
+ALL = [gate_license, gate_data_refs, gate_assets, gate_shared_vectors, gate_python, gate_godot_warnings, gate_prototype_smoke,
        gate_perf, gate_unreal, gate_docs]
 
 

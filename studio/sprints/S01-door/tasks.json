@@ -6,8 +6,11 @@
       "id": "DOOR-001",
       "title": "Door feature spec and data row",
       "owner": "game-designer",
-      "status": "todo",
-      "depends_on": [],
+      "status": "changes_requested",
+      "depends_on": [
+        "DOOR-002",
+        "DOOR-003"
+      ],
       "acceptance_criteria": [
         "door row validates and follows the spec (range 1.2 to 2.0 m)",
         "open and close sounds named in data"
@@ -19,13 +22,20 @@
       "estimate_hours": 3,
       "sprint": "S01",
       "milestone": "prototype",
+      "evidence": [
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S01-door/evidence/DOOR-001/gates.json",
+          "note": "attempt 5: failed=['smoke.threedog', 'smoke.godot'] blocked=[]"
+        }
+      ],
       "reviewer": "systems-designer"
     },
     {
       "id": "DOOR-002",
       "title": "Model the test door (frame and leaf hinged on the left)",
       "owner": "artist-3d",
-      "status": "todo",
+      "status": "done",
       "depends_on": [],
       "acceptance_criteria": [
         "leaf pivot on the hinge edge, no intersection with the frame",
@@ -41,13 +51,25 @@
       "tools": [
         "sculta"
       ],
+      "evidence": [
+        {
+          "kind": "artifact",
+          "path": "studio/sprints/S01-door/evidence/DOOR-002/SM_REAL_Door_Test_preview.png",
+          "note": "produced by the task"
+        },
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S01-door/evidence/DOOR-002/gates.json",
+          "note": "attempt 1: failed=[] blocked=[]"
+        }
+      ],
       "reviewer": "technical-artist"
     },
     {
       "id": "DOOR-003",
       "title": "Door open and close sounds",
       "owner": "audio-designer",
-      "status": "todo",
+      "status": "changes_requested",
       "depends_on": [],
       "acceptance_criteria": [
         "two WAVs that pass audio validation",
@@ -59,6 +81,13 @@
       "estimate_hours": 2,
       "sprint": "S01",
       "milestone": "prototype",
+      "evidence": [
+        {
+          "kind": "gate_report",
+          "path": "studio/sprints/S01-door/evidence/DOOR-003/gates.json",
+          "note": "attempt 5: failed=['docs'] blocked=[]"
+        }
+      ],
       "reviewer": "game-designer"
     },
     {

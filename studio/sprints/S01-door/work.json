@@ -3,7 +3,7 @@
  "json_strip": [],
  "tasks": {
   "DOOR-001": {
-   "day": 1,
+   "day": 2,
    "attempts": [
     {
      "summary": "Wrote the door spec and added Door_Test_01 (first draft: interact range 3.0 m so it is easy to reach).",

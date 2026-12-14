@@ -2,6 +2,9 @@
  "task_id": "CRATE-008",
  "files": [
   "knowledge/playtests/PT-0001.md",
+  "knowledge/playtests/PT-0001/Crate_SciFi_01_godot/Crate_SciFi_01_closed.png",
+  "knowledge/playtests/PT-0001/Crate_SciFi_01_godot/Crate_SciFi_01_open.png",
+  "knowledge/playtests/PT-0001/Crate_SciFi_01_godot/smoke.json",
   "knowledge/playtests/PT-0001/Crate_SciFi_01_threedog/Crate_SciFi_01_closed.png",
   "knowledge/playtests/PT-0001/Crate_SciFi_01_threedog/Crate_SciFi_01_open.png",
   "knowledge/playtests/PT-0001/Crate_SciFi_01_threedog/smoke.json"
@@ -72,6 +75,6 @@
  "blocked": [],
  "unwaived_blocked": [],
  "mergeable": true,
- "commit": "1960af482ecc6302d33d9a385ec2db7b3358a83a",
+ "commit": "24391523463db0e353ff20ffd01f245df95f66fa",
  "attempt": 1
 }

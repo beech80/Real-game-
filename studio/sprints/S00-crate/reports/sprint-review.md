@@ -8,14 +8,14 @@
 
 | task | owner | reviewer | attempts | status | merge commit |
 |---|---|---|---|---|---|
-| CRATE-001 Spec and shared data for the supply crate | game-designer | systems-designer | 1 | done | 491c412edd |
-| CRATE-002 Model the crate in Sculta (body, glowing panel, hinged lid) | artist-3d | technical-artist | 1 | done | ee7c9d4e47 |
-| CRATE-003 Port a GLSL Studies hex-grid glow to the panel shader | technical-artist | artist-3d | 1 | done | 406c341fe2 |
-| CRATE-004 Crate open sound | audio-designer | game-designer | 1 | done | 4868675c93 |
-| CRATE-005 Crate in the Godot and ThreeDog prototypes from the same data | prototyper | engine-tools-engineer | 1 | done | e5d0a9404f |
+| CRATE-001 Spec and shared data for the supply crate | game-designer | systems-designer | 1 | done | 06ae438235 |
+| CRATE-002 Model the crate in Sculta (body, glowing panel, hinged lid) | artist-3d | technical-artist | 1 | done | 52ae5a48ac |
+| CRATE-003 Port a GLSL Studies hex-grid glow to the panel shader | technical-artist | artist-3d | 1 | done | 9ccdb9ee09 |
+| CRATE-004 Crate open sound | audio-designer | game-designer | 1 | done | b1bee37393 |
+| CRATE-005 Crate in the Godot and ThreeDog prototypes from the same data | prototyper | engine-tools-engineer | 1 | done | b45c29dc16 |
 | CRATE-006 AStudioInteractable and interactor in Unreal C++ | gameplay-engineer | engine-tools-engineer | 1 | blocked |  |
 | CRATE-007 Import, material and placement in Unreal through Unreal MCP | engine-tools-engineer | gameplay-engineer | 1 | blocked |  |
-| CRATE-008 Playtest the crate | qa | producer | 1 | done | 43f799ae53 |
+| CRATE-008 Playtest the crate | qa | producer | 1 | done | 067dca6437 |
 | CRATE-009 Packaged Unreal build | build-release | engine-tools-engineer | 0 | todo |  |
 
 ## Acceptance criteria
