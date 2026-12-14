@@ -21,5 +21,14 @@
   "core_loop": "Hold to tether to the nearest planet and orbit it; release to fling tangentially; collect stardust that refills your light; reach the beacon to finish the level; missing everything lets you drift into the dark and the light runs out.",
   "monetization": "none",
   "budget_usd_per_sprint": 150,
-  "notes": "Play target: phone browser in portrait, touch first (mouse, Space and keyboard also work). Must run at 60 fps on a mid-range phone. Audio is procedural (Web Audio) so no audio assets need licensing; haptics via navigator.vibrate where supported."
+  "notes": "Play target: phone browser in portrait, touch first (mouse, Space and keyboard also work). Must run at 60 fps on a mid-range phone. Audio is procedural (Web Audio) so no audio assets need licensing; haptics via navigator.vibrate where supported.",
+  "references": [
+    "Alto's Odyssey (flow, mood, one-touch polish)",
+    "Monument Valley 2 (art direction, UI, onboarding)",
+    "Ori and the Will of the Wisps (light and glow VFX)"
+  ],
+  "target_fps": {
+    "performance": 60,
+    "quality": 30
+  }
 }

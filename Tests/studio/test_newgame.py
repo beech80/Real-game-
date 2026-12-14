@@ -58,3 +58,33 @@ def test_game_paths_route_to_domain_reviewers():
     assert review_kind(["games/x/data/level_01.json"]) == "design"
     assert review_kind(["games/x/art-bible.md"]) == "art"
     assert review_kind(["games/x/playtests/PT-S1.md"]) == "qa"
+
+
+def test_critic_is_another_discipline():
+    from studio import roles
+    from studio.loop.review_router import pick_critic, pick_reviewer
+    for owner, outs in [("game-designer", ["games/x/GDD.md"]), ("gameplay-engineer", ["games/x/web/"]),
+                        ("creative-director", ["games/x/art-bible.md"]), ("level-designer", ["games/x/data/levels.json"]),
+                        ("qa", ["games/x/playtests/"]), ("artist-3d", ["assets/meshes/a.glb"])]:
+        t = {"id": "X-001", "owner": owner, "outputs": outs}
+        t["reviewer"] = pick_reviewer(t)
+        c = pick_critic(t)
+        assert c != owner and roles.get(c).discipline != roles.get(owner).discipline, (owner, c)
+
+
+def test_merge_needs_review_and_critique(studio_root):
+    from studio.loop.pipeline import Sprint
+    d = studio_root / "sp"
+    d.mkdir()
+    (d / "sprint.json").write_text(json.dumps({"id": "SX", "goal": "g", "integration_branch": "x", "days": 1}))
+    task = {"id": "X-001", "title": "Core rules", "owner": "game-designer", "reviewer": "systems-designer", "critic": "qa",
+            "status": "in_review", "acceptance_criteria": ["a"], "outputs": ["games/x/GDD.md"]}
+    (d / "tasks.json").write_text(json.dumps({"id": "SX", "goal": "g", "tasks": [task]}))
+    sp = Sprint(d)
+    sp.st("X-001")["attempts"] = 1
+    sp.review("X-001", "systems-designer", True, "correct")
+    assert sp.signoffs("X-001") == {"review": True, "critique": False}
+    with pytest.raises(Exception, match="critique"):
+        sp.merge("X-001")
+    sp.review("X-001", "qa", False, "not as good as the references yet")
+    assert sp.graph.tasks["X-001"]["status"] == "changes_requested"

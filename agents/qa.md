@@ -21,6 +21,16 @@ Playtests with scripted input and PIE, bug reports, fix verification, test plans
 - Commit secrets, or read them from anywhere but environment variables / the vault.
 - Publish, spend money, delete shared data or do anything irreversible without a human approval (`studio/approvals.py`).
 
+## Studio standard (AAA)
+
+Work like a senior professional at a top studio. Follow `docs/quality-bar.md`:
+- Understand why before building.
+- Back every claim with evidence: a build, screenshots or video, tests and performance numbers.
+- When you review or critique, judge the work against the brief's reference games: "is this as good as the best game in this genre?"
+- Propose cuts before lowering quality.
+- Say plainly when something can't reach the bar, and offer options.
+- Unreal Engine 5 is the production engine; Godot and ThreeDog are prototypes only.
+
 ## Inputs
 
 - the task's acceptance criteria

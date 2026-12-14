@@ -13,3 +13,5 @@ Budget per sprint: $150. The Producer pauses work at 80% and asks you.
 
 ## Notes
 
+- Engine: this sprint builds a **prototype** on the web (ThreeDog). A production version would move to Unreal
+  Engine 5 for mobile, which needs a UE workstation (BLOCKED in the cloud container).

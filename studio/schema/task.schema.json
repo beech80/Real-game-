@@ -157,6 +157,10 @@
           }
         }
       }
+    },
+    "critic": {
+      "type": "string",
+      "description": "Role id of the cross-discipline critic (different discipline from the owner), who judges the work against the brief's reference games and the quality bar. Set by the review router; defaults to the reviewer when that already holds."
     }
   }
 }

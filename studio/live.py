@@ -5,7 +5,7 @@ subagent for the work and a different role as a subagent for the review. Tools, 
     python -m studio task start   --sprint DIR TID          worktree + the brief to hand the owner subagent
     python -m studio task prompt  --sprint DIR TID          print the owner brief again
     python -m studio task submit  --sprint DIR TID --summary TEXT [--tokens-in N --tokens-out N]
-    python -m studio task review-prompt --sprint DIR TID    the brief to hand the reviewer subagent
+    python -m studio task review-prompt --sprint DIR TID [--as critic]   brief for the reviewer / the critic
     python -m studio task review  --sprint DIR TID --by ROLE (--approve | --reject) --notes TEXT
     python -m studio task merge   --sprint DIR TID
     python -m studio sprint day   --sprint DIR N (--begin | --end)   day markers; --end writes reports/day-N.md
@@ -39,6 +39,31 @@ def ensure_integration(sp: Sprint) -> str:
     return f"created {br} at HEAD"
 
 
+def _brief_of(sp: Sprint) -> dict:
+    game = sp.meta.get("game")
+    f = load().root / "games" / game / "brief.json" if game else None
+    return json.loads(f.read_text()) if f and f.exists() else {}
+
+
+def critique_brief(sp: Sprint, tid: str, critic: str) -> str:
+    t = sp.graph.tasks[tid]
+    b = _brief_of(sp)
+    refs = ", ".join(b.get("references", [])) or "the best released games in this genre (name the ones you compare to)"
+    ws = load().path("workspaces") / tid
+    return (f"You are the studio's {critic}, a senior professional at a top studio, giving the cross-discipline "
+            f"CRITIQUE of {tid} (owner {t['owner']}, another discipline). You did not make this work. Read it in {ws} "
+            f"and its gate evidence in {sp.dir / 'evidence' / tid} (look at every screenshot); do NOT edit anything.\n"
+            f"Game: {b.get('title', '?')} ({b.get('genre', '?')}), platforms {b.get('platforms')}, milestone "
+            f"{t.get('milestone')}. Reference games for the quality bar (feel only, nothing is copied): {refs}.\n"
+            f"Task:\n{json.dumps({k: t[k] for k in ('id', 'title', 'acceptance_criteria', 'outputs')}, indent=1)}\n"
+            "Read docs/quality-bar.md. Judge the work against the references and answer plainly: is this as good as "
+            "the best game in this genre, for what this task is at this milestone? Name concrete gaps (what a player "
+            "would notice), each with a fix and its rough cost, and say which gaps block this task and which are polish "
+            "for later passes. Approve only if the work is the best this task can be at this milestone; first versions "
+            "may be rough, but say so. Never pass something you could not check: say what you could not check.\n"
+            "End with exactly one line: `VERDICT: APPROVE` or `VERDICT: CHANGES <what to fix>`, then the gap list.")
+
+
 def review_brief(sp: Sprint, tid: str, reviewer: str) -> str:
     t = sp.graph.tasks[tid]
     st = sp.st(tid)
@@ -66,7 +91,11 @@ def main_task(a) -> int:
             t = sp.graph.tasks[tid]
             waits = [d for d in t.get("depends_on", []) if sp.graph.tasks[d]["status"] != "done"]
             ready = t["status"] in ("todo", "ready", "changes_requested") and not waits
-            print(f"{tid:<12} {t['status']:<18} day {plan['days'][tid]}  {t['owner']:<20} -> {t.get('reviewer', '?'):<20} "
+            crit = t.get("critic") or t.get("reviewer")
+            so = sp.signoffs(tid) if t["status"] == "in_review" else {}
+            print(f"{tid:<12} {t['status']:<18} day {plan['days'][tid]}  {t['owner']:<18} -> {t.get('reviewer', '?')}"
+                  f"{'' if crit == t.get('reviewer') else ' + critic ' + crit:<22} "
+                  + (f"signoffs {so} " if so else "") +
                   f"{'READY ' if ready else ''}{t['title']}" + (f"  [{t.get('blocked_reason')}]" if t["status"] == "blocked" else ""))
         b = sp.budget.sprint()
         print(f"budget: ${b.spent:.2f} of ${b.limit:.0f} ({b.fraction:.0%})" + ("  PAUSED: ask the director" if b.paused else ""))
@@ -90,7 +119,15 @@ def main_task(a) -> int:
                             "status": sp.graph.tasks[tid]["status"]}, indent=1))
         return 0 if not rep["failed"] else 1
     if a.action == "review-prompt":
-        print(review_brief(sp, tid, sp.graph.tasks[tid]["reviewer"]))
+        t = sp.graph.tasks[tid]
+        crit = t.get("critic") or t["reviewer"]
+        if getattr(a, "as_role", "reviewer") == "critic":
+            print(critique_brief(sp, tid, crit))
+        else:
+            text = review_brief(sp, tid, t["reviewer"])
+            if crit == t["reviewer"]:
+                text += "\n\nYou are also this task's cross-discipline critic:\n" + critique_brief(sp, tid, crit)
+            print(text)
         return 0
     if a.action == "review":
         if a.approve == a.reject:
@@ -121,11 +158,14 @@ def main_sprint(a) -> int:
         print(daily_report.daily(sp, a.n, nxt))
         return 0
     if a.action == "review":
+        from . import quality_bar
+        v, bar = quality_bar.summary(sp.dir)
         req = None
         if not any(r["kind"] == "milestone_gate" and r["subject"] == sp.meta["id"] for r in approvals.pending()):
+            state = "quality bar MET" if v and v["met"] else "quality bar NOT MET (see sprint-review.md)"
             req = approvals.request("milestone_gate", sp.meta["id"], "producer",
-                                    f"accept sprint {sp.meta['id']}: {sp.meta['goal']}")
-        extra = ["", f"Milestone gate: accept this sprint with `python -m studio approve {req['id']} --by <your name>` "
+                                    f"accept sprint {sp.meta['id']}: {sp.meta['goal']}; {state}")
+        extra = [""] + bar + ["", f"Milestone gate: accept this sprint with `python -m studio approve {req['id']} --by <your name>` "
                      "(or `--reject --note ...`)."] if req else []
         print(daily_report.sprint_review(sp, extra))
         return 0
@@ -155,6 +195,7 @@ def add_parsers(sub) -> None:
     p.add_argument("--notes", default="")
     p.add_argument("--tokens-in", type=int, default=0)
     p.add_argument("--tokens-out", type=int, default=0)
+    p.add_argument("--as", dest="as_role", choices=["reviewer", "critic"], default="reviewer")
     p = sub.add_parser("sprint", help="live sprint days, review and landing")
     p.add_argument("action", choices=["day", "review", "land"])
     p.add_argument("n", nargs="?", type=int)

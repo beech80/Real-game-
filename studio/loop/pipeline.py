@@ -25,6 +25,10 @@ from ..tasks import TaskGraph
 from . import gates
 from .review_router import check_independent
 
+
+def critic_of(t: dict) -> str | None:
+    return t.get("critic") or t.get("reviewer")
+
 PRODUCER = "producer"
 
 
@@ -125,25 +129,40 @@ class Sprint:
 
     def review(self, tid: str, reviewer: str, approve: bool, notes: str, checks: list[dict] | None = None,
                tokens_in: int = 0, tokens_out: int = 0) -> None:
+        """Record a verdict. The assigned reviewer gives the domain review; the critic (another discipline) gives the
+        quality critique against the brief's references. One agent gives both when it is assigned both."""
         t = self.graph.tasks[tid]
         if t["status"] != "in_review":
             raise PipelineError(f"{tid} is {t['status']}, not in_review")
         check_independent(t, reviewer)
         roles.get(reviewer)
+        covers = [c for c, who in (("review", t.get("reviewer")), ("critique", critic_of(t))) if who == reviewer] \
+            or ["review"]
         self.st(tid)["reviews"].append({"attempt": self.st(tid)["attempts"], "reviewer": reviewer, "approve": approve,
-                                        "notes": notes, "checks": checks or []})
+                                        "notes": notes, "checks": checks or [], "covers": covers})
         self.ledger.record("review", reviewer, tid, "ok" if approve else "fail", tokens_in=tokens_in, tokens_out=tokens_out,
-                           usd=usd_for_tokens(tokens_in, tokens_out), notes=notes, checks=checks or [])
+                           usd=usd_for_tokens(tokens_in, tokens_out), notes=notes, checks=checks or [], covers=covers)
         if not approve:
             self.graph.set_status(tid, "changes_requested")
         self.save()
 
+    def signoffs(self, tid: str) -> dict:
+        """Which sign-offs the latest attempt has: domain review and cross-discipline critique."""
+        t, s = self.graph.tasks[tid], self.st(tid)
+        latest = [r for r in s["reviews"] if r["attempt"] == s["attempts"]]
+        crit = critic_of(t)
+        def covered(r):
+            return r.get("covers") or (["review", "critique"] if r["reviewer"] == crit else ["review"])
+        return {k: any(r["approve"] and k in covered(r) for r in latest) for k in ("review", "critique")}
+
     def merge(self, tid: str) -> str | None:
         t = self.graph.tasks[tid]
         s = self.st(tid)
-        if t["status"] != "in_review" or not s["reviews"] or not s["reviews"][-1]["approve"] \
-                or s["reviews"][-1]["attempt"] != s["attempts"]:
-            raise PipelineError(f"{tid} has no approved review for its latest attempt")
+        so = self.signoffs(tid)
+        if t["status"] != "in_review" or not all(so.values()):
+            missing = [k for k, v in so.items() if not v]
+            raise PipelineError(f"{tid} lacks approved {missing} for its latest attempt (reviewer {t.get('reviewer')}, "
+                                f"critic {critic_of(t)})")
         last = s["gates"][-1]
         unwaived = [b for b in last["blocked"] if not approvals.is_approved("gate_waiver", f"{tid}:{b}")]
         if last["failed"]:

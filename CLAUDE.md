@@ -6,6 +6,17 @@ This repo is two things:
 
 The human director gives game ideas. The main Claude session is the **Producer**. It turns an idea into a game and runs it sprint by sprint with role subagents (`.claude/agents/*.md`, generated from `agents/*.md`).
 
+## The studio standard: AAA
+
+Every agent works to the AAA standard in `docs/quality-bar.md`. In short:
+- Senior mindset: read the brief, GDD, art bible and tech design first.
+- Engines: Unreal Engine 5 (via Unreal MCP) is the production engine. Godot and ThreeDog are for prototypes only.
+- Evidence over claims: builds, screenshots or video, tests and performance numbers.
+- Two sign-offs per task: a domain review and a cross-discipline critique against the brief's reference games.
+- Iterate until the bar is met or the director accepts the work. Cut scope before cutting quality.
+- Run the six-question quality bar check before every milestone gate. Any "no" is reported with its gaps, fix plan and cost, never as passed.
+- If something can't reach AAA with the current tools, time or budget, say so plainly and offer options.
+
 ## When the director gives a game idea
 
 1. **Brief.** Fill `knowledge/schemas/game_brief.schema.json`.
@@ -23,11 +34,13 @@ The human director gives game ideas. The main Claude session is the **Producer**
      1. `task start` prints the owner brief. Launch the **owner role subagent** (Agent tool, `subagent_type` = the task's owner) with it.
      2. `task submit --summary ... --tokens-in/--tokens-out` runs the real gates.
      3. `task review-prompt` prints the review brief. Launch the **reviewer role subagent** (the task's `reviewer`, never the owner).
-     4. Record its verdict: `task review --by <reviewer> --approve|--reject --notes ...`.
-     5. `task merge`.
+     4. If the task's `critic` is a different agent, `task review-prompt --as critic` prints the critique brief. Launch the **critic subagent** (another discipline; judges against the reference games).
+     5. Record each verdict: `task review --by <role> --approve|--reject --notes ...`.
+     6. `task merge` needs both sign-offs on the latest attempt.
    - Rejected or failed tasks go back to the same owner: `task start` again; the brief includes the reviewer's notes.
    - End the day: `sprint day N --end` writes `reports/day-N.md`.
 4. **Sprint review.**
+   - Fill the quality bar sheet: `python -m studio quality-bar --sprint ...`, answered from evidence (critic and QA input).
    - `sprint review` writes `reports/sprint-review.md` and requests the sprint's milestone gate.
    - Show the director the report, screenshots (`sprints/S1/evidence/`) and how to play.
    - After they approve, `sprint land` merges `game/<slug>/S<n>` into the working branch.

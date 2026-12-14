@@ -5,6 +5,10 @@ Routing rules, in order:
 2. The reviewer is that domain's reviewer (code -> engine-tools-engineer, art -> technical-artist, ...), or its
    fallback when the owner IS the domain reviewer, then the roles in the owner's `reviews:` list.
 3. Never the owner: no agent approves its own work. If nothing qualifies the router raises.
+
+Every task also gets a **critic** from a different discipline than its owner (pick_critic). The critic judges the work
+against the brief's reference games and the quality bar ("is this as good as the best game in this genre?"). When
+the domain reviewer is already from another discipline, the same agent does both.
 """
 from __future__ import annotations
 
@@ -61,6 +65,33 @@ def pick_reviewer(task: dict, changed: list[str] | None = None) -> str:
         if c in roster and c != owner.id:
             return c
     raise ValueError(f"no reviewer other than the owner for {task['id']}")
+
+
+# cross-discipline critics per review kind, in order of preference
+CRITIC = {
+    "code": ["qa", "game-designer", "performance-engineer"],
+    "design": ["qa", "gameplay-engineer", "technical-artist"],
+    "art": ["creative-director", "game-designer", "qa"],
+    "audio": ["game-designer", "qa"],
+    "qa": ["game-designer", "gameplay-engineer"],
+    "ops": ["qa", "engine-tools-engineer"],
+    "production": ["creative-director", "qa"],
+    "ui": ["qa", "technical-artist"],
+}
+
+
+def pick_critic(task: dict, changed: list[str] | None = None) -> str:
+    """A reviewer from a different discipline than the owner (the reviewer itself when that already holds)."""
+    roster = roles.roster()
+    owner = roles.get(task["owner"])
+    rev = task.get("reviewer")
+    if rev and rev in roster and roster[rev].discipline != owner.discipline and rev != owner.id:
+        return rev
+    kind = review_kind(changed or task.get("outputs", [])) or "design"
+    for c in CRITIC.get(kind, []) + sorted(roster):
+        if c in roster and c != owner.id and roster[c].discipline != owner.discipline and c != rev:
+            return c
+    raise ValueError(f"no critic from another discipline for {task['id']}")
 
 
 def check_independent(task: dict, reviewer: str) -> None:

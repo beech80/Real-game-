@@ -9,6 +9,7 @@
   approve <id> --by NAME [--reject] [--note TEXT]   (humans only)
   unreal-catalog [--url URL]   list live Unreal MCP toolsets and resolved capabilities
   gates --task-id ID --files f1 f2 ...   run the merge gates for a set of changed files
+  quality-bar --sprint DIR               the six-question quality bar sheet run before any milestone gate
   new-game <brief.json> [--check]        turn a game brief into games/<slug>/ with a first sprint
   task <action> --sprint DIR [TID]       live task pipeline (see studio/live.py)
   sprint <day|review|land> --sprint DIR  live sprint days, review and landing
@@ -41,6 +42,7 @@ def main(argv=None) -> int:
     p = sub.add_parser("gates"); p.add_argument("--task-id", required=True); p.add_argument("--files", nargs="+")
     p.add_argument("--no-ledger", action="store_true")
     sub.add_parser("roster")
+    p = sub.add_parser("quality-bar"); p.add_argument("--sprint", required=True)
     p = sub.add_parser("new-game"); p.add_argument("brief"); p.add_argument("--check", action="store_true")
     from . import live
     live.add_parsers(sub)
@@ -96,6 +98,18 @@ def main(argv=None) -> int:
         rep = gates.run_all(a.task_id, a.files, None if a.no_ledger else Ledger(cfg.path("ledger")))
         print(json.dumps(rep, indent=1))
         return 0 if rep["mergeable"] else 1
+    if a.cmd == "quality-bar":
+        from . import quality_bar
+        from .loop.pipeline import Sprint
+        sp = Sprint(Path(a.sprint))
+        f = quality_bar.sheet_path(sp.dir)
+        if not f.exists():
+            ms = next(iter(t.get("milestone") for t in sp.graph.tasks.values()), "?")
+            f.write_text(json.dumps(quality_bar.template(ms), indent=1) + "\n")
+            print(f"wrote {f}: answer each question yes/no with evidence, gaps, fix plan and cost")
+            return 0
+        print("\n".join(quality_bar.summary(sp.dir)[1]))
+        return 0 if quality_bar.verdict(json.loads(f.read_text()))["met"] else 1
     if a.cmd == "new-game":
         from .newgame import BriefError, new_game
         try:

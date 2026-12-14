@@ -19,7 +19,7 @@ import jsonschema
 
 from . import approvals
 from .config import load
-from .loop.review_router import pick_reviewer
+from .loop.review_router import pick_critic, pick_reviewer
 from .tasks import TaskGraph
 
 PRODUCER = "producer"
@@ -156,6 +156,7 @@ def first_sprint(b: dict) -> dict:
     for t in tasks:
         t.update(status="todo", sprint="S1", milestone="prototype", priority="P1")
         t["reviewer"] = pick_reviewer(t)
+        t["critic"] = pick_critic(t)
     return {"id": f"{slug}-S1", "goal": f"{b['title']}: a playable prototype of the core loop", "milestone": "prototype",
             "sprint": "S1", "tasks": tasks}
 
@@ -244,6 +245,10 @@ _(hex values; data/game.json "palette" mirrors this)_
 | {date.today().isoformat()} | Game started from the brief | director | brief.json |
 """,
         "plan.md": f"""# {b['title']}: phase plan
+
+Production engine: Unreal Engine 5 (Unreal MCP). Godot and web builds are prototypes only.
+Before every milestone gate the quality bar check runs (`python -m studio quality-bar --sprint ...`,
+docs/quality-bar.md); a gate with any "no" is reported with gaps, fix plan and cost, never as passed.
 
 One sprint is a week of agent work. Every milestone ends with a gate that only the director can approve
 (`python -m studio approvals`, then `python -m studio approve <id> --by <you>`).
