@@ -6,8 +6,11 @@
       "id": "CRATE-001",
       "title": "Spec and shared data for the supply crate",
       "owner": "game-designer",
-      "status": "in_progress",
-      "depends_on": [],
+      "status": "todo",
+      "depends_on": [
+        "CRATE-002",
+        "CRATE-004"
+      ],
       "acceptance_criteria": [
         "crate row in knowledge/data validates against the interactable schema",
         "shared test vectors pass in Python"
@@ -132,6 +135,7 @@
       "owner": "engine-tools-engineer",
       "status": "todo",
       "depends_on": [
+        "CRATE-001",
         "CRATE-002",
         "CRATE-003",
         "CRATE-004"

@@ -22,14 +22,14 @@
       "estimate_hours": 3,
       "sprint": "S01",
       "milestone": "prototype",
+      "reviewer": "systems-designer",
       "evidence": [
         {
           "kind": "gate_report",
           "path": "studio/sprints/S01-door/evidence/DOOR-001/gates.json",
-          "note": "attempt 5: failed=['smoke.threedog', 'smoke.godot'] blocked=[]"
+          "note": "attempt 4: failed=['vectors.python'] blocked=[]"
         }
-      ],
-      "reviewer": "systems-designer"
+      ]
     },
     {
       "id": "DOOR-002",
@@ -51,6 +51,7 @@
       "tools": [
         "sculta"
       ],
+      "reviewer": "technical-artist",
       "evidence": [
         {
           "kind": "artifact",
@@ -62,14 +63,13 @@
           "path": "studio/sprints/S01-door/evidence/DOOR-002/gates.json",
           "note": "attempt 1: failed=[] blocked=[]"
         }
-      ],
-      "reviewer": "technical-artist"
+      ]
     },
     {
       "id": "DOOR-003",
       "title": "Door open and close sounds",
       "owner": "audio-designer",
-      "status": "changes_requested",
+      "status": "done",
       "depends_on": [],
       "acceptance_criteria": [
         "two WAVs that pass audio validation",
@@ -81,14 +81,14 @@
       "estimate_hours": 2,
       "sprint": "S01",
       "milestone": "prototype",
+      "reviewer": "game-designer",
       "evidence": [
         {
           "kind": "gate_report",
           "path": "studio/sprints/S01-door/evidence/DOOR-003/gates.json",
-          "note": "attempt 5: failed=['docs'] blocked=[]"
+          "note": "attempt 2: failed=[] blocked=[]"
         }
-      ],
-      "reviewer": "game-designer"
+      ]
     },
     {
       "id": "DOOR-004",

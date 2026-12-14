@@ -40,7 +40,7 @@
  ],
  "tasks": {
   "CRATE-001": {
-   "day": 1,
+   "day": 2,
    "attempts": [
     {
      "summary": "Wrote the crate feature spec and the shared interactable spec, schema, reference logic and test vectors; added the Crate_SciFi_01 row.",
@@ -263,7 +263,7 @@
    }
   },
   "CRATE-005": {
-   "day": 2,
+   "day": 3,
    "attempts": [
     {
      "summary": "ThreeDog and Godot prototypes load the crate, its sound and the generated panel shader from shared data; E opens it.",
@@ -316,7 +316,7 @@
    }
   },
   "CRATE-006": {
-   "day": 2,
+   "day": 3,
    "attempts": [
     {
      "summary": "C++ port of the interactable state machine, AStudioInteractable actor, interactor component bound to IA_Interact, and an automation spec that runs the shared vectors.",
@@ -349,7 +349,7 @@
    }
   },
   "CRATE-007": {
-   "day": 2,
+   "day": 3,
    "attempts": [
     {
      "summary": "Validated the crate assets, wrote the import manifest and the L_StudioTest layout, and ran import, material, placement and PIE through the gateway (against the MOCK Unreal MCP server only).",
@@ -468,7 +468,7 @@
    }
   },
   "CRATE-008": {
-   "day": 3,
+   "day": 4,
    "attempts": [
     {
      "summary": "Scripted playtest of the crate in ThreeDog and Godot: real E press, open angle, sound event, screenshots.",
@@ -503,7 +503,7 @@
    }
   },
   "CRATE-009": {
-   "day": 4,
+   "day": 5,
    "attempts": [
     {
      "summary": "Package Win64 Shipping.",

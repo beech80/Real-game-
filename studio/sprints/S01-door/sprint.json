@@ -6,7 +6,7 @@
  "integration_branch": "sprint/S01",
  "replay": true,
  "budget_usd": 150,
- "snapshot": "4d01bd02a16ebfba4fe044eac8032eb20b1a463d",
+ "snapshot": "f7e408586866b8ee2195ae66dd297a68f7dc5e7d",
  "base_branch": "sprint/S01-base",
- "base_commit": "47537241a9033984f1053381221cd5d5040da9f6"
+ "base_commit": "9186ff8174703e69482ea9a97638dbb14fa243f8"
 }

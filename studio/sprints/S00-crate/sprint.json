@@ -1,12 +1,12 @@
 {
  "id": "S00",
  "goal": "Add a sci-fi supply crate with a glowing panel and an open animation",
- "days": 4,
+ "days": 5,
  "start_date": "2026-12-14",
  "integration_branch": "sprint/S00",
  "replay": true,
  "budget_usd": 150,
- "snapshot": "48ef8807eaba009ccdfcd7e41675cc15c81167ba",
+ "snapshot": "f7e408586866b8ee2195ae66dd297a68f7dc5e7d",
  "base_branch": "sprint/S00-base",
- "base_commit": "e19c0be7ab81c3ecc1536764cf20262ccafb8018"
+ "base_commit": "84f5b7f5a5324d5595322b255438c9ef5269523f"
 }
