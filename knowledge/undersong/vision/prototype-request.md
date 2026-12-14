@@ -18,7 +18,7 @@ The whole game stands on a single moment: the first tap. If a ring of light and 
 - **The ring:** a world-space spherical wavefront travelling at **c = 74 m/s** (real 1,480 m/s at a 1:20 scale), revealing edges in hairline light with the contact flash, afterglow and fade from `art-direction.md` section 3; thick screen-space lines, fresnel rim, masonry detail lines in the shader, about 2,000 marine-snow particles lit only by the ring.
 - **The echo:** Web Audio. A warm sung note on tap; echoes delayed by exactly 2 x distance / c, grouped from raycasts, at most 8 voices per pulse, panned to direction, attenuated and low-passed with distance, in the stone, glass and bronze voices from `art-direction.md` section 11. The visible inward shimmer at each echo return. The first tap unlocks the audio context.
 - **All tunables in JSON** (speed of sound, ring widths, reaches, flash, afterglow and fade timings, palette), not hard-coded, so the director's notes can be applied without code changes.
-- **Debug overlay** behind a URL flag only (`?debug=1`): fps, frame time, measured audio output latency. Hidden by default.
+- **Debug overlay** behind a URL flag only (`#debug`): fps, frame time, measured audio output latency. Hidden by default.
 - **Tests:** a headless smoke test (Playwright Chromium, lavapipe under xvfb) that loads the page, simulates a tap, and asserts that the ring and at least one echo were scheduled with the correct delay for a known wall distance. Do not weaken it to pass.
 
 ## The questions it must answer (with evidence)

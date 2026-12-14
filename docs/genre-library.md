@@ -19,7 +19,7 @@ Each genre has a module (`knowledge/genres/<id>.md`), specialists (`agents/`), a
 | [[puzzle-narrative]] Puzzle & Narrative Adventure | written | Puzzle Designer [LATER: prototype], Hint System Designer [LATER: prototype], Interactive Narrative Designer [LATER: prototype] | not started | not started | UE verification BLOCKED (no UE workstation) |
 | [[rhythm]] Rhythm & Music | written | Rhythm Systems Engineer [LATER: prototype], Chart/Beatmap Designer [LATER: prototype], Music Licensing Coordinator [HUMAN] | not started | not started | UE verification BLOCKED (no UE workstation) |
 | [[vr-xr]] VR / XR (future) | written | VR Interaction Designer [LATER: prototype], Comfort & Motion Specialist [LATER: prototype], XR Performance Engineer [LATER: prototype] | not started | not started | UE verification BLOCKED (no UE workstation) |
-| [[mobile-web]] Mobile & Web Spin-offs | missing | Mobile UX Designer [LATER: prototype], Mobile Performance Engineer [LATER: prototype] | not started | not started | UE verification BLOCKED (no UE workstation) |
+| [[mobile-web]] Mobile & Web Spin-offs | written | Mobile UX Designer [LATER: prototype], Mobile Performance Engineer [LATER: prototype] | not started | not started | UE verification BLOCKED (no UE workstation) |
 
 ## Build order
 
