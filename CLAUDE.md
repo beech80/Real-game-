@@ -30,6 +30,11 @@ Every agent works to the AAA standard in `docs/quality-bar.md`. In short:
    - Fields: title, genre, pitch, platforms, art_style, scope (jam, small, medium or large), audience, plus optional camera, pillars, core_loop, references and monetization.
    - Ask at most 5 questions, only for what the idea leaves open; otherwise state assumptions.
    - Write the brief to `games/_briefs/<slug>.json`.
+1b. **Genre library.**
+   - `python -m studio genres match <brief>` shows which modules in `knowledge/genres/` apply, their specialists, blend conflicts and the cost of switching them on.
+   - `new-game` writes the result into the game's plan and asks the director to approve switching the specialists on (`agent_access_change`). Specialists stay off until then.
+   - A genre not in the library gets a module, specialists, kit and prototype in the same structure, but the director sees the cost first.
+   - The registry is `knowledge/genres/index.json`. After any change to it, run `python -m studio genres sync` and `python -m studio.sync_subagents`.
 2. **Scaffold.**
    - Run `python -m studio new-game games/_briefs/<slug>.json --check`, then the same without `--check`.
    - This creates `games/<slug>/`: README, GDD, art bible, decision log, phase plan, `data/`, playable `godot/` and/or `web/` starter builds with tests, and `sprints/S1/` with six tasks.
