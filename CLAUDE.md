@@ -19,6 +19,13 @@ Every agent works to the AAA standard in `docs/quality-bar.md`. In short:
 
 ## When the director gives a game idea
 
+0. **Vision first (Creative Genius, `agents/creative-genius.md`).** Before anything else:
+   - The Creative Genius reads the brief and writes `knowledge/<slug>/vision/concepts.md`: 5 radically different concept bursts, each with pitch, emotional promise, hook, signature mechanic, one image, why it could be a hit, and what it would take.
+   - The director chooses one.
+   - The Creative Genius then writes `vision.md`, `moments.md` and `art-direction.md`. `vision.md` starts with three one-sentence lines: Hook, Emotional promise, Signature mechanic.
+   - The director approves it (approval kind `vision`). `new-game` and `task start` refuse until then.
+   - Every agent brief carries the three vision sentences, and everything that follows must serve the vision.
+   - At each milestone, the Creative Genius writes `review-<sprint>.md`, judging every feature: keep, push further or cut.
 1. **Brief.** Fill `knowledge/schemas/game_brief.schema.json`.
    - Fields: title, genre, pitch, platforms, art_style, scope (jam, small, medium or large), audience, plus optional camera, pillars, core_loop, references and monetization.
    - Ask at most 5 questions, only for what the idea leaves open; otherwise state assumptions.

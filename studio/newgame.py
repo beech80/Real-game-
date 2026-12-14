@@ -275,6 +275,11 @@ def new_game(brief_path: Path, check_only: bool = False) -> dict:
     out = {"slug": b["slug"], "engines": b["engines"], "plan": plan, "notes": notes}
     if check_only:
         return out
+    from . import vision
+    try:
+        out["vision"] = vision.require(b["slug"])
+    except vision.VisionError as e:
+        raise BriefError(str(e)) from None
     gdir = root / "games" / b["slug"]
     if gdir.exists():
         raise BriefError(f"games/{b['slug']} already exists; pick another slug or continue that game")

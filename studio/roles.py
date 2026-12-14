@@ -20,7 +20,7 @@ from pathlib import Path
 from .config import ROOT
 
 AGENTS_DIR = ROOT / "agents"
-DISCIPLINES = {"production", "design", "code", "art", "audio", "qa", "ops"}
+DISCIPLINES = {"production", "vision", "design", "code", "art", "audio", "qa", "ops"}
 
 
 @dataclass(frozen=True)

@@ -17,6 +17,7 @@ from .config import ROOT
 # gateway CLI (Bash: python -m studio.gw ...). .claude/settings.json also denies the editor MCP servers outright.
 TOOLS = {
     "production": "Read, Grep, Glob, Write, Edit, Bash",
+    "vision": "Read, Grep, Glob, Write, Edit",   # writes only knowledge/<title>/vision/ (role file); no shell, no code
     "design": "Read, Grep, Glob, Write, Edit, Bash",
     "code": "Read, Grep, Glob, Write, Edit, Bash",
     "art": "Read, Grep, Glob, Write, Edit, Bash",

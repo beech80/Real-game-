@@ -36,7 +36,18 @@ def test_new_game_scaffold(game_root, tmp_path):
     from studio.tasks import TaskGraph
     bp = tmp_path / "brief.json"
     bp.write_text(json.dumps(BRIEF))
+    with pytest.raises(BriefError, match="no vision"):
+        new_game(bp)
+    vd = game_root / "knowledge/lantern-hop/vision"
+    vd.mkdir(parents=True)
+    (vd / "vision.md").write_text("Hook: a lantern that relights stars.\nEmotional promise: wonder.\n"
+                                  "Signature mechanic: hop between islands.\n")
+    with pytest.raises(BriefError, match="waiting for the director"):
+        new_game(bp)
+    req = next(r for r in approvals.pending() if r["kind"] == "vision")
+    approvals.decide(req["id"], True, "director-in-test")   # the test plays the human; agents cannot decide
     out = new_game(bp)
+    assert out["vision"]["promise"] == "wonder."
     g = game_root / "games/lantern-hop"
     for f in ("brief.json", "GDD.md", "art-bible.md", "plan.md", "decisions.md", "data/game.json",
               "data/level_01.json", "godot/project.godot", "web/src/main.js", "sprints/S1/sprint.json"):
@@ -88,3 +99,11 @@ def test_merge_needs_review_and_critique(studio_root):
         sp.merge("X-001")
     sp.review("X-001", "qa", False, "not as good as the references yet")
     assert sp.graph.tasks["X-001"]["status"] == "changes_requested"
+
+
+def test_agents_cannot_approve_a_vision(studio_root, monkeypatch):
+    from studio import approvals
+    req = approvals.request("vision", "x", "creative-genius", "d")
+    monkeypatch.setenv("STUDIO_AGENT", "creative-genius")
+    with pytest.raises(PermissionError):
+        approvals.decide(req["id"], True, "creative-genius")

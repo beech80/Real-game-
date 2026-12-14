@@ -14,7 +14,7 @@ from pathlib import Path
 from .config import load
 from .ledger import utcnow
 
-KINDS = {"milestone_gate", "hero_art", "story_beat", "monetization", "publish", "spend_money", "delete",
+KINDS = {"vision", "milestone_gate", "hero_art", "story_beat", "monetization", "publish", "spend_money", "delete",
          "irreversible", "agent_access_change", "gate_waiver", "budget_overrun"}
 
 
@@ -35,7 +35,7 @@ def request(kind: str, subject: str, requested_by: str, detail: str = "") -> dic
     if kind not in KINDS:
         raise ValueError(f"unknown approval kind {kind}")
     for r in _all():  # one open request per subject
-        if r["kind"] == kind and r["subject"] == subject and r["type"] == "request" and status(r["id"]) == "pending":
+        if r["type"] == "request" and r["kind"] == kind and r["subject"] == subject and status(r["id"]) == "pending":
             return r
     r = {"type": "request", "id": f"APR-{uuid.uuid4().hex[:8]}", "kind": kind, "subject": subject,
          "requested_by": requested_by, "detail": detail, "ts": utcnow()}

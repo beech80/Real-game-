@@ -29,6 +29,27 @@
    }
   ],
   "merged": null,
-  "reviews": []
+  "reviews": [
+   {
+    "approve": false,
+    "attempt": 1,
+    "checks": [],
+    "covers": [
+     "critique"
+    ],
+    "notes": "Critique vs references: (1) speed ratchets to the cap with no way to slow down; (2) feedback/onboarding/camera/audio reactions not specified as testable rules with data; (3) endless PRNG draw order not reproducible; (4) test vectors miss hazards, scoring, lockout, endless. Polish later: per-level par, auto-attach while held, R5 pop, accessibility rules.",
+    "reviewer": "qa"
+   },
+   {
+    "approve": false,
+    "attempt": 1,
+    "checks": [],
+    "covers": [
+     "review"
+    ],
+    "notes": "Must fix: perfect-release farm exploit (R32/R34: decide perfect on reaching the target or once per target); define collision with normal planets; specify rounding for R33/R35 (floor(x+0.5)) and add scoring vectors; move star thresholds, endless constants (2 m spread, 3 m void clearance, 1.5/2 segment windows, 6 m dark-out) into game.json, use the key in R9, drop duplicate session.fail_to_restart_min_s; define endless start, first planet, PRNG draw order; move level_01 dust (0.5,2.5) and (2.5,7) out of the forced r=4.12 orbit dead zone; document steps:0 vectors vs R9. Should fix: auto-pause on blur/tab hide, in-run restart, beacon radius consistency.",
+    "reviewer": "systems-designer"
+   }
+  ]
  }
 }

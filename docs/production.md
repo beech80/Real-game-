@@ -7,6 +7,7 @@ milestone gate the director approves before the sprint lands. Each phase ends wi
 
 | Gate | Who approves | Evidence |
 |---|---|---|
+| Vision (chosen concept, then vision.md) | director | concepts.md, vision.md, moments.md, art-direction.md |
 | Task merge | build-release (automatic) | gates pass, independent review approved, waivers for blocked gates |
 | Gate waiver | director | why the gate could not run here |
 | Sprint acceptance | director | sprint-review.md, daily reports, screenshots, playable builds |
@@ -26,7 +27,9 @@ actor).
 
 | Work | R | A | C | I |
 |---|---|---|---|---|
-| Brief, pillars | director | director | creative-director, game-designer | producer |
+| Brief | director | director | creative-genius | producer |
+| Vision: concepts, hook, emotional promise, signature mechanic, moments | creative-genius | director | creative-director, narrative | everyone |
+| Creative review (keep / push further / cut) at each milestone | creative-genius | director | creative-director | producer |
 | Sprint plan, reports, budgets | producer | producer | leads | director |
 | GDD, rules, tuning | game-designer | creative-director | systems-designer | qa |
 | Levels | level-designer | game-designer | qa | producer |

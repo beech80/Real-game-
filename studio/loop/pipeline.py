@@ -66,6 +66,12 @@ class Sprint:
         missing = [d for d in t.get("depends_on", []) if self.graph.tasks[d]["status"] != "done"]
         if missing:
             raise PipelineError(f"{tid} waits on {missing}")
+        if self.meta.get("game"):
+            from .. import vision
+            try:
+                vision.require(self.meta["game"])
+            except vision.VisionError as e:
+                raise PipelineError(str(e)) from None
         ok, why = self.budget.may_start(t["owner"])
         if not ok:
             req = approvals.request("budget_overrun", f"{self.meta['id']}:{t['owner']}", PRODUCER, why)
@@ -132,7 +138,10 @@ class Sprint:
         """Record a verdict. The assigned reviewer gives the domain review; the critic (another discipline) gives the
         quality critique against the brief's references. One agent gives both when it is assigned both."""
         t = self.graph.tasks[tid]
-        if t["status"] != "in_review":
+        # a parallel reviewer may answer after the other sent the task back: same attempt, so it still counts
+        late = t["status"] == "changes_requested" and any(r["attempt"] == self.st(tid)["attempts"]
+                                                          for r in self.st(tid)["reviews"])
+        if t["status"] != "in_review" and not late:
             raise PipelineError(f"{tid} is {t['status']}, not in_review")
         check_independent(t, reviewer)
         roles.get(reviewer)
@@ -203,10 +212,13 @@ def brief_for_agent(sprint: Sprint, tid: str, ws: Path) -> str:
     """The prompt the Producer gives an owner subagent in live mode."""
     t = sprint.graph.tasks[tid]
     s = sprint.st(tid)
-    last_review = s["reviews"][-1]["notes"] if s["reviews"] and not s["reviews"][-1]["approve"] else None
+    last = [r for r in s["reviews"] if r["attempt"] == s["attempts"] - (0 if t["status"] != "in_progress" else 1)
+            and not r["approve"]] if s["reviews"] else []
+    last_review = " | ".join(f"{r['reviewer']}: {r['notes']}" for r in last) or None
     last_gates = s["gates"][-1]["failed"] if s["gates"] and s["gates"][-1]["failed"] else None
+    from .. import vision
     return (f"You are the studio's {t['owner']}. Work ONLY inside {ws} (a git worktree on branch task/{tid}); "
-            f"do not commit, the pipeline commits for you.\nTask:\n{json.dumps(t, indent=1)}\n"
+            f"do not commit, the pipeline commits for you.\n{vision.brief_lines(sprint.meta.get('game'))}Task:\n{json.dumps(t, indent=1)}\n"
             + (f"\nThe last attempt failed these gates: {last_gates}. Fix them.\n" if last_gates else "")
             + (f"\nThe reviewer asked for changes: {last_review}\n" if last_review else "")
             + "\nMerge gates that will run on your changes (they must pass; run them yourself first):\n"

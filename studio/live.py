@@ -54,7 +54,8 @@ def critique_brief(sp: Sprint, tid: str, critic: str) -> str:
             f"CRITIQUE of {tid} (owner {t['owner']}, another discipline). You did not make this work. Read it in {ws} "
             f"and its gate evidence in {sp.dir / 'evidence' / tid} (look at every screenshot); do NOT edit anything.\n"
             f"Game: {b.get('title', '?')} ({b.get('genre', '?')}), platforms {b.get('platforms')}, milestone "
-            f"{t.get('milestone')}. Reference games for the quality bar (feel only, nothing is copied): {refs}.\n"
+            f"{t.get('milestone')}.\n{__import__('studio.vision', fromlist=['x']).brief_lines(sp.meta.get('game'))}"
+            "Also judge: does this serve the vision? Reference games for the quality bar (feel only, nothing is copied): {refs}.\n"
             f"Task:\n{json.dumps({k: t[k] for k in ('id', 'title', 'acceptance_criteria', 'outputs')}, indent=1)}\n"
             f"Read {load().root / 'docs/quality-bar.md'}. Judge the work against the references and answer plainly: is this as good as "
             "the best game in this genre, for what this task is at this milestone? Name concrete gaps (what a player "
@@ -160,6 +161,10 @@ def main_sprint(a) -> int:
     if a.action == "review":
         from . import quality_bar
         v, bar = quality_bar.summary(sp.dir)
+        game = sp.meta.get("game")
+        cr = load().root / "knowledge" / str(game) / "vision" / f"review-{sp.meta['id']}.md"
+        bar = bar + ["", f"Creative review (keep / push further / cut): {cr.relative_to(load().root)}" if cr.exists()
+                     else "Creative review: NOT DONE (the Creative Genius reviews every feature at each milestone)"]
         req = None
         if not any(r["kind"] == "milestone_gate" and r["subject"] == sp.meta["id"] for r in approvals.pending()):
             state = "quality bar MET" if v and v["met"] else "quality bar NOT MET (see sprint-review.md)"
