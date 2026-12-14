@@ -32,6 +32,12 @@ class Role:
     budget_usd: float
     reviews: tuple[str, ...]
     path: Path
+    status: str = "now"            # now | later | human (genre specialists stay off until their genre starts)
+    genres: tuple[str, ...] = ()
+
+    @property
+    def active(self) -> bool:
+        return self.status == "now"
 
 
 def _parse_front_matter(text: str) -> dict:
@@ -62,7 +68,8 @@ def roster(agents_dir: Path = AGENTS_DIR) -> dict[str, Role]:
         if disc not in DISCIPLINES:
             raise ValueError(f"{p.name}: unknown discipline {disc}")
         roles[fm["id"]] = Role(fm["id"], fm["name"], disc, fm.get("model", "sonnet"),
-                               float(fm.get("budget_usd", 10)), tuple(fm.get("reviews", ())), p)
+                               float(fm.get("budget_usd", 10)), tuple(fm.get("reviews", ())), p,
+                               fm.get("status", "now"), tuple(fm.get("genres", ())))
     return roles
 
 

@@ -9,6 +9,7 @@
   approve <id> --by NAME [--reject] [--note TEXT]   (humans only)
   unreal-catalog [--url URL]   list live Unreal MCP toolsets and resolved capabilities
   gates --task-id ID --files f1 f2 ...   run the merge gates for a set of changed files
+  genres sync | match <brief.json>       genre library: specialists, org chart, table; which modules a brief loads
   quality-bar --sprint DIR               the six-question quality bar sheet run before any milestone gate
   new-game <brief.json> [--check]        turn a game brief into games/<slug>/ with a first sprint
   task <action> --sprint DIR [TID]       live task pipeline (see studio/live.py)
@@ -42,6 +43,7 @@ def main(argv=None) -> int:
     p = sub.add_parser("gates"); p.add_argument("--task-id", required=True); p.add_argument("--files", nargs="+")
     p.add_argument("--no-ledger", action="store_true")
     sub.add_parser("roster")
+    p = sub.add_parser("genres"); p.add_argument("action", choices=["sync", "match"]); p.add_argument("brief", nargs="?")
     p = sub.add_parser("quality-bar"); p.add_argument("--sprint", required=True)
     p = sub.add_parser("new-game"); p.add_argument("brief"); p.add_argument("--check", action="store_true")
     from . import live
@@ -98,6 +100,13 @@ def main(argv=None) -> int:
         rep = gates.run_all(a.task_id, a.files, None if a.no_ledger else Ledger(cfg.path("ledger")))
         print(json.dumps(rep, indent=1))
         return 0 if rep["mergeable"] else 1
+    if a.cmd == "genres":
+        from . import genres
+        if a.action == "sync":
+            print(json.dumps(genres.sync(), indent=1))
+        else:
+            print(json.dumps(genres.load_for(json.loads(Path(a.brief).read_text())), indent=1))
+        return 0
     if a.cmd == "quality-bar":
         from . import quality_bar
         from .loop.pipeline import Sprint

@@ -13,7 +13,7 @@ BRIEF = {"title": "Lantern Hop", "genre": "3D platformer", "platforms": ["web", 
 
 @pytest.fixture
 def game_root(studio_root):
-    for d in ("templates", "knowledge/schemas", "agents"):
+    for d in ("templates", "knowledge/schemas", "knowledge/genres", "agents"):
         shutil.copytree(ROOT / d, studio_root / d)
     return studio_root
 

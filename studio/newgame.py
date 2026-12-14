@@ -272,7 +272,9 @@ def new_game(brief_path: Path, check_only: bool = False) -> dict:
     root = load().root
     b, notes = check_brief(json.loads(Path(brief_path).read_text()))
     plan = phase_plan(b)
-    out = {"slug": b["slug"], "engines": b["engines"], "plan": plan, "notes": notes}
+    from . import genres
+    lib = genres.load_for(b)
+    out = {"slug": b["slug"], "engines": b["engines"], "plan": plan, "notes": notes, "genre_library": lib}
     if check_only:
         return out
     from . import vision
@@ -302,6 +304,20 @@ def new_game(brief_path: Path, check_only: bool = False) -> dict:
     if "web" in b["engines"]:
         shutil.copytree(root / "templates/threedog-game", gdir / "web", ignore=shutil.ignore_patterns("node_modules", "dist"))
     _fill(gdir, b)
+    (gdir / "genres.json").write_text(json.dumps(lib, indent=1) + "\n")
+    with open(gdir / "plan.md", "a") as f:
+        f.write("\n## Genre library\n\n" + ("\n".join(f"- [[{g}]] `knowledge/genres/{g}.md`" for g in lib["genres"])
+                                              or "- no genre module matched: the Producer adds one (new genres are costed first)")
+                + "\n\nSpecialists (off until you approve the cost): "
+                + (", ".join(f"{s['name']} [{s['tag']}]" for s in lib["specialists"]) or "none")
+                + f"\nCost to switch on: about ${lib['activation_cost_usd_per_sprint']} per sprint.\n"
+                + "".join(f"\nBlend conflict ({c['blend']}): {c['conflict']}. Resolution: {c['resolution']}." for c in lib["conflicts"])
+                + "\n")
+    if lib["specialists"]:
+        out["specialist_approval"] = approvals.request(
+            "agent_access_change", f"{b['slug']}:specialists", PRODUCER,
+            f"switch on {', '.join(s['id'] for s in lib['specialists'] if s['tag'] != 'HUMAN')} for {b['title']} "
+            f"(about ${lib['activation_cost_usd_per_sprint']} per sprint)")["id"]
     sdir = gdir / "sprints/S1"
     sdir.mkdir(parents=True)
     graph = first_sprint(b)

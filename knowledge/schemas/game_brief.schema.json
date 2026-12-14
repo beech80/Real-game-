@@ -140,6 +140,14 @@
         }
       },
       "additionalProperties": false
+    },
+    "genres": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      },
+      "description": "Genre ids from knowledge/genres/index.json; when left out they are matched from genre, pitch and platforms"
     }
   }
 }

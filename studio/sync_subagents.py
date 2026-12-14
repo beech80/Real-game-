@@ -32,7 +32,7 @@ def render(r: roles.Role) -> str:
     scope = text.split("## Identity and scope", 1)[1].strip().split("\n\n", 1)[0].replace("\n", " ")
     return f"""---
 name: {r.id}
-description: "{r.name} of the studio. {scope.replace('"', "'")[:300]} Use for tasks whose owner or reviewer is {r.id}."
+description: "{r.name} of the studio{' (genre specialist, OFF until a game in ' + '/'.join(r.genres) + ' starts and the director approves the cost)' if r.status == 'later' else ''}. {scope.replace('"', "'")[:300]} Use for tasks whose owner or reviewer is {r.id}."
 tools: {TOOLS[r.discipline]}
 model: {r.model}
 ---
@@ -49,6 +49,8 @@ def main(check: bool = False) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     stale = []
     for r in roles.roster().values():
+        if r.status == "human":   # a person, not an agent: no subagent
+            continue
         p = out_dir / f"{r.id}.md"
         want = render(r)
         if check:
@@ -59,7 +61,7 @@ def main(check: bool = False) -> int:
     if check and stale:
         print("out of date:", ", ".join(stale))
         return 1
-    print(f"{len(roles.roster())} subagents {'checked' if check else 'written'}")
+    print(f"{sum(r.status != 'human' for r in roles.roster().values())} subagents {'checked' if check else 'written'}")
     return 0
 
 

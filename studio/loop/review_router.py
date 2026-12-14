@@ -51,9 +51,13 @@ def review_kind(paths: list[str]) -> str | None:
     return max(sorted(set(kinds)), key=kinds.count) if kinds else None
 
 
+def _active() -> dict:
+    return {k: r for k, r in roles.roster().items() if r.active}
+
+
 def pick_reviewer(task: dict, changed: list[str] | None = None) -> str:
     owner = roles.get(task["owner"])
-    roster = roles.roster()
+    roster = _active()
     candidates: list[str] = []
     kind = review_kind(changed or task.get("outputs", []))
     if kind:
@@ -82,7 +86,7 @@ CRITIC = {
 
 def pick_critic(task: dict, changed: list[str] | None = None) -> str:
     """A reviewer from a different discipline than the owner (the reviewer itself when that already holds)."""
-    roster = roles.roster()
+    roster = _active()
     owner = roles.get(task["owner"])
     rev = task.get("reviewer")
     if rev and rev in roster and roster[rev].discipline != owner.discipline and rev != owner.id:

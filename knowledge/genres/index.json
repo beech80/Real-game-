@@ -1,0 +1,1198 @@
+{
+ "_note": "Genre library registry: drives agents/, docs/org-chart.md, docs/genre-library.md and brief auto-loading (studio/genres.py). Placeholder values in [brackets] are the director's to confirm.",
+ "genres": [
+  {
+   "id": "shooter",
+   "name": "Shooter",
+   "subgenres": [
+    "FPS",
+    "TPS",
+    "extraction",
+    "battle royale"
+   ],
+   "keywords": [
+    "shooter",
+    "fps",
+    "tps",
+    "first-person shooter",
+    "third-person shooter",
+    "extraction",
+    "battle royale",
+    "gun",
+    "arena shooter"
+   ],
+   "specialists": [
+    {
+     "id": "weapons-designer",
+     "name": "Weapons Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Weapon roles, stats and progression as data; every weapon has a job and a counter.",
+     "owns": [
+      "weapon data tables",
+      "loadouts",
+      "damage and armor tuning"
+     ]
+    },
+    {
+     "id": "ballistics-hitreg-engineer",
+     "name": "Ballistics & Hit-Registration Engineer",
+     "discipline": "code",
+     "tag": "LATER: prototype",
+     "scope": "Hitscan, projectiles and server-side hit registration with lag compensation.",
+     "owns": [
+      "hitscan and projectile code",
+      "lag compensation",
+      "hit validation tests"
+     ]
+    },
+    {
+     "id": "netcode-specialist",
+     "name": "Netcode Specialist",
+     "discipline": "code",
+     "tag": "LATER: vertical_slice",
+     "scope": "Replication, prediction and reconciliation for fast action (Iris).",
+     "owns": [
+      "client prediction",
+      "Iris replication setup",
+      "network soak tests"
+     ]
+    },
+    {
+     "id": "recoil-gunfeel-tuner",
+     "name": "Recoil & Gunfeel Tuner",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Recoil, spread, aim assist, camera kick, muzzle and impact feedback until shooting feels great.",
+     "owns": [
+      "recoil and spread curves",
+      "aim assist",
+      "gunfeel feedback"
+     ]
+    },
+    {
+     "id": "competitive-map-designer",
+     "name": "Map Designer (competitive layouts)",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Competitive layouts: lanes, sightlines, timings, spawns and readability.",
+     "owns": [
+      "map layouts",
+      "spawn logic data",
+      "sightline and timing analysis"
+     ]
+    }
+   ],
+   "ue_features": [
+    "Gameplay Ability System",
+    "Enhanced Input",
+    "Iris replication",
+    "Chaos destruction",
+    "Lyra (study)"
+   ],
+   "plugin": "GenreShooter",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/shooter.md"
+  },
+  {
+   "id": "racing",
+   "name": "Racing",
+   "subgenres": [
+    "arcade",
+    "sim",
+    "combat racing"
+   ],
+   "keywords": [
+    "racing",
+    "racer",
+    "driving",
+    "kart",
+    "car",
+    "rally",
+    "drift racing"
+   ],
+   "specialists": [
+    {
+     "id": "vehicle-physics-engineer",
+     "name": "Vehicle Physics Engineer",
+     "discipline": "code",
+     "tag": "LATER: prototype",
+     "scope": "Chaos Vehicles setup, tire and surface model, handling presets, stability at speed.",
+     "owns": [
+      "vehicle physics",
+      "tire/surface model",
+      "handling presets"
+     ]
+    },
+    {
+     "id": "track-designer",
+     "name": "Track Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Tracks with rhythm, overtaking zones and readable braking points.",
+     "owns": [
+      "track layouts",
+      "racing lines",
+      "checkpoint placement"
+     ]
+    },
+    {
+     "id": "ai-driver-engineer",
+     "name": "AI Driver Engineer",
+     "discipline": "code",
+     "tag": "LATER: prototype",
+     "scope": "AI drivers on racing lines, overtaking, rubber-banding controls, never through walls.",
+     "owns": [
+      "AI drivers",
+      "racing line data",
+      "rubber-banding"
+     ]
+    },
+    {
+     "id": "vehicle-audio-designer",
+     "name": "Vehicle Audio Designer",
+     "discipline": "audio",
+     "tag": "LATER: vertical_slice",
+     "scope": "Engine, tire, wind and impact audio that sells speed.",
+     "owns": [
+      "engine audio model",
+      "surface audio",
+      "speed-sensation mix"
+     ]
+    },
+    {
+     "id": "licensing-coordinator",
+     "name": "Licensing Coordinator",
+     "discipline": "production",
+     "tag": "HUMAN",
+     "scope": "Real cars, brands, leagues, teams and athletes: licenses only the director provides.",
+     "owns": [
+      "license records for real-world IP"
+     ]
+    }
+   ],
+   "ue_features": [
+    "Chaos Vehicles",
+    "Niagara",
+    "MetaSounds",
+    "Replay system"
+   ],
+   "plugin": "GenreRacing",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/racing.md"
+  },
+  {
+   "id": "sports",
+   "name": "Sports",
+   "subgenres": [
+    "football",
+    "basketball",
+    "soccer",
+    "hockey",
+    "extreme sports"
+   ],
+   "keywords": [
+    "sports",
+    "football",
+    "soccer",
+    "basketball",
+    "hockey",
+    "tennis",
+    "golf",
+    "skate",
+    "snowboard",
+    "baseball"
+   ],
+   "specialists": [
+    {
+     "id": "sports-simulation-designer",
+     "name": "Sports Simulation Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Rules engine per sport, ratings and the simulation that makes outcomes fair and believable.",
+     "owns": [
+      "rules engine data",
+      "player ratings",
+      "season simulation"
+     ]
+    },
+    {
+     "id": "player-animation-lead",
+     "name": "Player Animation Lead (motion matching)",
+     "discipline": "art",
+     "tag": "LATER: vertical_slice",
+     "scope": "Motion-matched locomotion and sport-specific animation sets.",
+     "owns": [
+      "motion matching databases",
+      "animation blending quality"
+     ]
+    },
+    {
+     "id": "commentary-presentation-designer",
+     "name": "Commentary & Presentation Designer",
+     "discipline": "audio",
+     "tag": "LATER: vertical_slice",
+     "scope": "Broadcast cameras, replays, overlays and original commentary systems.",
+     "owns": [
+      "broadcast cameras",
+      "replay director",
+      "commentary lines"
+     ]
+    },
+    {
+     "id": "team-ai-engineer",
+     "name": "Team AI Engineer",
+     "discipline": "code",
+     "tag": "LATER: prototype",
+     "scope": "Team AI, formations, positioning and tactics that play fairly.",
+     "owns": [
+      "team AI",
+      "formations",
+      "tactics data"
+     ]
+    },
+    {
+     "id": "licensing-coordinator",
+     "name": "Licensing Coordinator",
+     "discipline": "production",
+     "tag": "HUMAN",
+     "scope": "Real cars, brands, leagues, teams and athletes: licenses only the director provides.",
+     "owns": [
+      "license records for real-world IP"
+     ]
+    }
+   ],
+   "ue_features": [
+    "Motion Matching",
+    "Chaos physics",
+    "Sequencer",
+    "Replay system"
+   ],
+   "plugin": "GenreSports",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/sports.md"
+  },
+  {
+   "id": "rpg",
+   "name": "RPG / Open World",
+   "subgenres": [
+    "action RPG",
+    "CRPG",
+    "JRPG",
+    "open-world adventure"
+   ],
+   "keywords": [
+    "rpg",
+    "role-playing",
+    "open world",
+    "open-world",
+    "jrpg",
+    "crpg",
+    "action rpg",
+    "quest",
+    "adventure"
+   ],
+   "specialists": [
+    {
+     "id": "quest-systems-engineer",
+     "name": "Quest Systems Engineer",
+     "discipline": "code",
+     "tag": "LATER: prototype",
+     "scope": "Quest state machines with branching, failure states and world-state persistence.",
+     "owns": [
+      "quest framework",
+      "quest state tests"
+     ]
+    },
+    {
+     "id": "dialogue-systems-engineer",
+     "name": "Dialogue Systems Engineer",
+     "discipline": "code",
+     "tag": "LATER: prototype",
+     "scope": "Dialogue graphs with conditions, choices, consequences and localization hooks.",
+     "owns": [
+      "dialogue runtime",
+      "condition evaluator"
+     ]
+    },
+    {
+     "id": "itemization-designer",
+     "name": "Itemization Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Items, affixes, loot tables and rarity curves (no paid randomized items).",
+     "owns": [
+      "item data",
+      "loot tables",
+      "drop simulations"
+     ]
+    },
+    {
+     "id": "companion-ai-designer",
+     "name": "Companion AI Designer",
+     "discipline": "design",
+     "tag": "LATER: vertical_slice",
+     "scope": "Companions that help, comment and never block the player.",
+     "owns": [
+      "companion behaviors",
+      "barks triggers"
+     ]
+    },
+    {
+     "id": "open-world-content-planner",
+     "name": "Open-World Content Planner",
+     "discipline": "design",
+     "tag": "LATER: vertical_slice",
+     "scope": "Density, pacing and placement of activities across the world (PCG, World Partition).",
+     "owns": [
+      "content density maps",
+      "activity placement data"
+     ]
+    },
+    {
+     "id": "character-progression-designer",
+     "name": "Character Progression Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Stats, leveling, skill trees and build diversity.",
+     "owns": [
+      "progression curves",
+      "skill tree data",
+      "build simulations"
+     ]
+    }
+   ],
+   "ue_features": [
+    "World Partition",
+    "PCG",
+    "Data Layers",
+    "StateTree",
+    "Mass"
+   ],
+   "plugin": "GenreRPG",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/rpg.md"
+  },
+  {
+   "id": "horror",
+   "name": "Horror",
+   "subgenres": [
+    "survival horror",
+    "psychological",
+    "action horror"
+   ],
+   "keywords": [
+    "horror",
+    "scary",
+    "survival horror",
+    "psychological",
+    "dread",
+    "creepy"
+   ],
+   "specialists": [
+    {
+     "id": "atmosphere-tension-designer",
+     "name": "Atmosphere & Tension Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "The tension director: pacing calm and threat for dread, not cheap scares.",
+     "owns": [
+      "tension director data",
+      "pacing curves"
+     ]
+    },
+    {
+     "id": "audio-scare-designer",
+     "name": "Audio Scare Designer",
+     "discipline": "audio",
+     "tag": "LATER: prototype",
+     "scope": "Spatial audio cues, stingers and silence, mixed for headphones and speakers.",
+     "owns": [
+      "spatial cue library",
+      "scare mix"
+     ]
+    },
+    {
+     "id": "creature-ai-designer",
+     "name": "Creature AI Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Stalker and creature AI with perception that players can learn and fear.",
+     "owns": [
+      "creature behaviors",
+      "perception tuning"
+     ]
+    },
+    {
+     "id": "lighting-mood-specialist",
+     "name": "Lighting Mood Specialist",
+     "discipline": "art",
+     "tag": "LATER: prototype",
+     "scope": "Readable darkness and dynamic light that keeps navigation possible.",
+     "owns": [
+      "lighting setups",
+      "darkness readability tests"
+     ]
+    }
+   ],
+   "ue_features": [
+    "Lumen",
+    "MetaSounds",
+    "StateTree",
+    "AI Perception"
+   ],
+   "plugin": "GenreHorror",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/horror.md"
+  },
+  {
+   "id": "fighting",
+   "name": "Fighting",
+   "subgenres": [
+    "2D",
+    "2.5D",
+    "3D",
+    "platform fighter"
+   ],
+   "keywords": [
+    "fighting",
+    "fighter",
+    "versus",
+    "brawler",
+    "platform fighter",
+    "combo"
+   ],
+   "specialists": [
+    {
+     "id": "frame-data-designer",
+     "name": "Frame Data Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Startup, active, recovery, advantage and hitbox data for every move.",
+     "owns": [
+      "frame data tables",
+      "hitbox data"
+     ]
+    },
+    {
+     "id": "rollback-netcode-engineer",
+     "name": "Rollback Netcode Engineer",
+     "discipline": "code",
+     "tag": "LATER: vertical_slice",
+     "scope": "Deterministic rollback netcode that feels offline at high ping.",
+     "owns": [
+      "rollback layer",
+      "determinism tests"
+     ]
+    },
+    {
+     "id": "combo-movelist-designer",
+     "name": "Combo & Move-List Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Move lists, combo routes and input grammar.",
+     "owns": [
+      "move lists",
+      "combo routes"
+     ]
+    },
+    {
+     "id": "character-balance-lead",
+     "name": "Character Balance Lead",
+     "discipline": "design",
+     "tag": "LATER: alpha",
+     "scope": "Balance through data and automated matchup simulation.",
+     "owns": [
+      "matchup simulations",
+      "balance changes"
+     ]
+    },
+    {
+     "id": "training-mode-designer",
+     "name": "Training Mode Designer",
+     "discipline": "design",
+     "tag": "LATER: vertical_slice",
+     "scope": "Training mode with frame data display, recording and playback.",
+     "owns": [
+      "training mode",
+      "frame data overlay"
+     ]
+    }
+   ],
+   "ue_features": [
+    "fixed-tick simulation (custom)",
+    "Enhanced Input",
+    "Replay system"
+   ],
+   "plugin": "GenreFighting",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/fighting.md"
+  },
+  {
+   "id": "strategy",
+   "name": "Strategy & Simulation",
+   "subgenres": [
+    "RTS",
+    "4X",
+    "city builder",
+    "management",
+    "tactics"
+   ],
+   "keywords": [
+    "strategy",
+    "rts",
+    "4x",
+    "city builder",
+    "management",
+    "tactics",
+    "simulation",
+    "tycoon",
+    "colony"
+   ],
+   "specialists": [
+    {
+     "id": "simulation-engineer",
+     "name": "Simulation Engineer",
+     "discipline": "code",
+     "tag": "LATER: prototype",
+     "scope": "Simulation tick separated from rendering; deterministic lockstep for multiplayer.",
+     "owns": [
+      "sim tick",
+      "lockstep",
+      "save/load of large sims"
+     ]
+    },
+    {
+     "id": "ai-opponent-designer",
+     "name": "AI Opponent Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "AI opponents that play fairly and well at every difficulty.",
+     "owns": [
+      "AI opponent behaviors",
+      "difficulty levels"
+     ]
+    },
+    {
+     "id": "economy-simulation-designer",
+     "name": "Economy Simulation Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Resource economies without runaways, verified by simulation.",
+     "owns": [
+      "economy data",
+      "economy simulations"
+     ]
+    },
+    {
+     "id": "ui-information-designer",
+     "name": "UI Information Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Clear UI with deep information: selection, commands, overlays.",
+     "owns": [
+      "information UI",
+      "command UI"
+     ]
+    },
+    {
+     "id": "large-scale-performance-engineer",
+     "name": "Large-Scale Performance Engineer",
+     "discipline": "ops",
+     "tag": "LATER: prototype",
+     "scope": "Thousands of units at target frame rate (Mass, pathfinding at scale).",
+     "owns": [
+      "Mass setup",
+      "scale perf captures"
+     ]
+    }
+   ],
+   "ue_features": [
+    "Mass Entity",
+    "Mass AI",
+    "Navigation at scale",
+    "Common UI"
+   ],
+   "plugin": "GenreStrategy",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/strategy.md"
+  },
+  {
+   "id": "platformer",
+   "name": "Platformer & Action-Adventure",
+   "subgenres": [
+    "3D platformer",
+    "character action",
+    "metroidvania"
+   ],
+   "keywords": [
+    "platformer",
+    "platforming",
+    "action-adventure",
+    "action adventure",
+    "metroidvania",
+    "character action",
+    "hack and slash",
+    "jump"
+   ],
+   "specialists": [
+    {
+     "id": "traversal-movement-designer",
+     "name": "Traversal & Movement Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Movement tuning presets: jump arcs, coyote time, buffering, climbing and traversal.",
+     "owns": [
+      "movement presets",
+      "traversal set"
+     ]
+    },
+    {
+     "id": "combat-designer",
+     "name": "Combat Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Combat combos, enemy roles, lock-on and hit feel (genre-agnostic; used by every combat genre).",
+     "owns": [
+      "combo data",
+      "enemy roles",
+      "hit-feel tuning"
+     ]
+    },
+    {
+     "id": "level-pacing-designer",
+     "name": "Level Pacing Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Levels that teach without text; rhythm of challenge, rest and reward.",
+     "owns": [
+      "pacing graphs",
+      "teaching beats"
+     ]
+    },
+    {
+     "id": "boss-designer",
+     "name": "Boss Designer",
+     "discipline": "design",
+     "tag": "LATER: vertical_slice",
+     "scope": "Boss fights: phases, tells, fairness and spectacle.",
+     "owns": [
+      "boss framework data",
+      "boss phases"
+     ]
+    }
+   ],
+   "ue_features": [
+    "Character Movement Component",
+    "Enhanced Input",
+    "Gameplay Ability System",
+    "Camera rigs"
+   ],
+   "plugin": "GenrePlatformer",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/platformer.md"
+  },
+  {
+   "id": "survival",
+   "name": "Survival & Crafting",
+   "subgenres": [
+    "survival",
+    "base building",
+    "sandbox"
+   ],
+   "keywords": [
+    "survival",
+    "crafting",
+    "base building",
+    "sandbox",
+    "gathering",
+    "building"
+   ],
+   "specialists": [
+    {
+     "id": "survival-systems-designer",
+     "name": "Survival Systems Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Needs (hunger, thirst, temperature) and the arc from survival to mastery.",
+     "owns": [
+      "needs data",
+      "progression arc"
+     ]
+    },
+    {
+     "id": "crafting-recipe-designer",
+     "name": "Crafting & Recipe Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Recipe trees without grind walls.",
+     "owns": [
+      "recipe data",
+      "grind analysis"
+     ]
+    },
+    {
+     "id": "base-building-engineer",
+     "name": "Base Building Engineer",
+     "discipline": "code",
+     "tag": "LATER: prototype",
+     "scope": "Snapping, structural rules and persistence of large player bases.",
+     "owns": [
+      "building system",
+      "structure persistence"
+     ]
+    },
+    {
+     "id": "ecosystem-wildlife-ai-designer",
+     "name": "Ecosystem & Wildlife AI Designer",
+     "discipline": "design",
+     "tag": "LATER: vertical_slice",
+     "scope": "Wildlife behaviors and ecosystems that react to the player.",
+     "owns": [
+      "wildlife AI",
+      "ecosystem rules"
+     ]
+    }
+   ],
+   "ue_features": [
+    "PCG",
+    "World Partition",
+    "Mass",
+    "Chaos"
+   ],
+   "plugin": "GenreSurvival",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/survival.md"
+  },
+  {
+   "id": "stealth",
+   "name": "Stealth",
+   "subgenres": [
+    "stealth action",
+    "immersive sim"
+   ],
+   "keywords": [
+    "stealth",
+    "sneak",
+    "infiltration",
+    "immersive sim",
+    "heist"
+   ],
+   "specialists": [
+    {
+     "id": "ai-perception-designer",
+     "name": "AI Perception Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Sight and hearing with clear feedback; alert states players can read.",
+     "owns": [
+      "perception tuning",
+      "alert states"
+     ]
+    },
+    {
+     "id": "stealth-level-designer",
+     "name": "Stealth Level Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Spaces with multiple solutions, cover, routes and light.",
+     "owns": [
+      "stealth layouts",
+      "route analysis"
+     ]
+    },
+    {
+     "id": "systemic-interaction-designer",
+     "name": "Systemic Interaction Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Tools, distractions and systemic interactions that combine.",
+     "owns": [
+      "interaction matrix",
+      "tool data"
+     ]
+    }
+   ],
+   "ue_features": [
+    "AI Perception",
+    "StateTree",
+    "Lumen (light detection)",
+    "Smart Objects"
+   ],
+   "plugin": "GenreStealth",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/stealth.md"
+  },
+  {
+   "id": "multiplayer-scale",
+   "name": "Multiplayer at Scale",
+   "subgenres": [
+    "MMO-lite",
+    "battle royale",
+    "large PvP",
+    "live service"
+   ],
+   "keywords": [
+    "mmo",
+    "multiplayer",
+    "pvp",
+    "live service",
+    "battle royale",
+    "online",
+    "co-op",
+    "massively"
+   ],
+   "specialists": [
+    {
+     "id": "server-architecture-engineer",
+     "name": "Server Architecture Engineer",
+     "discipline": "code",
+     "tag": "LATER: vertical_slice",
+     "scope": "Dedicated server fleet, sharding or meshing, interest management.",
+     "owns": [
+      "server architecture",
+      "fleet scaling tests"
+     ]
+    },
+    {
+     "id": "anti-cheat-specialist",
+     "name": "Anti-Cheat Specialist",
+     "discipline": "code",
+     "tag": "LATER: alpha",
+     "scope": "Server authority and anti-cheat (adapters disabled until access).",
+     "owns": [
+      "server authority audits",
+      "anti-cheat integration"
+     ]
+    },
+    {
+     "id": "matchmaking-engineer",
+     "name": "Matchmaking Engineer",
+     "discipline": "code",
+     "tag": "LATER: alpha",
+     "scope": "Fast, fair matchmaking, parties and skill rating.",
+     "owns": [
+      "matchmaking service",
+      "skill rating"
+     ]
+    },
+    {
+     "id": "live-economy-analyst",
+     "name": "Live Economy Analyst",
+     "discipline": "design",
+     "tag": "LATER: beta",
+     "scope": "A protected economy with no pay-to-win; live telemetry analysis.",
+     "owns": [
+      "economy dashboards",
+      "exploit detection"
+     ]
+    }
+   ],
+   "ue_features": [
+    "Iris replication",
+    "Dedicated servers",
+    "Online Subsystem (disabled until access)"
+   ],
+   "plugin": "GenreMultiplayerScale",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/multiplayer-scale.md"
+  },
+  {
+   "id": "roguelike",
+   "name": "Roguelike / Roguelite",
+   "subgenres": [
+    "roguelike",
+    "roguelite",
+    "deckbuilder roguelite"
+   ],
+   "keywords": [
+    "roguelike",
+    "roguelite",
+    "procedural run",
+    "permadeath",
+    "run-based",
+    "deckbuilder"
+   ],
+   "specialists": [
+    {
+     "id": "procedural-run-designer",
+     "name": "Procedural Run Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Seeded procedural runs that feel different but fair.",
+     "owns": [
+      "generators",
+      "seed tests"
+     ]
+    },
+    {
+     "id": "synergy-build-designer",
+     "name": "Synergy & Build Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Item and upgrade pools with discoverable synergies, balanced by simulating thousands of runs.",
+     "owns": [
+      "item pools",
+      "run simulations"
+     ]
+    }
+   ],
+   "ue_features": [
+    "PCG",
+    "Data Assets",
+    "seeded random streams"
+   ],
+   "plugin": "GenreRoguelike",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/roguelike.md"
+  },
+  {
+   "id": "puzzle-narrative",
+   "name": "Puzzle & Narrative Adventure",
+   "subgenres": [
+    "puzzle",
+    "narrative adventure",
+    "walking sim",
+    "point-and-click"
+   ],
+   "keywords": [
+    "puzzle",
+    "narrative",
+    "story-driven",
+    "adventure",
+    "walking sim",
+    "point and click",
+    "mystery",
+    "exploration"
+   ],
+   "specialists": [
+    {
+     "id": "puzzle-designer",
+     "name": "Puzzle Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Puzzles solvable by logic, never moon logic (genre-agnostic).",
+     "owns": [
+      "puzzle framework data",
+      "solution proofs"
+     ]
+    },
+    {
+     "id": "hint-system-designer",
+     "name": "Hint System Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Layered hints so nobody gets stuck permanently.",
+     "owns": [
+      "hint ladders"
+     ]
+    },
+    {
+     "id": "interactive-narrative-designer",
+     "name": "Interactive Narrative Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Branching narrative and environmental storytelling tools.",
+     "owns": [
+      "branch graphs",
+      "environmental story beats"
+     ]
+    }
+   ],
+   "ue_features": [
+    "StateTree",
+    "Sequencer",
+    "Data Assets"
+   ],
+   "plugin": "GenrePuzzleNarrative",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/puzzle-narrative.md"
+  },
+  {
+   "id": "rhythm",
+   "name": "Rhythm & Music",
+   "subgenres": [
+    "rhythm",
+    "music game"
+   ],
+   "keywords": [
+    "rhythm",
+    "music",
+    "beat",
+    "dance",
+    "song",
+    "beatmap"
+   ],
+   "specialists": [
+    {
+     "id": "rhythm-systems-engineer",
+     "name": "Rhythm Systems Engineer",
+     "discipline": "code",
+     "tag": "LATER: prototype",
+     "scope": "Audio-synced timing with latency calibration, judgement windows.",
+     "owns": [
+      "timing engine",
+      "latency calibration"
+     ]
+    },
+    {
+     "id": "chart-beatmap-designer",
+     "name": "Chart/Beatmap Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Note charts that are fun and fair at each difficulty.",
+     "owns": [
+      "charts",
+      "chart editor use"
+     ]
+    },
+    {
+     "id": "music-licensing-coordinator",
+     "name": "Music Licensing Coordinator",
+     "discipline": "production",
+     "tag": "HUMAN",
+     "scope": "Licensed music only; licenses come from the director.",
+     "owns": [
+      "music license records"
+     ]
+    }
+   ],
+   "ue_features": [
+    "Quartz",
+    "MetaSounds",
+    "Audio Synesthesia"
+   ],
+   "plugin": "GenreRhythm",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/rhythm.md"
+  },
+  {
+   "id": "vr-xr",
+   "name": "VR / XR (future)",
+   "subgenres": [
+    "VR",
+    "AR",
+    "MR"
+   ],
+   "keywords": [
+    "vr",
+    "xr",
+    "virtual reality",
+    "ar",
+    "augmented reality",
+    "mixed reality",
+    "headset"
+   ],
+   "specialists": [
+    {
+     "id": "vr-interaction-designer",
+     "name": "VR Interaction Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Hand interactions and VR UI that feel physical.",
+     "owns": [
+      "hand interactions",
+      "VR UI"
+     ]
+    },
+    {
+     "id": "comfort-motion-specialist",
+     "name": "Comfort & Motion Specialist",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Locomotion options and comfort settings; no forced camera motion.",
+     "owns": [
+      "comfort options",
+      "locomotion modes"
+     ]
+    },
+    {
+     "id": "xr-performance-engineer",
+     "name": "XR Performance Engineer",
+     "discipline": "ops",
+     "tag": "LATER: prototype",
+     "scope": "90 fps minimum on headset targets.",
+     "owns": [
+      "XR perf captures"
+     ]
+    }
+   ],
+   "ue_features": [
+    "OpenXR",
+    "Enhanced Input",
+    "Forward renderer"
+   ],
+   "plugin": "GenreVRXR",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/vr-xr.md"
+  },
+  {
+   "id": "mobile-web",
+   "name": "Mobile & Web Spin-offs",
+   "subgenres": [
+    "mobile",
+    "web",
+    "casual",
+    "hyper-casual",
+    "one-thumb"
+   ],
+   "keywords": [
+    "mobile",
+    "phone",
+    "web",
+    "browser",
+    "touch",
+    "one-thumb",
+    "casual",
+    "tablet"
+   ],
+   "specialists": [
+    {
+     "id": "mobile-ux-designer",
+     "name": "Mobile UX Designer",
+     "discipline": "design",
+     "tag": "LATER: prototype",
+     "scope": "Touch controls, short sessions, thumb reach, safe areas.",
+     "owns": [
+      "touch control schemes",
+      "session design"
+     ]
+    },
+    {
+     "id": "mobile-performance-engineer",
+     "name": "Mobile Performance Engineer",
+     "discipline": "ops",
+     "tag": "LATER: prototype",
+     "scope": "60 fps on target devices, battery and thermal budgets, small downloads.",
+     "owns": [
+      "device perf captures",
+      "download size budget"
+     ]
+    }
+   ],
+   "ue_features": [
+    "UE mobile renderer",
+    "Godot or ThreeDog web builds"
+   ],
+   "plugin": "GenreMobileWeb",
+   "kit_status": "not started",
+   "prototype_status": "not started",
+   "module": "knowledge/genres/mobile-web.md"
+  }
+ ]
+}
