@@ -118,7 +118,7 @@ export function createView(canvas, cfg, flags, vis) {
     V.muzzleShown = fx.muzzle.visible;
     void killT;
   };
-  V.renderer = renderer; V.camera = camera; V.post = post; V.zombies = zom;
+  V.renderer = renderer; V.camera = camera; V.post = post; V.zombies = zom; V.scene = scene; V.well = well;
   V.setQuality(V.quality);
   return V;
 }

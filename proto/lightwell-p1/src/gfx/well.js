@@ -3,7 +3,7 @@
 // Draw calls: walls 1, glass 1, frames 1, props 1, abyss plane 1, abyss sprite 1, haze 1.
 import {
   Mesh, InstancedMesh, InstancedBufferAttribute, BufferGeometry, Float32BufferAttribute, PlaneGeometry, BoxGeometry, CylinderGeometry,
-  MeshStandardMaterial, MeshLambertMaterial, MeshBasicMaterial, ShaderMaterial, DataTexture, RGBAFormat, UnsignedByteType, NearestFilter,
+  MeshStandardMaterial, MeshLambertMaterial, MeshBasicMaterial, ShaderMaterial, DataTexture, RGBAFormat, UnsignedByteType, NearestFilter, LinearFilter,
   Matrix4, Vector3, Color, DoubleSide, AdditiveBlending, Euler,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -61,54 +61,54 @@ export function createWell(zup, cfg, vis, noiseTex, aniso, U) {
   wallGeo.setAttribute('position', new Float32BufferAttribute(P, 3)); wallGeo.setAttribute('normal', new Float32BufferAttribute(N, 3));
   wallGeo.setAttribute('uv', new Float32BufferAttribute(UV, 2)); wallGeo.setAttribute('aWall', new Float32BufferAttribute(WI, 1)); wallGeo.setIndex(I);
   const bricks = brickSet(VW, aniso);
-  const step = (a) => (a.length > 1 ? a[1] - a[0] : 1);
-  const wallU = {
-    uLat0: { value: [W.endColumns[0], W.endColumns[0], W.sideColumns[0], W.sideColumns[0]] }, uLatStep: { value: [step(W.endColumns), step(W.endColumns), step(W.sideColumns), step(W.sideColumns)] },
-    uLatCnt: { value: [W.endColumns.length, W.endColumns.length, W.sideColumns.length, W.sideColumns.length] },
-    uColBase: { value: [0, W.endColumns.length, 2 * W.endColumns.length, 2 * W.endColumns.length + W.sideColumns.length] },
-    uHalf: { value: [hx, hx, hy, hy] }, uE: { value: E }, uWinWH: { value: [W.windowW, W.windowH] }, uStories: { value: stories },
-    uSpill: { value: VW.spill }, uGrime: { value: VW.grime }, uStreak: { value: VW.streak }, uCornerAO: { value: VW.cornerAO }, uLedgeAO: { value: VW.ledgeAO }, uRoughWet: { value: VW.roughWet },
+  // ---- baked wall atlas: grime (R), wetness (G), warm window spill (B), TV spill (A) for all four walls ----
+  // One texel ~0.1 m. Baked once at start-up from the noise field and the window table, so the wall shader is one fetch.
+  const TX = 0.1, wallW = [W.sizeX, W.sizeX, W.sizeY, W.sizeY], half = [hx, hx, hy, hy];
+  const colsPx = wallW.map((w) => Math.ceil(w / TX) + 2), AW = colsPx.reduce((a, b) => a + b, 0), AH = Math.min(1024, Math.ceil(D / TX));
+  const offPx = [0, colsPx[0], colsPx[0] + colsPx[1], colsPx[0] + colsPx[1] + colsPx[2]];
+  const atlas = new Uint8Array(AW * AH * 4), nz = noiseTex.image.data, NN = noiseTex.image.width;
+  const nS = (ch, u, v) => { // bilinear, wrapped
+    const x = u * NN - 0.5, y = v * NN - 0.5, x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0;
+    const g = (xx, yy) => nz[((((yy % NN) + NN) % NN) * NN + (((xx % NN) + NN) % NN)) * 4 + ch] / 255;
+    return (g(x0, y0) * (1 - fx) + g(x0 + 1, y0) * fx) * (1 - fy) + (g(x0, y0 + 1) * (1 - fx) + g(x0 + 1, y0 + 1) * fx) * fy;
   };
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const h11 = (p) => { p = (p * 0.1031) % 1; p *= p + 33.33; p *= p + p; return p % 1; };
+  const latsOf = [W.endColumns, W.endColumns, W.sideColumns, W.sideColumns], cbaseOf = [0, W.endColumns.length, 2 * W.endColumns.length, 2 * W.endColumns.length + W.sideColumns.length];
+  for (let wi = 0; wi < 4; wi++) for (let px = 0; px < colsPx[wi]; px++) {
+    const lat = -half[wi] + (px - 0.5) * TX, lats = latsOf[wi];
+    let ci = 0; for (let k = 1; k < lats.length; k++) if (Math.abs(lat - lats[k]) < Math.abs(lat - lats[ci])) ci = k;
+    const dx = lat - lats[ci], corner = 1 - VW.cornerAO * (1 - sm(0, 1, half[wi] - Math.abs(lat)));
+    for (let py = 0; py < AH; py++) {
+      const depth = (py + 0.5) * (D / AH), storey = Math.floor(depth / E), dz = depth - (storey * E + E / 2);
+      const blot = nS(0, lat * 0.045, depth * 0.045), streakN = nS(2, lat * 0.31 + 0.17, depth * 0.016);
+      const below = dz - W.windowH / 2, sx = Math.abs(dx) / (W.windowW * 0.6);
+      const sill = below >= 0 ? (1 - sm(0.55, 1, sx)) * Math.exp(-below / 1.5) * (0.35 + 0.9 * h11(ci * 7 + storey * 13 + cbaseOf[wi]) * (0.5 + streakN)) : 0;
+      const slab = Math.abs(depth - Math.round(depth / E) * E), ledge = 1 - VW.ledgeAO * (1 - sm(0.1, 0.5, slab));
+      const dirt = Math.min(0.85, Math.max(0, VW.grime * (blot - 0.42) * 1.5 + VW.streak * (streakN * 0.55 + sill)));
+      const mul = (1 - dirt) * corner * ledge * (0.8 + 0.2 * sm(0, 0.6, depth)), wet = Math.min(1, sill * 1.3 + streakN * 0.35);
+      const w = wins[(cbaseOf[wi] + ci) * stories + Math.min(stories - 1, storey)];
+      const ox = Math.max(Math.abs(dx) - W.windowW / 2, 0), oz = Math.max(Math.abs(dz) - W.windowH / 2, 0), halo = Math.exp(-(ox * ox * 10 + oz * oz * 6));
+      const i = (py * AW + offPx[wi] + px) * 4;
+      atlas[i] = mul * 255; atlas[i + 1] = wet * 255; atlas[i + 2] = w && w.typ === 1 ? halo * 255 : 0; atlas[i + 3] = w && w.typ === 2 ? halo * 255 : 0;
+    }
+  }
+  const atlasTex = new DataTexture(atlas, AW, AH, RGBAFormat, UnsignedByteType); atlasTex.minFilter = LinearFilter; atlasTex.magFilter = LinearFilter; atlasTex.needsUpdate = true;
+  // per-vertex atlas uv (exact: the wall quads are linear in lat and depth)
+  const AT = [];
+  for (let wi = 0; wi < 4; wi++) { const u0 = (offPx[wi] + 1) / AW, u1 = (offPx[wi] + 1 + wallW[wi] / TX) / AW, v1 = D / (AH * (D / AH)); const flip = wi === 1 || wi === 3; AT.push(flip ? u1 : u0, 0, flip ? u0 : u1, 0, flip ? u0 : u1, v1, flip ? u1 : u0, v1); }
+  wallGeo.setAttribute('aAtlas', new Float32BufferAttribute(AT, 2));
+  const wallU = { uAtlas: { value: atlasTex }, uSpill: { value: VW.spill }, uRoughWet: { value: VW.roughWet } };
   const wallPatch = (standard) => (sh) => {
     Object.assign(sh.uniforms, U, wallU);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aWall; varying vec3 vSim; varying float vWallId;')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSim = position; vWallId = aWall;');
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aAtlas; varying vec2 vAtlas; varying float vDepthW;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvAtlas = aAtlas; vDepthW = -position.z;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-      varying vec3 vSim; varying float vWallId;
-      uniform sampler2D uNoise; uniform sampler2D uWin; uniform vec3 uLit; uniform vec3 uTv; uniform vec3 uBounce; uniform vec3 uFill; uniform float uBounceFall; uniform float uDeep; uniform float uTime;
-      uniform float uLat0[4]; uniform float uLatStep[4]; uniform float uLatCnt[4]; uniform float uColBase[4]; uniform float uHalf[4];
-      uniform float uE; uniform vec2 uWinWH; uniform float uStories; uniform float uSpill; uniform float uGrime; uniform float uStreak; uniform float uCornerAO; uniform float uLedgeAO; uniform float uRoughWet;
-      ${GLSL_HASH}\n${GLSL_FLICK(VWin.flickerFrac)}`)
+      varying vec2 vAtlas; varying float vDepthW; uniform sampler2D uAtlas; uniform vec3 uLit; uniform vec3 uTv; uniform vec3 uBounce; uniform vec3 uFill; uniform float uBounceFall; uniform float uDeep; uniform float uSpill; uniform float uRoughWet;`)
       .replace('#include <map_fragment>', `#include <map_fragment>
-        int wi = int(vWallId + 0.5);
-        float latv = wi < 2 ? vSim.x : vSim.y; float depth = -vSim.z;
-        float l0 = uLat0[0], lstep = uLatStep[0], lcnt = uLatCnt[0], cbase = uColBase[0], halfW = uHalf[0];
-        if (wi == 1) { l0 = uLat0[1]; lstep = uLatStep[1]; lcnt = uLatCnt[1]; cbase = uColBase[1]; halfW = uHalf[1]; }
-        else if (wi == 2) { l0 = uLat0[2]; lstep = uLatStep[2]; lcnt = uLatCnt[2]; cbase = uColBase[2]; halfW = uHalf[2]; }
-        else if (wi == 3) { l0 = uLat0[3]; lstep = uLatStep[3]; lcnt = uLatCnt[3]; cbase = uColBase[3]; halfW = uHalf[3]; }
-        float ci = clamp(floor((latv - l0) / lstep + 0.5), 0.0, lcnt - 1.0);
-        float dx = latv - (l0 + ci * lstep);
-        float storey = floor(depth / uE); float dz = depth - (storey * uE + uE * 0.5);
-        vec4 win = texelFetch(uWin, ivec2(int(cbase + ci), int(clamp(storey, 0.0, uStories - 1.0))), 0);
-        float blot = texture2D(uNoise, vec2(latv, depth) * 0.045).r;
-        float streakN = texture2D(uNoise, vec2(latv * 0.31 + 0.17, depth * 0.016)).b;
-        float below = dz - uWinWH.y * 0.5;
-        float sx = abs(dx) / (uWinWH.x * 0.6);
-        float sill = step(0.0, below) * (1.0 - smoothstep(0.55, 1.0, sx)) * exp(-below / 1.5) * (0.35 + 0.9 * texture2D(uNoise, vec2(dx * 1.1 + ci * 0.37, depth * 0.04)).b);
-        float corner = mix(1.0 - uCornerAO, 1.0, smoothstep(0.0, 1.0, halfW - abs(latv)));
-        float slab = abs(depth - floor(depth / uE + 0.5) * uE);
-        float ledge = mix(1.0 - uLedgeAO, 1.0, smoothstep(0.1, 0.5, slab));
-        float topFade = smoothstep(0.0, 0.6, depth);
-        float dirt = clamp(uGrime * (blot - 0.42) * 1.5 + uStreak * (streakN * 0.55 + sill), 0.0, 0.85);
-        diffuseColor.rgb *= (1.0 - dirt) * corner * ledge * mix(0.8, 1.0, topFade);
-        float wet = clamp(sill * 1.3 + streakN * 0.35, 0.0, 1.0);`)
+        vec4 atl = texture2D(uAtlas, vAtlas); diffuseColor.rgb *= atl.r; float wet = atl.g;`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-        float typ = floor(win.r * 255.0 / 85.0 + 0.5);
-        float fk = flick(win.g, uTime, typ);
-        vec3 wl = typ > 1.5 ? uTv * fk : (typ > 0.5 ? uLit * fk : vec3(0.0));
-        float ox = max(abs(dx) - uWinWH.x * 0.5, 0.0), oz = max(abs(dz) - uWinWH.y * 0.5, 0.0);
-        float halo = exp(-(ox * ox * 10.0 + oz * oz * 6.0));
-        totalEmissiveRadiance += diffuseColor.rgb * (wl * halo * uSpill + uBounce * exp(-(uDeep - depth) / uBounceFall) + uFill);`);
+        totalEmissiveRadiance += diffuseColor.rgb * ((uLit * atl.b + uTv * atl.a) * uSpill + uBounce * exp(-(uDeep - vDepthW) / uBounceFall) + uFill);`);
     if (standard) sh.fragmentShader = sh.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, uRoughWet, wet);');
   };
   const wallHi = new MeshStandardMaterial({ map: bricks.map, normalMap: bricks.normalMap, roughnessMap: bricks.roughnessMap, roughness: 1, metalness: 0, side: DoubleSide });
@@ -195,14 +195,14 @@ export function createWell(zup, cfg, vis, noiseTex, aniso, U) {
 
   // ---------- window frames (instanced, merged frame + mullions + sill + lintel) ----------
   const fw = W.windowW, fh = W.windowH, fparts = [];
-  const fbox = (x, y, z, sx, sy, sz, hex) => { const g = new BoxGeometry(sx, sy, sz); g.translate(x, y, z); const c = C(hex), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new Float32BufferAttribute(a, 3)); fparts.push(g); };
+  const fbox = (x, y, z, sx, sy, sz, hex) => { const g = new BoxGeometry(sx, sy, sz); g.setIndex(Array.from(g.index.array.slice(0, 30))); g.translate(x, y, z); const c = C(hex), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new Float32BufferAttribute(a, 3)); fparts.push(g); };
   const fr = 0.08;
   fbox(0, fh / 2 + fr / 2, 0.025, fw + 2 * fr, fr, 0.07, VWin.frame); fbox(0, -fh / 2 - fr / 2, 0.025, fw + 2 * fr, fr, 0.07, VWin.frame);
   fbox(-fw / 2 - fr / 2, 0, 0.025, fr, fh, 0.07, VWin.frame); fbox(fw / 2 + fr / 2, 0, 0.025, fr, fh, 0.07, VWin.frame);
   fbox(0, fh * 0.18, 0.012, fw, 0.035, 0.03, VWin.frame); fbox(0, -fh * 0.12, 0.012, 0.035, fh * 0.7, 0.03, VWin.frame);
-  fbox(0, -fh / 2 - fr - 0.04, 0.07, fw + 0.32, 0.08, 0.16, VWin.sill); fbox(0, fh / 2 + fr + 0.07, 0.02, fw + 0.26, 0.14, 0.05, VWin.sill);
+  fbox(0, -fh / 2 - fr - 0.04, 0.07, fw + 0.32, 0.08, 0.16, VWin.sill);
   const frameGeo = mergeGeometries(fparts.map((g) => g.toNonIndexed()));
-  const frameWins = wins.filter((w) => E * w.s < detail);
+  const frameWins = wins.filter((w) => E * w.s < VWin.frameDepth);
   const frames = new InstancedMesh(frameGeo, out.propHi, frameWins.length);
   frameWins.forEach((w, i) => frames.setMatrixAt(i, basisFor(w.c.wall, w.c.lat, E * w.s + E / 2, 0.0, mm)));
   frames.frustumCulled = false; zup.add(frames); out.meshes.frames = frames;
@@ -232,9 +232,9 @@ export function createWell(zup, cfg, vis, noiseTex, aniso, U) {
   wallPipe('L', 4.2); wallPipe('R', -4.2); wallPipe('L', 1.4); wallPipe('R', -1.4);
   // caged ladders (low protrusion so they never hide a climber)
   for (const [wall, lat] of [['L', -4.2], ['R', 4.2]]) {
-    for (const s of [-1, 1]) { const p = onWall(wall, lat + s * 0.22, 0.17, detail / 2); const ax = wall === 'N' || wall === 'S'; box(p[0], p[1], p[2], ax ? 0.05 : 0.05, ax ? 0.05 : 0.05, detail, VP.ladder, 0.05); }
-    for (let d = 0.3; d < detail; d += 0.34) wbox(wall, lat, 0.17, d, 0.44, 0.03, 0.03, VP.ladder, 0.1);
-    for (let d = 0.8; d < detail; d += 1.1) { wbox(wall, lat - 0.31, 0.13, d, 0.03, 0.24, 0.04, VP.ladder, 0.1); wbox(wall, lat + 0.31, 0.13, d, 0.03, 0.24, 0.04, VP.ladder, 0.1); wbox(wall, lat, 0.25, d, 0.65, 0.03, 0.04, VP.ladder, 0.1); }
+    for (const s of [-1, 1]) { const p = onWall(wall, lat + s * 0.22, 0.17, VWin.frameDepth / 2); box(p[0], p[1], p[2], 0.05, 0.05, VWin.frameDepth, VP.ladder, 0.05); }
+    for (let d = 0.3; d < VWin.frameDepth; d += 0.45) wbox(wall, lat, 0.17, d, 0.44, 0.03, 0.03, VP.ladder, 0.1);
+    for (let d = 0.8; d < VWin.frameDepth; d += 1.6) { wbox(wall, lat - 0.31, 0.13, d, 0.03, 0.24, 0.04, VP.ladder, 0.1); wbox(wall, lat + 0.31, 0.13, d, 0.03, 0.24, 0.04, VP.ladder, 0.1); wbox(wall, lat, 0.25, d, 0.65, 0.03, 0.04, VP.ladder, 0.1); }
   }
   // vents and junction boxes between windows (flush)
   for (let s = 0; s * E < detail; s++) {
