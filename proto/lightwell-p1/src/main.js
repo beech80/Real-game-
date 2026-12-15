@@ -238,7 +238,12 @@ function autoQuality(dt) {
   armT += dt; if (armT < vis.quality.autoArmAfterSeconds) return;
   emaFps += (1 / Math.max(dt, 1e-3) - emaFps) * Math.min(1, dt / 0.5);
   underFor = emaFps < vis.quality.autoLowFps ? underFor + dt : 0;
-  if (underFor >= vis.quality.autoLowSeconds) { qLog.push({ t: performance.now(), fps: emaFps, from: view.quality, to: 'low' }); view.setQuality('low'); }
+  if (underFor >= vis.quality.autoLowSeconds) {
+    // step 1: drop the internal render scale (keeps bloom and grade); step 2: the low tier
+    if (view.scale > vis.quality.autoScale) { qLog.push({ t: performance.now(), fps: emaFps, from: 'high@1', to: 'high@' + vis.quality.autoScale }); view.setScale(vis.quality.autoScale); }
+    else { qLog.push({ t: performance.now(), fps: emaFps, from: 'high@' + view.scale, to: 'low' }); view.setQuality('low'); }
+    underFor = 0; armT = 0;
+  }
 }
 function pct(a, p) { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; }
 function perfStats(n = 600) {

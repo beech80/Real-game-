@@ -127,12 +127,12 @@ export function createWell(zup, cfg, vis, noiseTex, aniso, U) {
     void key;
   };
   const propMat = (key, standard) => { const m = standard ? new MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0.15 }) : new MeshLambertMaterial({ vertexColors: true }); m.onBeforeCompile = bouncePatch(key); m.customProgramCacheKey = () => 'lw-prop-' + (standard ? 'hi' : 'lo'); return m; };
-  out.propHi = propMat('hi', true); out.propLo = propMat('lo', false);
+  out.propHi = propMat('hi', vis.props.pbr); out.propLo = propMat('lo', false);
 
   // ---------- window glass: interior mapping ----------
   const glassGeo = new PlaneGeometry(W.windowW, W.windowH);
   const glassMat = new ShaderMaterial({
-    uniforms: { ...U, uRoom: { value: [VWin.roomWidth, VWin.roomHeight] }, uDark: { value: VWin.darkIntensity }, uRefl: { value: VWin.reflect }, uReflA: { value: C(L.hemiSky) }, uReflB: { value: C(L.glow).multiplyScalar(0.8) }, uWinWH: wallU.uWinWH },
+    uniforms: { ...U, uRoom: { value: [VWin.roomWidth, VWin.roomHeight] }, uDark: { value: VWin.darkIntensity }, uRefl: { value: VWin.reflect }, uReflA: { value: C(L.hemiSky) }, uReflB: { value: C(L.glow).multiplyScalar(0.8) }, uWinWH: { value: [W.windowW, W.windowH] } },
     vertexShader: `
       attribute vec4 aWin; varying vec2 vP; varying vec3 vD; varying vec4 vWin; varying float vFogDepth; varying float vDepth;
       void main() {
@@ -185,6 +185,8 @@ export function createWell(zup, cfg, vis, noiseTex, aniso, U) {
         // frame shadow at the glass edge
         vec2 e = abs(vP) / (uWinWH * 0.5); col *= 0.55 + 0.45 * (1.0 - smoothstep(0.86, 1.0, max(e.x, e.y)));
         gl_FragColor = vec4(applyFog(col, vFogDepth), 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
       }`,
   });
   const glass = new InstancedMesh(glassGeo, glassMat, wins.length);
@@ -266,7 +268,9 @@ export function createWell(zup, cfg, vis, noiseTex, aniso, U) {
       void main(){ vec2 p = (vUv - 0.5) * vec2(1.0, 2.2); float r = length(p);
         float n = texture2D(uNoise, vUv * vec2(1.0, 2.2) * 1.3 + vec2(uTime * 0.013, -uTime * 0.021)).r * 0.6 + texture2D(uNoise, vUv * 2.7 - vec2(uTime * 0.017, uTime * 0.008)).g * 0.6;
         vec3 c = uGlow * (0.55 + 0.6 * n) + uCore * exp(-r * r * 7.0) * (0.75 + 0.5 * n);
-        gl_FragColor = vec4(c, 1.0); }`,
+        gl_FragColor = vec4(c, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment> }`,
   });
   const glowPlane = new Mesh(new PlaneGeometry(W.sizeX, W.sizeY), glowMat); glowPlane.position.z = -D; zup.add(glowPlane);
   const sprC = new Color(1, 1, 1).multiplyScalar(VA.spriteIntensity);
@@ -284,7 +288,9 @@ export function createWell(zup, cfg, vis, noiseTex, aniso, U) {
         float b = texture2D(uNoise, q * 1.9 - vH.x * 1.3 - vec2(uTime * uScroll * 0.7, -uTime * uScroll)).r;
         float m = 0.35 + 0.65 * smoothstep(0.25, 0.95, a * 0.6 + b * 0.5);
         float f = exp(-uFogDensity * uFogDensity * vFogDepth * vFogDepth * 0.45);
-        gl_FragColor = vec4(uHaze * m * (0.35 + 0.65 * f) * vH.y, 1.0); }`,
+        gl_FragColor = vec4(uHaze * m * (0.35 + 0.65 * f) * vH.y, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment> }`,
   });
   const haze = new InstancedMesh(hazeGeo, hazeMat, hz.length);
   hz.forEach((d, i) => { mm.makeTranslation(0, 0, -d); haze.setMatrixAt(i, mm); hzA.set([i * 0.37, 0.6 + 0.4 * (d / D)], i * 2); });

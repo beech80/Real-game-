@@ -34,7 +34,9 @@ namespace Lightwell.Game
                 V.Add(a); V.Add(b); V.Add(c); V.Add(d);
                 for (int k = 0; k < 4; k++) { N.Add(n); C.Add(Tint); }
                 UV.Add(new Vector2(uv0.x, uv0.y)); UV.Add(new Vector2(uv1.x, uv0.y)); UV.Add(new Vector2(uv1.x, uv1.y)); UV.Add(new Vector2(uv0.x, uv1.y));
-                T.Add(i); T.Add(i + 2); T.Add(i + 1); T.Add(i); T.Add(i + 3); T.Add(i + 2);
+                // front face follows the requested normal whatever order the corners came in
+                if (Vector3.Dot(Vector3.Cross(c - a, b - a), n) >= 0) { T.Add(i); T.Add(i + 2); T.Add(i + 1); T.Add(i); T.Add(i + 3); T.Add(i + 2); }
+                else { T.Add(i); T.Add(i + 1); T.Add(i + 2); T.Add(i); T.Add(i + 2); T.Add(i + 3); }
             }
 
             public void Box(Vector3 c, Vector3 size, Quaternion rot, float uvScale = 0)

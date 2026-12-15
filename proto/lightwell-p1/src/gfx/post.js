@@ -61,8 +61,9 @@ export function createPost(renderer, vis) {
   });
 
   const P = { rtScene, hdr, samples: rtScene.samples };
-  P.setSize = (w, h) => {
-    rtScene.setSize(w, h);
+  // s = internal render scale (dynamic resolution step before the low tier); the composite always writes full resolution
+  P.setSize = (w, h, s = 1) => {
+    rtScene.setSize(Math.max(4, Math.round(w * s)), Math.max(4, Math.round(h * s)));
     const r = vis.post.bloomRes, w1 = Math.max(4, Math.round(w * r)), h1 = Math.max(4, Math.round(h * r));
     a1.setSize(w1, h1); b1.setSize(w1, h1); a2.setSize(Math.max(2, w1 >> 1), Math.max(2, h1 >> 1)); b2.setSize(Math.max(2, w1 >> 1), Math.max(2, h1 >> 1));
     comp.uniforms.uAspect.value = w / h; comp.uniforms.uRes.value.set(w, h);

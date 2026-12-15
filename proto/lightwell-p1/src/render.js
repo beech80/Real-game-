@@ -41,7 +41,8 @@ export function createView(canvas, cfg, flags, vis) {
 
   // ---- quality ----
   const forced = flags.low ? 'low' : flags.high ? 'high' : null;
-  V.quality = forced || vis.quality.default;
+  V.quality = forced || vis.quality.default; V.scale = vis.quality.renderScale;
+  V.setScale = (s) => { V.scale = s; if (V.cam) V.resize(V.cam.w, V.cam.h, V.cam); };
   V.setQuality = (q) => {
     if (q !== 'low' && q !== 'high') return;
     V.quality = q; well.setQuality(q); fx.setQuality(q);
@@ -69,7 +70,7 @@ export function createView(canvas, cfg, flags, vis) {
   V.resize = (w, h, cam) => {
     V.cam = cam; V.dpr = Math.min(window.devicePixelRatio || 1, V.quality === 'low' ? Math.min(L.dprCap, vis.quality.lowDprCap) : L.dprCap);
     renderer.setPixelRatio(V.dpr); renderer.setSize(w, h, false);
-    const bw = Math.round(w * V.dpr), bh = Math.round(h * V.dpr); post.setSize(bw, bh);
+    const bw = Math.round(w * V.dpr), bh = Math.round(h * V.dpr); post.setSize(bw, bh, V.scale);
     camera.aspect = w / h; camera.fov = cam.fovDeg; V.baseFov = cam.fovDeg; camera.updateProjectionMatrix();
     camera.position.set(...toThree(0, 0, cfg.camera.z)); camera.up.set(...toThree(cam.up[0], cam.up[1], 0)); camera.lookAt(0, 0, 0);
     camera.updateMatrixWorld(); V.baseQuat = camera.quaternion.clone();

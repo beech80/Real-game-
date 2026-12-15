@@ -69,13 +69,13 @@ export function shinGeo() {
 export function handGeo() {
   const m = new MB(); m.box(-0.5, 0.5, 0, 0.52, -0.22, 0.22);
   const fx = [-0.37, -0.12, 0.13, 0.38], fl = [0.86, 0.98, 0.95, 0.8];
-  fx.forEach((x, i) => { m.box(x - 0.1, x + 0.1, 0.5, fl[i], -0.16, 0.14, 0.95); m.box(x - 0.09, x + 0.09, fl[i] - 0.04, fl[i] + 0.12, -0.36, -0.06, 0.9); });
+  fx.forEach((x, i) => { m.box(x - 0.1, x + 0.1, 0.5, fl[i] + 0.1, -0.3, 0.1, 0.92); });  // fingers, curled toward the wall
   m.box(0.46, 0.7, 0.12, 0.5, -0.3, 0.05, 0.95); return m.geo();
 }
 
 // head: face is +Z, crown +Y. Deformed sphere: narrow skull, jaw forward, brow ridge, dark eye sockets and mouth slit (baked shade).
 export function headGeo() {
-  const g = new SphereGeometry(1, 10, 8).toNonIndexed(), p = g.attributes.position, n = p.count, sh = new Float32Array(n), v = new Vector3();
+  const g = new SphereGeometry(1, 9, 7).toNonIndexed(), p = g.attributes.position, n = p.count, sh = new Float32Array(n), v = new Vector3();
   for (let i = 0; i < n; i++) {
     v.fromBufferAttribute(p, i); const o = v.clone();
     v.x *= 0.86; v.y *= 1.08; v.z *= 0.96;

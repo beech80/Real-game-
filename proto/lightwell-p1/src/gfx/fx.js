@@ -26,7 +26,9 @@ export function createFx(zup, cfg, vis, U) {
         float soft = mix(smoothstep(1.0, 0.0, r), smoothstep(1.0, 0.35, r), vA.y);
         float a = vA.x * soft; float f = 1.0 - exp(-uFogDensity * uFogDensity * vFogDepth * vFogDepth);
         vec3 c = vA.y > 0.5 ? applyFog(vCol, vFogDepth) : vCol * (1.0 - f);
-        gl_FragColor = vec4(c * a, a * vA.y); }`,
+        gl_FragColor = vec4(c * a, a * vA.y);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment> }`,
   });
   const pts = new Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 3; zup.add(pts);
   const rng = mulberry32(99), arng = mulberry32(1234);
@@ -103,7 +105,7 @@ export function createFx(zup, cfg, vis, U) {
   const trMat = new ShaderMaterial({
     uniforms: { uCol: { value: new Color(cfg.look.tracer).multiplyScalar(F.tracerIntensity) } }, transparent: true, depthWrite: false, blending: AdditiveBlending,
     vertexShader: 'attribute float aT; varying float vA; varying float vT; void main(){ vA = position.z + 0.5; vT = aT; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }',
-    fragmentShader: 'uniform vec3 uCol; varying float vA; varying float vT; void main(){ gl_FragColor = vec4(uCol * vT * (0.15 + 0.85 * vA * vA), 1.0); }',
+    fragmentShader: 'uniform vec3 uCol; varying float vA; varying float vT; void main(){ gl_FragColor = vec4(uCol * vT * (0.15 + 0.85 * vA * vA), 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',
   });
   const tracerMesh = new InstancedMesh(trGeo, trMat, TR); tracerMesh.count = 0; tracerMesh.frustumCulled = false; tracerMesh.instanceMatrix.setUsage(DynamicDrawUsage); zup.add(tracerMesh);
   const tracers = [], tq = new Quaternion(), tm = new Matrix4(), tv = new Vector3(), tc = new Vector3(), ts = new Vector3(), Zf = new Vector3(0, 0, 1);
