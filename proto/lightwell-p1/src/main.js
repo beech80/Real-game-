@@ -18,13 +18,16 @@ const calm = !!flags.calm, haptics = !flags.nohaptic && typeof navigator !== 'un
 const sim = new Sim(cfg, { seed, stress: !!flags.stress });
 const gun = new Gun(cfg.gun), hs = new HitStop(cfg.feel), trauma = new Trauma({ ...cfg.feel }, calm); trauma.f.kickDegHint = cfg.gun.kickDeg;
 const audio = createAudio(cfg, flags);
-const view = createView(canvas, cfg, flags);
+// visual tunables: the alt tuning file only changes gameplay, so it falls back to the main visual block (cfg itself is never mutated)
+const vis = cfg.visual || cfgMain.visual;
+const view = createView(canvas, cfg, flags, vis);
 let cam = null, W = 0, H = 0;
 
 // ---------- state ----------
 let frameIndex = 0, lastMs = performance.now(), acc = 0, rt = 0, paused = false, manual = false, titleUp = !flags.stress, runIndex = 0;
 let frozenMs = 0, tip = 0, overRealMs = 0, cardShownMs = 0, lastHit = null, muzzleUntil = 0, pendingFlash = null, shotSeq = 0;
 let best = 0; try { best = +(localStorage.getItem('lightwell.best') || 0) || 0; } catch (e) { /* sandboxed: keep in memory */ }
+let prevBest = best;
 const flashUntil = new Map(), pointers = new Map(), counters = new Map(), inputLog = [], flashLog = [], frames = [], frameTimes = [];
 const gunRng = mulberry32(seed * 31 + 5);
 const hooksOn = !!flags.test;
@@ -36,19 +39,27 @@ function layout() {
 window.addEventListener('resize', layout); window.addEventListener('orientationchange', layout); layout();
 
 // ---------- UI ----------
-const el = { score: $('score'), best: $('best'), lives: $('lives'), title: $('title'), ring: $('ring'), hint: $('hint'), card: $('card'), paused: $('paused'), reticle: $('reticle'), dbg: $('dbg') };
+const el = { score: $('score'), best: $('best'), lives: $('lives'), ammo: $('ammo'), title: $('title'), ring: $('ring'), hint: $('hint'), card: $('card'), paused: $('paused'), reticle: $('reticle'), dbg: $('dbg') };
 const edges = { top: $('e-top'), bottom: $('e-bottom'), left: $('e-left'), right: $('e-right') };
 let lastScore = -1, lastLives = -1, lastBest = -1;
 const place = (n, x, y) => { n.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; };
 function updateHud() {
-  if (sim.score !== lastScore) { el.score.textContent = sim.score; lastScore = sim.score; }
+  if (sim.score !== lastScore) { el.score.textContent = sim.score; if (lastScore >= 0 && sim.score > lastScore) { el.score.classList.remove('bump'); void el.score.offsetWidth; el.score.classList.add('bump'); } lastScore = sim.score; }
   const b = Math.max(best, sim.score); if (b !== lastBest) { el.best.textContent = 'BEST ' + b; lastBest = b; }
   if (sim.lives !== lastLives) { el.lives.innerHTML = Array.from({ length: cfg.lives }, (_, i) => `<i class="${i < sim.lives ? '' : 'off'}"></i>`).join(''); lastLives = sim.lives; }
+  const ak = gun.reloading ? -1 : gun.ammo;
+  if (ak !== lastAmmo) {
+    if (!el.ammo.children.length) el.ammo.innerHTML = '<i></i>'.repeat(cfg.gun.magazine);
+    el.ammo.classList.toggle('rl', ak < 0); [...el.ammo.children].forEach((n, i) => n.classList.toggle('off', ak >= 0 && i >= ak)); lastAmmo = ak;
+  }
 }
+let lastAmmo = -2;
 function showChain(ev) {
   let c = counters.get(ev.chain);
   if (!c) { const free = [...document.querySelectorAll('.cnt')].find((n) => !n.dataset.chain || performance.now() > +n.dataset.until); if (!free) return; c = { n: free }; counters.set(ev.chain, c); free.dataset.chain = ev.chain; const p = cam.project(ev.x, ev.y, -ev.depth); c.x = p.x; c.y = p.y; }
-  c.n.textContent = 'x' + ev.links; c.n.style.display = 'block'; c.n.dataset.until = performance.now() + cfg.fall.counterSeconds * 1000; c.t0 = performance.now();
+  c.n.firstChild.textContent = 'x' + ev.links; c.n.style.display = 'block';
+  c.n.classList.toggle('big', ev.links >= 5 && ev.links < 8); c.n.classList.toggle('huge', ev.links >= 8);
+  c.n.classList.remove('pop'); void c.n.offsetWidth; c.n.classList.add('pop'); c.n.dataset.until = performance.now() + cfg.fall.counterSeconds * 1000; c.t0 = performance.now();
 }
 function updateCounters(now) {
   for (const [id, c] of counters) {
@@ -69,7 +80,7 @@ function shoot(x, y, spread, kind, nowMs) {
   const assist = pickAssist(sim.zombies, cam, x, y, cfg.gun, cfg.zombies);
   const res = sim.shoot(r.o, d, assist);
   view.tracer(view.gunPoint, res.point, nowMs);
-  muzzleUntil = nowMs + 70; pendingFlash = ++shotSeq;
+  muzzleUntil = nowMs + 70; pendingFlash = ++shotSeq; view.onShot(nowMs);
   trauma.add(cfg.feel.traumaShot); trauma.addKick(cfg.gun.kickDeg);
   audio.gunshot();
   inputLog.push({ type: 'shot', seq: shotSeq, t: nowMs, kind, x, y, hit: res.hit, part: res.part || null, frame: frameIndex });
@@ -91,6 +102,7 @@ sim.on((ev) => {
       if (!ev.killed) { flashUntil.set(ev.id, now + cfg.feel.flashMs); }
       if (ev.part === 'head') audio.headHit(); else audio.bodyHit();
       if (z && ev.p && !ev.killed) view.burst(ev.p[0], ev.p[1], ev.p[2], 6, [z.nx, z.ny]);
+      view.onHit(ev.id, now, ev.p, z ? [z.nx, z.ny] : null, ev.killed, ev.type === 'brute');
       break;
     }
     case 'kill': {
@@ -123,6 +135,7 @@ sim.on((ev) => {
     case 'over': {
       overRealMs = now; best = Math.max(best, sim.score);
       try { localStorage.setItem('lightwell.best', String(best)); } catch (e) { /* ignore */ }
+      el.card.classList.toggle('newbest', ev.score > 0 && ev.score >= best && ev.score > prevBest);
       $('c-time').textContent = ev.held.toFixed(1) + ' s'; $('c-drop').textContent = ev.dropped; $('c-chain').textContent = 'x' + ev.bestChain; $('c-score').textContent = ev.score; $('c-best').textContent = best;
       break;
     }
@@ -134,7 +147,7 @@ sim.on((ev) => {
 function pos(e) { return { x: e.clientX, y: e.clientY }; }
 function restart() {
   runIndex++; sim.reset(seed + runIndex); gun.reset(); hs.remaining = 0; acc = 0; tip = 0; overRealMs = 0; cardShownMs = 0;
-  el.card.style.display = 'none'; canvas.style.opacity = '1'; lastScore = lastLives = lastBest = -1; flashUntil.clear(); lastHit = null;
+  el.card.style.display = 'none'; el.card.classList.remove('show'); prevBest = best; canvas.style.opacity = '1'; lastScore = lastLives = lastBest = -1; flashUntil.clear(); lastHit = null;
   inputLog.push({ type: 'restart', t: performance.now(), frame: frameIndex });
 }
 function onDown(e) {
@@ -193,14 +206,15 @@ function frame() {
   if (sim.phase === 'over' && overRealMs) {
     const k = Math.min(1, (nowMs - overRealMs) / (cfg.camera.tipSeconds * 1000));
     if (calm) canvas.style.opacity = String(1 - 0.6 * k); else tip = k;
-    if (k >= 1 && !cardShownMs) { cardShownMs = nowMs; el.card.style.display = 'block'; }
+    if (k >= 1 && !cardShownMs) { cardShownMs = nowMs; el.card.style.display = 'block'; el.card.classList.add('show'); }
   }
   // shake / kick -> canvas transform (all zero under #calm)
   const off = trauma.offset(), kickPx = trauma.kick > 0 ? cam.f * Math.tan((trauma.kick * Math.PI) / 180) : 0;
   V.off = { x: off.x, y: off.y + kickPx, rot: off.rot, kickPx };
   canvas.style.transform = (off.x || off.y || kickPx || off.rot) ? `translate(${off.x.toFixed(2)}px,${(off.y + kickPx).toFixed(2)}px) rotate(${off.rot.toFixed(3)}deg) scale(1.04)` : '';
 
-  view.render(sim, { rt, dt, alpha: sim.phase === 'ready' ? 1 : acc / cfg.sim.step, nowMs, flashUntil, tip, muzzleUntil, calmWin: false });
+  view.render(sim, { rt, dt: paused ? 0 : dt, alpha: sim.phase === 'ready' ? 1 : acc / cfg.sim.step, nowMs, flashUntil, tip, muzzleUntil, frozen: hs.remaining > 0 });
+  autoQuality(dt);
   if (pendingFlash) { flashLog.push({ seq: pendingFlash, frame: frameIndex, t: nowMs }); pendingFlash = null; }
   if (frameIndex === 2) { document.documentElement.dataset.ready = '1'; }
 
@@ -215,6 +229,17 @@ function frame() {
   for (const k in edges) edges[k].style.opacity = String(inten[k]);
   if (flags.debug && nowMs > dbgNext) { dbgNext = nowMs + 250; el.dbg.style.display = 'block'; el.dbg.textContent = perfText(); }
 }
+// ---------- quality tier: #low / #high force it; otherwise drop to low if fps stays under autoLowFps for autoLowSeconds ----------
+// Off under #test (so evidence and tests see a fixed tier) unless #autoq is also set.
+const autoOn = !flags.low && !flags.high && (!hooksOn || !!flags.autoq);
+let emaFps = 60, underFor = 0, armT = 0; const qLog = [];
+function autoQuality(dt) {
+  if (!autoOn || view.quality === 'low' || paused || document.hidden || dt <= 0) return;
+  armT += dt; if (armT < vis.quality.autoArmAfterSeconds) return;
+  emaFps += (1 / Math.max(dt, 1e-3) - emaFps) * Math.min(1, dt / 0.5);
+  underFor = emaFps < vis.quality.autoLowFps ? underFor + dt : 0;
+  if (underFor >= vis.quality.autoLowSeconds) { qLog.push({ t: performance.now(), fps: emaFps, from: view.quality, to: 'low' }); view.setQuality('low'); }
+}
 function pct(a, p) { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; }
 function perfStats(n = 600) {
   const a = frameTimes.slice(-n), avg = a.reduce((x, y) => x + y, 0) / (a.length || 1);
@@ -222,7 +247,7 @@ function perfStats(n = 600) {
 }
 function perfText() {
   const s = perfStats(), l = audio.latency();
-  return `fps ${s.fps.toFixed(1)}  frame p50 ${s.p50.toFixed(1)} p95 ${s.p95.toFixed(1)} p99 ${s.p99.toFixed(1)} ms\ndraws ${s.drawCalls} tris ${s.triangles}  alive ${s.alive}  dpr ${view.dpr}\naudio base ${l ? l.baseLatency?.toFixed(4) : '-'} out ${l ? l.outputLatency?.toFixed(4) : '-'}\nwave ${sim.nextWave - 1}  t ${sim.time.toFixed(1)}  seed ${seed}`;
+  return `fps ${s.fps.toFixed(1)}  frame p50 ${s.p50.toFixed(1)} p95 ${s.p95.toFixed(1)} p99 ${s.p99.toFixed(1)} ms\ndraws ${s.drawCalls} tris ${s.triangles}  alive ${s.alive}  dpr ${view.dpr}  q ${view.quality}\naudio base ${l ? l.baseLatency?.toFixed(4) : '-'} out ${l ? l.outputLatency?.toFixed(4) : '-'}\nwave ${sim.nextWave - 1}  t ${sim.time.toFixed(1)}  seed ${seed}`;
 }
 const V = { off: { x: 0, y: 0, rot: 0, kickPx: 0 } };
 
@@ -243,6 +268,7 @@ if (hooksOn) {
     pauseButton: () => { const r = $('pause').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; },
     audioState: () => audio.state(), thudLog: () => audio.thudLog, latency: () => audio.latency(), drawCalls: () => view.drawCalls(),
     setTrauma: (v) => { trauma.v = v; }, resetRun: () => restart(),
+    quality: () => view.quality, setQuality: (q) => view.setQuality(q), qualityLog: () => qLog, visual: () => vis,
   };
 }
 requestAnimationFrame(frame);
