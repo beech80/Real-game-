@@ -92,11 +92,14 @@ namespace Lightwell.Game
             RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Exponential; RenderSettings.fogColor = look.Fog; RenderSettings.fogDensity = (float)look.L["fogDensity"].D;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
             float hi = (float)look.L["hemiIntensity"].D;
-            RenderSettings.ambientSkyColor = look.HemiSky * hi * 1.6f; RenderSettings.ambientEquatorColor = Color.Lerp(look.HemiSky, look.HemiGround, 0.45f) * hi * 0.9f; RenderSettings.ambientGroundColor = look.HemiGround * hi * 1.3f;
+            // the prototype's wall shader adds a cool fill (visual.wall.fill x fillIntensity) on top of the hemisphere light;
+            // in URP that fill is the horizon band of the trilight ambient, which is what the vertical walls see
+            float fillI = look.VF("wall", "fillIntensity");
+            RenderSettings.ambientSkyColor = look.HemiSky * hi * 2.3f; RenderSettings.ambientEquatorColor = look.VC("wall", "fill") * fillI * 0.44f; RenderSettings.ambientGroundColor = look.HemiGround * hi * 1.15f;
             RenderSettings.skybox = null;
             mainCamera.clearFlags = CameraClearFlags.SolidColor; mainCamera.backgroundColor = look.Fog;
-            headlamp.color = look.Headlamp; headlamp.spotAngle = (float)look.L["headlampAngleDeg"].D; headlamp.innerSpotAngle = headlamp.spotAngle * (1 - (float)look.L["headlampPenumbra"].D);
-            headlamp.range = (float)look.L["headlampDistance"].D; headlamp.intensity = (float)look.L["headlampIntensity"].D * 0.2f; headlamp.shadows = LightShadows.None;
+            headlamp.color = look.Headlamp; headlamp.spotAngle = 2f * (float)look.L["headlampAngleDeg"].D; headlamp.innerSpotAngle = headlamp.spotAngle * (1 - (float)look.L["headlampPenumbra"].D); // three.js angle is the half-angle, Unity spotAngle the full cone
+            headlamp.range = (float)look.L["headlampDistance"].D; headlamp.intensity = (float)look.L["headlampIntensity"].D; // candela with inverse-square falloff in both renderers headlamp.shadows = LightShadows.None;
             if (CinemachineImpulseManager.Instance != null) CinemachineImpulseManager.Instance.IgnoreTimeScale = true;
             var d = impulse.ImpulseDefinition; d.ImpulseType = CinemachineImpulseDefinition.ImpulseTypes.Uniform; d.ImpulseShape = CinemachineImpulseDefinition.ImpulseShapes.Bump; d.ImpulseDuration = 0.25f;
         }

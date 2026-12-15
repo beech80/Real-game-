@@ -188,10 +188,10 @@ namespace Lightwell.EditorTools
             b.scatter.overrideState = true; b.scatter.value = 0.72f; b.tint.overrideState = true; b.tint.value = Look.Hex("#FFE2C4");
             b.highQualityFiltering.overrideState = true; b.highQualityFiltering.value = false;
             var ca = Over<ColorAdjustments>(p);
-            ca.postExposure.overrideState = true; ca.postExposure.value = Mathf.Log(look.VF("post", "exposure"), 2) + 0.15f;
+            ca.postExposure.overrideState = true; ca.postExposure.value = Mathf.Log(look.VF("post", "exposure") / 0.6f, 2); // three.js ACESFilmic pre-scales by exposure / 0.6
             ca.contrast.overrideState = true; ca.contrast.value = 14f; ca.saturation.overrideState = true; ca.saturation.value = 6f;
             var st = Over<SplitToning>(p); // warm rot from below, cold small light from above
-            st.shadows.overrideState = true; st.shadows.value = look.HemiSky; st.highlights.overrideState = true; st.highlights.value = Look.Hex("#F0A060"); st.balance.overrideState = true; st.balance.value = -12f;
+            st.shadows.overrideState = true; st.shadows.value = Look.Hex("#6B619E"); st.highlights.overrideState = true; st.highlights.value = Look.Hex("#F0A060"); st.balance.overrideState = true; st.balance.value = 0f;
             var v = Over<Vignette>(p); v.intensity.overrideState = true; v.intensity.value = 0.34f; v.smoothness.overrideState = true; v.smoothness.value = 0.45f;
             v.color.overrideState = true; v.color.value = look.WindowDark;
             var fg = Over<FilmGrain>(p); fg.type.overrideState = true; fg.type.value = FilmGrainLookup.Medium1; fg.intensity.overrideState = true; fg.intensity.value = 0.22f; fg.response.overrideState = true; fg.response.value = 0.8f;
@@ -235,7 +235,7 @@ namespace Lightwell.EditorTools
             var impGo = new GameObject("Impulse"); var imp = impGo.AddComponent<CinemachineImpulseSource>();
             imp.ImpulseDefinition.ImpulseType = CinemachineImpulseDefinition.ImpulseTypes.Uniform; imp.ImpulseDefinition.ImpulseShape = CinemachineImpulseDefinition.ImpulseShapes.Bump;
 
-            var lampGo = new GameObject("Headlamp"); var lamp = lampGo.AddComponent<Light>(); lamp.type = LightType.Spot; lamp.color = look.Headlamp; lamp.range = 45; lamp.spotAngle = 55;
+            var lampGo = new GameObject("Headlamp"); var lamp = lampGo.AddComponent<Light>(); lamp.type = LightType.Spot; lamp.color = look.Headlamp; lamp.range = 45; lamp.spotAngle = 110;
             lampGo.transform.SetPositionAndRotation(camGo.transform.position, camGo.transform.rotation);
 
             var volGo = new GameObject("Global Volume"); var vol = volGo.AddComponent<Volume>(); vol.isGlobal = true; vol.sharedProfile = profile; vol.priority = 1;
@@ -254,7 +254,8 @@ namespace Lightwell.EditorTools
 
             RenderSettings.skybox = null; RenderSettings.fog = true; RenderSettings.fogColor = look.Fog; RenderSettings.fogMode = FogMode.Exponential;
             RenderSettings.fogDensity = (float)look.L["fogDensity"].D; RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = look.HemiSky; RenderSettings.ambientEquatorColor = Color.Lerp(look.HemiSky, look.HemiGround, 0.4f); RenderSettings.ambientGroundColor = look.HemiGround;
+            float hi = (float)look.L["hemiIntensity"].D; // same values LightwellGame.SetupScene applies at runtime
+            RenderSettings.ambientSkyColor = look.HemiSky * hi * 2.3f; RenderSettings.ambientEquatorColor = look.VC("wall", "fill") * look.VF("wall", "fillIntensity") * 0.44f; RenderSettings.ambientGroundColor = look.HemiGround * hi * 1.15f;
 
             Directory.CreateDirectory("Assets/Scenes");
             EditorSceneManager.SaveScene(scene, ScenePath);

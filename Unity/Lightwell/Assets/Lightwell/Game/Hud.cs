@@ -12,7 +12,7 @@ namespace Lightwell.Game
     public sealed class Hud
     {
         public Canvas Canvas; public RectTransform Root, Safe; public Button PauseButton;
-        readonly Look look; readonly Font font; Sprite white, round, ringS, edgeS;
+        readonly Look look; readonly Font font; Sprite white, round, disc, ringS, edgeS;
         Text score, best, title, prompt, tagline; RectTransform titleGroup, livesRow, ammoRow, reticle;
         readonly List<Image> lifePips = new List<Image>(), ammoPips = new List<Image>();
         readonly Dictionary<string, Image> edges = new Dictionary<string, Image>();
@@ -27,6 +27,7 @@ namespace Lightwell.Game
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             white = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f));
             round = Sprite.Create(RoundRect(64, 18), new Rect(0, 0, 64, 64), new Vector2(0.5f, 0.5f), 100, 0, SpriteMeshType.FullRect, new Vector4(20, 20, 20, 20));
+            disc = Sprite.Create(RoundRect(64, 32), new Rect(0, 0, 64, 64), new Vector2(0.5f, 0.5f));
             ringS = Sprite.Create(assets.ring, new Rect(0, 0, assets.ring.width, assets.ring.height), new Vector2(0.5f, 0.5f));
             edgeS = Sprite.Create(assets.edge, new Rect(0, 0, assets.edge.width, assets.edge.height), new Vector2(0.5f, 0.5f));
 
@@ -166,7 +167,7 @@ namespace Lightwell.Game
             float w = n * size + (n - 1) * gap; Place(rt, anchor, pos, new Vector2(w, pips ? size : size * 2.6f), new Vector2(0.5f, 0.5f));
             for (int i = 0; i < n; i++)
             {
-                var im = Img(rt, "Pip" + i, pips ? ringS : round, pips ? look.Reward : look.Tracer); im.raycastTarget = false;
+                var im = Img(rt, "Pip" + i, pips ? disc : round, pips ? look.Reward : look.Tracer); im.raycastTarget = false;
                 if (!pips) im.type = Image.Type.Sliced;
                 Place(im.rectTransform, new Vector2(0, 0.5f), new Vector2(i * (size + gap) + size / 2, 0), pips ? new Vector2(size, size) : new Vector2(size, size * 2.6f), new Vector2(0.5f, 0.5f));
                 into.Add(im);
