@@ -70,7 +70,7 @@
   "audio": { "maxVoices": 24, "thudsPerSecond": 4 },
   "visual": {
     "_doc": "Every visual tunable (render.js, gfx/*). Colours are sRGB hex; intensities are linear HDR multipliers (values above 1 feed the bloom). Nothing here changes the sim.",
-    "quality": { "default": "high", "autoLowFps": 45, "autoLowSeconds": 3, "autoArmAfterSeconds": 2, "msaaSamples": 4, "lowDprCap": 1.5, "anisotropy": 8 },
+    "quality": { "default": "high", "autoLowFps": 45, "autoLowSeconds": 3, "autoArmAfterSeconds": 2, "msaaSamples": 0, "lowDprCap": 1.5, "anisotropy": 1 },
     "post": { "exposure": 1.25, "bloomThreshold": 0.85, "bloomKnee": 0.6, "bloomStrength": 0.75, "bloomWideStrength": 0.55, "bloomRes": 0.25, "vignetteFocal": 1.15, "vignetteStrength": 0.7, "grain": 0.045, "flashShot": 0.05, "flashKill": 0.16, "flashKillMs": 90, "flashMaxHz": 3, "flashColor": "#FFE6C0", "fovPunchShot": 0.008, "fovPunchKill": 0.025, "fovPunchBrute": 0.045, "fovPunchMs": 160 },
     "fog": { "deep": "#C0502A", "deepStart": 28, "deepEnd": 105 },
     "wall": { "texSize": 512, "texMeters": 1.6, "brick": "#6B5D5C", "brickVar": 0.16, "mortar": "#4E4A52", "concrete": "#5E5A63", "normalStrength": 2.2, "roughBrick": 0.86, "roughMortar": 0.97, "roughWet": 0.45, "grime": 0.6, "streak": 0.55, "cornerAO": 0.55, "ledgeAO": 0.35, "spill": 0.9, "fill": "#8C88A8", "fillIntensity": 1.6, "glowBounce": 1.4, "glowBounceFalloff": 26, "detailDepth": 78 },
