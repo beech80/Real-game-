@@ -10,7 +10,7 @@ The human director gives game ideas. The main Claude session is the **Producer**
 
 Every agent works to the AAA standard in `docs/quality-bar.md`. In short:
 - Senior mindset: read the brief, GDD, art bible and tech design first.
-- Engines: Unreal Engine 5 (via Unreal MCP) is the production engine. Godot and ThreeDog are for prototypes only.
+- Engines: **Unity** (Unity 6 LTS, URP, driven by the Unity CLI and its skills) is the production engine for every game (director decision, ADR 0007). Godot and ThreeDog are for prototypes only. Unreal Engine 5 is retired as the production engine; existing Unreal material stays for reference.
 - Evidence over claims: builds, screenshots or video, tests and performance numbers.
 - Two sign-offs per task: a domain review and a cross-discipline critique against the brief's reference games.
 - Iterate until the bar is met or the director accepts the work. Cut scope before cutting quality.
@@ -79,7 +79,7 @@ Every agent works to the AAA standard in `docs/quality-bar.md`. In short:
 
 **Security**
 - Secrets live only in environment variables or a vault.
-- Editor servers (Unreal MCP, Godot AI) stay loopback-only.
+- Editor servers (Unity Pipeline, Unreal MCP, Godot AI) stay loopback-only.
 - Never add allowed origins or external hosts without asking.
 - Godot AI telemetry stays off.
 
@@ -93,6 +93,6 @@ Every agent works to the AAA standard in `docs/quality-bar.md`. In short:
 - Godot binary: `.studio/bin/godot` (or `$GODOT_BIN`). On a fresh checkout run `--headless --import` once.
 - Smoke tests run under `xvfb-run` with lavapipe: `VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json`.
 - Web builds share `proto/threedog/node_modules` via a symlink. Smoke tests use the preinstalled Playwright Chromium.
-- Unreal 5.9 is not installed in the cloud container, so Unreal compile, PIE and package are BLOCKED there. `Tools/unreal/build/build.py` runs them on a UE workstation (`UE_ROOT`).
+- Unity: the CLI is `~/.local/bin/unity` (`unity --help`; load the `unity-cli`, `new-unity-project` and `craft-game-floors` skills). Projects live in `Unity/<Name>/`; never commit `Library/`, `Temp/`, `Obj/`, `Build/`, `Logs/` or `UserSettings/`. The cloud container is headless, so Play mode runs in batch mode and phone checks use WebGL builds; native iPhone builds need a Mac with Xcode.
 - Tests: `python -m pytest -q Tests/studio`.
 - Replay sprints (`studio/loop/sprint_runner.py`) re-run recorded agent work for demos and regression tests.

@@ -19,7 +19,7 @@ and **30 fps quality mode** unless the brief says otherwise.
 
 ## How every agent works
 - **Why before building**: read the brief, GDD, art bible and tech design first.
-- **Pipeline**: Unreal Engine 5 through Unreal MCP is the production engine. MifBlender, Sculta, GLSL Studies, Fab,
+- **Pipeline**: Unity (Unity 6 LTS, URP, via the Unity CLI) is the production engine (ADR 0007; Unreal Engine 5 is retired). MifBlender, Sculta, GLSL Studies, Fab,
   Meshy and Unreal Canvas make content. **Godot and ThreeDog are for fast prototypes only.**
 - **Evidence over claims**: nothing is done without a build, a screenshot or video, test results and performance
   numbers.
