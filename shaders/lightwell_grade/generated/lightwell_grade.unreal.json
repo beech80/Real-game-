@@ -1,0 +1,51 @@
+{
+  "effect": "lightwell_grade",
+  "material": "M_REAL_LightwellGrade",
+  "custom_node": {
+    "output_type": "CMOT_Float3",
+    "inputs": [
+      "UV",
+      "Time",
+      "uExposure",
+      "uGrain",
+      "uFocal"
+    ],
+    "code_file": "lightwell_grade.unreal.hlsl"
+  },
+  "wiring": {
+    "UV": "TexCoord[0]",
+    "Time": "Time",
+    "uExposure": "ScalarParameter:uExposure",
+    "uGrain": "ScalarParameter:uGrain",
+    "uFocal": "ScalarParameter:uFocal"
+  },
+  "parameters": {
+    "uExposure": {
+      "type": "CMOT_Float1",
+      "default": [
+        1.6667
+      ]
+    },
+    "uGrain": {
+      "type": "CMOT_Float1",
+      "default": [
+        0.035
+      ]
+    },
+    "uFocal": {
+      "type": "CMOT_Float1",
+      "default": [
+        1.25
+      ]
+    }
+  },
+  "output": "EmissiveColor",
+  "shading_model": "Unlit",
+  "source": [
+    "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/tonemap/fn-243-tonemapACES.glsl",
+    "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/post/fn-281-filmGrain.glsl",
+    "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/post/fn-280-vignette.glsl"
+  ],
+  "license": "MIT (glsl-studies / shader-skills, Copyright (c) 2026 Gokay Aydogan \"gokayfem\")",
+  "cost": "~40 ALU per pixel, 0 texture fetches, no loops"
+}
