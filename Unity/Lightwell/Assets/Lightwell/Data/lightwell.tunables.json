@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "units": "Z-up, metres, seconds (loader converts to three.js Y-up in render.js only)",
+  "sim": { "step": 0.016666666666666666, "maxCatchupSteps": 6 },
+  "lives": 3,
+  "well": {
+    "sizeX": 6.4, "sizeY": 14, "depth": 110,
+    "windowEvery": 3, "windowW": 1.2, "windowH": 1.5, "hang": 0.35,
+    "endColumns": [-2.1, 0, 2.1],
+    "sideColumns": [-5.6, -2.8, 0, 2.8, 5.6],
+    "thumbWallWeight": 0.6, "otherWallWeight": 1.0
+  },
+  "camera": { "z": 7, "margin": 0.08, "tipDeg": 10, "tipSeconds": 0.6 },
+  "zombies": {
+    "climber":  { "speed": 1.5,  "hp": 2,  "height": 1.7, "width": 0.55, "headR": 0.26, "thickness": 0.4 },
+    "sprinter": { "speed": 3.0,  "hp": 1,  "height": 1.7, "width": 0.40, "headR": 0.24, "thickness": 0.3 },
+    "brute":    { "speed": 0.75, "hp": 10, "height": 2.0, "width": 0.90, "headR": 0.30, "thickness": 0.6 },
+    "bodyDamage": 1, "headDamage": 2,
+    "spawnDepthMin": 26, "spawnDepthMax": 34,
+    "stackSpacing": 2.5, "maxAlive": 60,
+    "clearGap": 0.1, "handsUp": 0.3,
+    "sprinterScreechDepth": 22
+  },
+  "grab": { "rimDepth": 0.3, "duration": 1.0 },
+  "opening": {
+    "left":  { "wall": "L", "lat": 0, "depths": [3.0, 5.5, 8.0] },
+    "right": { "wall": "R", "lat": 0, "depths": [9.0, 11.0] }
+  },
+  "fall": {
+    "g": 9.81, "spinMin": 2, "spinMax": 5, "driftMax": 0.6,
+    "knockLateral": 0.7, "removeDepth": 45,
+    "bruteStopMass": 4, "bruteAddMass": 3,
+    "speedOfSound": 343, "counterSeconds": 1.2
+  },
+  "gun": {
+    "minGapMs": 125, "tapBufferMs": 60, "holdRate": 7, "holdThresholdMs": 180,
+    "spreadBase": 0.5, "spreadPerShot": 0.3, "spreadMax": 2.0, "spreadRecover": 6,
+    "magazine": 12, "reloadSeconds": 0.9, "kickDeg": 0.35, "kickRecoverMs": 90,
+    "reticleOffsetPx": 64, "assistPx": 36, "assistHeadPx": 18
+  },
+  "feel": {
+    "flashMs": 50,
+    "hitstopBodyMs": 40, "hitstopHeadMs": 60, "hitstopChain3Ms": 20, "hitstopBruteMs": 110, "hitstopCapMs": 160,
+    "shakePx": 12, "shakeDeg": 1.5, "traumaDecay": 2.0,
+    "traumaShot": 0.06, "traumaKill": 0.12, "traumaHead": 0.18, "traumaBrute": 0.45, "traumaLife": 0.7,
+    "tracerMs": 45, "dustKill": 24, "dustHead": 40, "dustLife": 0.6,
+    "restartLockMs": 350
+  },
+  "waves": [
+    { "start": 2,  "climbers": 6,  "sprinters": 0, "brutes": 0, "stack": [3, 3] },
+    { "start": 12, "climbers": 10, "sprinters": 2, "brutes": 0, "stack": [2, 4] },
+    { "start": 24, "climbers": 12, "sprinters": 3, "brutes": 1, "stack": [2, 4] },
+    { "start": 36, "climbers": 16, "sprinters": 5, "brutes": 1, "stack": [3, 5] },
+    { "start": 48, "climbers": 20, "sprinters": 6, "brutes": 2, "stack": [4, 6] }
+  ],
+  "endless": { "firstStart": 60, "every": 12, "growth": 1.2, "bruteEveryWaves": 2, "speedPerWave": 0.03, "speedCap": 0.30, "stack": [4, 6] },
+  "spawnStagger": 0.3,
+  "score": { "perLink": 100, "head": 50 },
+  "look": {
+    "wall": "#5E5A63", "windowLit": "#FFC46B", "windowDark": "#1A1820", "windowTv": "#6FA8FF",
+    "windowLitFrac": 0.30, "windowTvFrac": 0.05,
+    "fog": "#3A2232", "fogDensity": 0.0297, "glow": "#F07A3A",
+    "climberBody": "#9DB5A8", "climberHead": "#C9D6C4", "eyeSocket": "#101014",
+    "sprinterBody": "#B7AE93", "sprinterEyes": "#FF4A5E",
+    "bruteBody": "#6E7F78", "bruteBand": "#D9D2BF",
+    "headlamp": "#FFF1D6", "headlampAngleDeg": 55, "headlampPenumbra": 0.6, "headlampDistance": 45, "headlampIntensity": 260,
+    "hemiSky": "#3A3550", "hemiGround": "#F07A3A", "hemiIntensity": 0.6,
+    "muzzle": "#FFE08A", "tracer": "#FFF4C2", "dust": "#E6D8BC", "danger": "#E0303F", "dprCap": 2
+  },
+  "audio": { "maxVoices": 24, "thudsPerSecond": 4 },
+  "visual": {
+    "_doc": "Every visual tunable (render.js, gfx/*). Colours are sRGB hex; intensities are linear HDR multipliers (values above 1 feed the bloom). Nothing here changes the sim.",
+    "quality": { "default": "high", "autoLowFps": 45, "autoLowSeconds": 3, "autoArmAfterSeconds": 2, "msaaSamples": 4, "lowDprCap": 1.5, "anisotropy": 8 },
+    "post": { "exposure": 1.25, "bloomThreshold": 0.85, "bloomKnee": 0.6, "bloomStrength": 0.75, "bloomWideStrength": 0.55, "bloomRes": 0.25, "vignetteFocal": 1.15, "vignetteStrength": 0.7, "grain": 0.045, "flashShot": 0.05, "flashKill": 0.16, "flashKillMs": 90, "flashMaxHz": 3, "flashColor": "#FFE6C0", "fovPunchShot": 0.008, "fovPunchKill": 0.025, "fovPunchBrute": 0.045, "fovPunchMs": 160 },
+    "fog": { "deep": "#C0502A", "deepStart": 28, "deepEnd": 105 },
+    "wall": { "texSize": 512, "texMeters": 1.6, "brick": "#6B5D5C", "brickVar": 0.16, "mortar": "#4E4A52", "concrete": "#5E5A63", "normalStrength": 2.2, "roughBrick": 0.86, "roughMortar": 0.97, "roughWet": 0.45, "grime": 0.6, "streak": 0.55, "cornerAO": 0.55, "ledgeAO": 0.35, "spill": 0.9, "fill": "#8C88A8", "fillIntensity": 1.6, "glowBounce": 1.4, "glowBounceFalloff": 26, "detailDepth": 78 },
+    "windows": { "litIntensity": 2.6, "tvIntensity": 2.2, "frame": "#47434C", "sill": "#6E6A70", "flickerFrac": 0.12, "curtainFrac": 0.55, "roomDepth": [1.6, 3.2], "roomWidth": 3.0, "roomHeight": 2.5, "darkIntensity": 0.05, "reflect": 0.35 },
+    "props": { "pipe": "#3C3A40", "rust": "#6A4636", "ladder": "#2E2C33", "coping": "#77737A", "roof": "#2A2530", "rail": "#3A3640" },
+    "abyss": { "core": "#FFB070", "coreIntensity": 4.0, "glowIntensity": 2.2, "spriteIntensity": 1.6, "hazeDepths": [16, 26, 38, 52, 70, 90], "hazeIntensity": 0.14, "hazeColor": "#F07A3A", "hazeScroll": 0.02 },
+    "zombies": { "skin": ["#9DB5A8", "#C9D6C4", "#AFC2B0", "#8EA596", "#B9C5AE", "#A3B3A6"], "cloth": ["#8E8A84", "#9A8F7E", "#7F898C", "#A39A88", "#878C80", "#6E6A70", "#9C948A", "#7A7068", "#8A8478"], "pants": ["#2F2E36", "#3B3A33", "#2B3440", "#46403A", "#383338"], "hair": ["#8C857A", "#6B655E", "#A59D8C", "#57524C"], "hairChance": 0.45, "sprinterCloth": ["#B7AE93", "#9F977F", "#8C8573"], "bruteCloth": ["#6E7F78", "#5F6E68"], "armor": "#D9D2BF", "scaleVar": 0.05, "selfLight": 0.18, "rim": "#FFE4C4", "rimStrength": 0.9, "rimPower": 2.4, "bounce": 0.8, "eyeGlow": "#DFF5E6", "eyeIntensity": 3.5, "sprinterEyeIntensity": 6.0, "climbStride": 0.62, "sprinterTwitch": 1.0, "flinchMs": 200, "flinchDeg": 24, "flashIntensity": 1.8 },
+    "fx": { "particles": 1400, "embers": 240, "motes": 200, "ember": "#FFB070", "emberIntensity": 2.4, "mote": "#E6D8BC", "spark": "#FFF4C2", "sparkIntensity": 5.0, "sparksKill": 16, "sparksHit": 7, "sparkLife": 0.35, "tracerWidth": 0.028, "tracerIntensity": 7.0, "muzzleIntensity": 6.0, "muzzleScale": 0.75, "muzzleLight": 2.2 }
+  }
+}

@@ -92,10 +92,10 @@ export function headGeo() {
 
 // messy hair cap on the crown (+Y), sits slightly toward the back of the skull
 export function hairGeo() {
-  const g = new SphereGeometry(1, 9, 5, 0, Math.PI * 2, 0, Math.PI * 0.56).toNonIndexed(), p = g.attributes.position, v = new Vector3();
+  const g = new SphereGeometry(1, 9, 5, 0, Math.PI * 2, 0, Math.PI * 0.42).toNonIndexed(), p = g.attributes.position, v = new Vector3(), ca = Math.cos(-0.65), sa = Math.sin(-0.65);
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i); const k = 1 + (fbm(v.x * 4 + 9, v.z * 4 + 9, 64, 2, 21) - 0.45) * 0.35 * (1 - v.y);
-    v.x *= k; v.z = v.z * k - 0.06; v.y = v.y * 1.02 + 0.02; p.setXYZ(i, v.x, v.y, v.z);
+    v.x *= k; v.z = v.z * k; v.y = v.y * 1.02 + 0.02; const y = v.y * ca - v.z * sa, z = v.y * sa + v.z * ca; p.setXYZ(i, v.x, y, z);
   }
   g.setAttribute('aShade', new Float32BufferAttribute(new Float32Array(p.count).fill(1), 1)); g.computeVertexNormals(); return g;
 }

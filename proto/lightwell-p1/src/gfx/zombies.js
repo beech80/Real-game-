@@ -153,11 +153,11 @@ export function createZombies(zup, cfg, vis, noiseTex, CAP) {
     C.set(Math.sin(theta), -Math.sin(yaw) * 0.3, Math.cos(theta)).normalize();
     X.crossVectors(C, F).normalize(); C.crossVectors(F, X).normalize();
     hd.set(0.02, 0, H / 2 - hr);
-    const hs = hr * (brute ? 0.95 : 1);
+    const hs = hr * (brute ? 0.72 : 0.76);
     S.set(X.x * hs, C.x * hs, F.x * hs, hd.x, X.y * hs, C.y * hs, F.y * hs, hd.y, X.z * hs, C.z * hs, F.z * hs, hd.z, 0, 0, 0, 1);
     emit(parts.head, t, -1, fl, 0, null);
     if (t.hair) { const k = hs * 1.07 * t.hairBig; S.set(X.x * k, C.x * k, F.x * k, hd.x, X.y * k, C.y * k, F.y * k, hd.y, X.z * k, C.z * k, F.z * k, hd.z, 0, 0, 0, 1); emit(parts.hair, t, 2, fl, 0, t.hair); }
-    if (brute) { const k = hs * 1.12; tmp2.copy(hd).addScaledVector(C, hs * 0.18); S.set(X.x * k * 2, C.x * k * 0.75, F.x * k * 2, tmp2.x, X.y * k * 2, C.y * k * 0.75, F.y * k * 2, tmp2.y, X.z * k * 2, C.z * k * 0.75, F.z * k * 2, tmp2.z, 0, 0, 0, 1); emit(parts.armor, t, 2, fl, 0, pal.armor); }
+    if (brute) { const k = hs * 0.95; tmp2.copy(hd).addScaledVector(C, hs * 0.18); S.set(X.x * k * 2, C.x * k * 0.75, F.x * k * 2, tmp2.x, X.y * k * 2, C.y * k * 0.75, F.y * k * 2, tmp2.y, X.z * k * 2, C.z * k * 0.75, F.z * k * 2, tmp2.z, 0, 0, 0, 1); emit(parts.armor, t, 2, fl, 0, pal.armor); }
     // eyes (in the head frame)
     const ec = sprint ? eyeCol.red : eyeCol.pale;
     for (const s of [-1, 1]) {
@@ -213,8 +213,8 @@ export function createZombies(zup, cfg, vis, noiseTex, CAP) {
     }
     // ----- brute armour: pale yoke across the shoulders (the from-above "band") + two pauldrons -----
     if (brute) {
-      A.set(0.06, 0, shU - 0.02); B.set(0.06, 0, shU + 0.16); seg(parts.armor, A, B, w * 1.12, th * 1.2, REF_N, t, 2, fl, 0, pal.armor);
-      for (const s of [-1, 1]) { A.set(0.02, s * (shT + 0.02), shU - 0.06); B.set(0.06, s * (shT + 0.1), shU + 0.18); seg(parts.armor, A, B, 0.34, 0.34, REF_N, t, 2, fl, 0, pal.armor); }
+      A.set(0.08, 0, shU - 0.02); B.set(0.08, 0, shU + 0.1); seg(parts.armor, A, B, w * 1.08, th * 0.7, REF_N, t, 2, fl, 0, pal.armor);
+      for (const s of [-1, 1]) { A.set(0.02, s * (shT + 0.01), shU - 0.04); B.set(0.05, s * (shT + 0.07), shU + 0.12); seg(parts.armor, A, B, 0.26, 0.24, REF_N, t, 2, fl, 0, pal.armor); }
     }
   };
   V.end = () => {
