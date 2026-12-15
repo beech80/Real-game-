@@ -1,169 +1,271 @@
 {
-  "version": 1,
-  "assets": [
-    {
-      "id": "AST-0001",
-      "name": "SM_REAL_Crate_SciFi",
-      "kind": "mesh",
-      "paths": [
-        "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi.glb",
-        "assets/meshes/crate_scifi/crate_scifi.sculta",
-        "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi_preview.png"
-      ],
-      "source": "sculta",
-      "source_ref": "assets/meshes/crate_scifi/crate_scifi.sculta",
-      "license": "Proprietary-Studio",
-      "author": "artist-3d",
-      "prompt": "python -m pipelines.connectors.sculta build crate_scifi.sculta",
-      "tool": "sculta-3d@0.4.7 (GPL-3.0 pipeline tool; output is studio-owned, tool not bundled)",
-      "status": "built",
-      "hero": false,
-      "shippable": true,
-      "date": "2026-12-14"
-    },
-    {
-      "id": "AST-0002",
-      "name": "crate_panel",
-      "kind": "shader",
-      "paths": [
-        "shaders/crate_panel/crate_panel.glsl"
-      ],
-      "source": "glsl-studies",
-      "source_ref": "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/pattern/fn-068-hexGrid.glsl",
-      "license": "MIT",
-      "license_url": "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/LICENSE",
-      "attribution": "hexGrid, pcgHash, uintToUnit, hash12 from Shader Skills / GLSL Studies, Copyright (c) 2026 Gokay Aydogan (MIT)",
-      "author": "technical-artist",
-      "tool": "pipelines/connectors/glsl_studies/port.py",
-      "status": "built",
-      "shippable": true,
-      "date": "2026-12-14"
-    },
-    {
-      "id": "AST-0003",
-      "name": "SND_Crate_Open",
-      "kind": "audio",
-      "paths": [
-        "assets/audio/SND_Crate_Open.wav"
-      ],
-      "source": "studio-script",
-      "source_ref": "assets/audio/gen_sfx.py",
-      "license": "Proprietary-Studio",
-      "author": "audio-designer",
-      "prompt": "python assets/audio/gen_sfx.py SND_Crate_Open",
-      "status": "built",
-      "shippable": true,
-      "date": "2026-12-14"
-    },
-    {
-      "id": "AST-0004",
-      "name": "SM_REAL_Door_Test",
-      "kind": "mesh",
-      "paths": [
-        "assets/meshes/door_test/SM_REAL_Door_Test.glb",
-        "assets/meshes/door_test/door_test.sculta",
-        "assets/meshes/door_test/SM_REAL_Door_Test_preview.png"
-      ],
-      "source": "sculta",
-      "source_ref": "assets/meshes/door_test/door_test.sculta",
-      "license": "Proprietary-Studio",
-      "author": "artist-3d",
-      "tool": "sculta-3d@0.4.7 (GPL-3.0 pipeline tool; output is studio-owned)",
-      "status": "built",
-      "shippable": true,
-      "date": "2026-12-14"
-    },
-    {
-      "id": "AST-0005",
-      "name": "SND_Door_Open",
-      "kind": "audio",
-      "paths": [
-        "assets/audio/SND_Door_Open.wav"
-      ],
-      "source": "studio-script",
-      "source_ref": "assets/audio/gen_sfx.py",
-      "license": "Proprietary-Studio",
-      "author": "audio-designer",
-      "prompt": "python assets/audio/gen_sfx.py SND_Door_Open",
-      "status": "built",
-      "shippable": true,
-      "date": "2026-12-14"
-    },
-    {
-      "id": "AST-0006",
-      "name": "SND_Door_Close",
-      "kind": "audio",
-      "paths": [
-        "assets/audio/SND_Door_Close.wav"
-      ],
-      "source": "studio-script",
-      "source_ref": "assets/audio/gen_sfx.py",
-      "license": "Proprietary-Studio",
-      "author": "audio-designer",
-      "prompt": "python assets/audio/gen_sfx.py SND_Door_Close",
-      "status": "built",
-      "shippable": true,
-      "date": "2026-12-14"
-    },
-    {
-      "id": "AST-0007",
-      "name": "gen_sfx",
-      "kind": "data",
-      "paths": [
-        "assets/audio/gen_sfx.py"
-      ],
-      "source": "studio-script",
-      "license": "Proprietary-Studio",
-      "author": "audio-designer",
-      "status": "built",
-      "shippable": false,
-      "date": "2026-12-14"
-    },
-    {
-      "id": "AST-0008",
-      "name": "lightwell_grade",
-      "kind": "shader",
-      "paths": [
-        "shaders/lightwell_grade/lightwell_grade.glsl"
-      ],
-      "source": "glsl-studies",
-      "source_ref": "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/tonemap/fn-243-tonemapACES.glsl; https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/post/fn-281-filmGrain.glsl; https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/post/fn-280-vignette.glsl",
-      "license": "MIT",
-      "license_url": "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/LICENSE",
-      "attribution": "pcgHash, uintToUnit, hash12, filmGrain, vignette, linearToSrgb, tonemapACES (Stephen Hill fit) from Shader Skills / GLSL Studies, Copyright (c) 2026 Gokay Aydogan (MIT)",
-      "author": "technical-artist",
-      "tool": "pipelines/connectors/glsl_studies/port.py",
-      "status": "built",
-      "hero": false,
-      "shippable": true,
-      "date": "2026-12-15",
-      "notes": "LIGHTWELL P1 final grade (grain, vignette, ACES, sRGB, dither). Imported as text by proto/lightwell-p1/src/gfx/post.js; Godot and Unreal ports generated in shaders/lightwell_grade/generated/."
-    },
-    {
-      "id": "AST-0009",
-      "name": "LIGHTWELL P1 procedural visuals",
-      "kind": "vfx",
-      "paths": [
-        "proto/lightwell-p1/src/render.js",
-        "proto/lightwell-p1/src/gfx/textures.js",
-        "proto/lightwell-p1/src/gfx/meshes.js",
-        "proto/lightwell-p1/src/gfx/zombies.js",
-        "proto/lightwell-p1/src/gfx/well.js",
-        "proto/lightwell-p1/src/gfx/fx.js",
-        "proto/lightwell-p1/src/gfx/post.js",
-        "proto/lightwell-p1/src/gfx/glsl.js",
-        "proto/lightwell-p1/index.html"
-      ],
-      "source": "studio-script",
-      "source_ref": "proto/lightwell-p1/src/gfx/",
-      "license": "Proprietary-Studio",
-      "author": "technical-artist",
-      "tool": "three.js 0.187 (MIT, bundled dependency) + code written in-studio",
-      "status": "built",
-      "hero": false,
-      "shippable": true,
-      "date": "2026-12-15",
-      "notes": "Everything generated in code at runtime: brick albedo/normal/roughness DataTextures, tileable noise, baked wall grime/spill atlas, window interior-mapping shader, zombie part meshes and procedural rig, particles, bloom and composite shaders, title logo (inline SVG). No downloaded or external assets. Float hash in glsl.js is written in-studio (Hoskins-style constants, a published technique). Bloom Gaussian weights are the standard 9-tap linear-sampling coefficients."
-    }
-  ]
+ "version": 1,
+ "assets": [
+  {
+   "id": "AST-0001",
+   "name": "SM_REAL_Crate_SciFi",
+   "kind": "mesh",
+   "paths": [
+    "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi.glb",
+    "assets/meshes/crate_scifi/crate_scifi.sculta",
+    "assets/meshes/crate_scifi/SM_REAL_Crate_SciFi_preview.png"
+   ],
+   "source": "sculta",
+   "source_ref": "assets/meshes/crate_scifi/crate_scifi.sculta",
+   "license": "Proprietary-Studio",
+   "author": "artist-3d",
+   "prompt": "python -m pipelines.connectors.sculta build crate_scifi.sculta",
+   "tool": "sculta-3d@0.4.7 (GPL-3.0 pipeline tool; output is studio-owned, tool not bundled)",
+   "status": "built",
+   "hero": false,
+   "shippable": true,
+   "date": "2026-12-14"
+  },
+  {
+   "id": "AST-0002",
+   "name": "crate_panel",
+   "kind": "shader",
+   "paths": [
+    "shaders/crate_panel/crate_panel.glsl"
+   ],
+   "source": "glsl-studies",
+   "source_ref": "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/pattern/fn-068-hexGrid.glsl",
+   "license": "MIT",
+   "license_url": "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/LICENSE",
+   "attribution": "hexGrid, pcgHash, uintToUnit, hash12 from Shader Skills / GLSL Studies, Copyright (c) 2026 Gokay Aydogan (MIT)",
+   "author": "technical-artist",
+   "tool": "pipelines/connectors/glsl_studies/port.py",
+   "status": "built",
+   "shippable": true,
+   "date": "2026-12-14"
+  },
+  {
+   "id": "AST-0003",
+   "name": "SND_Crate_Open",
+   "kind": "audio",
+   "paths": [
+    "assets/audio/SND_Crate_Open.wav"
+   ],
+   "source": "studio-script",
+   "source_ref": "assets/audio/gen_sfx.py",
+   "license": "Proprietary-Studio",
+   "author": "audio-designer",
+   "prompt": "python assets/audio/gen_sfx.py SND_Crate_Open",
+   "status": "built",
+   "shippable": true,
+   "date": "2026-12-14"
+  },
+  {
+   "id": "AST-0004",
+   "name": "SM_REAL_Door_Test",
+   "kind": "mesh",
+   "paths": [
+    "assets/meshes/door_test/SM_REAL_Door_Test.glb",
+    "assets/meshes/door_test/door_test.sculta",
+    "assets/meshes/door_test/SM_REAL_Door_Test_preview.png"
+   ],
+   "source": "sculta",
+   "source_ref": "assets/meshes/door_test/door_test.sculta",
+   "license": "Proprietary-Studio",
+   "author": "artist-3d",
+   "tool": "sculta-3d@0.4.7 (GPL-3.0 pipeline tool; output is studio-owned)",
+   "status": "built",
+   "shippable": true,
+   "date": "2026-12-14"
+  },
+  {
+   "id": "AST-0005",
+   "name": "SND_Door_Open",
+   "kind": "audio",
+   "paths": [
+    "assets/audio/SND_Door_Open.wav"
+   ],
+   "source": "studio-script",
+   "source_ref": "assets/audio/gen_sfx.py",
+   "license": "Proprietary-Studio",
+   "author": "audio-designer",
+   "prompt": "python assets/audio/gen_sfx.py SND_Door_Open",
+   "status": "built",
+   "shippable": true,
+   "date": "2026-12-14"
+  },
+  {
+   "id": "AST-0006",
+   "name": "SND_Door_Close",
+   "kind": "audio",
+   "paths": [
+    "assets/audio/SND_Door_Close.wav"
+   ],
+   "source": "studio-script",
+   "source_ref": "assets/audio/gen_sfx.py",
+   "license": "Proprietary-Studio",
+   "author": "audio-designer",
+   "prompt": "python assets/audio/gen_sfx.py SND_Door_Close",
+   "status": "built",
+   "shippable": true,
+   "date": "2026-12-14"
+  },
+  {
+   "id": "AST-0007",
+   "name": "gen_sfx",
+   "kind": "data",
+   "paths": [
+    "assets/audio/gen_sfx.py"
+   ],
+   "source": "studio-script",
+   "license": "Proprietary-Studio",
+   "author": "audio-designer",
+   "status": "built",
+   "shippable": false,
+   "date": "2026-12-14"
+  },
+  {
+   "id": "AST-0008",
+   "name": "lightwell_grade",
+   "kind": "shader",
+   "paths": [
+    "shaders/lightwell_grade/lightwell_grade.glsl"
+   ],
+   "source": "glsl-studies",
+   "source_ref": "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/tonemap/fn-243-tonemapACES.glsl; https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/post/fn-281-filmGrain.glsl; https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/showcases/post/fn-280-vignette.glsl",
+   "license": "MIT",
+   "license_url": "https://github.com/gokayfem/glsl-studies/blob/fbd8580b87b6b29578f3a4a0f9249128a7de64c9/LICENSE",
+   "attribution": "pcgHash, uintToUnit, hash12, filmGrain, vignette, linearToSrgb, tonemapACES (Stephen Hill fit) from Shader Skills / GLSL Studies, Copyright (c) 2026 Gokay Aydogan (MIT)",
+   "author": "technical-artist",
+   "tool": "pipelines/connectors/glsl_studies/port.py",
+   "status": "built",
+   "hero": false,
+   "shippable": true,
+   "date": "2026-12-15",
+   "notes": "LIGHTWELL P1 final grade (grain, vignette, ACES, sRGB, dither). Imported as text by proto/lightwell-p1/src/gfx/post.js; Godot and Unreal ports generated in shaders/lightwell_grade/generated/."
+  },
+  {
+   "id": "AST-0009",
+   "name": "LIGHTWELL P1 procedural visuals",
+   "kind": "vfx",
+   "paths": [
+    "proto/lightwell-p1/src/render.js",
+    "proto/lightwell-p1/src/gfx/textures.js",
+    "proto/lightwell-p1/src/gfx/meshes.js",
+    "proto/lightwell-p1/src/gfx/zombies.js",
+    "proto/lightwell-p1/src/gfx/well.js",
+    "proto/lightwell-p1/src/gfx/fx.js",
+    "proto/lightwell-p1/src/gfx/post.js",
+    "proto/lightwell-p1/src/gfx/glsl.js",
+    "proto/lightwell-p1/index.html"
+   ],
+   "source": "studio-script",
+   "source_ref": "proto/lightwell-p1/src/gfx/",
+   "license": "Proprietary-Studio",
+   "author": "technical-artist",
+   "tool": "three.js 0.187 (MIT, bundled dependency) + code written in-studio",
+   "status": "built",
+   "hero": false,
+   "shippable": true,
+   "date": "2026-12-15",
+   "notes": "Everything generated in code at runtime: brick albedo/normal/roughness DataTextures, tileable noise, baked wall grime/spill atlas, window interior-mapping shader, zombie part meshes and procedural rig, particles, bloom and composite shaders, title logo (inline SVG). No downloaded or external assets. Float hash in glsl.js is written in-studio (Hoskins-style constants, a published technique). Bloom Gaussian weights are the standard 9-tap linear-sampling coefficients."
+  },
+  {
+   "id": "AST-0010",
+   "name": "Poly Haven: Red Brick 03",
+   "kind": "texture",
+   "paths": [
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/red_brick_03/red_brick_03_ao_1k.jpg",
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/red_brick_03/red_brick_03_diff_1k.jpg",
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/red_brick_03/red_brick_03_nor_gl_1k.jpg",
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/red_brick_03/red_brick_03_rough_1k.jpg"
+   ],
+   "source": "polyhaven",
+   "source_ref": "https://polyhaven.com/a/red_brick_03",
+   "license": "CC0-1.0",
+   "author": "Rob Tuytel",
+   "tool": "downloaded via api.polyhaven.com",
+   "status": "imported",
+   "hero": false,
+   "shippable": true,
+   "date": "2026-12-15",
+   "notes": "1k resolution for mobile. Poly Haven assets are CC0 1.0; attribution optional and given here."
+  },
+  {
+   "id": "AST-0011",
+   "name": "Poly Haven: Cracked Concrete Wall",
+   "kind": "texture",
+   "paths": [
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/cracked_concrete_wall/cracked_concrete_wall_ao_1k.jpg",
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/cracked_concrete_wall/cracked_concrete_wall_diff_1k.jpg",
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/cracked_concrete_wall/cracked_concrete_wall_nor_gl_1k.jpg",
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/cracked_concrete_wall/cracked_concrete_wall_rough_1k.jpg"
+   ],
+   "source": "polyhaven",
+   "source_ref": "https://polyhaven.com/a/cracked_concrete_wall",
+   "license": "CC0-1.0",
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "tool": "downloaded via api.polyhaven.com",
+   "status": "imported",
+   "hero": false,
+   "shippable": true,
+   "date": "2026-12-15",
+   "notes": "1k resolution for mobile. Poly Haven assets are CC0 1.0; attribution optional and given here."
+  },
+  {
+   "id": "AST-0012",
+   "name": "Poly Haven: Concrete Wall 003",
+   "kind": "texture",
+   "paths": [
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/concrete_wall_003/concrete_wall_003_ao_1k.jpg",
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/concrete_wall_003/concrete_wall_003_diff_1k.jpg",
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/concrete_wall_003/concrete_wall_003_nor_gl_1k.jpg",
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/concrete_wall_003/concrete_wall_003_rough_1k.jpg"
+   ],
+   "source": "polyhaven",
+   "source_ref": "https://polyhaven.com/a/concrete_wall_003",
+   "license": "CC0-1.0",
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "tool": "downloaded via api.polyhaven.com",
+   "status": "imported",
+   "hero": false,
+   "shippable": true,
+   "date": "2026-12-15",
+   "notes": "1k resolution for mobile. Poly Haven assets are CC0 1.0; attribution optional and given here."
+  },
+  {
+   "id": "AST-0013",
+   "name": "Poly Haven: Rusty Metal 02",
+   "kind": "texture",
+   "paths": [
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/rusty_metal_02/rusty_metal_02_ao_1k.jpg",
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/rusty_metal_02/rusty_metal_02_diff_1k.jpg",
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/rusty_metal_02/rusty_metal_02_nor_gl_1k.jpg",
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/rusty_metal_02/rusty_metal_02_rough_1k.jpg"
+   ],
+   "source": "polyhaven",
+   "source_ref": "https://polyhaven.com/a/rusty_metal_02",
+   "license": "CC0-1.0",
+   "author": "Rob Tuytel",
+   "tool": "downloaded via api.polyhaven.com",
+   "status": "imported",
+   "hero": false,
+   "shippable": true,
+   "date": "2026-12-15",
+   "notes": "1k resolution for mobile. Poly Haven assets are CC0 1.0; attribution optional and given here."
+  },
+  {
+   "id": "AST-0014",
+   "name": "Poly Haven: Moonless Golf",
+   "kind": "hdri",
+   "paths": [
+    "Unity/Lightwell/Assets/ThirdParty/PolyHaven/moonless_golf/moonless_golf_1k.hdr"
+   ],
+   "source": "polyhaven",
+   "source_ref": "https://polyhaven.com/a/moonless_golf",
+   "license": "CC0-1.0",
+   "author": "Greg Zaal",
+   "tool": "downloaded via api.polyhaven.com",
+   "status": "imported",
+   "hero": false,
+   "shippable": true,
+   "date": "2026-12-15",
+   "notes": "1k resolution for mobile. Poly Haven assets are CC0 1.0; attribution optional and given here."
+  }
+ ]
 }
