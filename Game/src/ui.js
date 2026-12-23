@@ -1,5 +1,6 @@
 import { speakerBtn, autoRead, readEls, stopReading, readToMe, markWords, prefetch } from './readalong.js';
 // REAL — UI: tiny DOM helper, HUD, dialogue, modal sheets, toasts, minimap, captions.
+import { installIcons, mapGoal, mapYou, mapFrame } from './uifx.js';
 import { tr } from './i18n.js';
 import { holdMs } from './calm.js';
 export function h(tag, attrs = {}, ...kids) {
@@ -33,6 +34,7 @@ const click = () => sfx && sfx('click');
 export const UI = {
   hud: null,
   init() {
+    installIcons();
     this.hud = $('#hud');
     this.els = {
       money: $('#hud-money'), day: $('#hud-day'), time: $('#hud-time'), energy: $('#bar-energy'), hunger: $('#bar-hunger'),
@@ -164,19 +166,18 @@ export class Minimap {
     const g = this.g, c = this.c, s = this.scale * (c.width / 120), ox = D.def.ox;
     g.save(); g.clearRect(0, 0, c.width, c.height);
     g.beginPath(); g.arc(c.width / 2, c.height / 2, c.width / 2 - 2, 0, Math.PI * 2); g.clip();
-    g.fillStyle = '#2a3350'; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = '#33405f'; g.fillRect(0, 0, c.width, c.height);
     g.translate(c.width / 2, c.height / 2);
     const tx = (x) => (x - player.x) * s, ty = (y) => -(y - player.y) * s;
-    g.fillStyle = '#0d111d'; g.fillRect(tx(ox - 5), ty(140), 10 * s, 160 * s); g.fillRect(tx(ox - 50), ty(65), 100 * s, 10 * s);
+    g.fillStyle = '#141a2b'; g.fillRect(tx(ox - 5), ty(140), 10 * s, 160 * s); g.fillRect(tx(ox - 50), ty(65), 100 * s, 10 * s);
     for (const [x0, y0, x1, y1] of D.walk) if (x1 - x0 > 20 && y1 - y0 > 20 && x1 - x0 < 60) { g.fillStyle = '#2f5a35'; g.fillRect(tx(x0), ty(y1), (x1 - x0) * s, (y1 - y0) * s); }
-    for (const b of D.buildings) { g.fillStyle = '#55607e'; g.fillRect(tx(b.x - b.hx), ty(b.y + b.hy), b.hx * 2 * s, b.hy * 2 * s); }
+    for (const b of D.buildings) { g.fillStyle = '#7382a6'; g.fillRect(tx(b.x - b.hx), ty(b.y + b.hy), b.hx * 2 * s, b.hy * 2 * s); }
     g.fillStyle = '#e9a93a'; for (const p of D.points) if (p.key !== 'bench') g.fillRect(tx(p.x) - 2, ty(p.y) - 2, 4, 4);
     if (npcs) { g.fillStyle = '#b8c2dc'; for (const p of npcs) g.fillRect(tx(p.x) - 1.5, ty(p.y) - 1.5, 3, 3); }
-    if (target) { let x = tx(target.x), y = ty(target.y); const R = c.width / 2 - 10, d = Math.hypot(x, y); if (d > R) { x *= R / d; y *= R / d; } g.fillStyle = '#e9a93a'; g.strokeStyle = '#1b2236'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fill(); g.stroke(); }
-    g.rotate(heading); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, -8); g.lineTo(6, 6); g.lineTo(0, 3); g.lineTo(-6, 6); g.closePath(); g.fill();
+    if (target) mapGoal(g, tx(target.x), ty(target.y), c.width / 2 - 20);
+    mapYou(g, heading);
     g.restore();
-    g.strokeStyle = 'rgba(233,169,58,.85)'; g.lineWidth = 3; g.beginPath(); g.arc(c.width / 2, c.height / 2, c.width / 2 - 2, 0, Math.PI * 2); g.stroke();
-    g.fillStyle = 'rgba(255,255,255,.8)'; g.font = `bold ${c.width * 0.09}px system-ui`; g.textAlign = 'center'; g.fillText('N', c.width / 2, c.width * 0.13);
+    mapFrame(g, c.width);
   }
   draw(player, heading, target, label, npcs, wild) {
     const indoor = !!label;
@@ -194,33 +195,26 @@ export class Minimap {
     if (wild) {   // the old road: fields, Route 1 and the field trail
       g.fillStyle = '#2f4a2a'; g.fillRect(-c.width, -c.height, c.width * 2, c.height * 2);
       const path = (pts, w, col) => { g.strokeStyle = col; g.lineWidth = w * s; g.lineJoin = 'round'; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(tx(x), ty(y)) : g.moveTo(tx(x), ty(y)))); g.stroke(); };
-      path(this.wildRoad || [], 6.5, '#0d111d'); path(this.wildTrail || [], 2.2, '#8a6a45');
-      g.fillStyle = '#2a3350'; g.fillRect(tx(-72), ty(72), 144 * s, 144 * s);
+      path(this.wildRoad || [], 6.5, '#141a2b'); path(this.wildTrail || [], 2.2, '#8a6a45');
+      g.fillStyle = '#33405f'; g.fillRect(tx(-72), ty(72), 144 * s, 144 * s);
     }
     // lots
-    g.fillStyle = '#2a3350'; g.fillRect(tx(-72), ty(72), 144 * s, 144 * s);
+    g.fillStyle = '#33405f'; g.fillRect(tx(-72), ty(72), 144 * s, 144 * s);
     g.fillStyle = '#2f5a35'; g.fillRect(tx(8), ty(-8), 64 * s, 64 * s);
     // roads
-    g.fillStyle = '#0d111d';
+    g.fillStyle = '#141a2b';
     g.fillRect(tx(-80), ty(4), 160 * s, 8 * s); g.fillRect(tx(-4), ty(80), 8 * s, 160 * s);
     g.fillStyle = '#e9a93a'; g.fillRect(tx(-80), ty(0.15), 160 * s, 0.3 * s); g.fillRect(tx(-0.15), ty(80), 0.3 * s, 160 * s);
     // buildings
     for (const b of this.w.buildings) {
-      g.fillStyle = /FreshMart/.test(b.n) ? '#2f8f5a' : '#55607e';
+      g.fillStyle = /FreshMart/.test(b.n) ? '#2f8f5a' : '#7382a6';
       g.fillRect(tx(b.x - b.hx), ty(b.y + b.hy), b.hx * 2 * s, b.hy * 2 * s);
     }
     const fm = this.w.freshmart; g.fillStyle = '#2f8f5a'; g.fillRect(tx(fm.x - fm.w / 2), ty(fm.y + fm.d), fm.w * s, fm.d * s);
     if (npcs) { g.fillStyle = '#b8c2dc'; for (const p of npcs) g.fillRect(tx(p.x) - 1.5, ty(p.y) - 1.5, 3, 3); }
-    if (target) {
-      let x = tx(target.x), y = ty(target.y); const R = c.width / 2 - 10, d = Math.hypot(x, y);
-      if (d > R) { x *= R / d; y *= R / d; }
-      g.fillStyle = '#e9a93a'; g.strokeStyle = '#1b2236'; g.lineWidth = 2;
-      g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fill(); g.stroke();
-    }
-    g.rotate(heading);
-    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, -8); g.lineTo(6, 6); g.lineTo(0, 3); g.lineTo(-6, 6); g.closePath(); g.fill();
+    if (target) mapGoal(g, tx(target.x), ty(target.y), c.width / 2 - 20);
+    mapYou(g, heading);
     g.restore();
-    g.strokeStyle = 'rgba(233,169,58,.85)'; g.lineWidth = 3; g.beginPath(); g.arc(c.width / 2, c.height / 2, c.width / 2 - 2, 0, Math.PI * 2); g.stroke();
-    g.fillStyle = 'rgba(255,255,255,.8)'; g.font = `bold ${c.width * 0.09}px system-ui`; g.textAlign = 'center'; g.fillText('N', c.width / 2, c.width * 0.13);
+    mapFrame(g, c.width);
   }
 }

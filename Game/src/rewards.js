@@ -6,6 +6,7 @@ import { SKILLS, SUBJECTS } from './edu.js';
 import { ACHIEVEMENTS } from './life.js';
 import { say } from './readalong.js';
 import { lang } from './i18n.js';
+import { placeCard } from './uifx.js';
 import { showCertificate } from './certificate.js';
 import { stickerEl, STICKER_NAMES, heartEl, medalSVG, postcardEl } from './art.js';
 
@@ -128,10 +129,7 @@ export function placesSeen(G) {
 /** a postcard slides in when you arrive somewhere */
 export function arrivalCard(place) {
   if (!PLACE_NAMES[place] || typeof document === 'undefined') return;
-  const old = document.querySelector('.arrive'); if (old) old.remove();
-  const card = h('div', { class: 'arrive', role: 'status' }, postcardEl(place), h('b', {}, PLACE_NAMES[place][es() ? 1 : 0]));
-  document.body.append(card);
-  setTimeout(() => { card.classList.add('out'); setTimeout(() => card.remove(), 600); }, 3200);
+  placeCard(place, PLACE_NAMES[place][es() ? 1 : 0], postcardEl(place));
 }
 /** Heart suggests a short break (every 30 minutes of play). It never stops the game. */
 export function breakCard(G) {
