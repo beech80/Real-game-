@@ -1,0 +1,5 @@
+Ideas for wrapped grass patches, the push field and layered water normals: "threejs-grass-water-shaders" by boona13, MIT License,
+https://github.com/boona13/threejs-grass-water-shaders (no files copied; shaders in src/nature.js are written for this game).
+Leaf, grass, flower, rock and water art is generated in code: no downloads.
+
+MIT License, Copyright (c) 2026 boona13

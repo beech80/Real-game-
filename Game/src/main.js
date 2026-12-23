@@ -15,7 +15,7 @@ import { storyCheck, storyRecap, CHAPTERS } from './story.js';
 import { isCalm, setCalm, applyCalm, headsUp, calmSpace } from './calm.js';
 import { Audio } from './audio.js';
 import { Game, newState, loadSave, openPhone, saveFromText } from './game.js';
-import { buildWilderness, wildHeight, WILD, buildClub, CLUB, setGate, textTexture } from './scenes.js';
+import { buildWilderness, wildNature, wildHeight, WILD, buildClub, CLUB, setGate, textTexture } from './scenes.js';
 import { runLesson, LAB, paragraphBuilder } from './writelab.js';
 import { loadScreen } from './loadscreen.js';
 import { photoMode } from './photo.js';
@@ -34,6 +34,7 @@ import { buildInterior, BUILDING_ROOMS, ROOM } from './interiors.js';
 import { MapView } from './mapview.js';
 import { installEvents } from './events.js';
 import { scatterFlora, updateLook, inkEdges } from './lookfx.js';
+import { Nature } from './nature.js';
 import { schoolFromLink, enableSchool, teacherDashboard, assignFromLink, setAssignment } from './school.js';
 import { installKeyboard, installPadMenus, rumble, controlPrefs, setControlPref } from './keyboard.js';
 import { initLang, lang, setLang, setReadLevel, tr } from './i18n.js';
@@ -112,6 +113,7 @@ const scene = engine.scene, camera = engine.camera;
 try { if (navigator.webdriver) { window.__scene = scene; window.__renderer = engine.renderer; window.__audio = audio; window.__player = () => player; window.__narrate = (t) => sayText(t); window.__voiceId = (k) => voiceId(k); window.__learnCount = learnCount; } } catch (e) {}   // automated tests only
 
 const W = { district: null, apartment: null, wild: null, club: null, data: null, lamps: [], d: {}, rooms: {} };
+let nature = null;   // grass, leaves, water and insects (see nature.js)
 let fpT = 0; let pet = null, companion = null, cart = null, myCar = null, neighbors = null, tipT = 60, mini = null, race = null, petCourse = null, arena = null, markT = 0;
 let player = null, game = null, input = null, fcam = null, traffic = null, peds = [], npcs = {}, coll = null, aptColl = null, clubColl = null, members = [];
 var mode = 'loading';
@@ -153,13 +155,14 @@ async function boot() {
   try { inkEdges(W.district); } catch (e) { console.warn('ink off', e); }
   scene.add(W.district);
   try { const fl = scatterFlora(W.district, isMobile ? { tufts: 2200, flowers: 450 } : {}); if (fl) W.district.add(W.flora = fl); } catch (e) { console.warn('flora off', e); }
+  try { nature = new Nature(engine); nature.addArea('district', W.district, [-80, -80, 80, 80], { fountain: [38, 0.765, 38, 2.95, 1.9] }); } catch (e) { console.warn('nature off', e); }
   W.lamps = W.district.userData.lamps;
   for (const m of W.lamps) m.userData.lamp = m.emissiveIntensity;
   coll = new Collision(data.district.colliders);
   progress(0.8, 'Laying the old road…');
   await wait(20);
   W.wild = buildWilderness(textures);
-  scene.add(W.wild.group);
+  scene.add(W.wild.group); if (nature) try { wildNature(nature); } catch (e) { console.warn('wild grass off', e); }
   addColliders(coll, W.wild.colliders);
   progress(0.88, 'Waking up the residents…');
   await loadSpecies('Fox');
@@ -647,6 +650,7 @@ async function ensureDistrict(id) {
   D.coll = new Collision(D.colliders); D.peds = []; D.friends = [];
   D.pools = makeLightPools(D.lamps); D.group.add(D.pools);
   try { const fl = scatterFlora(D.group, { tufts: isMobile ? 1500 : 2500, flowers: isMobile ? 300 : 500, seed: id.length * 7 }); if (fl) D.group.add(fl); } catch (e) { console.warn('flora off', e); }
+  if (nature) try { const o = DISTRICTS[id].ox, f = D.colliders.find((c) => c.n === 'fountain'); nature.addArea(id, D.group, [o - 70, -AVE.y1 - 8, o + 70, -AVE.y0 + 8], { leaves: 5000, fountain: f ? [f.x, 0.84, -f.y, 3.55, 2.0] : null }); } catch (e) { console.warn('nature off', e); }
   scene.add(D.group); W.d[id] = D;
   try { D.traffic = new AvenueTraffic(scene, D.coll, DISTRICTS[id].ox, AVE, isMobile ? 4 : 6); } catch (e) { console.warn('avenue traffic off', e); }
   { const avoid = D.points.concat(D.colliders.filter((c) => c.n === 'car')); addStreetProps(scene, P2W, () => 0.13, D.coll, districtSpots(DISTRICTS[id].ox, AVE, avoid)).then((g) => { D.props = g; g.visible = D.group.visible; }).catch((e) => console.warn('district props off', e)); }
@@ -1115,7 +1119,7 @@ function loop(now) {
   if (!player) { engine.render(); return; }
   if (mode === 'mini' && mini) { const f = mini.update(dt); engine.setTime(12.5, f || new THREE.Vector3()); engine.scene.fog.near = 120; engine.scene.fog.far = 700; engine.render(); return; }
   if ((markT -= dt) < 0) try { markT = 0.5; for (const n of [...Object.values(npcs), ...Object.values(W.d).flatMap((D) => D.friends)]) if (n.mark) n.mark.visible = game.state.flags.housed && game.advOffer(n.advId); } catch (e) { markT = 1e9; console.warn('markers off', e); }
-  updateLook(engine, dt);
+  updateLook(engine, dt); if (nature) { const l = game.state.location; nature.update(dt, l === 'district' ? (player.pos.y < -80 ? 'wild' : 'district') : W.d[l] ? l : null, player.pos); }
   const adapted = engine.adapt(dt);
   if (adapted) UI.toast(`Graphics set to ${adapted} for smoother play (change in 📱 Settings)`, 'info', 3500);
   const s = game.state;
