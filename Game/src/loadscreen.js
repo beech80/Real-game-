@@ -23,7 +23,7 @@ const TIPS = [
   'Tip: Sleep and eat so you have energy for work.',
   'Tip: You can play with a controller, a keyboard or touch.',
 ];
-const CHANGE = 5200;
+const CHANGE = 6000;
 let el = null, timer = 0, idx = 0;
 
 function build(host) {
