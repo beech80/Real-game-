@@ -119,7 +119,7 @@ export function platePlay(dish, sfx) {
     const on = h('div', { class: 'tp-tops' }), plate = h('div', { class: 'tp-plate', role: 'group', 'aria-label': 'Your plate' }, art(PLATE), art(FOOD[sweet ? 'cake' : dish] || FOOD.noodles, 'tp-food'), on);
     const draw = () => on.replaceChildren(...put.map((t, i) => { const a = i * 2.4 + 0.6, r = i ? 10 + (i % 4) * 5 : 0; return h('button', { 'aria-label': 'Take it off', style: { left: 50 + Math.cos(a) * r + '%', top: 38 + Math.sin(a) * r * 0.55 + '%' }, onclick: () => { put.splice(i, 1); draw(); } }, t); }));
     const add = (t) => { if (put.length >= 12) return; put.push(t); sfx('click'); draw(); };
-    return h('div', { class: 'act' }, h('p', { class: 'lead' }, 'Make it neat and bright, with a little bit on top.'), plate,
+    return h('div', { class: 'act' }, h('p', { class: 'lead' }, 'Neat and bright, with a little bit on top'), plate,
       h('div', { class: 'tp-pick' }, tops.map((t) => draggable(h('button', { class: 'tp-top', 'aria-label': 'Add a topping', onclick: () => add(t) }, t), () => plate, () => add(t)))),
       h('div', { class: 'row' }, h('button', { class: 'ghost', onclick: () => { put.length = 0; draw(); } }, 'Reset'), h('button', { class: 'primary', onclick: () => { if (!put.length && !asked) { asked = true; UI.toast('Add a little on top first, or serve it plain.', 'info', 2600); return; } close(put.length); } }, 'Serve it')));
   }, { icon: '🍽️', noClose: true, cls: 'tp' });
