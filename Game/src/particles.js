@@ -36,7 +36,7 @@ export class Air {
           gl_Position = projectionMatrix * mv; gl_PointSize = vT.a < 0.003 ? 0.0 : min(info.x * scale / max(d, 0.1), 420.0); }`,
       fragmentShader: `uniform vec3 light; varying vec4 vT; varying vec3 vI;
         void main() { vec2 q = gl_PointCoord * 2.0 - 1.0; float a = 0.0; vec3 c = vT.rgb;
-          if (vI.x < 0.5) { a = pow(max(0.0, 1.0 - length(q)), 1.6); c *= light; }
+          if (vI.x < 0.5) { a = pow(max(0.0, 1.0 - length(q)), 1.6); c *= mix(vec3(dot(light, vec3(0.3, 0.55, 0.15)) * 1.5), light, 0.25); }
           else if (vI.x < 1.5) { a = smoothstep(1.0, 0.3, length(q)); c *= light * 1.2; }
           else if (vI.x < 2.5) { float s = sin(vI.y), k = cos(vI.y); vec2 r = mat2(k, s, -s, k) * q; r.x /= 0.25 + 0.6 * abs(cos(vI.z)); a = step(max(abs(r.x), abs(r.y) * 1.4), 0.7); c *= 0.85 + 0.15 * cos(vI.z); }
           else a = pow(max(0.0, 1.0 - length(q)), 2.0);
@@ -93,7 +93,7 @@ export class Air {
     for (const s of this.spots) {
       if ((s.x - c.x) ** 2 + (s.z - c.z) ** 2 > 2500 || (s.t = (s.t || 0) - dt) > 0) continue;
       s.t = rnd(0.28, 0.45) / k; const w = s.wall || 0;
-      this.put(PUFF, s.x + rnd(-0.15, 0.15), s.y, s.z + rnd(-0.15, 0.15), 0.18 + rnd(-0.1, 0.1), rnd(0.45, 0.8), w * 0.5, 0.92, 0.93, 0.96, 0.2, 0.5, rnd(3, 4.5), 3.2, 0, 0.25);
+      this.put(PUFF, s.x + rnd(-0.15, 0.15), s.y, s.z + rnd(-0.15, 0.15), 0.18 + rnd(-0.1, 0.1), rnd(0.45, 0.8), w * 0.5, 0.92, 0.93, 0.96, 0.5, 0.45, rnd(3, 4.5), 2.4, 0, 0.25);
     }
   }
 }
@@ -139,13 +139,14 @@ export function wetMaterial(m) {
         if (fxPud > 0.002 && lkN.y > 0.7) { float n = lk_fbm(lkW.xz * 0.3 + 11.0) * 0.8 + lk_n(lkW.xz * 1.9) * 0.2; fxP = smoothstep(0.76 - 0.27 * fxPud, 0.82 - 0.27 * fxPud, n) * min(1.0, fxPud * 3.0);
           if (fxRain > 0.01) fxN = (fxRing(lkW.xz * 1.7, 0.0) + fxRing(lkW.xz * 2.3 + 5.0, 9.0)) * fxRain; }`);
     put('#include <map_fragment>', 'diffuseColor.rgb *= 1.0 - 0.5 * fxP;');
-    put('#include <roughnessmap_fragment>', 'roughnessFactor = mix(roughnessFactor, 0.12, fxP);');
+    put('#include <roughnessmap_fragment>', 'roughnessFactor = mix(roughnessFactor, 0.3, fxP);');
     put('#include <normal_fragment_maps>', 'if (fxPud > 0.002) normal = normalize(mix(normal, normalize((viewMatrix * vec4(fxN.x * 0.35, 1.0, fxN.y * 0.35, 0.0)).xyz), fxP));');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `if (fxPud > 0.002) { vec3 V = normalize(cameraPosition - lkW), N = normalize(vec3(fxN.x * 0.5, 1.0, fxN.y * 0.5)), R = reflect(-V, N);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `if (fxPud > 0.002) { float hot = max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)); if (hot > 0.3) outgoingLight *= mix(1.0, (0.3 + 0.25 * (1.0 - exp((0.3 - hot) * 2.0))) / hot, min(1.0, fxPud * 3.0));   // no blinding sun glare
+        vec3 V = normalize(cameraPosition - lkW), N = normalize(vec3(fxN.x * 0.5, 1.0, fxN.y * 0.5)), R = reflect(-V, N);
         float fr = 0.06 + 0.84 * pow(1.0 - max(dot(V, N), 0.0), 3.5);
-        vec3 sky = mix(lkSkyMid, lkSkyTop, clamp(R.y * 1.5, 0.0, 1.0)); outgoingLight = mix(outgoingLight, sky * 0.9, fr * fxP);
+        vec3 sky = mix(lkSkyMid, lkSkyTop, clamp(R.y * 1.5, 0.0, 1.0)); outgoingLight = mix(outgoingLight, sky * 0.7, fr * fxP);
         if (fxL > 0.05) { float g = 0.0; for (int i = 0; i < 4; i++) { vec3 L = fxLamps[i] - lkW; float q = length(L); L /= q; vec3 D = R - L; D.y *= mix(0.32, 0.7, fxP); g += exp(-dot(D, D) * mix(55.0, 220.0, fxP)) * smoothstep(34.0, 6.0, q); }   // lamps shine back as tall streaks
-          outgoingLight += vec3(1.0, 0.68, 0.34) * g * fxL * (0.22 * min(1.0, fxPud * 2.0) + 0.9 * fxP); } }
+          outgoingLight += vec3(1.0, 0.68, 0.34) * g * fxL * (0.22 * min(1.0, fxPud * 2.0) + 1.7 * fxP); } }
       #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => key() + '|wet'; m.needsUpdate = true;
@@ -191,7 +192,7 @@ function windowMaterial(m) {
       if (vPane > 0.01) { float a = fract(vPane * 17.3), b = fract(vPane * 71.9), h = fxHour < 9.0 ? fxHour + 24.0 : fxHour, on0 = 17.1 + 2.9 * a, off0 = b > 0.82 ? 31.0 : 21.8 + 4.6 * b;
         float on = smoothstep(on0, on0 + 0.12, h) * (1.0 - smoothstep(off0, off0 + 0.12, h)); if (a > 0.6) on = max(on, smoothstep(29.4 + b, 29.5 + b, h) * (1.0 - smoothstep(31.0 + b, 31.2 + b, h)));   // early risers
         vec3 tone = mix(vec3(1.0, 0.92, 0.82), vec3(1.06, 0.8, 0.55), b);
-        ${dark ? 'if (a > 0.3 && a < 0.72) totalEmissiveRadiance += vec3(0.62, 0.4, 0.2) * tone * on;' : 'totalEmissiveRadiance *= mix(vec3(0.25), tone * 1.15, on);'} }`);
+        ${dark ? 'if (a > 0.3 && a < 0.72) totalEmissiveRadiance += vec3(0.62, 0.4, 0.2) * tone * on;' : 'totalEmissiveRadiance *= mix(vec3(0.25), tone * 0.62, on);'} }`);
   };
   m.customProgramCacheKey = () => key() + '|pane' + (dark ? 'D' : 'L'); m.needsUpdate = true;
 }

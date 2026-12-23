@@ -168,7 +168,7 @@ async function boot() {
   traffic.onHorn = () => { try { audio.play('horn'); } catch (e) {} };
   beacon = makeBeacon(); scene.add(beacon);
   W.pools = makeLightPools(data.district.colliders.filter((c) => c.n === 'PROP_StreetLight'));
-  nightLights(W.district, { manholes: [[14, -1.75], [-40, 1.75], [1.75, 34], [-1.75, -44]], vents: [[-14.2, -7.85, 3, 1], [-28.6, 7.85, 3, -1]] });
+  nightLights(W.district, { manholes: [[14, -1.75], [-40, 1.75], [1.75, 34], [-1.75, -44]], vents: [[-14.2, -7.85, 3, -1], [-28.6, 7.85, 3, 1]] });
   addEventListener('real:cheer', (e) => { if (player && player.ch) engine.fxCheer(player.ch.root.position, e.detail); });
   scene.add(W.pools);
   minimap = new Minimap($('#minimap'), data.district); minimap.wildRoad = WILD.road; minimap.wildTrail = WILD.trail;

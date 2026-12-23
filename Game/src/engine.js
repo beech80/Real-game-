@@ -235,7 +235,7 @@ export class Engine {
     if (this.grade) this.grade.uniforms.wet.value = on ? F.fall * 0.9 : 0;
     if (F.lastWet !== F.wet || F.wetN !== WET.size) { F.lastWet = F.wet; F.wetN = WET.size; for (const m of WET) {
       const u = m.userData; if (u.dryRough === undefined) { u.dryRough = m.roughness; u.dryEnv = m.envMapIntensity ?? 1; u.dryCol = m.color.clone(); }
-      m.roughness = u.dryRough + (0.34 - u.dryRough) * F.wet; m.envMapIntensity = u.dryEnv + 0.35 * F.wet;
+      m.roughness = u.dryRough + (0.45 - u.dryRough) * F.wet; m.envMapIntensity = u.dryEnv + 0.35 * F.wet;
       m.color.copy(u.dryCol).multiplyScalar(1 - 0.3 * F.wet);
     } }
     const px = fxFrame(this, dt, F.pud, on ? F.fall : 0), light = F.air.uni.light.value, calm = fxCalm(), c = this.camera.position;
