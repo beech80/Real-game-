@@ -240,6 +240,7 @@ export class Race {
       this.shake = Math.max(0, this.shake - dt * 3); if (this.shake && !q) { this.camera.position.x += Math.sin(this.t * 71) * 0.12 * this.shake; this.camera.position.y += Math.sin(this.t * 83) * 0.09 * this.shake; }
       this.camera.lookAt(cw.addScaledVector(fwd, 5).add(look).add(new THREE.Vector3(0, 1, 0)));
     }
+    for (const a of this.cars) if (a !== c) { const d = a.m.position.distanceTo(this.camera.position); a.m.visible = d > 4.2; for (const o of a.m.children) if (o.isSprite) o.visible = d > 9; }   // a rival right behind you never blocks the view
     { const base = this.camera.aspect < 1 ? 68 : 55, f = q ? base : base + sp * 7 + (burning ? 7 : 0); this.fov = this._snap ? base : (this.fov || base) + (f - (this.fov || base)) * Math.min(1, dt * 4); this.camera.fov = this.fov; this.camera.updateProjectionMatrix(); }
     // ---- HUD
     const order = [...this.cars].sort((a, b) => (b.done - a.done) || (a.done && b.done ? a.time - b.time : this._prog(b) - this._prog(a)));
