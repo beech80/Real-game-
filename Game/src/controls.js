@@ -22,7 +22,7 @@ export class Input {
     addEventListener('pointercancel', (e) => this._up(e));
     el.addEventListener('wheel', (e) => { this.zoom += Math.sign(e.deltaY); e.preventDefault(); }, { passive: false });
     addEventListener('keydown', (e) => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (screenOpen()) { this.keys.clear(); return; }   // menus get the keyboard first
-      this.keys.add(e.code); if (e.code === 'KeyE' || e.code === 'Space') { e.preventDefault(); this.onInteract && this.onInteract(); } if (e.code === 'KeyP' || e.code === 'Tab') { e.preventDefault(); this.onPhone && this.onPhone(); } });
+      this.keys.add(e.code); if (e.code === 'KeyE' || e.code === 'Space') { e.preventDefault(); if (e.code === 'Space' && this.canInteract && !this.canInteract()) { if (!e.repeat && this.onJump) this.onJump(); } else this.onInteract && this.onInteract(); } if (e.code === 'KeyR' && !e.repeat && !e.ctrlKey && !e.metaKey) this.onRide && this.onRide(); if (e.code === 'KeyP' || e.code === 'Tab') { e.preventDefault(); this.onPhone && this.onPhone(); } });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
     addEventListener('blur', () => this.keys.clear());
     setInterval(() => this._padButtons(), 33);
@@ -71,10 +71,11 @@ export class Input {
   _padButtons() {
     const P = this.pad; let g = null; try { for (const x of navigator.getGamepads ? navigator.getGamepads() : []) if (x && x.connected) { g = x; break; } } catch (e) {}
     if (!g) return;
-    const b = (i) => !!(g.buttons[i] && g.buttons[i].pressed), a = b(0), st = b(9) || b(3);
+    const b = (i) => !!(g.buttons[i] && g.buttons[i].pressed), a = b(0), st = b(9) || b(3), jp = b(2), rd = b(8) || b(11);
     if (this.enabled && a && !P.a && !screenOpen()) this.onInteract && this.onInteract();
     if (this.enabled && st && !P.st && !screenOpen()) this.onPhone && this.onPhone();
-    P.a = a; P.st = st;
+    if (this.enabled && !screenOpen()) { if (jp && !P.jp && this.onJump) this.onJump(); if (rd && !P.rd && this.onRide) this.onRide(); }   // X / □ jumps, View / Select (or a right-stick click) rides
+    P.a = a; P.st = st; P.jp = jp; P.rd = rd;
   }
   read() {
     const k = this.keys;
@@ -167,46 +168,80 @@ export class FollowCamera {
   }
 }
 
+// how walking feels: seconds-like rates (higher = snappier). Starting has a little weight, stopping is quick, turning back is quickest.
+const FEEL = { go: 8, stop: 13, turn: 15, rideGo: 2.4, rideStop: 4.2, rideTop: 6.6, rideFast: 8, grav: 13, jump: 3.3, coyote: 0.12, buffer: 0.16 };
+const _f = new THREE.Vector3(), _r = new THREE.Vector3(), _probe = { x: 0, y: 0 };
 export class Player {
   constructor(character) {
     this.ch = character;
     this.pos = { x: 22, y: -6.0 };      // plan coords
     this.h = 0.13;
     this.heading = 0;
-    this.vel = new THREE.Vector2();
+    this.vel = new THREE.Vector2(); this.want = new THREE.Vector2();
     this.radius = 0.3;
     this.speedMul = 1;
+    this.air = 0; this.vz = 0; this.offT = 9; this.jumpT = 9; this.lift = 0; this.ride = null; this.turn = 0;   // jumping: height above the ground, time since leaving it, time since the button
+  }
+  /** ask for a jump; it still counts if you press a moment early (before landing) or late (just after a curb) */
+  jump() { if (this.ch.aid || this.ride) return; this.jumpT = 0; }
+  _hop(dt) {
+    this.jumpT += dt; this.offT = this.air > 0 ? this.offT + dt : 0;
+    if (this.jumpT < FEEL.buffer && this.vz <= 0 && this.offT < FEEL.coyote) {
+      this.jumpT = 9; this.offT = 9; this.vz = FEEL.jump; this.jumped = true; this.up = true;
+      if (!this.ch.lock) { this.ch.play('Jump', 0.06, 1.9); this.ch.lock = true; this.jumpClip = true; }
+    }
+    if (this.air > 0 || this.vz > 0) {
+      this.vz -= FEEL.grav * dt; this.air += this.vz * dt;
+      if (this.air <= 0) { this.air = 0; this.vz = 0; if (this.up) { this.up = false; this.offT = 0; if (this.onLand) this.onLand(); } if (this.jumpClip) { this.jumpClip = false; this.ch.lock = false; } }
+    }
   }
   update(dt, input, cam, collision, groundFn, bounds) {
-    const m = input.read();
-    const { f, r } = cam.basis();
-    let dir = new THREE.Vector3().addScaledVector(f, m.y).addScaledVector(r, m.x);
-    if (input.autoDir && dir.lengthSq() < 0.02) dir = new THREE.Vector3(input.autoDir.x, 0, -input.autoDir.y).normalize().multiplyScalar(0.92);   // 🧭 walking to the goal by itself
-    const mag = Math.min(1, dir.length());
-    const top = (input.sprint ? 5.4 : 0.6 + 2.7 * mag * mag * (3 - 2 * mag)) * this.speedMul;   // a gentle push walks, a full push jogs: one smooth ramp, no sudden jump
-    const want = new THREE.Vector2(dir.x, -dir.z);   // plan space
-    if (want.lengthSq() > 1e-4) want.normalize().multiplyScalar(mag < 0.05 ? 0 : top);
-    else want.set(0, 0);
-    this.vel.lerp(want, 1 - Math.exp(-dt * 9));
-    const p = { x: this.pos.x + this.vel.x * dt, y: this.pos.y + this.vel.y * dt };
+    const m = input.read(), sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
+    _f.set(-sy, 0, -cy); _r.set(cy, 0, -sy);
+    let dx = _f.x * m.y + _r.x * m.x, dy = -(_f.z * m.y + _r.z * m.x);   // plan space
+    if (input.autoDir && dx * dx + dy * dy < 0.02) { const L = Math.hypot(input.autoDir.x, input.autoDir.y) || 1; dx = input.autoDir.x / L * 0.92; dy = input.autoDir.y / L * 0.92; }   // 🧭 walking to the goal by itself
+    const len = Math.hypot(dx, dy), mag = Math.min(1, len), ride = !!this.ride;
+    const top = ride ? (input.sprint ? FEEL.rideFast : FEEL.rideTop * mag) : (input.sprint ? 5.4 : 0.6 + 2.7 * mag * mag * (3 - 2 * mag)) * this.speedMul;   // a gentle push walks, a full push jogs: one smooth ramp, no sudden jump
+    const want = this.want; if (mag < 0.05) want.set(0, 0); else want.set(dx / len * top, dy / len * top);
+    const v = this.vel, back = v.x * want.x + v.y * want.y < 0;
+    const rate = ride ? (mag < 0.05 || back ? FEEL.rideStop : FEEL.rideGo) : mag < 0.05 ? FEEL.stop : back ? FEEL.turn : FEEL.go;
+    v.lerp(want, 1 - Math.exp(-dt * (this.air > 0 ? rate * 0.45 : rate)));   // less control in the air
+    if (mag < 0.05 && v.lengthSq() < 0.0004) v.set(0, 0);
+    const p = this.next || (this.next = { x: 0, y: 0 }), ax = this.pos.x + v.x * dt, ay = this.pos.y + v.y * dt; p.x = ax; p.y = ay;
     collision.resolve(p, this.radius);
     if (typeof bounds === 'function') bounds(p);
     else if (bounds) { p.x = THREE.MathUtils.clamp(p.x, bounds[0], bounds[2]); p.y = THREE.MathUtils.clamp(p.y, bounds[1], bounds[3]); }
+    // walls: drop only the part of the speed that points into the wall, so you glide along it instead of sticking
+    const nx = p.x - ax, ny = p.y - ay, nl = Math.hypot(nx, ny);
+    if (nl > 1e-5 && nl < 0.5) {
+      const ux = nx / nl, uy = ny / nl, into = v.x * ux + v.y * uy; if (into < 0) { v.x -= ux * into; v.y -= uy * into; }
+      const wl = want.length();
+      if (wl > 0.5 && v.lengthSq() < wl * wl * 0.09) {   // nearly head on: if there is a way round close by (a pole, a corner), step to that side
+        const s0 = (want.x * -uy + want.y * ux) >= 0 ? 1 : -1;
+        for (const s of [s0, -s0]) {
+          const tx = -uy * s, ty = ux * s, qx = p.x + tx * 0.75 + want.x / wl * 0.35, qy = p.y + ty * 0.75 + want.y / wl * 0.35; _probe.x = qx; _probe.y = qy; collision.resolve(_probe, this.radius);
+          if (Math.hypot(_probe.x - qx, _probe.y - qy) < 0.02) { v.x += tx * wl * 0.4 * Math.min(1, dt * 14); v.y += ty * wl * 0.4 * Math.min(1, dt * 14); break; }
+        }
+      }
+    }
     const moved = Math.hypot(p.x - this.pos.x, p.y - this.pos.y) / Math.max(dt, 1e-4);
-    this.pos = p;
+    this.pos.x = p.x; this.pos.y = p.y;
     const gh = groundFn ? groundFn(p.x, p.y) : 0;
     this.h += (gh - this.h) * Math.min(1, dt * 14);
-    if (this.vel.lengthSq() > 0.05) {
-      const targetHeading = Math.atan2(this.vel.x, this.vel.y);   // plan: 0 = facing +y
+    this._hop(dt);
+    let turned = 0;
+    if (v.lengthSq() > 0.05) {
+      const targetHeading = Math.atan2(v.x, v.y);   // plan: 0 = facing +y
       let d = targetHeading - this.heading; d = Math.atan2(Math.sin(d), Math.cos(d));
-      this.heading += d * Math.min(1, dt * 12);
+      turned = d * Math.min(1, dt * (ride ? 7 : 12)); this.heading += turned;
     }
-    this.ch.locomote(Math.min(moved, this.vel.length()), dt);
+    this.turn = turned / Math.max(dt, 1e-4);
+    this.ch.locomote(Math.min(moved, v.length()), dt);
     this.apply();
     return moved;
   }
   apply() {
-    this.ch.root.position.copy(P2W(this.pos.x, this.pos.y, this.h));
+    this.ch.root.position.copy(P2W(this.pos.x, this.pos.y, this.h + this.air + this.lift));
     // model faces -Y (Blender) == +Z three ... plan heading 0 = +y plan = -z three
     this.ch.root.rotation.y = Math.PI - this.heading;
   }
