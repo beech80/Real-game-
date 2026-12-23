@@ -1,0 +1,2 @@
+Vehicle models (assets/cars/cars.glb.gz): original designs made for REAL with tools/sculta/cars.py.
+Modeling tool: Sculta by wrong-nebula, GPL-3.0-or-later, https://github.com/wrong-nebula/sculta (used only to produce the models; none of its code is included).

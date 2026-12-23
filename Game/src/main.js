@@ -747,7 +747,7 @@ function placeCar() {
   const s = game.state;
   if (myCar) { scene.remove(myCar); myCar = null; }
   if (!s.vehicle || s.vehicle.type === 'bike' || s.location === 'apartment' || s.location === 'club') return;
-  myCar = carMesh(s.vehicle.type === 'car' ? 0x2f8f5a : 0xe8a33a, false);
+  myCar = carMesh(s.vehicle.type === 'car' ? 0x2f8f5a : 0xe8a33a, false, 'sedan');
   if (s.vehicle.type === 'scooter') myCar.scale.set(0.45, 0.9, 0.5);
   const D = W.d[s.location];
   const at = D ? { x: D.spawn.x - 3.4, y: D.spawn.y + 5 } : { x: sock('Interact_BusStop').x - 9, y: -3.2 };

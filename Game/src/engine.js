@@ -9,6 +9,7 @@ import { lookMaterial, setLookQuality, LK_NOISE } from './lookfx.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 // photo-scanned surfaces from Poly Haven (CC0): grey detail (the game's colours tint it), bumps and roughness
 import { assetURL } from './assetbytes.js';
+import { setCarQuality } from './carmodels.js';
 // Poly Haven surfaces (CC0), streamed in after the game starts (assets/tex/*.jpg.gz)
 const ph = (n) => ['d', 'n', 'r'].map((k) => `assets/tex/${n}_${k}.jpg.gz`);
 const PH = { brick: ph('brick'), paving: ph('paving'), asphalt: ph('asphalt'), concrete: ph('plaster'), grass: ph('grass'), wood: ph('wood'), tile: ph('tile') };
@@ -27,7 +28,7 @@ export class Engine {
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.0;
-    r.shadowMap.enabled = this.quality !== 'low'; setLookQuality(this.quality);
+    r.shadowMap.enabled = this.quality !== 'low'; setLookQuality(this.quality); setCarQuality(this.quality);
     r.shadowMap.type = (this.quality === 'high' || this.quality === 'ultra') ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     canvasHost.appendChild(r.domElement);
     this.scene = new THREE.Scene();
@@ -49,7 +50,7 @@ export class Engine {
     if (!auto) { this.manualQuality = true; try { localStorage.setItem('real.quality', q); } catch (e) {} }
     this.renderer.shadowMap.type = (q === 'high' || q === 'ultra') ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     this.renderer.shadowMap.enabled = q !== 'low';
-    setLookQuality(q);
+    setLookQuality(q); setCarQuality(q);
     this.sun.castShadow = q !== 'low';
     const s = q === 'ultra' ? 4096 : q === 'high' ? 2048 : 1024;
     this.sun.shadow.mapSize.set(s, s); this.sun.shadow.radius = q === 'ultra' ? 3 : 1;
