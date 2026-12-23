@@ -795,7 +795,7 @@ function miniHud(kind) {
 }
 const HOWTO = {
   race: ['🏎️ How to drive', [['🟢', 'Hold Gas to go (or the up arrow, Space, or a controller trigger).'], ['🕹️', 'Steer with the stick on the left (or the arrow keys).'], ['🔴', 'Tap Brake before sharp turns.'], ['🛣️', 'Don’t worry: your car helps you stay on the road.']]],
-  pet: ['🐾 How to race your pet', [['🏃', 'Your pet runs by itself.'], ['⭐', 'When the Boost button turns gold, tap it! (or press Space)'], ['🎯', 'A Boost at the right time makes your pet run faster.']]],
+  pet: ['🐾 How to race your pet', [['🏃', 'Your pet runs by itself.'], ['🟩', 'Tap the button when the pad on the track turns green (or press Space).'], ['🔥', 'Perfect taps in a row make your pet run faster.']]],
   robot: ['🤖 Watch your robot', [['📋', 'Your robot follows the steps you planned.'], ['⚡', 'Each step uses energy.'], ['👀', 'Just watch! You can change the plan after.']]],
 };
 function howTo(kind) {
@@ -821,13 +821,13 @@ async function runMini(kind, a, b, c) {
     if (kind === 'pet') {
       petCourse = petCourse || new PetCourse(scene);
       const tier = c || 0, rivals = [['Dash', 'puppy', 0xc98a4a], ['Mochi', 'kitten', 0x8a8d96], ['Bun', 'bunny', 0xf1ece4]].map(([n, t, col], i) => ({ name: n, type: t, color: col, speed: 6.4 + tier * 0.6 + i * 0.25 }));
-      const hud = (d) => { q('.mh-a').textContent = `${b >= 1 ? 'Happy & healthy' : 'Needs care'}`; q('.mh-b').textContent = `${tr('Place')} ${d.pos}/${d.of}`; q('.mh-c').textContent = ''; q('.mh-count').textContent = d.count; const cb = q('.mh-cue'); cb.textContent = d.cue || 'Cue!'; cb.classList.toggle('ready', !!d.cue); q('.mh-tip').textContent = d.cue ? `Tap “${d.cue}” now!` : ''; };
+      const hud = (d) => { q('.mh-a').textContent = `${b >= 1 ? 'Happy & healthy' : 'Needs care'}`; q('.mh-b').textContent = `${tr('Place')} ${d.pos}/${d.of}`; q('.mh-c').textContent = d.combo > 1 ? `🔥 ×${d.combo}` : ''; q('.mh-count').textContent = typeof d.count === 'string' ? tr(d.count) : d.count; const cb = q('.mh-cue'); cb.textContent = tr(d.cue || 'Cue!'); cb.classList.toggle('ready', !!d.now); q('.mh-tip').textContent = d.now ? tr('Now!') : d.cue ? tr('Wait for green…') : ''; };
       const p = petCourse.start(a, b, rivals, camera, hud); mini = petCourse; return p;
     }
     if (kind === 'robot') {
       arena = arena || new RobotArena(scene);
       const hud = (d) => { q('.mh-a').textContent = `${tr('Step')} ${Math.min(d.step + 1, d.prog.length)}/${d.prog.length}`; q('.mh-b').textContent = `⚡ ${Math.max(0, d.energy).toFixed(1)}/${d.energy0}`; q('.mh-c').textContent = ''; };
-      mini = { update: () => arena.g ? P2W(-10000 + 4.4, 4.4, 0) : null }; return arena.run(a, b, c, camera, hud);
+      mini = arena; return arena.run(a, b, c, camera, hud);
     }
   };
   const p = start();
