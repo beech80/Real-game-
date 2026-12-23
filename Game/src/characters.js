@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { lookCharacter } from './lookfx.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { loadGLB } from './world.js';
+import { Gait, Life, LIFE, SHEEN, lifeFrame, softMaterial } from './charlife.js';
 
 export const SPECIES = [
   { id: 'Fox', name: 'Fox', quote: 'Find your path. Make your own.', traits: 'Strategic · Resourceful · Fearless' },
@@ -42,22 +43,23 @@ export async function loadSpecies(id, onProgress) {
   return cache.get(id);
 }
 
-const CLIP_SPEED = { Walk: 1.25, Run: 3.6, Sprint: 5.6 };   // m/s the clip was authored for (stride)
-
 const ALL = new Set();   // every character made, so the game can skip drawing the ones the camera cannot see
 const _fr = new THREE.Frustum(), _pm = new THREE.Matrix4(), _sp = new THREE.Sphere();
 /** Once a frame: characters that are far away or outside the view are not drawn or animated, and only nearby ones cast shadows.
  *  This is the game's biggest saving: a street has two dozen detailed characters, and most are behind you or blocks away. */
 export function cullCharacters(camera, keep, far = 70, shadowFar = 22) {
   _fr.setFromProjectionMatrix(_pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
-  const cp = camera.position;
+  const cp = camera.position; lifeFrame(keep); SHEEN.value = far >= 90 ? 1 : 0; const detail = far >= 90 ? 24 : far >= 60 ? 14 : 7;
+  let near = null, nd = 3.2;   // whoever stands closest in front of the player, for the player to look at
   for (const c of ALL) {
     const r = c.root; if (!r.parent) { if ((c.orphan = (c.orphan || 0) + 1) > 600) ALL.delete(c); continue; } c.orphan = 0;
     if (c === keep) { c.cull(false); c.shadows(true); c.outline(true); continue; }
     const e = r.matrixWorld.elements; _sp.center.set(e[12], e[13] + 0.8, e[14]); _sp.radius = 1.6;
     const d = Math.hypot(e[12] - cp.x, e[13] - cp.y, e[14] - cp.z);
-    c.cull(d > far || !_fr.intersectsSphere(_sp)); c.shadows(d < shadowFar); c.outline(d < 14);
+    c.cull(d > far || !_fr.intersectsSphere(_sp)); c.shadows(d < shadowFar); c.outline(d < 14); c.lively = d < detail; c.farOff = d > 26;
+    if (keep && r.visible && !c.culled) { const k = keep.root.position, q = Math.hypot(e[12] - k.x, e[14] - k.z); if (q < nd && Math.abs(e[13] - k.y) < 1.5) { nd = q; near = r; } }
   }
+  if (keep) keep.near = near;
 }
 
 export class Character {
@@ -72,6 +74,7 @@ export class Character {
       }
     });
     lookCharacter(this.root);
+    this.root.traverse((o) => { if (o.isMesh && !o.userData.lkOutline && o.material.userData.lkRim) softMaterial(o.material); });
     this.mixer = new THREE.AnimationMixer(this.root);
     this.actions = {};
     for (const clip of gltf.animations) {
@@ -79,17 +82,17 @@ export class Character {
       this.actions[short] = this.mixer.clipAction(clip);
     }
     for (const k of ['Jump', 'Wave', 'Pickup']) if (this.actions[k]) { this.actions[k].setLoop(THREE.LoopOnce); this.actions[k].clampWhenFinished = true; }
-    this.current = null;
-    this.play('Idle', 0);
+    this.gait = new Gait(this.actions); this.lively = true; this.speed = 0; this.acc = 0; this.currentName = 'Idle'; this.current = this.actions.Idle;
     this.morphMeshes = [];
     this.root.traverse((o) => { if (o.morphTargetDictionary && o.morphTargetDictionary.Happy !== undefined) this.morphMeshes.push(o); });
     this.expr = { name: null, w: 0, target: 0 };
-    this.blinkT = 2 + Math.random() * 3; this.blinkW = 0;
+    this.fadeOut = {}; this.blinkT = 2 + Math.random() * 3; this.blinkP = 1; this.blinks = 1;
     if (opts.outfit) this.setOutfit(opts.outfit);
     // the seated pose for a wheelchair comes from the Sit clip: hips and legs only, so the arms and head still wave, talk and look around
     this.bones = {}; this.root.traverse((o) => { if (o.isBone) this.bones[o.name] = o; });
     const sit = gltf.animations.find((c) => /_Sit$/.test(c.name)); this.seat = [];
     if (sit) for (const t of sit.tracks) { const [bone, prop] = t.name.split('.'); if (/^(pelvis|thigh|calf|foot|ball)/.test(bone) && this.bones[bone] && (prop === 'quaternion' || prop === 'position')) this.seat.push([this.bones[bone], prop, Array.from(t.values.slice(0, prop === 'position' ? 3 : 4))]); }
+    this.life = new Life(this);
     if (opts.aid) this.setAid(opts.aid);
   }
 
@@ -148,21 +151,18 @@ export class Character {
   play(name, fade = 0.25, speed = 1) {
     const a = this.actions[name];
     if (!a) return;
-    a.timeScale = speed;
-    if (this.current === a) return;
-    a.reset().setEffectiveWeight(1).fadeIn(fade).play();
-    if (this.current) this.current.fadeOut(fade);
+    if (name === 'Idle') { if (this.gait.on && this.currentName === 'Idle') return; if (fade === 0) this.gait.hold('Idle', 0); else this.gait.hold('Idle', fade); }
+    else {
+      if (this.current === a && !this.gait.on) { a.timeScale = speed; return; }
+      a.reset().play(); a.timeScale = speed; this.gait.hold(name, fade);
+    }
     this.current = a; this.currentName = name;
   }
-
-  /** Locomotion from ground speed (m/s). Picks clip and scales playback so feet don't slide. */
+  /** Locomotion from ground speed (m/s): walk, run and sprint are mixed and stepped at the real speed so feet don't slide. */
   locomote(speed, dt) {
     this.speed = speed;
     if (this.lock) return;
-    if (speed < 0.15) this.play('Idle', 0.3);
-    else if (speed < 2.4) { this.play('Walk', 0.25); this.current.timeScale = Math.max(0.6, speed / CLIP_SPEED.Walk); }
-    else if (speed < 4.6) { this.play('Run', 0.2); this.current.timeScale = speed / CLIP_SPEED.Run; }
-    else { this.play('Sprint', 0.2); this.current.timeScale = speed / CLIP_SPEED.Sprint; }
+    this.gait.walk();
   }
 
   oneShot(name, then = 'Idle') {
@@ -170,7 +170,7 @@ export class Character {
     if (!a) return;
     this.lock = true;
     this.play(name, 0.15);
-    const done = (e) => { if (e.action === a) { this.mixer.removeEventListener('finished', done); this.lock = false; this.play(then, 0.3); } };
+    const done = (e) => { if (e.action === a) { this.mixer.removeEventListener('finished', done); this.lock = false; if (this.current === a) this.play(then, 0.3); } };
     this.mixer.addEventListener('finished', done);
   }
 
@@ -185,7 +185,7 @@ export class Character {
     });
   }
 
-  expression(name, hold = 2.5) { this.expr = { name, w: this.expr.name === name ? this.expr.w : 0, target: 1, hold }; }
+  expression(name, hold = 2.5) { if (this.expr.name && this.expr.name !== name) this.fadeOut[this.expr.name] = this.expr.w; delete this.fadeOut[name]; this.expr = { name, w: this.expr.name === name ? this.expr.w : 0, target: 1, hold }; }
 
   _setMorph(name, w) {
     for (const m of this.morphMeshes) { const i = m.morphTargetDictionary[name]; if (i !== undefined) m.morphTargetInfluences[i] = w; }
@@ -193,9 +193,13 @@ export class Character {
 
   update(dt) {
     if (this.culled) return;   // out of sight: no animation work
+    if (this.farOff) { this.acc += dt; if ((this.tick = !this.tick)) return; dt = this.acc; }   // far away: every other frame is enough
+    this.acc = 0; this.life.restore();
+    const name = this.gait.update(this.speed || 0, dt); if (this.gait.on) { this.currentName = name; this.current = this.actions[name]; }
     this.mixer.update(dt);
+    if (this.aid === 'chair') this._applySeat();
+    if (this.lively) this.life.apply(dt, this.speed || 0, name, this.gait.moving);
     if (this.aid === 'chair') {   // seated: hips and legs stay in the chair; the wheels turn with the ground speed
-      this._applySeat();
       if (this.wheels) for (const w of this.wheels) w.rotation.x += (this.speed || 0) * dt / 0.28;
     } else if (this.aid === 'crutches' && this.crutch) {   // each crutch stands under its hand and reaches the ground
       this.root.updateWorldMatrix(true, false); const v = this._v || (this._v = new THREE.Vector3());
@@ -206,15 +210,20 @@ export class Character {
     const e = this.expr;
     if (e.name) {
       if (e.hold !== undefined && e.hold !== Infinity) { e.hold -= dt; if (e.hold <= 0) e.target = 0; }
-      e.w += (e.target - e.w) * Math.min(1, dt * 6);
+      e.w += (e.target - e.w) * (1 - Math.exp(-dt * (e.target ? 9 : 3.5)));   // arrives quickly, fades slowly
       this._setMorph(e.name, e.w);
       if (e.target === 0 && e.w < 0.01) { this._setMorph(e.name, 0); this.expr = { name: null, w: 0, target: 0 }; }
     }
-    // blink
-    this.blinkT -= dt;
-    if (this.blinkT < 0) { this.blinkW = 1; this.blinkT = 2.5 + Math.random() * 3.5; }
-    this.blinkW = Math.max(0, this.blinkW - dt * 7);
-    const b = Math.sin(Math.min(1, this.blinkW) * Math.PI);
+    for (const k in this.fadeOut) { const w = this.fadeOut[k] * Math.exp(-dt * 7); if (w < 0.01) { delete this.fadeOut[k]; this._setMorph(k, 0); } else { this.fadeOut[k] = w; this._setMorph(k, w); } }
+    if (!this.lively) return;
+    // eyes: follow what the character is looking at (left is the character's own left)
+    const ex = this.life.ex, ey = this.life.ey;
+    this._setMorph('Look_Left', Math.max(0, ex)); this._setMorph('Look_Right', Math.max(0, -ex)); this._setMorph('Look_Up', Math.max(0, -ey) * 0.8); this._setMorph('Look_Down', Math.max(0, ey) * 0.8);
+    // blink: closes fast, opens slower; now and then twice, and often when the eyes jump to something new
+    this.blinkT -= dt; if (Math.abs(ex - (this.lastEx || 0)) > 0.35 && this.blinkT > 0.4 && Math.random() < 0.3) this.blinkT = 0; this.lastEx = ex;
+    if (this.blinkT < 0) { this.blinkP = 0; this.blinkT = Math.random() < 0.16 ? 0.3 : 2 + Math.random() * 4; }
+    if (this.blinkP < 1) this.blinkP = Math.min(1, this.blinkP + dt / 0.24);
+    const p = this.blinkP, b = p < 0.3 ? p / 0.3 : Math.pow(1 - (p - 0.3) / 0.7, 1.5);
     this._setMorph('Blink_L', b); this._setMorph('Blink_R', b);
   }
 }
