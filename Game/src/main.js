@@ -21,6 +21,7 @@ import { loadScreen } from './loadscreen.js';
 import { photoMode } from './photo.js';
 import { streakHello } from './streak.js';
 import { addStreetProps, districtSpots } from './props.js';
+import { holdOldStreet, placeKit, cityKit, avenueKit } from './streetkit.js';
 import { AvenueTraffic, rainGear, benchRest } from './citylife.js';
 import { installNewtown, syncTown, LOTS, doorOf, BUILDS, population } from './newtown.js';
 import { DISTRICTS, AVE, buildDistrict, clampToWalk, districtHeight } from './districts.js';
@@ -149,13 +150,15 @@ async function boot() {
   await learnP;
   await wait(30);
   roomierFreshMart(g.scene, data.district);
+  const oldStreet = holdOldStreet(g.scene);
   W.district = mergeStatic(g.scene, textures, 40);
   try { inkEdges(W.district); } catch (e) { console.warn('ink off', e); }
   scene.add(W.district);
   try { const fl = scatterFlora(W.district, isMobile ? { tufts: 2200, flowers: 450 } : {}); if (fl) W.district.add(W.flora = fl); } catch (e) { console.warn('flora off', e); }
-  W.lamps = W.district.userData.lamps;
+  W.lamps = W.district.userData.lamps; W.district.add(oldStreet);
   for (const m of W.lamps) m.userData.lamp = m.emissiveIntensity;
   coll = new Collision(data.district.colliders);
+  placeKit(P2W, groundAt, coll, cityKit(data.district.colliders)).then((k) => { oldStreet.removeFromParent(); W.district.add(k); W.lamps.push(k.userData.lampMat); }).catch((e) => console.warn('street kit off', e));
   progress(0.8, 'Laying the old road…');
   await wait(20);
   W.wild = buildWilderness(textures);
@@ -650,6 +653,7 @@ async function ensureDistrict(id) {
   scene.add(D.group); W.d[id] = D;
   try { D.traffic = new AvenueTraffic(scene, D.coll, DISTRICTS[id].ox, AVE, isMobile ? 4 : 6); } catch (e) { console.warn('avenue traffic off', e); }
   { const avoid = D.points.concat(D.colliders.filter((c) => c.n === 'car')); addStreetProps(scene, P2W, () => 0.13, D.coll, districtSpots(DISTRICTS[id].ox, AVE, avoid)).then((g) => { D.props = g; g.visible = D.group.visible; }).catch((e) => console.warn('district props off', e)); }
+  placeKit(P2W, () => 0.13, D.coll, avenueKit(DISTRICTS[id].ox, AVE, D.lamps, D.points.concat(D.colliders.filter((c) => c.n === 'car')))).then((k) => { const old = D.group.getObjectByName('oldstreet'); if (old) old.removeFromParent(); D.group.add(k); D.lampMats.push(k.userData.lampMat); }).catch((e) => console.warn('street kit off', e));
   const pk = (a) => a[Math.floor(Math.random() * a.length)];
   for (let i = 0; i < (isMobile ? 6 : 10); i++) {
     const sp = SPECIES[(i * 3 + id.length) % SPECIES.length].id;

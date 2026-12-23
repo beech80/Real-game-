@@ -1,0 +1,2 @@
+props/streetkit.glb.gz: original models made for REAL (source: Game/tools/sculta-street/kit.sculta).
+Made with the Sculta command-line tool (GPL-3.0, https://github.com/wrong-nebula/sculta); none of its code is in the game.
