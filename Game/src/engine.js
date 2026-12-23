@@ -5,8 +5,8 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
-import { lookMaterial, setLookQuality, LK_NOISE } from './lookfx.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { lookMaterial, setLookQuality } from './lookfx.js';
+import { SkyFx, sunDirection } from './skyfx.js';
 // photo-scanned surfaces from Poly Haven (CC0): grey detail (the game's colours tint it), bumps and roughness
 import { assetURL } from './assetbytes.js';
 // Poly Haven surfaces (CC0), streamed in after the game starts (assets/tex/*.jpg.gz)
@@ -33,9 +33,6 @@ export class Engine {
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(55, 1, 0.1, 1500);
     this.clock = new THREE.Clock();
-    const pm = new THREE.PMREMGenerator(r);
-    this.envMap = pm.fromScene(new RoomEnvironment(r), 0.04).texture;
-    this.scene.environment = this.envMap;
     this._setupLights();
     this._setupSky();
     this._setupPost();
@@ -49,7 +46,7 @@ export class Engine {
     if (!auto) { this.manualQuality = true; try { localStorage.setItem('real.quality', q); } catch (e) {} }
     this.renderer.shadowMap.type = (q === 'high' || q === 'ultra') ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     this.renderer.shadowMap.enabled = q !== 'low';
-    setLookQuality(q);
+    setLookQuality(q); this.skyfx.setQuality(q);
     this.sun.castShadow = q !== 'low';
     const s = q === 'ultra' ? 4096 : q === 'high' ? 2048 : 1024;
     this.sun.shadow.mapSize.set(s, s); this.sun.shadow.radius = q === 'ultra' ? 3 : 1;
@@ -88,35 +85,9 @@ export class Engine {
   }
 
   _setupSky() {
-    const geo = new THREE.SphereGeometry(900, 32, 16);
-    this.skyUniforms = {
-      top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, bot: { value: new THREE.Color() },
-      sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunCol: { value: new THREE.Color() }, stars: { value: 0 }, ctime: { value: 0 },
-    };
-    const mat = new THREE.ShaderMaterial({
-      uniforms: this.skyUniforms, side: THREE.BackSide, depthWrite: false, fog: false,
-      vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-      fragmentShader: `uniform vec3 top; uniform vec3 mid; uniform vec3 bot; uniform vec3 sunDir; uniform vec3 sunCol; uniform float stars; uniform float ctime; varying vec3 vDir;
-        ${LK_NOISE}
-        float hash(vec3 p){ p = fract(p*0.3183099+.1); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-        void main(){
-          float h = vDir.y;
-          vec3 c = h > 0.0 ? mix(mid, top, pow(clamp(h*1.6,0.0,1.0), 0.7)) : mix(mid, bot, clamp(-h*4.0,0.0,1.0));
-          float d = max(dot(vDir, normalize(sunDir)), 0.0);
-          c += sunCol * (pow(d, 600.0) * 3.0 + pow(d, 12.0) * 0.35 + pow(d, 3.0) * 0.12);
-          if (h > 0.0) { vec2 uv = vDir.xz / (h + 0.12); float n = lk_fbm(uv * 1.1 + vec2(ctime * 0.006, ctime * 0.002));
-            float cl = smoothstep(0.5, 0.78, n) * smoothstep(0.0, 0.22, h);
-            vec3 cc = mix(mid, vec3(1.0), 0.55) * (0.75 + 0.25 * smoothstep(0.5, 0.9, n)) + sunCol * pow(d, 4.0) * 0.35;
-            c = mix(c, cc * max(0.25, 1.0 - stars), cl * 0.8); }
-          if (stars > 0.0 && h > 0.05) { vec3 q = floor(vDir*320.0); float s = step(0.9975, hash(q)); c += vec3(s) * stars * smoothstep(0.05, 0.4, h); }
-          gl_FragColor = vec4(c, 1.0);
-          #include <tonemapping_fragment>
-          #include <colorspace_fragment>
-        }`,
-    });
-    this.sky = new THREE.Mesh(geo, mat);
-    this.sky.renderOrder = -1;
-    this.scene.add(this.sky);
+    this.skyfx = new SkyFx(this);
+    this.skyUniforms = this.skyfx.uniforms; this.sky = this.skyfx.mesh; this.scene.add(this.sky);
+    this.envMap = this.skyfx.room.texture; this.scene.environment = this.envMap;
     this.scene.fog = new THREE.Fog(0xd9a7a0, 90, 520);
   }
 
@@ -178,24 +149,19 @@ export class Engine {
     const ln = (x, y) => x + (y - x) * t;
     const U = this.skyUniforms;
     U.top.value.copy(lc(a[1], b[1])); U.mid.value.copy(lc(a[2], b[2])); U.bot.value.copy(lc(a[3], b[3]));
-    // sun path: rises east (+x) ~6:00, sets west ~19:30; azimuth biased south so shadows read well
-    const day = THREE.MathUtils.clamp((h - 6) / 13.5, 0, 1);
-    const ang = day * Math.PI;
-    const elev = Math.sin(ang) * 0.95 + (h < 6 || h > 19.5 ? -0.25 : 0);
-    const dir = new THREE.Vector3(Math.cos(ang), Math.max(elev, 0.04), 0.55).normalize();
-    U.sunDir.value.copy(dir);
+    sunDirection(h, U.sunDir.value);
     U.sunCol.value.copy(lc(a[4], b[4]));
     U.stars.value = THREE.MathUtils.clamp(1 - ln(a[5], b[5]) * 2, 0, 1) * (h < 6 || h > 19.5 ? 1 : 0);
     this.sun.color.copy(lc(a[4], b[4]));
-    this.sun.intensity = ln(a[5], b[5]);
+    this.sun.intensity = this.sunBase = ln(a[5], b[5]);
     this.hemi.color.copy(lc(a[6], b[6])); this.hemi.groundColor.copy(lc(a[7], b[7])); this.hemi.intensity = ln(a[8], b[8]);
     this.scene.fog.color.copy(lc(a[9], b[9]));
     this.renderer.toneMappingExposure = ln(a[10], b[10]);
     this.lampLevel = ln(a[11], b[11]);
-    this.scene.environmentIntensity = 0.25 + 0.6 * Math.min(1, this.sun.intensity / 2.5);
-    const f = focus || new THREE.Vector3();
-    this.sun.position.copy(f).addScaledVector(dir, 120);
-    this.sun.target.position.copy(f);
+    this.skyfx.time(h);
+    const night = h >= 21 || h < 5;   // after dark the same light becomes soft moonlight
+    if (night) { this.sun.color.set(0x8fa8e8); this.sun.intensity = 0.4 * Math.min(1, (h >= 21 ? h - 21 : 5 - h) * 1.5); }
+    this.skyfx.placeSun(this.sun, focus || new THREE.Vector3(), h, night);
     this.sky.position.copy(this.camera.position);
   }
 
@@ -213,7 +179,8 @@ export class Engine {
   }
 
   /** weather and life in the air: rain on rainy days, a few drifting leaves outdoors. Follows the camera; never indoors. */
-  updateFx(dt, { indoor = false, weather = 'clear' } = {}) {
+  updateFx(dt, { indoor = false, weather = 'clear', day = 0 } = {}) {
+    this.skyfx.weather(dt, indoor, weather === 'rain', day);
     if (!this.fx) {
       const g = new THREE.Group(); g.name = 'weatherfx'; this.scene.add(g);
       // rain: short falling streaks in a box around the camera
@@ -263,6 +230,7 @@ export class Engine {
   }
 
   render() {
+    this.skyfx.tick();
     // shadows: every frame on high; every other frame on medium (the sun barely moves, and it halves the shadow work)
     const sm = this.renderer.shadowMap; this._sf = (this._sf || 0) + 1;
     if (this.quality === 'medium') { sm.autoUpdate = false; if (this._sf % 2 === 0) sm.needsUpdate = true; } else sm.autoUpdate = true;

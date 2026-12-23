@@ -1160,7 +1160,7 @@ function loop(now) {
       if (block && !r.userData.camHidden && r.visible) { r.userData.camHidden = true; r.visible = false; } else if (!block && r.userData.camHidden) { r.userData.camHidden = false; r.visible = true; } } }   // only un-hide what this hid
   engine.setTime(IR ? 12.5 : apt ? Math.min(Math.max(s.time, 6), 23.9) : s.time % 24, apt ? new THREE.Vector3(0, -500, 0) : focus);
   if (IR) { engine.sun.intensity *= 0.4; engine.renderer.toneMappingExposure *= 0.9; }
-  engine.updateFx(dt, { indoor: !!(IR || apt || club), weather: s.weather || 'clear' });   // rain and drifting leaves
+  engine.updateFx(dt, { indoor: !!(IR || apt || club), weather: s.weather || 'clear', day: s.day });   // rain and drifting leaves
   if (s.weather === 'rain' && !IR && !apt) { engine.sun.intensity *= 0.55; engine.hemi.intensity *= 0.85; }   // an overcast sky
   if (IR && IR.npc) IR.npc.update(dt, player.pos, camera.position);
   // wide horizon in the wilderness so the faint skyline shows
