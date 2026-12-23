@@ -794,7 +794,7 @@ function miniHud(kind) {
   return el;
 }
 const HOWTO = {
-  race: ['🏎️ How to drive', [['🟢', 'Hold Gas to go (or the up arrow, Space, or a controller trigger).'], ['🕹️', 'Steer with the stick on the left (or the arrow keys).'], ['🔴', 'Tap Brake before sharp turns.'], ['🛣️', 'Don’t worry: your car helps you stay on the road.']]],
+  race: ['🏎️ How to drive', [['🟢', 'Hold Gas to go (or the up arrow, Space, or a controller trigger).'], ['🕹️', 'Steer with the stick on the left (or the arrow keys).'], ['🔴', 'Tap Brake before sharp turns. Tap it while you steer to drift!'], ['⚡', 'Clean driving and drifts fill your Boost. Tap Boost (or press Shift) to zoom.'], ['🛣️', 'Don’t worry: your car helps you stay on the road.']]],
   pet: ['🐾 How to race your pet', [['🏃', 'Your pet runs by itself.'], ['⭐', 'When the Boost button turns gold, tap it! (or press Space)'], ['🎯', 'A Boost at the right time makes your pet run faster.']]],
   robot: ['🤖 Watch your robot', [['📋', 'Your robot follows the steps you planned.'], ['⚡', 'Each step uses energy.'], ['👀', 'Just watch! You can change the plan after.']]],
 };
@@ -813,7 +813,7 @@ async function runMini(kind, a, b, c) {
   let res;
   const start = () => {
     if (kind === 'race') {
-      race = race || new Race(scene, textures);
+      race = race || new Race(scene, textures); race.audio = audio;
       const hud = (d) => { q('.mh-a').textContent = `${tr('Lap')} ${d.lap}/${d.laps}`; q('.mh-b').textContent = `${tr('Place')} ${d.pos}/${d.of}`; q('.mh-c').textContent = `${d.kmh} km/h`; q('.mh-count').textContent = d.count; q('.mh-tip').textContent = d.slide ? 'Sliding! Ease off the steering' : d.off ? 'Off the track!' : d.dirt ? 'Dirt section' : ''; };
       const p = race.start(a, b, input, camera, hud, c && c.laps);
       mini = race; return p;
