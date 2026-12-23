@@ -112,3 +112,10 @@ button:focus-visible, input:focus-visible, a:focus-visible, select:focus-visible
 /* less motion: everything is simply there */
 @media (prefers-reduced-motion: reduce) { .ls-img, .arrive, .arrive *, .cel-card, .cel-card *, .cel-card::before, .cel-card::after, .dialog, .sheet, .meter.low { animation: none !important; } .ls-img { transform: scale(1.03); } }
 body.a11y-contrast .glass, body.a11y-contrast .dialog, body.a11y-contrast .toast, body.a11y-contrast .arrive { background: #000; border-color: #fff; }
+
+/* two class names are shared with other screens: keep the food bar and the phone's count badges as they should be */
+.hud-tl .meter.food { padding: 0; border: 0; border-radius: 7px; gap: 0; width: auto; display: block; }
+.app-ic .badge { display: block; opacity: 1; background: #e5392b; color: #fff; font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 11px; top: -6px; right: -6px; border: 2px solid #17204a; }
+#title .title-actions > * { margin-top: 0; margin-bottom: 0; }
+/* the place card has the screen to itself for a moment */
+.hud-left { transition: opacity .25s; } body:has(.arrive:not(.out)) .hud-left { opacity: 0; }
