@@ -23,6 +23,7 @@ import { streakHello } from './streak.js';
 import { addStreetProps, districtSpots } from './props.js';
 import { AvenueTraffic, rainGear, benchRest } from './citylife.js';
 import { installNewtown, syncTown, LOTS, doorOf, BUILDS, population } from './newtown.js';
+import { loadArch } from './facades.js';
 import { DISTRICTS, AVE, buildDistrict, clampToWalk, districtHeight } from './districts.js';
 import { installExpansion, HOMES, VEHICLES, PET_TYPES, FRIENDS } from './expansion.js';
 import { WORK, COURSES } from './careers.js';
@@ -642,6 +643,7 @@ async function ensureDistrict(id) {
   if (W.d[id]) return W.d[id];
   UI.toast(`Arriving in ${DISTRICTS[id].name}…`, 'info', 1500);
   await wait(30);
+  await loadArch();
   const D = buildDistrict(id, textures);
   try { inkEdges(D.root || D.group || D.scene); } catch (e) { console.warn('ink off', e); }
   D.coll = new Collision(D.colliders); D.peds = []; D.friends = [];

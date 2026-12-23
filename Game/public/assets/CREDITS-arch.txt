@@ -1,0 +1,2 @@
+Architecture kit (public/assets/arch/kit.glb.gz): original models made for REAL from tools/sculta-arch/kit.sculta.
+The Sculta program (GPL-3.0, https://github.com/wrong-nebula/sculta) was only run to make them; none of its code is in the game.

@@ -139,7 +139,8 @@ function CONTACT() {
   return contactMat;
 }
 let outlineMat = null, lkQuality = 'medium';
-export function setLookQuality(q) { lkQuality = q; if (outlineMat) outlineMat.visible = q !== 'low'; if (inkMat) inkMat.visible = q !== 'low'; }   // low = weak phones: speed first
+export const LOOKQ = [];   // other look modules that follow the quality setting
+export function setLookQuality(q) { lkQuality = q; for (const f of LOOKQ) f(q); if (outlineMat) outlineMat.visible = q !== 'low'; if (inkMat) inkMat.visible = q !== 'low'; }   // low = weak phones: speed first
 function OUTLINE() {
   if (outlineMat) return outlineMat;
   outlineMat = new THREE.MeshBasicMaterial({ color: 0x1a1420, side: THREE.BackSide }); outlineMat.visible = lkQuality !== 'low';

@@ -6,6 +6,7 @@ import { lookMaterial } from './lookfx.js';
 import { P2W, mergeStatic } from './world.js';
 import { textTexture } from './scenes.js';
 import { carMesh } from './city.js';
+import { dressBuilding, dressBlock, NIGHT_WINDOWS } from './facades.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 let seed = 1; const srand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -114,10 +115,8 @@ export function buildDistrict(id, textures) {
 
   const trunkM = mat('MAT_D_Trunk', 0x5a3d26), leafM = [mat('MAT_D_Leaves', 0x3d7a34, { rough: 0.9 }), mat('MAT_D_Leaves', 0x4f8f3a, { rough: 0.9 }), mat('MAT_D_Leaves', 0x2f6a30, { rough: 0.9 })];
   // buildings
-  const glassDark = mat('MAT_D_WinDark', 0x1d2838, { rough: 0.15, metal: 0.6 }), glassLit = mat('MAT_D_WinGlassLit', 0xffe2b0, { emissive: 0xffc27a, ei: 0.9, rough: 0.3 });
   const frame = mat('MAT_D_Frame', 0x2a2d33, { rough: 0.5, metal: 0.4 }), trim = mat('MAT_D_Plaster', 0xe9e3d6), gold = mat('MAT_D_Gold', 0xe0a83a, { metal: 1, rough: 0.3 });
-  const shopGlass = new THREE.MeshStandardMaterial({ color: 0x9fc4e0, transparent: true, opacity: 0.35, roughness: 0.05, metalness: 0.3, depthWrite: false });
-  const shopLit = mat('MAT_D_ShopGlassLit', 0xfff1d6, { emissive: 0xffd9a0, ei: 0.55 });
+  const steel = mat('MAT_D_Steel', 0x8d949d, { rough: 0.38, metal: 0.75 }), doorM = mat('MAT_D_Door', 0x1f2228, { rough: 0.4, metal: 0.5 }), cloth = mat('MAT_D_Cloth', 0xf3ece0, { rough: 0.85 }), gravel = mat('MAT_D_Gravel', 0x6d6a66, { rough: 1 }), tankM = mat('MAT_D_Cask', 0x6b4a32, { rough: 0.9 });
   for (const b of D.buildings) {
     const s = b.side === 'E' ? 1 : -1, len = b.y1 - b.y0, cy = (b.y0 + b.y1) / 2, cx = s * (AVE.walk + b.depth / 2), face = s * AVE.walk;
     if (b.park) { buildPark(b, s, cx, cy, len); continue; }
@@ -125,46 +124,13 @@ export function buildDistrict(id, textures) {
     const wallM = b.style === 'brick' ? mat('MAT_D_Brick', b.color, { rough: 0.9 }) : b.style === 'stone' ? mat('MAT_D_Plaster', b.color, { rough: 0.85 }) : mat('MAT_D_Concrete', b.color, { rough: 0.4, metal: 0.3 });
     box(b.depth, len, H, wallM, cx, cy);
     collide(cx, cy, b.depth / 2, len / 2, 'bld_' + b.key);
-    // storefront: lit back panel behind glass, frame, door, awning, sign
-    box(0.1, len - 2, 3.2, shopLit, face + s * 0.35, cy, 0.2);
-    box(0.06, len - 2, 3.2, shopGlass, face - s * 0.02, cy, 0.2, 0, loose);
-    for (let y = b.y0 + 1; y <= b.y1 - 1 + 0.01; y += (len - 2) / Math.max(1, Math.round((len - 2) / 4))) box(0.16, 0.14, 3.3, frame, face - s * 0.05, y, 0.15);
-    box(0.2, len - 1.6, 0.2, frame, face - s * 0.08, cy, 3.35);
-    box(0.14, 2.0, 2.7, mat('MAT_D_Door', 0x1f2228, { rough: 0.4, metal: 0.5 }), face - s * 0.09, cy, 0.13);
-    const aw = box(1.2, len - 1, 0.12, mat('MAT_D_Awning', b.awning, { rough: 0.7 }), face - s * 0.6, cy, 3.75);
-    aw.rotation.z = -s * 0.25;
+    const wp = P2W(ox + cx, cy), detail = { wall: wallM, trim, frame, steel, door: doorM, awning: mat('MAT_D_Cloth', b.awning, { rough: 0.8 }), white: cloth, roof: gravel, wood: tankM };
+    dressBuilding(root, id, b, { x: wp.x, z: wp.z, hx: b.depth / 2, hz: len / 2, H, gh, fh }, s, detail);
     const tex = textTexture(b.sign, { w: 1024, h: 192, bg: b.bg, border: '#ffffff', font: 'bold 64px "Barlow Condensed", Arial' });
     const signM = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.35 });
-    const sw = Math.min(len - 3, 14);
-    const sg = add(new THREE.PlaneGeometry(sw, sw * 0.1875), signM, face - s * 0.12, cy, 4.35, s > 0 ? -Math.PI / 2 : Math.PI / 2, loose);
-    sg.userData.signMat = signM;
-    // upper floors: windows on the street face and the cross-street ends
-    if (b.style === 'glass') {
-      const glassWall = mat('MAT_D_Curtain', 0x2b3d55, { rough: 0.08, metal: 0.85 });
-      box(0.12, len - 0.6, H - gh, glassWall, face - s * 0.04, cy, gh);
-      for (let f = 1; f < b.floors; f++) box(0.3, len - 0.4, 0.25, trim, face - s * 0.1, cy, gh + f * fh - 0.25);
-      for (let f = 1; f < b.floors; f++) for (let y = b.y0 + 1.5; y < b.y1 - 1; y += 3) if (srand() < 0.3) box(0.05, 2.6, 2.2, glassLit, face - s * 0.11, y + 1.3, gh + (f - 1) * fh + 0.5);
-      box(b.depth * 0.6, len * 0.5, 2.5, mat('MAT_D_Concrete', 0x8a8f99), cx, cy, H);
-    } else {
-      for (let f = 1; f < b.floors; f++) for (let y = b.y0 + 2; y < b.y1 - 1.5; y += 3.2) {
-        const lit = srand() < 0.32;
-        box(0.12, 1.5, 2.0, lit ? glassLit : glassDark, face - s * 0.03, y + 0.75, gh + (f - 1) * fh + 0.6);
-        box(0.25, 1.8, 0.14, trim, face - s * 0.1, y + 0.75, gh + (f - 1) * fh + 0.48);
-        if (b.ornate) box(0.3, 1.9, 0.16, trim, face - s * 0.11, y + 0.75, gh + (f - 1) * fh + 2.7);
-      }
-      box(0.7, len + 0.4, 0.6, b.ornate ? trim : mat('MAT_D_Concrete', 0x77736d), face - s * 0.15, cy, H - 0.6);
-      if (b.ornate) box(0.4, len + 0.2, 0.15, gold, face - s * 0.3, cy, 3.95);
-      for (let k = 0; k < 2 + srand() * 3; k++) box(2, 2, 1.2, mat('MAT_D_Concrete', 0x8a8f99), cx + rnd(-b.depth / 4, b.depth / 4), cy + rnd(-len / 4, len / 4), H);
-    }
-    // windows on both end walls too, so corners never look blank
-    for (const e of [-1, 1]) {
-      const ey = cy + e * (len / 2 + 0.03);
-      for (let f = 1; f < b.floors; f++) for (let x = 1.6; x < b.depth - 1.2; x += 3.2) {
-        const wx = face + s * x;
-        box(1.5, 0.12, 2.0, srand() < 0.3 ? glassLit : glassDark, wx + s * 0.75, ey, gh + (f - 1) * fh + 0.6);
-      }
-      box(b.depth, 0.2, 0.25, trim, cx, ey, gh - 0.3);
-    }
+    const sw = Math.min(len - 3, 7.4);
+    const sg = add(new THREE.PlaneGeometry(sw, sw * 0.1875), signM, face - s * 0.48, cy, 4.18, s > 0 ? -Math.PI / 2 : Math.PI / 2, loose);
+    sg.userData.signMat = signM; box(0.46, sw + 0.24, sw * 0.1875 + 0.2, frame, face - s * 0.235, cy, 4.18 - sw * 0.09375 - 0.1);
     // the door is the interaction point
     points.push({ key: b.key, x: ox + s * (AVE.walk - 1.3), y: cy, sign: b.sign[0] });
     if (b.lot) for (let k = 0; k < 2; k++) { const cy2 = cy + 5.5 + k * 5.5, car = carMesh([0xd23b2a, 0x2a5bd2][k], false); car.position.copy(P2W(ox + s * (AVE.half + 2.3), cy2, 0.13)); car.userData.dealer = true; loose.add(car); colliders.push({ t: 'box', x: ox + s * (AVE.half + 2.3), y: cy2, hx: 1, hy: 2.2, r: 0, n: 'car' }); }
@@ -212,7 +178,8 @@ export function buildDistrict(id, textures) {
   for (const s of [-1, 1]) { box(2.2, 0.6, 0.45, mat('MAT_D_Wood', 0x7a5230), s * 24, AVE.crossY + AVE.walk - 1.2, 0.1); points.push({ key: 'bench', x: ox + s * 24, y: AVE.crossY + AVE.walk - 2, sign: 'Bench' }); colliders.push({ t: 'box', x: ox + s * 24, y: AVE.crossY + AVE.walk - 1.2, hx: 1.1, hy: 0.3, r: 0, n: 'bench' }); }
   // the cross street ends in buildings; far skyline in every direction
   const skyT = skylineTexture();
-  const skyM = new THREE.MeshStandardMaterial({ map: skyT, emissive: 0xffffff, emissiveMap: skyT, emissiveIntensity: 0.6, roughness: 0.6, metalness: 0.2 }); skyM.name = 'MAT_D_SkylineGlassLit';
+  const skyM = new THREE.MeshStandardMaterial({ map: skyT, emissive: 0xffffff, emissiveMap: skyT, emissiveIntensity: 0.6, roughness: 0.6, metalness: 0.2 }); skyM.name = 'MAT_D_SkylineGlassLit'; skyM.color.setHex(0x8c97ac);
+  NIGHT_WINDOWS.push({ district: id, key: 'skyline', kind: 'skyline', mat: skyM, base: 0.6 });
   const skyline = new THREE.Group();
   for (let k = 0; k < 46; k++) {
     const a = srand() * Math.PI * 2, r = rnd(95, 160), w = rnd(10, 22), hgt = rnd(18, id === 'opportunity' ? 120 : id === 'heights' ? 80 : 55);
@@ -220,12 +187,13 @@ export function buildDistrict(id, textures) {
     const geo = new THREE.BoxGeometry(w, hgt, w); const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 8, uv.getY(i) * hgt / 16);
     const o = new THREE.Mesh(geo, skyM); o.position.copy(P2W(ox + x, y, hgt / 2 - 0.2)); skyline.add(o);
   }
-  for (const s of [-1, 1]) { box(14, 30, 26, mat('MAT_D_Brick', 0x7d6a5a), s * (AVE.crossX + 7), AVE.crossY, 0); collide(s * (AVE.crossX + 7), AVE.crossY, 7, 15); }
+  for (const s of [-1, 1]) { box(14, 30, 26, mat('MAT_D_Brick', 0x7d6a5a), s * (AVE.crossX + 7), AVE.crossY, 0); collide(s * (AVE.crossX + 7), AVE.crossY, 7, 15); const w = P2W(ox + s * AVE.crossX, AVE.crossY); dressBlock(root, id, 'cross' + s, 0x7d6a5a, w.x, w.z, -s, 0, 30, 26, { wall: mat('MAT_D_Brick', 0x7d6a5a), trim, frame }); }
   box(40, 12, 30, mat('MAT_D_Concrete', 0x5a5f6a), 0, AVE.y1 + 6, 0); collide(0, AVE.y1 + 6, 20, 6);
+  { const w = P2W(ox, AVE.y1); dressBlock(root, id, 'north', 0x5a5f6a, w.x, w.z, 0, 1, 40, 30, { wall: mat('MAT_D_Concrete', 0x5a5f6a), trim, frame }); }
   // the south end closes with a row of buildings behind a small plaza
   for (const [x, w, hgt, c] of [[-22, 26, 18, 0x8c6a55], [0, 18, 26, 0x6a7480], [22, 26, 14, 0xb59a7a]]) {
     box(w, 12, hgt, mat('MAT_D_Brick', c, { rough: 0.9 }), x, AVE.y0 - 14, 0);
-    for (let f = 1; f < hgt / 3.5 - 0.5; f++) for (let k = -w / 2 + 2; k < w / 2 - 1; k += 3.2) box(1.5, 0.12, 2.0, srand() < 0.35 ? glassLit : glassDark, x + k + 0.75, AVE.y0 - 7.95, f * 3.5);
+const f = P2W(ox + x, AVE.y0 - 8); dressBlock(root, id, 'south' + x, c, f.x, f.z, 0, -1, w, hgt, { wall: mat('MAT_D_Brick', c, { rough: 0.9 }), trim, frame });
   }
   box(60, 6, 0.13, walkM, 0, AVE.y0 - 5, 0); collide(0, AVE.y0 - 8.5, 40, 0.5);
 
@@ -237,7 +205,7 @@ export function buildDistrict(id, textures) {
   for (const s of [-1, 1]) for (const lane of [6.8, 7.8]) routes.push([{ x: ox + s * lane, y: AVE.y0 + 2 }, { x: ox + s * lane, y: AVE.crossY - 6 }, { x: ox + s * lane, y: AVE.y1 - 3 }]);
   routes.push([{ x: ox - 36, y: AVE.crossY - 7 }, { x: ox + 36, y: AVE.crossY - 7 }]);
   routes.push([{ x: ox - 36, y: AVE.crossY + 7 }, { x: ox + 36, y: AVE.crossY + 7 }]);
-  return { id, def: D, group, colliders, points, lamps, walk: walk.map(([a, b, c, d]) => [ox + a, b, ox + c, d]), routes, lampMats: merged.userData.lamps || [], spawn: { x: ox + AVE.walk - 2.4, y: 3.2 }, buildings: D.buildings.filter((b) => !b.park).map((b) => ({ x: ox + (b.side === 'E' ? 1 : -1) * (AVE.walk + b.depth / 2), y: (b.y0 + b.y1) / 2, hx: b.depth / 2, hy: (b.y1 - b.y0) / 2, key: b.key })) };
+  return { id, def: D, group, colliders, points, lamps, walk: walk.map(([a, b, c, d]) => [ox + a, b, ox + c, d]), routes, lampMats: [...(merged.userData.lamps || []), skyM], spawn: { x: ox + AVE.walk - 2.4, y: 3.2 }, buildings: D.buildings.filter((b) => !b.park).map((b) => ({ x: ox + (b.side === 'E' ? 1 : -1) * (AVE.walk + b.depth / 2), y: (b.y0 + b.y1) / 2, hx: b.depth / 2, hy: (b.y1 - b.y0) / 2, key: b.key })) };
 }
 
 /** Keep a point inside the walkable rectangles of a district. */
