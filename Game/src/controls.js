@@ -105,6 +105,7 @@ export class FollowCamera {
     this.mode = 'follow';
     this.minDist = 2.2; this.maxDist = 9;
   }
+  prefs(now) { return this._cp && now - this._cpT < 2000 ? this._cp : (this._cpT = now, this._cp = controlPrefs()); }   // camera speed and invert (Settings)
   update(dt, focus, input, indoor) {
     if (this.mode !== 'follow') return;
     const now = performance.now();

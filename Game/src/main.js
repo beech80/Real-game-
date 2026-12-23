@@ -3,7 +3,8 @@ import * as THREE from 'three';
 import { Engine, makeSurfaceTextures, isMobile } from './engine.js';
 import { loadGLB, mergeStatic, Collision, districtGround, P2W } from './world.js';
 import { Character, cullCharacters, loadSpecies, SPECIES, JACKETS, HOODIES, FUR_SHIFT } from './characters.js';
-import { Input, FollowCamera, Player } from './controls.js';
+import { Input, Player } from './controls.js';
+import { CinemaCamera, CameraRay } from './camerafx.js';
 import { Traffic, populate, StoryNPC } from './city.js';
 import { UI, Minimap, h, $, wait, setSfx, money } from './ui.js';
 import { askGrade } from './grade.js';
@@ -332,7 +333,7 @@ async function startGameInner(state, isNew) {
   scene.add(ch.root);
   player = new Player(ch);
   input = new Input($('#view'));
-  fcam = new FollowCamera(camera);
+  fcam = new CinemaCamera(camera);
   window.__playerName = state.name;
   applyA11y(state.settings || {});
   { const lastSeen = state.story && state.story.seen; setTimeout(() => { if (game) storyCheck(game, { quiet: true }); }, 0); if (!navigator.webdriver) setTimeout(() => { if (game && mode === 'play' && !busy()) storyRecap(game, lastSeen); }, 7000); }   // chapters an older save already finished; after a long break, Heart says where the story is
@@ -744,7 +745,7 @@ async function travelTo(loc, silent) {
   }
   player.h = 0.13; player.apply(); fcam.yaw = 0;
   placeCar(); if (pet) pet.place(player.pos);
-  if (!silent) { await UI.fade(0, 400); arrivalCard(loc === 'district' ? 'start' : loc); }
+  if (!silent) { fcam.arrive(); await UI.fade(0, 400); arrivalCard(loc === 'district' ? 'start' : loc); }
   game.save();
 }
 function placeCar() {
@@ -982,7 +983,8 @@ function faceNPC(n) {
   if (!n) return;
   const dx = n.pos.x - player.pos.x, dy = n.pos.y - player.pos.y;
   player.heading = Math.atan2(dx, dy); player.apply();
-  fcam.yaw = -player.heading + 0.45; fcam.pitch = 0.18; fcam.dist = Math.min(fcam.dist, 4.2);
+  const two = fcam.startTalk(player.ch.root, n.ch && n.ch.root);   // both of you in the picture; if there is no room, a close view from behind
+  fcam.yaw = -player.heading + (fcam.first ? 0 : 0.45); if (!two) { fcam.pitch = 0.18; fcam.dist = Math.min(fcam.dist, 4.2); }
 }
 const buzz = (p) => { try { if (p && navigator.vibrate && !((game && game.state.settings) || {}).calm && !isCalm()) navigator.vibrate(p); } catch (e) {} };   // a tiny tap you can feel (phones that support it)
 async function doInteract() {
@@ -992,7 +994,7 @@ async function doInteract() {
   audio.play('click');
   if (nearest.npc) faceNPC(nearest.npc);
   game.busy = true; input.enabled = false; UI.interact(null);
-  try { await nearest.run(); } finally { game.busy = false; input.enabled = true; }
+  try { await nearest.run(); } finally { fcam.endTalk(); game.busy = false; input.enabled = true; }
 }
 const busy = () => game.busy || UI.anySheet() || !$('#dialog').hidden;
 function openMap() {
@@ -1019,7 +1021,7 @@ function boundsFn(p) {
   else { const b = W.data.district.bounds; p.x = THREE.MathUtils.clamp(p.x, b[0], b[2]); p.y = Math.min(p.y, b[3]); if (p.y < b[1] && Math.abs(p.x) > 9) p.y = b[1]; }
 }
 // anything solid between the player and the camera (walls, buildings, trees, hills) pulls the camera in front of it
-const camRay = new THREE.Raycaster(); let camBlk = { key: null, list: [] };
+const camRay = new THREE.Raycaster(), solidRay = new CameraRay(), camDir = new THREE.Vector3(); let camBlk = { key: null, list: [] };
 function camBlockers() {
   const s = game.state, IR = curRoom(), DD = W.d[s.location];
   const key = IR ? 'in:' + s.room.key : s.location === 'apartment' ? 'apt' : s.location === 'club' ? 'club' : DD ? 'd:' + s.location : inWild(player.pos) ? 'wild' : 'district';
@@ -1027,13 +1029,13 @@ function camBlockers() {
   const roots = IR ? [IR.group] : key === 'apt' ? [W.apartment] : key === 'club' ? [W.club && W.club.group] : DD ? [DD.group] : key === 'wild' ? [W.wild && W.wild.group, W.district] : [W.district];
   const list = [];
   for (const r of roots) if (r) r.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh && o.castShadow && o.material && !o.material.transparent) list.push(o); });
-  camBlk = { key, list, t: performance.now() }; return list;
+  solidRay.want(list); camBlk = { key, list, t: performance.now() }; return list;
 }
 function occludeCamera(want, target) {
-  const dir = want.clone().sub(target), len = dir.length(); if (len < 0.05) return;
-  dir.divideScalar(len); camRay.set(target, dir); camRay.near = 0.25; camRay.far = len + 0.3;
-  const hit = camRay.intersectObjects(camBlockers(), false)[0];
-  if (hit) want.copy(target).addScaledVector(dir, Math.max(0.3, Math.min(len, hit.distance - 0.3)));
+  const dir = camDir.copy(want).sub(target), len = dir.length(); if (len < 0.05) return;
+  dir.divideScalar(len);
+  const hit = solidRay.cast(target, dir, 0.25, len + 0.3, camBlockers());
+  if (hit < Infinity) want.copy(target).addScaledVector(dir, Math.max(0.3, Math.min(len, hit - 0.3)));
 }
 function clampCamera(want, target) {
   if (clampCameraBounds(want, target) === 'fm') return;   // the store has its own bounds; shelves shouldn't make the camera jump
@@ -1153,8 +1155,7 @@ function loop(now) {
   { const fp = (s.settings || {}).view === 'first' && mode === 'play' && fcam.mode === 'follow';   // the view from behind is the normal one; 👁 swaps to first person (through your REAL's eyes) and back
     fcam.first = fp; if (fp) { camera.layers.disable(1); if ((fpT -= dt) < 0) { fpT = 1; player.ch.root.traverse((o) => o.layers.set(1)); } } else camera.layers.enable(1); }
   fcam.update(dt, focus, playing ? input : null, IR ? 5.6 : apt || club || (inFreshMart(player.pos) ? 4.6 : false));
-  { const base = camera.aspect < 1 ? 68 : 55, calm = (s.settings || {}).calm, fast = playing && input.sprint && player.vel.length() > 4 && !fcam.first;   // running widens the view a touch: you feel the speed
-    const want = base + (fast && !calm ? 5 : 0); if (Math.abs(camera.fov - want) > 0.05) { camera.fov += (want - camera.fov) * Math.min(1, dt * 5); camera.updateProjectionMatrix(); } }
+  fcam.lens(dt, camera.aspect < 1 ? 68 : 55, playing && input.sprint && player.vel.length() > 4); solidRay.work(isMobile ? 1.5 : 2.5);   // running widens the view a touch: you feel the speed
   camera.updateMatrixWorld(); cullCharacters(camera, player.ch, engine.quality === 'ultra' ? 130 : engine.quality === 'high' ? 90 : engine.quality === 'medium' ? 60 : 45, engine.quality === 'high' ? 30 : 18);
   // nobody blocks your view: characters standing between the camera and you fade out of the way
   { const cp = camera.position, tp = fcam.target, seg = tp.clone().sub(cp), L2 = seg.lengthSq() || 1;
@@ -1246,6 +1247,9 @@ window.REAL = {
   // walk a path in small steps against the real colliders; returns how far along it got (1 = all the way)
   pathClear: (pts, r = 0.22) => { let done = 0, total = 0; for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
     let p = { x: pts[0][0], y: pts[0][1] }; for (let i = 1; i < pts.length; i++) { const [tx, ty] = pts[i]; for (let k = 0; k < 4000; k++) { const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy); if (d < 0.05) break; const st = Math.min(0.05, d), q = { x: p.x + dx / d * st, y: p.y + dy / d * st }; coll.resolve(q, r); const moved = Math.hypot(q.x - p.x, q.y - p.y); done += Math.max(0, (dx * (q.x - p.x) + dy * (q.y - p.y)) / d); p = q; if (moved < 0.002) return +(done / total).toFixed(2); } } return +Math.min(1, done / total).toFixed(2); },
+  arriveShot: () => fcam.arrive(), camState: () => ({ talk: +fcam.tk.toFixed(2), glide: +Math.max(0, fcam.glide).toFixed(2), arm: +fcam.arm.toFixed(2), fov: +camera.fov.toFixed(1) }),
+  // the quick camera ray against the plain one, over n directions around the player: time per ray and any that disagree
+  camBench: (n = 40) => { const L = camBlockers(), o = fcam.target.clone(), d = new THREE.Vector3(); let a = 0, b = 0, off = 0; for (let i = 0; i < n; i++) { const y = i * 2.4, e = 0.05 + (i % 7) * 0.12; d.set(Math.sin(y) * Math.cos(e), Math.sin(e), Math.cos(y) * Math.cos(e)); let t = performance.now(); camRay.set(o, d); camRay.near = 0.25; camRay.far = 9; const h = camRay.intersectObjects(L, false)[0]; a += performance.now() - t; t = performance.now(); const q = solidRay.cast(o, d, 0.25, 9, L); b += performance.now() - t; if (Math.abs((h ? h.distance : 99) - (q < Infinity ? q : 99)) > 0.01) off++; } return { meshes: L.length, plain: +(a / n).toFixed(3), tree: +(b / n).toFixed(3), off, ...solidRay.stats, left: solidRay.queue.length }; },
   camCheck: () => { const t = fcam.target.clone(), c = camera.position.clone(), dir = t.clone().sub(c), len = dir.length(); camRay.set(c, dir.normalize()); camRay.near = 0.05; camRay.far = Math.max(0.06, len - 0.35); const hit = camRay.intersectObjects(camBlockers(), false)[0]; camRay.near = 0.25; const n = t.project(camera); return { dist: +len.toFixed(2), blocked: !!hit, onScreen: Math.abs(n.x) < 1 && Math.abs(n.y) < 1 && n.z < 1, where: game.state.location }; },
   say: (who, text, choices) => UI.say(who, text, choices),
   teleportXY(x, y) { player.pos = { x, y }; player.apply(); },
