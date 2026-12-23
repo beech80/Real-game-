@@ -351,6 +351,6 @@ export function runActivity(G, gen, ctx = 'world', title = 'Task', icon = '🧩'
     hp.btn.addEventListener('click', () => { if (heartOn(G)) heartSays(G, 'hint', hp.box.textContent.replace(/^💡\s*/, '')); });
     const askBtn = h('button', { class: 'ghost sm ask', onclick: () => askHeart(G, { q: Q.q, skill: id }) }, '✨ Ask Heart');
     if (CHECK) { hp.box.hidden = true; hp.btn.hidden = true; howBtn.hidden = true; askBtn.hidden = true; }
-    return h('div', { class: 'act activity' + (sk.band === 1 ? ' lv1' : '') + (CHECK ? ' check' : '') }, CHECK ? h('p', { class: 'tip' }, '📋 Check: one try, no hints. Just do your best.') : null, path.el, ...head.filter(Boolean), hp.card, hp.box, body, retry, wwBox, hint2, note, why, h('div', { class: 'row' }, speakRow, toolBtn, esBtn, hp.btn, howBtn, askBtn), esBox, toolBox, done);
+    return h('div', { class: 'act activity' + (sk.band === 1 ? ' lv1' : '') + (CHECK ? ' check' : '') }, CHECK ? h('p', { class: 'tip' }, '📋 Check: one try, no hints. Just do your best.') : null, path.el, ...head.filter(Boolean), hp.card, hp.box, body, retry, wwBox, hint2, note, why, done, h('div', { class: 'row' }, speakRow, toolBtn, esBtn, hp.btn, howBtn, askBtn), esBox, toolBox);
   }, { icon, noClose: true });
 }

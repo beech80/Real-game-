@@ -129,7 +129,7 @@ body.a11y-contrast .activity .opt::before { color: #000; background: #ddd; } bod
 .lp-chalk { display: flex; gap: 12px; align-items: center; background: #1f4d3a; border: 8px solid #7a5230; border-radius: 10px; color: #f4f1e6; padding: 12px 14px; }
 .lp-lines { flex: 1; min-width: 0; } .lp-lines p { margin: 0 0 8px; font-size: 17px; line-height: 1.45; } .lp-lines p:last-child { margin: 0; }
 .lp-doodle { flex: 0 0 84px; width: 84px; fill: none; stroke: #f4f1e6; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .9; } .lp-doodle path { stroke-dasharray: 1; }
-.cr-board { position: relative; } .cr-board > .lp-doodle { position: absolute; right: 12px; bottom: 8px; width: 74px; opacity: .55; }
+.cr-board { position: relative; } .cr-board > .lp-doodle { position: absolute; right: 12px; top: 8px; width: 72px; opacity: .8; }
 .nl-svg { touch-action: none; cursor: grab; } .nl-svg:active { cursor: grabbing; }
 .bt-cube { width: 16px; height: 16px; } .bt-rod { width: 11px; height: 56px; }
 .bt-pile button { border: 0; padding: 0; background: none; display: inline-flex; } .bt-pile button:focus-visible { outline: 2px solid #ffd27a; }

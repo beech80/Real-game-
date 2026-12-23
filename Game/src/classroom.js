@@ -81,7 +81,7 @@ const WE_DO = ['🤝', '1', '2'];   // the three questions of one lesson, on the
 /** the classroom backdrop: a chalkboard with today's schedule and the clock, rows of desks */
 function room(G, plan, at, band) {
   let el = document.getElementById('classroom');
-  if (!el) { el = h('div', { id: 'classroom', 'aria-hidden': 'true' }); document.body.appendChild(el); }
+  if (!el) { el = h('div', { id: 'classroom', 'aria-hidden': 'true' }); (document.getElementById('root') || document.body).appendChild(el); }   // beside the cards, so they show in front of the room
   dressUp();
   el.replaceChildren(
     h('div', { class: 'cr-board' },
