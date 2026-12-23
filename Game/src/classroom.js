@@ -9,6 +9,7 @@
 //  * Every class teaches at the learner's own level in that subject, and moves up as they master skills.
 //  * One school day per game day. You can leave and come back: the day remembers where you were.
 // state.school = { band, days, streak, lastDay, today: { day, at, marks: [[title, right, total]] } }
+import { chalkBoard, chalkDoodle, dressUp } from './learnplay.js';
 import { h, UI, money } from './ui.js';
 import { tr } from './i18n.js';
 import { GEN } from './curriculum.js';
@@ -76,14 +77,16 @@ export function lessonSkill(G, subj, list) {
 }
 const gen = (id) => () => pick(GEN[id])();
 
+const WE_DO = ['🤝', '1', '2'];   // the three questions of one lesson, on the quest path
 /** the classroom backdrop: a chalkboard with today's schedule and the clock, rows of desks */
 function room(G, plan, at, band) {
   let el = document.getElementById('classroom');
   if (!el) { el = h('div', { id: 'classroom', 'aria-hidden': 'true' }); document.body.appendChild(el); }
+  dressUp();
   el.replaceChildren(
     h('div', { class: 'cr-board' },
       h('div', { class: 'cr-board-h' }, h('b', {}, `${tr(TEACHER[band])}’s ${tr('class')}`), h('span', {}, tr(BAND_LABEL[band]))),
-      h('ol', { class: 'cr-sched' }, ...plan.map((P, i) => h('li', { class: i < at ? 'done' : i === at ? 'now' : '' }, `${P.icon} ${tr(P.title)}`)))),
+      h('ol', { class: 'cr-sched' }, ...plan.map((P, i) => h('li', { class: i < at ? 'done' : i === at ? 'now' : '' }, `${P.icon} ${tr(P.title)}`))), chalkDoodle((plan[at] || {}).subj)),
     h('div', { class: 'cr-desks' }, ...Array.from({ length: 8 }, (_, i) => h('span', { class: 'cr-desk' + (i === 5 ? ' you' : '') }, i === 5 ? '🧑‍🎓' : '🪑'))));
   el.hidden = false; document.body.classList.add('in-class');
 }
@@ -101,13 +104,13 @@ async function lesson(G, P, band, id) {
     h('p', { class: 'cr-teacher' }, h('b', {}, `${tr(T)}: `), tr(P.teacher)),
     h('div', { class: 'cr-steps' }, h('span', { class: 'on' }, '👩‍🏫 ' + tr('I do')), h('span', {}, '🤝 ' + tr('We do')), h('span', {}, '🧑‍🎓 ' + tr('You do'))),
     h('p', { class: 'lead readable' }, `🎯 ${tr('Today we will')}: ${tr(sk.objective || sk.name || '')}`),
-    sk.explain ? h('p', { class: 'readable cr-rule' }, `📌 ${tr(sk.explain)}`) : null,
+    sk.explain ? chalkBoard(String(tr(sk.explain)).split(/(?<=[.!?])\s+(?=[A-Z¿¡ÁÉÍÓÚ])/), sk.subj) : null,
   ], [['Show me an example', 'show', true, 'cr-show'], ['Leave for today', null, false, 'cr-leave']]);
   if (!go) return null;
   await showMeHow(G, id, gen(id), { title: tr('I do: watch me') });
   let right = 0, total = 0;
-  const r1 = await runActivity(G, gen(id), 'school', `🤝 ${tr('We do')}: ${tr(sk.name || '')}`, P.icon, { gentle: true }); if (!r1) return null; total++; if (r1.ok) right++;
-  for (let k = 0; k < 2; k++) { const r = await runActivity(G, gen(id), 'check', `🧑‍🎓 ${tr('You do')} ${k + 1}/2`, P.icon); if (!r) return null; total++; if (r.ok) right++; }
+  const r1 = await runActivity(G, gen(id), 'school', `🤝 ${tr('We do')}: ${tr(sk.name || '')}`, P.icon, { gentle: true, quest: { id: 'lesson', at: 0, n: 3, icons: WE_DO } }); if (!r1) return null; total++; if (r1.ok) right++;
+  for (let k = 0; k < 2; k++) { const r = await runActivity(G, gen(id), 'check', `🧑‍🎓 ${tr('You do')} ${k + 1}/2`, P.icon, { quest: { id: 'lesson', at: k + 1, n: 3, icons: WE_DO } }); if (!r) return null; total++; if (r.ok) right++; }
   return [right, total, id];
 }
 
@@ -185,7 +188,7 @@ function reportCard(G, band, marks, pct, pay, S) {
   const word = (r, t) => (r === t ? ['⭐⭐⭐', 'Excellent'] : r / t >= 0.5 ? ['⭐⭐', 'Good work'] : ['⭐', 'Keep practicing']);
   return UI.sheet('Report card', (close) => h('div', { class: 'act cr-report' },
     h('p', { class: 'lead' }, `${tr(TEACHER[band])}: ${tr(pct >= 0.8 ? 'What a day! I am so proud of how hard you worked.' : pct >= 0.5 ? 'Good work today. Every day you get a little stronger.' : 'Today was hard, and you kept going. That is what learners do.')}`),
-    h('ul', { class: 'cr-marks' }, ...marks.map(([t, r, n, ic]) => { const [st, w] = word(r, n); return h('li', {}, h('span', {}, `${ic} ${tr(t)}`), h('b', {}, st), h('small', {}, `${tr(w)} · ${r}/${n}`)); })),
+    h('ul', { class: 'cr-marks' }, ...marks.map(([t, r, n, ic], i) => { const [st, w] = word(r, n); return h('li', { style: { animationDelay: i * 0.16 + 's' } }, h('span', {}, `${ic} ${tr(t)}`), h('b', {}, st), h('small', {}, `${tr(w)} · ${r}/${n}`)); })),
     h('p', { class: 'tip' }, `🔥 ${tr('School days in a row')}: ${S.streak} · 🎒 ${tr('Days of school')}: ${S.days} · +${money(pay)}`),
     due.length ? h('p', { class: 'tip' }, `📝 ${tr('Homework: tomorrow we review')} ${due.map((k) => tr(k.name)).join(', ')}.`) : h('p', { class: 'tip' }, '📝 ' + tr('Homework: read something you like for 15 minutes.')),
     h('button', { class: 'primary', id: 'cr-done', onclick: () => close(true) }, tr('See you tomorrow!'))), { icon: '📋', noClose: true });
