@@ -92,7 +92,21 @@ export class CinemaCamera extends FollowCamera {
   }
 
   /** the opening shot on arriving somewhere: starts high and wide, settles behind the player. Any input ends it. */
-  arrive() { if (still() || this.first) return; this.glide = GLIDE; this.skipGlide = false; this.snap = true; }
+  arrive() { if (still() || this.first) return; this.glide = GLIDE; this.skipGlide = false; this.snap = true; this.gYaw = null; }
+  /** the turn for the glide whose whole path is clear of walls and trees, or 0 when there is none */
+  _clearGlide(T, d0, tall) {
+    for (const y0 of [0.95, -0.95, 0.5, -0.5, 0.12]) {
+      let ok = true;
+      for (const g of [1, 0.75, 0.5, 0.25]) {
+        const p = Math.min(1.1, this.pitch + g * 0.42), y = this.yaw + g * y0, d = d0 * (tall ? 1.12 : 1) * (1 + g * 1.9);
+        const c = this._alt.set(Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)).multiplyScalar(d).add(T);
+        if (this.clamp) this.clamp(c, T);
+        if (c.distanceTo(T) < d * 0.9) { ok = false; break; }
+      }
+      if (ok) return y0;
+    }
+    return 0;
+  }
 
   /** frame a conversation: `a` and `b` are the two characters' roots (three.js objects) */
   startTalk(a, b) {
@@ -160,12 +174,13 @@ export class CinemaCamera extends FollowCamera {
 
     // the arrival glide: extra height, distance and turn that melt away
     let g = 0;
+    if (this.glide > 0 && this.gYaw == null) { this.gYaw = this._clearGlide(this.target, this.dist, tall); if (!this.gYaw) this.glide = 0; }
     if (this.glide > 0) { this.glide -= dt * (this.skipGlide ? 7 : 1); const t = clamp(this.glide / GLIDE, 0, 1); g = t * t * (3 - 2 * t); }
 
     const need = Math.max(this.pitch, this.minPitch || 0);
     this.pitchNow = this.pitchNow == null ? this.pitch : this.pitchNow + (need - this.pitchNow) * Math.min(1, dt * 6);
     if (this.yawNow == null || this.snap || Math.abs(this.yaw - this.yawNow) > 1.2) this.yawNow = this.yaw; else this.yawNow += (this.yaw - this.yawNow) * (1 - Math.exp(-dt * 28));
-    const pitch = Math.min(1.1, this.pitchNow + g * 0.42), yw = this.yawNow + g * 0.95;
+    const pitch = Math.min(1.1, this.pitchNow + g * 0.42), yw = this.yawNow + g * (this.gYaw || 0);
     const d = (indoor ? Math.min(this.dist, typeof indoor === 'number' ? indoor : 3.6) : this.dist * (tall ? 1.12 : 1)) * (1 + g * 1.9);
 
     const T = this.target, off = this._off.set(Math.sin(yw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yw) * Math.cos(pitch)).multiplyScalar(d);
