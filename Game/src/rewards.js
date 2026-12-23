@@ -18,7 +18,7 @@ export function celebrate(G, title, sub = '', { big = false, heart = true, art =
   const old = document.querySelector('.celebrate'); if (old) old.remove();
   const conf = isCalm() ? null : h('div', { class: 'confetti', 'aria-hidden': 'true' }, ...[...Array(big ? 60 : 34)].map((_, i) => h('i', { style: { left: Math.random() * 100 + '%', background: ['#e9a93a', '#3fbf7a', '#4f8cff', '#e96fa0', '#8f7bff', '#ffd27a'][i % 6], animationDelay: Math.random() * 0.6 + 's', animationDuration: 1.6 + Math.random() * 1.2 + 's', transform: `rotate(${Math.random() * 360}deg)` } })));
   const card = h('div', { class: 'celebrate' + (big ? ' big' : ''), role: 'status', 'aria-live': 'polite' }, conf, h('div', { class: 'cel-card' }, h('div', { class: 'cel-burst' }, art || heartEl('cheer')), h('b', {}, title), sub ? h('small', {}, sub) : null));
-  document.body.append(card);
+  document.body.append(card); dispatchEvent(new CustomEvent('real:cheer', { detail: big }));   // confetti in the world too (see particles.js)
   G.sfx && G.sfx('reward');
   if (heart && (G.state.settings || {}).heart !== false) say(`${title}! ${sub}`);
   setTimeout(() => { card.classList.add('out'); setTimeout(() => card.remove(), 600); }, big ? 3600 : 2600);
