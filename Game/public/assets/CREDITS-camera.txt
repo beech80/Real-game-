@@ -1,0 +1,2 @@
+three-mesh-bvh 0.7.8 by Garrett Johnson. MIT License. https://github.com/gkjohnson/three-mesh-bvh
+Used for the camera's wall checks.
