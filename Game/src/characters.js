@@ -158,20 +158,11 @@ export class Character {
     }
     this.current = a; this.currentName = name;
   }
-  /** an idle habit borrows a clip for a moment, without taking over from the game */
-  fidget(name) {
-    if (this.lock) return;
-    if (name && this.currentName === 'Idle') { this.actions[name].reset().play(); this.gait.hold(name, 0.5); this.fid = name; }
-    else if (!name && this.fid && this.gait.clip === this.fid) this.gait.hold('Idle', 0.5);
-    if (!name) this.fid = null;
-  }
-
   /** Locomotion from ground speed (m/s): walk, run and sprint are mixed and stepped at the real speed so feet don't slide. */
   locomote(speed, dt) {
     this.speed = speed;
     if (this.lock) return;
-    if (this.fid && speed < 0.15) return;
-    this.fid = null; this.gait.walk();
+    this.gait.walk();
   }
 
   oneShot(name, then = 'Idle') {

@@ -115,20 +115,20 @@ export class Life {
     // idle habits
     let gy = 0, gp = 0;
     if (idle && !calm) {
-      if (!this.habit && (this.next -= h) < 0) { const k = Math.random(); this.habit = k < 0.4 ? 'look' : k < 0.7 ? 'shift' : k < 0.85 ? 'stretch' : ch !== LIFE.player && !ch.aid ? 'phone' : 'look'; this.ht = 0; this.dur = this.habit === 'phone' ? rnd(4, 7) : this.habit === 'stretch' ? 2.6 : rnd(2.5, 4); this.side = Math.random() < 0.5 ? -1 : 1; if (this.habit === 'phone') ch.fidget('PhoneUse'); }
+      if (!this.habit && (this.next -= h) < 0) { const k = Math.random(); this.habit = k < 0.5 ? 'look' : k < 0.82 ? 'shift' : 'stretch'; this.ht = 0; this.dur = this.habit === 'stretch' ? 2.6 : rnd(2.5, 4); this.side = Math.random() < 0.5 ? -1 : 1; }
     }
     if (this.habit) {
       this.ht += h; const u = clamp(this.ht / this.dur, 0, 1), s = Math.sin(u * Math.PI);
       if (this.habit === 'look') { gy = this.side * 0.65 * Math.sin(u * Math.PI * 2) ; gp = -0.06 * s; }
       else if (this.habit === 'shift') this.shiftTo = this.side * 0.05;
       else if (this.habit === 'stretch') { this.add('spine_01', -0.07 * s, 0, 0); this.add('spine_02', -0.13 * s, 0, this.side * 0.05 * s); this.add('clavicle_l', 0, 0, 0.16 * s); this.add('clavicle_r', 0, 0, -0.16 * s); gp = -0.16 * s; }
-      if (u >= 1 || moving > 0.2 || calm) { if (this.habit === 'phone') ch.fidget(null); this.habit = null; this.next = rnd(5, 13); }
+      if (u >= 1 || moving > 0.2 || calm) { this.habit = null; this.next = rnd(5, 13); }
     }
     this.shift += ((idle && !calm ? this.shiftTo || 0 : 0) - this.shift) * ease(2.2, h);
     if (!seated && Math.abs(this.shift) > 1e-3) { this.add('spine_01', 0, 0, this.shift); this.add('spine_02', 0, 0, -this.shift * 1.3); }
 
     // attention: people nearby get a look; a passer-by glances and then goes back to what they were doing
-    let care = this.habit === 'phone' ? 0 : this.target();
+    let care = this.target();
     if (care > 0) { this.bored += h; if (!ch.lookTarget && moving > 0.3 && this.bored > 2.6) care = 0; } else this.bored = Math.max(0, this.bored - h * 0.4);
     if (ch === LIFE.player && moving > 0.3) care *= 0.3;
     this.notice += (care - this.notice) * ease(care > this.notice ? 5 : 2.5, h);
