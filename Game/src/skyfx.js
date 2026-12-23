@@ -42,7 +42,7 @@ uniform sampler2D noise;
 varying vec3 vDir;
 float h31(vec3 p){ p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
 float cloud(vec2 uv){
-  vec4 a = texture2D(noise, uv * 0.055 + vec2(ctime * 0.00045, ctime * 0.00016));
+  vec4 a = texture2D(noise, uv * 0.085 + vec2(ctime * 0.00045, ctime * 0.00016));
   float d = a.r * 0.72 + a.a * 0.28;
   #if QUAL > 0
   d += (texture2D(noise, uv * 0.21 - vec2(ctime * 0.0004, 0.0)).g - 0.5) * 0.22;
@@ -60,10 +60,10 @@ void main(){
     vec2 uv = v.xz / (h + 0.13); float fade = smoothstep(0.015, 0.2, h);
     #if QUAL > 0
     float w = texture2D(noise, uv.yx * vec2(0.028, 0.035) + vec2(0.0, ctime * 0.0003)).b;
-    veil = smoothstep(0.46, 0.95, w) * smoothstep(0.06, 0.4, h) * 0.5 * clear;
+    veil = smoothstep(0.52, 0.95, w) * smoothstep(0.06, 0.4, h) * 0.28 * clear;
     c = mix(c, mix(cloudLit, mid, 0.35), veil * (1.0 - 0.75 * stars));
     #endif
-    float n = cloud(uv), lo = mix(0.5, 0.12, overcast), dens = smoothstep(lo, lo + 0.26, n);
+    float n = cloud(uv), lo = mix(0.47, 0.12, overcast), dens = smoothstep(lo, lo + 0.26, n);
     vec2 L = (stars > 0.5 ? moonDir : S).xz;
     float thick = cloud(uv + L * 0.75);
     #if QUAL > 1
@@ -80,16 +80,16 @@ void main(){
   #ifndef ENV
   if (night > 0.01 && h > 0.0) {
     vec3 p = v * 95.0, id = floor(p); float r = h31(id);
-    if (r > 0.9) {
+    if (r > 0.93) {
       vec3 f = fract(p) - 0.5 - (vec3(h31(id + 7.0), h31(id + 13.0), h31(id + 29.0)) - 0.5) * 0.6;
-      float q = length(f - v * dot(f, v)), b = (r - 0.9) * 10.0;
+      float q = length(f - v * dot(f, v)), b = (r - 0.93) * 14.28;
       float tw = 0.72 + 0.28 * sin(ctime * (1.5 + b * 3.0) + b * 80.0);
       c += mix(vec3(0.75, 0.85, 1.0), vec3(1.0, 0.86, 0.7), step(0.75, h31(id + 3.0))) * smoothstep(0.17, 0.02, q) * (0.25 + 1.3 * b * b * b) * tw * night * open * smoothstep(0.03, 0.3, h);
     }
     #if QUAL > 0
     float b = dot(v, vec3(0.52, 0.42, -0.744));                                     // the Milky Way, very faint
     float mw = exp(-b * b * 22.0) * (0.35 + 0.9 * texture2D(noise, v.xy * 0.7 + v.z * 0.4).r) * (0.55 + 0.45 * smoothstep(0.02, 0.16, abs(b + 0.05)));
-    c += vec3(0.20, 0.22, 0.36) * mw * 0.26 * night * open;
+    c += vec3(0.20, 0.22, 0.36) * mw * 0.38 * night * open;
     #endif
   }
   #endif
@@ -133,7 +133,7 @@ void main(){
 }`;
 
 const level = (q) => (q === 'low' ? 0 : q === 'medium' ? 1 : 2);
-const ENV_LEVEL = 0.75;   // how bright the sky's own light is on average, set to match the room light the game was balanced with
+const ENV_LEVEL = 0.95;   // how bright the sky's own light is on average, set to match the room light the game was balanced with
 
 export class SkyFx {
   constructor(engine) {
@@ -211,9 +211,9 @@ export class SkyFx {
     let diff = 0; for (let i = 0; i < 10; i++) diff = Math.max(diff, Math.abs(k[i] - this.last[i]));
     if (!this.skyRT || (diff > 0.035 && now - this.lastT > (diff > 0.3 ? 300 : 3000))) {
       const day = clamp((e.sunBase || 0) / 2.4, 0, 1);
-      U.groundCol.value.copy(e.hemi.groundColor).multiplyScalar(1.1).lerp(m, 0.22);
+      U.groundCol.value.copy(e.hemi.groundColor).multiplyScalar(1.1).lerp(m, 0.3);
       const est = lum(t) * 0.2 + lum(m) * 0.35 + lum(U.fogCol.value) * 0.15 + lum(U.groundCol.value) * 0.3;
-      U.envGain.value = clamp(ENV_LEVEL * (0.5 + 0.5 * day) * (1 - 0.15 * this.overcast) / Math.max(est, 0.004), 0.3, 60); U.envGrey.value = 0.2 + 0.35 * U.stars.value;
+      U.envGain.value = clamp(ENV_LEVEL * (0.5 + 0.5 * day) * (1 - 0.15 * this.overcast) / Math.max(est, 0.004), 0.3, 60); U.envGrey.value = 0.55;
       this.skyRT = this._bake(this.envScene, this.skyRT); this.last.set(k); this.lastT = now; this.refreshes++;
     }
     e.scene.environment = this.skyRT.texture;
