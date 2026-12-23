@@ -6,6 +6,7 @@ import { SkyFx, sunDirection } from './skyfx.js';
 import { setupPost, postQuality, renderPost, shedAO } from './postfx.js';
 import { assetURL } from './assetbytes.js';
 import { setCarQuality } from './carmodels.js';
+import { Air, makeRain, wetMaterial, fxFrame, fxCalm, allSpots } from './particles.js';
 // Poly Haven surfaces (CC0), streamed in after the game starts (assets/tex/*.jpg.gz)
 const ph = (n) => ['d', 'n', 'r'].map((k) => `assets/tex/${n}_${k}.jpg.gz`);
 const PH = { brick: ph('brick'), paving: ph('paving'), asphalt: ph('asphalt'), concrete: ph('plaster'), grass: ph('grass'), wood: ph('wood'), tile: ph('tile') };
@@ -146,47 +147,41 @@ export class Engine {
     return null;
   }
 
-  /** weather and life in the air: rain on rainy days, a few drifting leaves outdoors. Follows the camera; never indoors. */
-  updateFx(dt, { indoor = false, weather = 'clear', day = 0 } = {}) {
+  /** weather and life in the air (see particles.js): rain, puddles, splashes, steam, mist, motes and drifting leaves. Follows the camera; never indoors. */
+  updateFx(dt, { indoor = false, weather = 'clear', day = 0, cover = false, ground = () => 0 } = {}) {
     this.skyfx.weather(dt, indoor, weather === 'rain', day);
     if (!this.fx) {
       const g = new THREE.Group(); g.name = 'weatherfx'; this.scene.add(g);
-      // rain: short falling streaks in a box around the camera
-      const N = 1400, pos = new Float32Array(N * 6);
-      for (let i = 0; i < N; i++) { const x = (Math.random() - 0.5) * 60, y = Math.random() * 30, z = (Math.random() - 0.5) * 60; pos.set([x, y, z, x + 0.06, y - 1.1, z], i * 6); }
-      const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      const rain = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: 0xdde8f5, transparent: true, opacity: 0.7, depthWrite: false, fog: true }));
-      rain.frustumCulled = false; g.add(rain);
+      const rain = makeRain(isMobile ? 900 : 1600), air = new Air(isMobile ? 260 : 480); air.spots = allSpots(); g.add(rain, air.obj);
       // leaves: soft coloured flecks that drift and spin down
       const L = 90, lp = new Float32Array(L * 3), lc = new Float32Array(L * 3), cols = [[0.86, 0.52, 0.18], [0.92, 0.75, 0.25], [0.45, 0.68, 0.3], [0.78, 0.33, 0.2]];
       for (let i = 0; i < L; i++) { lp.set([(Math.random() - 0.5) * 50, Math.random() * 14, (Math.random() - 0.5) * 50], i * 3); lc.set(cols[i % 4], i * 3); }
       const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(lp, 3)); lg.setAttribute('color', new THREE.BufferAttribute(lc, 3));
       const leaves = new THREE.Points(lg, new THREE.PointsMaterial({ size: 0.16, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false }));
       leaves.frustumCulled = false; g.add(leaves);
-      this.fx = { g, rain, leaves, wet: 0, t: 0 };
+      const k = weather === 'rain' ? 1 : 0;
+      this.fx = { g, rain, air, leaves, wet: k, pud: k * 0.8, fall: k, t: 0, cheer: 0, ctx: { cam: this.camera.position } };
     }
-    const F = this.fx, on = !indoor && this.quality !== 'low', raining = on && weather === 'rain';
-    F.t += dt; F.g.visible = on;
-    F.wet += ((raining ? 1 : 0) - F.wet) * Math.min(1, dt * 0.6);
-    if (this.grade) this.grade.uniforms.wet.value = F.wet * 0.9;
-    for (const m of WET) {
+    const F = this.fx, live = this.quality !== 'low', on = !indoor && live, raining = live && weather === 'rain';
+    F.t += dt; F.on = on; F.g.visible = on || F.cheer > 0;
+    F.fall += ((raining ? 1 : 0) - F.fall) * Math.min(1, dt * 0.6);                              // the rain itself starts and stops softly
+    F.wet = live ? Math.max(0, Math.min(1, F.wet + (raining ? dt / 5 : -dt / 40))) : 0;           // the ground gets damp quickly and dries slowly
+    F.pud = live ? Math.max(0, Math.min(1, F.pud + (raining ? dt / 25 : -dt / 90))) : 0;          // puddles fill, then shrink away
+    if (this.grade) this.grade.uniforms.wet.value = on ? F.fall * 0.9 : 0;
+    if (F.lastWet !== F.wet || F.wetN !== WET.size) { F.lastWet = F.wet; F.wetN = WET.size; for (const m of WET) {
       const u = m.userData; if (u.dryRough === undefined) { u.dryRough = m.roughness; u.dryEnv = m.envMapIntensity ?? 1; u.dryCol = m.color.clone(); }
-      m.roughness = u.dryRough + (0.22 - u.dryRough) * F.wet; m.envMapIntensity = u.dryEnv + 0.9 * F.wet;
-      m.color.copy(u.dryCol).multiplyScalar(1 - 0.28 * F.wet);
-    }
-    if (!on) return;
-    const c = this.camera.position;
-    F.rain.visible = F.wet > 0.05; F.rain.material.opacity = 0.7 * F.wet;
-    if (F.rain.visible) {   // fall, and wrap around the camera so the rain never runs out
-      const a = F.rain.geometry.attributes.position, v = a.array, fall = 22 * dt;
-      for (let i = 0; i < v.length; i += 6) {
-        v[i + 1] -= fall; v[i + 4] -= fall;
-        if (v[i + 4] < c.y - 6) { const x = c.x + (Math.random() - 0.5) * 60, z = c.z + (Math.random() - 0.5) * 60, y = c.y + 14 + Math.random() * 10; v[i] = x; v[i + 1] = y; v[i + 2] = z; v[i + 3] = x + 0.06; v[i + 4] = y - 1.1; v[i + 5] = z; }
-        else if (Math.abs(v[i] - c.x) > 32 || Math.abs(v[i + 2] - c.z) > 32) { v[i] = v[i + 3] = c.x + (Math.random() - 0.5) * 60; v[i + 2] = v[i + 5] = c.z + (Math.random() - 0.5) * 60; }
-      }
-      a.needsUpdate = true;
-    }
-    F.leaves.visible = !raining;
+      m.roughness = u.dryRough + (0.45 - u.dryRough) * F.wet; m.envMapIntensity = u.dryEnv + 0.35 * F.wet;
+      m.color.copy(u.dryCol).multiplyScalar(1 - 0.3 * F.wet);
+    } }
+    const px = fxFrame(this, dt, F.pud, on ? F.fall : 0), light = F.air.uni.light.value, calm = fxCalm(), c = this.camera.position;
+    F.air.uni.scale.value = px;
+    if (F.cheer > 0) F.cheer -= dt;
+    if (!on) { F.rain.visible = F.leaves.visible = false; if (F.cheer > 0) { light.setScalar(0.9); F.air.step(Math.min(dt, 0.1)); } return; }
+    light.copy(this.hemi.color).multiplyScalar(0.18 + 0.5 * this.hemi.intensity); light.addScalar(0.05 * this.sun.intensity);
+    F.rain.visible = F.fall > 0.03 && !cover; const R = F.rain.material.uniforms; R.t.value = F.t % 500; R.amount.value = (calm ? 0.2 : 0.42) * F.fall; R.light.value.copy(light);
+    const X = F.ctx; X.raining = F.fall > 0.4 && !cover; X.hour = this.timeOfDay; X.sun = this.sun.intensity; X.ground = ground; X.rich = this.quality !== 'medium';
+    F.air.ambient(dt, X); F.air.step(Math.min(dt, 0.1));
+    F.leaves.visible = !raining && !calm;
     if (F.leaves.visible) {
       const a = F.leaves.geometry.attributes.position, v = a.array;
       for (let i = 0; i < v.length; i += 3) {
@@ -196,6 +191,10 @@ export class Engine {
       a.needsUpdate = true;
     }
   }
+  /** a footstep at a world position: dust when dry, drops when wet */
+  fxStep(p, surface) { const F = this.fx; if (F && F.on && surface !== 'wood') F.air.foot(p.x, p.y, p.z, surface === 'grass', F.wet); }
+  /** confetti over someone's head, for rewards (never in calm mode) */
+  fxCheer(p, big) { const F = this.fx; if (!F || this.quality === 'low') return; F.cheer = 4; F.air.confetti(p.x, p.y, p.z, big); }
 
   render() {
     this.skyfx.tick();
@@ -333,5 +332,6 @@ export function enhanceMaterial(m, T) {
   if (/RoadLine|TileWhite|MAT_REAL_White$|Sidewalk|Plaster$/.test(n) && m.emissive.getHex() === 0) m.color.multiplyScalar(0.82);
   if (/Emit|GlassLit/.test(n)) m.userData.lamp = m.emissiveIntensity || 1;
   lookMaterial(m);
+  if (WET.has(m)) wetMaterial(m);
   return m;
 }

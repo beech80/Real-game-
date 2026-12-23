@@ -54,6 +54,7 @@ import { heartSVG } from './art.js';
 import { parked, parkCurrent, switchTo, removePlayer, MAX_PLAYERS } from './players.js';
 import { PRACTICE } from './activities.js';
 import { carMesh, Pedestrian } from './city.js';
+import { nightLights } from './particles.js';
 installExpansion(Game); installNewtown(Game); installEvents(Game); installAdventures(Game); installAdventureHelpers(Game);
 
 // ---------------------------------------------------------------- crash/diagnostic panel (never a silent black screen)
@@ -172,6 +173,8 @@ async function boot() {
   traffic.onHorn = () => { try { audio.play('horn'); } catch (e) {} };
   beacon = makeBeacon(); scene.add(beacon);
   W.pools = makeLightPools(data.district.colliders.filter((c) => c.n === 'PROP_StreetLight'));
+  nightLights(W.district, { manholes: [[14, -1.75], [-40, 1.75], [1.75, 34], [-1.75, -44]], vents: [[-14.2, -7.85, 3, -1], [-28.6, 7.85, 3, 1]] });
+  addEventListener('real:cheer', (e) => { if (player && player.ch) engine.fxCheer(player.ch.root.position, e.detail); });
   scene.add(W.pools);
   minimap = new Minimap($('#minimap'), data.district); minimap.wildRoad = WILD.road; minimap.wildTrail = WILD.trail;
   mapView = new MapView(data.district, { wildRoad: WILD.road, wildTrail: WILD.trail });
@@ -385,7 +388,7 @@ async function startGameInner(state, isNew) {
       { const P = player && player.pos, inD = /^(midtown|opportunity|heights)$/.test(s.location);
         audio.surface = where === 'indoor' ? 'wood' : where === 'club' ? 'stone' : where === 'wild' ? 'grass' : inD || !P ? 'stone' : Math.abs(P.x) < 9.5 || Math.abs(P.y) < 9.5 ? 'stone' : 'grass';
         const outside = where !== 'indoor' && where !== 'club'; audio.ambience(outside && where !== 'wild' && !lesson, outside && s.weather === 'rain'); }
-      const p = player && player.pos; if (p && lastP) { walked += Math.min(1.5, Math.hypot(p.x - lastP.x, p.y - lastP.y)); if (walked > 0.8) { walked = 0; if (!busy()) audio.play('step'); } } lastP = p ? { ...p } : null;
+      const p = player && player.pos; if (p && lastP) { walked += Math.min(1.5, Math.hypot(p.x - lastP.x, p.y - lastP.y)); if (walked > 0.8) { walked = 0; if (!busy()) audio.play('step'); if (player.ch) engine.fxStep(player.ch.root.position, audio.surface); } } lastP = p ? { ...p } : null;
     } catch (e) {} }, 150); }
   // the guided first minutes: one tip at a time, when it matters
   { let last = null, moved = 0; setInterval(() => { try {
@@ -652,6 +655,7 @@ async function ensureDistrict(id) {
   try { inkEdges(D.root || D.group || D.scene); } catch (e) { console.warn('ink off', e); }
   D.coll = new Collision(D.colliders); D.peds = []; D.friends = [];
   D.pools = makeLightPools(D.lamps); D.group.add(D.pools);
+  nightLights(D.group, { manholes: [[DISTRICTS[id].ox - 1.8, 14], [DISTRICTS[id].ox + 1.8, 38], [DISTRICTS[id].ox - 1.8, 92]] }, engine.fx && engine.fx.air);
   try { const fl = scatterFlora(D.group, { tufts: isMobile ? 1500 : 2500, flowers: isMobile ? 300 : 500, seed: id.length * 7 }); if (fl) D.group.add(fl); } catch (e) { console.warn('flora off', e); }
   if (nature) try { const o = DISTRICTS[id].ox, f = D.colliders.find((c) => c.n === 'fountain'); nature.addArea(id, D.group, [o - 70, -AVE.y1 - 8, o + 70, -AVE.y0 + 8], { leaves: 5000, fountain: f ? [f.x, 0.84, -f.y, 3.55, 2.0] : null }); } catch (e) { console.warn('nature off', e); }
   scene.add(D.group); W.d[id] = D;
@@ -1167,7 +1171,7 @@ function loop(now) {
       if (block && !r.userData.camHidden && r.visible) { r.userData.camHidden = true; r.visible = false; } else if (!block && r.userData.camHidden) { r.userData.camHidden = false; r.visible = true; } } }   // only un-hide what this hid
   engine.setTime(IR ? 12.5 : apt ? Math.min(Math.max(s.time, 6), 23.9) : s.time % 24, apt ? new THREE.Vector3(0, -500, 0) : focus);
   if (IR) { engine.sun.intensity *= 0.4; engine.renderer.toneMappingExposure *= 0.9; }
-  engine.updateFx(dt, { indoor: !!(IR || apt || club), weather: s.weather || 'clear', day: s.day });   // rain and drifting leaves
+  engine.updateFx(dt, { indoor: !!(IR || apt || club), weather: s.weather || 'clear', day: s.day, cover: !DD && inFreshMart(player.pos), ground: gfn });   // rain and drifting leaves
   if (s.weather === 'rain' && !IR && !apt) { engine.sun.intensity *= 0.55; engine.hemi.intensity *= 0.85; }   // an overcast sky
   if (IR && IR.npc) IR.npc.update(dt, player.pos, camera.position);
   // wide horizon in the wilderness so the faint skyline shows
@@ -1273,7 +1277,7 @@ window.REAL = {
   },
   sheets: () => [...document.querySelectorAll('#modal .sh-title')].map((e) => e.textContent),
   schoolDay: () => import('./classroom.js').then((m) => m.schoolDay(game)), game: () => game, skillList: () => Object.values(SKILLS), setCalm: (on) => setCalm(on), cursiveLessons: () => CURSIVE_LESSONS, parkJog: () => parkJog(game), storyCheck: () => storyCheck(game), takeClass: (subj) => takeClass(game, subj), setTime: (h) => { game.state.time = h; },
-  quality: (q) => engine.setQuality(q),
+  quality: (q) => engine.setQuality(q), fx: () => engine.fx,
   life: () => game.life(),
   practice: (sk) => runActivity(game, () => ({ skill: sk, ...PRACTICE[sk]() }), 'learn', 'Practice', '📚'),
   travel: (loc) => travelTo(loc, true), districtPoints: () => (W.d[game.state.location] || { points: [] }).points.map((p) => ({ ...p })),
