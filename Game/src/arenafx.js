@@ -95,7 +95,7 @@ export function stepStrip(prog) {
   const host = document.getElementById('minihud'); if (!host) return { at() {}, end() {} };
   if (!document.getElementById('arena-css')) {
     const st = document.createElement('style'); st.id = 'arena-css';
-    st.textContent = `.step-strip{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:min(94vw,640px);padding:10px;border-radius:16px;background:rgba(14,19,34,.82)}
+    st.textContent = `.step-strip{position:absolute;left:50%;transform:translateX(-50%);bottom:max(26px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:max-content;box-sizing:border-box;max-width:min(94vw,640px);padding:10px;border-radius:16px;background:rgba(14,19,34,.82)}
 .step-strip span{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;font-size:22px;background:rgba(255,255,255,.12);transition:transform .18s,background .18s;color:#fff}
 .step-strip .done{background:rgba(63,210,122,.32)}.step-strip .now{background:#e8b23a;color:#141a2c;transform:scale(1.18)}.step-strip .stop{background:#6fa8ff;color:#141a2c}
 .a11y-calm .step-strip span{transition:none}`;

@@ -65,7 +65,7 @@ function runner(g, kind, jacket, ph, air, stumble) {
   if (kind === 'Elephant') ear(() => oval(g, 25, hy, 14, 18, two));
   if (kind === 'Dog') ear(() => { g.save(); g.translate(20, hy + 2); g.rotate(-0.25); oval(g, 0, 0, 7, 15, '#8a5a2c'); g.restore(); });
   if (/Fox|Jax|Cat|Horse|Cow/.test(kind)) ear(() => { g.fillStyle = fur; g.beginPath(); g.moveTo(4, hy - 14); g.lineTo(kind === 'Cow' ? 32 : 17, hy - (kind === 'Cow' ? 10 : 37)); g.lineTo(21, hy - 6); g.fill(); if (/Fox|Jax/.test(kind)) { g.fillStyle = '#2a1a12'; g.beginPath(); g.moveTo(13, hy - 29); g.lineTo(17, hy - 37); g.lineTo(19, hy - 25); g.fill(); } });
-  oval(g, 0, hy, 22, 21, grad(g, -20, hy - 20, 20, hy + 20, fur, fur, 'rgba(0,0,0,.25)')); oval(g, 0, hy, 22, 21, 'rgba(255,255,255,.06)');
+  oval(g, 0, hy, 22, 21, fur); oval(g, 0, hy, 22, 21, grad(g, -20, hy - 20, 20, hy + 20, 'rgba(255,255,255,.16)', 'rgba(255,255,255,0)', 'rgba(0,0,0,.18)'));
   if (kind === 'Cow') { oval(g, -8, hy - 5, 9, 8, two); oval(g, 11, hy + 6, 6, 5, two); }
   if (kind === 'Horse') rr(g, -5, hy - 24, 10, 40, 5, two);
   if (kind === 'Bird') { g.fillStyle = two; g.beginPath(); g.moveTo(-6, hy - 18); g.lineTo(0, hy - 36); g.lineTo(7, hy - 18); g.fill(); }
