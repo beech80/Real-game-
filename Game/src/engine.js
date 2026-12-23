@@ -1,13 +1,9 @@
 // REAL — rendering engine: renderer, sky + day/night, lighting, post FX, procedural surface textures.
 import * as THREE from 'three';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { lookMaterial, setLookQuality, LK_NOISE } from './lookfx.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 // photo-scanned surfaces from Poly Haven (CC0): grey detail (the game's colours tint it), bumps and roughness
+import { setupPost, postQuality, renderPost, shedAO } from './postfx.js';
 import { assetURL } from './assetbytes.js';
 // Poly Haven surfaces (CC0), streamed in after the game starts (assets/tex/*.jpg.gz)
 const ph = (n) => ['d', 'n', 'r'].map((k) => `assets/tex/${n}_${k}.jpg.gz`);
@@ -54,8 +50,8 @@ export class Engine {
     const s = q === 'ultra' ? 4096 : q === 'high' ? 2048 : 1024;
     this.sun.shadow.mapSize.set(s, s); this.sun.shadow.radius = q === 'ultra' ? 3 : 1;
     if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; }
-    if (this.grade) this.grade.enabled = q !== 'low';
-    this.bloom.enabled = (q === 'high' || q === 'ultra') && this.halfOK || (q === 'medium' && this.halfOK && !matchMedia('(pointer: coarse)').matches);   // the glow costs a lot on phones
+    if (!auto) this.aoOff = false;   // the player's own choice gets the full picture for that level
+    postQuality(this);
     this.resize();
   }
 
@@ -120,37 +116,7 @@ export class Engine {
     this.scene.fog = new THREE.Fog(0xd9a7a0, 90, 520);
   }
 
-  _setupPost() {
-    // Half-float targets keep bloom smooth, but some mobile GPUs can't render to them: fall back to 8-bit.
-    const ext = this.renderer.extensions;
-    const halfOK = this.renderer.capabilities.isWebGL2 && (ext.has('EXT_color_buffer_float') || ext.has('EXT_color_buffer_half_float'));
-    const rt = new THREE.WebGLRenderTarget(1, 1, { type: halfOK ? THREE.HalfFloatType : THREE.UnsignedByteType, samples: this.renderer.capabilities.isWebGL2 ? 4 : 0 });
-    this.composer = new EffectComposer(this.renderer, rt);
-    this.renderPass = new RenderPass(this.scene, this.camera);
-    this.composer.addPass(this.renderPass);
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.7, 0.45, 2.2);
-    this.halfOK = halfOK;
-    this.bloom.enabled = this.quality !== 'low' && halfOK;   // bloom's internal targets are half-float
-    this.composer.addPass(this.bloom);
-    this.composer.addPass(new OutputPass());
-    this.grade = new ShaderPass({
-      uniforms: { tDiffuse: { value: null }, vibrance: { value: 0.22 }, contrast: { value: 1.06 }, vignette: { value: 0.32 }, warm: { value: 0.035 }, wet: { value: 0 } },
-      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: `uniform sampler2D tDiffuse; uniform float vibrance, contrast, vignette, warm, wet; varying vec2 vUv;
-        void main() {
-          vec4 c = texture2D(tDiffuse, vUv); vec3 col = c.rgb;
-          float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
-          float sat = max(col.r, max(col.g, col.b)) - min(col.r, min(col.g, col.b));
-          col = mix(vec3(l), col, 1.0 + vibrance * (1.0 - sat));                       // vibrance: lift dull colours, leave bright ones
-          col = (col - 0.5) * contrast + 0.5;                                          // gentle contrast
-          col += warm * vec3(1.0, 0.45, -0.25) * (1.0 - l) - warm * vec3(0.3, 0.0, -0.4) * l;   // warm shadows, cool highlights
-          col = mix(col, col * vec3(0.86, 0.9, 1.0), wet);                            // rainy days: cooler and a little darker
-          vec2 d = vUv - 0.5; col *= 1.0 - vignette * smoothstep(0.35, 0.85, length(d * vec2(1.1, 1.0)));
-          gl_FragColor = vec4(clamp(col, 0.0, 1.0), c.a);
-        }` });
-    this.grade.enabled = this.quality !== 'low';
-    this.composer.addPass(this.grade);
-  }
+  _setupPost() { setupPost(this); }
 
   // Keyframed palette for the time of day (hours 0..24). Sunset tuned to the REAL key art (purple/orange dusk).
   static PAL = [
@@ -206,7 +172,8 @@ export class Engine {
     if (this._fa < 3) return null;
     const fps = this._fn / this._fa; this._fa = 0; this._fn = 0;
     if (this._grace > 0) { this._grace--; return null; }
-    // first make the picture a little less sharp (hard to notice on a small screen); only then drop effects
+    if (fps < 40 && shedAO(this)) { this._grace = 1; return null; }   // soft shade goes first
+    // then make the picture a little less sharp (hard to notice on a small screen); only then drop effects
     if (fps < 40 && (this.resScale || 1) > 0.7) { this.resScale = Math.max(0.7, (this.resScale || 1) - 0.15); this.resize(); this._grace = 1; return null; }
     if (fps < 26) { this.setQuality(this.quality === 'ultra' ? 'high' : this.quality === 'high' ? 'medium' : 'low', true); this._grace = 1; return this.quality; }
     return null;
@@ -267,7 +234,7 @@ export class Engine {
     const sm = this.renderer.shadowMap; this._sf = (this._sf || 0) + 1;
     if (this.quality === 'medium') { sm.autoUpdate = false; if (this._sf % 2 === 0) sm.needsUpdate = true; } else sm.autoUpdate = true;
     if (this.quality === 'low' || this.postFailed) { this.renderer.render(this.scene, this.camera); return; }
-    try { this.composer.render(); }
+    try { renderPost(this); }
     catch (e) { console.warn('post-processing disabled', e); this.postFailed = true; this.renderer.render(this.scene, this.camera); }
   }
 }

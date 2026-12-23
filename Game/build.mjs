@@ -2,6 +2,7 @@
 import { build } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
+import { n8aoPlugin } from './tools/n8ao-plugin.mjs';
 
 const root = path.dirname(new URL(import.meta.url).pathname);
 const dist = path.join(root, 'dist');
@@ -10,7 +11,7 @@ fs.mkdirSync(dist, { recursive: true });
 
 await build({
   entryPoints: [path.join(root, 'src/main.js')], bundle: true, minify: true, format: 'esm', target: ['es2020', 'safari15'],
-  outfile: path.join(dist, 'game.js'), legalComments: 'none', logLevel: 'warning',
+  outfile: path.join(dist, 'game.js'), legalComments: 'none', logLevel: 'warning', plugins: [n8aoPlugin],
 });
 
 const cursiveFont = `@font-face { font-family: 'Playwrite US Trad'; font-style: normal; font-weight: 400; font-display: swap; src: url(data:font/woff2;base64,${fs.readFileSync(path.join(root, 'src/fonts/playwrite-us-trad-latin-400-normal.woff2')).toString('base64')}) format('woff2'); }`;
