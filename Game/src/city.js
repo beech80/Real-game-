@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { P2W } from './world.js';
 import { Character, loadSpecies, SPECIES, JACKETS, HOODIES } from './characters.js';
+import { dressCar, paintMaterial } from './carmodels.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -51,9 +52,11 @@ export class Pedestrian {
 // ------------------------------------------------------------------------------------------ vehicles
 const CAR_COLORS = [0xd23b2a, 0x2a5bd2, 0xf1f1f1, 0x1b1b1f, 0xe8b23a, 0x2f8f5a, 0x8a8d96, 0x7b3fb0];
 
-export function carMesh(color, bus = false) {
+let carN = 0;
+/** a car or the bus: boxes right away, the full model as soon as it has loaded. kind: 'sedan' or 'suv' (default: a mix) */
+export function carMesh(color, bus = false, kind = null) {
   const g = new THREE.Group();
-  const paint = new THREE.MeshStandardMaterial({ color, metalness: 0.55, roughness: 0.32 });
+  const paint = paintMaterial(color);
   const glass = new THREE.MeshStandardMaterial({ color: 0x1a2433, metalness: 0.4, roughness: 0.08 });
   const dark = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.8 });
   const head = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff2d0, emissiveIntensity: 2 });
@@ -83,12 +86,14 @@ export function carMesh(color, bus = false) {
   // turn signals (amber, one material per side so a side blinks on its own) and a soft headlight beam for the night
   const blink = [-1, 1].map(() => new THREE.MeshStandardMaterial({ color: 0x553300, emissive: 0xffa21a, emissiveIntensity: 0 }));
   [-1, 1].forEach((sd, i) => { for (const z of [L / 2 + 0.02, -L / 2 - 0.02]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.05), blink[i]); b.position.set(sd * (W / 2 - 0.06), bus ? 1.0 : 0.72, z); g.add(b); } });
+  const boxes = g.children.slice();
   const beamM = new THREE.MeshBasicMaterial({ color: 0xfff1c8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
   const beamG = new THREE.ConeGeometry(1.1, 6.5, 16, 1, true); beamG.rotateX(-Math.PI / 2); beamG.translate(0, 0, 3.25);
   const beams = [];
   for (const x of [W / 2 - 0.35, -W / 2 + 0.35]) { const b = new THREE.Mesh(beamG, beamM); b.position.set(x, 0.8, L / 2 + 0.05); b.rotation.x = 0.12; b.visible = false; b.renderOrder = 2; g.add(b); beams.push(b); }
   g.traverse((o) => { if (o.isMesh && o.material !== beamM) { o.castShadow = true; o.receiveShadow = true; } });
   g.userData = { L, W, head, tail, blink, beamM, beams };
+  dressCar(g, bus ? 'bus' : kind || (carN++ % 3 === 1 ? 'suv' : 'sedan'), boxes, { paint, glass, head, tail, blink });
   return g;
 }
 
