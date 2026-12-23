@@ -48,8 +48,8 @@ let fancy = false;
 /** glossy clear coat for the strongest settings only; new cars pick it up */
 export function setCarQuality(q) { fancy = q === 'high' || q === 'ultra'; }
 export function paintMaterial(color) {
-  return fancy ? new THREE.MeshPhysicalMaterial({ color, metalness: 0.45, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.15 })
-    : new THREE.MeshStandardMaterial({ color, metalness: 0.5, roughness: 0.28 });
+  return fancy ? new THREE.MeshPhysicalMaterial({ color, metalness: 0.2, roughness: 0.5, clearcoat: 0.55, clearcoatRoughness: 0.18, envMapIntensity: 0.45 })
+    : new THREE.MeshStandardMaterial({ color, metalness: 0.25, roughness: 0.42, envMapIntensity: 0.55 });
 }
 
 const q0 = new THREE.Quaternion(), qs = new THREE.Quaternion(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), pos = new THREE.Vector3(), scl = new THREE.Vector3(), mtx = new THREE.Matrix4();
