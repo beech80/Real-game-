@@ -155,7 +155,7 @@ async function boot() {
   try { inkEdges(W.district); } catch (e) { console.warn('ink off', e); }
   scene.add(W.district);
   try { const fl = scatterFlora(W.district, isMobile ? { tufts: 2200, flowers: 450 } : {}); if (fl) W.district.add(W.flora = fl); } catch (e) { console.warn('flora off', e); }
-  try { nature = new Nature(engine); nature.addArea('district', W.district, [-80, -80, 80, 80], { fountain: [38, 0.72, 38, 2.75, 1.95] }); } catch (e) { console.warn('nature off', e); }
+  try { nature = new Nature(engine); nature.addArea('district', W.district, [-80, -80, 80, 80], { fountain: [38, 0.765, 38, 2.95, 1.9] }); } catch (e) { console.warn('nature off', e); }
   W.lamps = W.district.userData.lamps;
   for (const m of W.lamps) m.userData.lamp = m.emissiveIntensity;
   coll = new Collision(data.district.colliders);
