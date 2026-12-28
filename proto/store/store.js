@@ -15,11 +15,13 @@
   function game(g) {
     document.title = g.title; $('#app').innerHTML = `<header class="w"><a class="logo" href="${home}">&#8249; ${esc(C.name)}</a></header><div class="cover" style="${style(g)}"><img src="${art(g, 'cover')}" alt="A picture from ${esc(g.title)}"></div>
       <main class="w" style="${style(g)}"><div class="head"><img class="ic" src="${icon(g)}" alt=""><div><h1>${esc(g.title)}</h1><p class="dim">${esc(g.kind)}</p></div></div>
-      <div class="acts">${site ? `<button class="go" id="get">Get</button><a class="go b" id="play" href="play/">Play now</a>` : `<a class="go" href="${esc(g.link)}" target="_blank" rel="noopener">Play now</a>`}</div><div id="say" role="status">${site ? '' : 'Preview. Installing to the home screen works on the real site.'}</div>
+      <div class="acts">${site ? `<button class="go" id="get">Get</button><a class="go b" id="play" href="play/">Play now</a>` : `<a class="go" id="play" href="#play-${g.id}">Play now</a>`}</div><div id="say" role="status">${site ? '' : `Plays right here. The first start downloads about ${esc(g.size)}.`}</div>
       <div class="shots" tabindex="0" aria-label="Pictures">${(g.shots || []).map((n) => `<img src="${art(g, n)}" alt="${esc(g.title)} being played" loading="lazy">`).join('')}</div>
-      <div class="two"><section><h2>The story</h2><p>${esc(g.story)}</p></section><section><h2>How to play</h2><p>${esc(g.how)}</p><dl><dt>Length</dt><dd>${esc(g.length)}</dd><dt>Content</dt><dd>${esc(g.content)}</dd><dt>Download</dt><dd>${esc(g.size)}, plays without internet</dd><dt>Added</dt><dd>${new Date(g.added + 'T12:00').toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</dd></dl></section></div></main>${foot}`;
+      <div class="two"><section><h2>The story</h2><p>${esc(g.story)}</p></section><section><h2>How to play</h2><p>${esc(g.how)}</p><dl><dt>Length</dt><dd>${esc(g.length)}</dd><dt>Content</dt><dd>${esc(g.content)}</dd><dt>Download</dt><dd>${esc(g.size)}${site ? ', plays without internet' : ''}</dd><dt>Added</dt><dd>${new Date(g.added + 'T12:00').toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</dd></dl></section></div></main>${foot}`;
     if (site) install(g);
   }
+  // inside the shared page: the game fills the screen, with a slim bar to come back
+  function play(g) { document.title = g.title; $('#app').innerHTML = `<div id="stage"><a href="#${g.id}" aria-label="Back to ${esc(C.name)}"><span>&#8249;</span><b>${esc(C.name)}</b></a><iframe title="${esc(g.title)}" src="g/${g.id}/index.html" allow="fullscreen; autoplay"></iframe></div>`; const f = $('iframe'); f.addEventListener('load', () => f.contentWindow?.focus()); }
   function install(g) {
     const say = $('#say'), get = $('#get'), ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); let phase = '';
     const steps = () => ios ? `<b>Put it on your Home Screen:</b><ol><li>Tap the Share button in your browser.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open ${esc(g.title)} from its new icon once while you are online.</li></ol>` : `<b>Put it on your home screen:</b><ol><li>Open your browser's menu.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li></ol>`;
@@ -35,5 +37,5 @@
       if (ok) { done(); $('#mb').textContent = 'Downloaded. It now plays without internet.'; $('#bar').hidden = true; } else { phase = ''; get.disabled = false; get.textContent = 'Try again'; $('#mb').textContent = 'The download stopped. Check your connection and try again.'; }
     });
   }
-  if (site) { const g = C.games.find((x) => x.id === window.STORE.page); g ? game(g) : shop(); } else { const go = () => { const g = C.games.find((x) => x.id === location.hash.slice(1)); g ? game(g) : shop(); scrollTo(0, 0); }; addEventListener('hashchange', go); go(); }
+  if (site) { const g = C.games.find((x) => x.id === window.STORE.page); g ? game(g) : shop(); } else { const go = () => { const h = location.hash.slice(1), on = h.startsWith('play-'), g = C.games.find((x) => x.id === (on ? h.slice(5) : h)); g ? (on ? play : game)(g) : shop(); scrollTo(0, 0); }; addEventListener('hashchange', go); go(); }
 }
