@@ -13,6 +13,7 @@ namespace Lightwell.Game
         public readonly List<Material> BaseMats = new List<Material>();
         public string Type; public int Id = -1; public float Seed; public float FlashUntil, FlinchAt = -10; public bool Flashing;
         public float ArmBaseOut, ShoulderY, HipY; public Vector3 WallN; public float FallAge; public bool WasFalling;
+        public ZombieRigRef Ref; public bool Limbs = true; public int AnimState = -1;
     }
 
     public sealed class ZombieViews
@@ -62,9 +63,11 @@ namespace Lightwell.Game
             return go.transform;
         }
 
-        static Transform Pivot(Transform parent, Vector3 pos, string name)
+        // reuses the prefab's pivot when it has one, otherwise makes it; either way it is placed from the tunables
+        static Transform Pivot(Transform existing, Transform parent, Vector3 pos, string name)
         {
-            var t = new GameObject(name).transform; t.SetParent(parent, false); t.localPosition = pos; return t;
+            var t = existing != null ? existing : new GameObject(name).transform;
+            t.SetParent(parent, false); t.localPosition = pos; t.localRotation = Quaternion.identity; return t;
         }
 
         ZombieRig Build(string type)
@@ -72,14 +75,27 @@ namespace Lightwell.Game
             var t = cfg.T(type); float H = (float)t.Height, W = (float)t.Width, hr = (float)t.HeadR, th = (float)t.Thickness, up = (float)cfg.HandsUp;
             float sv = look.VF("zombies", "scaleVar");
             var z = new ZombieRig { Type = type, Seed = (float)rnd.NextDouble() * 100f };
-            z.Go = new GameObject("Zombie_" + type); z.Go.transform.SetParent(root, false); z.Root = z.Go.transform;
+            // the per-type prefab is the swap point (ZombieRigRef); without one, a bare skeleton is made here
+            var prefab = type == "sprinter" ? assets.sprinterPrefab : type == "brute" ? assets.brutePrefab : assets.climberPrefab;
+            z.Go = prefab != null ? Object.Instantiate(prefab, root, false) : new GameObject();
+            z.Go.name = "Zombie_" + type; z.Go.transform.SetParent(root, false); z.Root = z.Go.transform;
+            var rr = z.Go.GetComponent<ZombieRigRef>(); if (rr == null) rr = z.Go.AddComponent<ZombieRigRef>();
+            z.Ref = rr; z.Limbs = rr.driveLimbs;
+            if (!rr.procedural)
+            {
+                // authored model: use its bones and renderers as they are
+                z.Body = rr.body; z.Neck = rr.neck; z.Head = rr.head; z.ArmL = rr.armL; z.ArmR = rr.armR; z.LegL = rr.legL; z.LegR = rr.legR;
+                z.Limbs = rr.driveLimbs && z.Body && z.Neck && z.ArmL && z.ArmR && z.LegL && z.LegR; z.ArmBaseOut = rr.armBaseOut;
+                foreach (var r in z.Go.GetComponentsInChildren<Renderer>(true)) { z.Renderers.Add(r); z.BaseMats.Add(r.sharedMaterial); }
+                return z;
+            }
             Color skin = skins[rnd.Next(skins.Length)], cl = type == "sprinter" ? sprCloth[rnd.Next(sprCloth.Length)] : type == "brute" ? bruteCloth[rnd.Next(bruteCloth.Length)] : cloth[rnd.Next(cloth.Length)];
             if (type == "climber") skin = rnd.NextDouble() < 0.5 ? look.ClimberHead : skin;
             Color pa = pants[rnd.Next(pants.Length)];
             float s = 1 + ((float)rnd.NextDouble() * 2 - 1) * sv;
             float torsoLen = H - 2 * hr - 0.75f; // legs take the lower 0.75 m of the hitbox height
             z.ShoulderY = -(2 * hr + 0.1f); z.HipY = -(2 * hr + torsoLen);
-            z.Body = Pivot(z.Root, new Vector3(0, z.ShoulderY, 0), "Body");
+            z.Body = rr.body = Pivot(rr.body, z.Root, new Vector3(0, z.ShoulderY, 0), "Body");
             // torso: a tapered capsule, wider at the shoulders; brutes get a slab of a chest
             Part(z, z.Body, "capsule", new Vector3(0, -torsoLen / 2 + 0.05f, 0), new Vector3(W * 0.82f * s, torsoLen + 0.1f, th * s), Mat(cl), "Torso");
             if (type == "brute")
@@ -88,8 +104,8 @@ namespace Lightwell.Game
                 Part(z, z.Body, "sphere", new Vector3(-W * 0.42f, -0.05f, 0), new Vector3(0.32f, 0.3f, 0.36f), Mat(cl), "ShoulderL");
                 Part(z, z.Body, "sphere", new Vector3(W * 0.42f, -0.05f, 0), new Vector3(0.32f, 0.3f, 0.36f), Mat(cl), "ShoulderR");
             }
-            z.Neck = Pivot(z.Body, new Vector3(0, 0.05f, 0), "Neck");
-            z.Head = Pivot(z.Neck, new Vector3(0, hr + 0.02f, 0), "Head");
+            z.Neck = rr.neck = Pivot(rr.neck, z.Body, new Vector3(0, 0.05f, 0), "Neck");
+            z.Head = rr.head = Pivot(rr.head, z.Neck, new Vector3(0, hr + 0.02f, 0), "Head");
             Part(z, z.Head, "sphere", Vector3.zero, new Vector3(2 * hr * 0.92f, 2 * hr * 1.06f, 2 * hr), Mat(skin), "Skull");
             Part(z, z.Head, "sphere", new Vector3(0, -hr * 0.45f, hr * 0.35f), new Vector3(hr * 1.2f, hr * 0.7f, hr * 1.1f), Mat(skin), "Jaw");
             if (type == "sprinter")
@@ -106,16 +122,16 @@ namespace Lightwell.Game
                 Part(z, z.Head, "sphere", new Vector3(0, hr * 0.32f, -hr * 0.22f), new Vector3(hr * 1.95f, hr * 1.4f, hr * 1.9f), Mat(hair[rnd.Next(hair.Length)]), "Hair");
             // arms: pivot at the shoulder, reaching up past the head in a V (the from-above silhouette)
             float armOff = W / 2 - 0.07f, armLen = up + 0.5f + 2 * hr; float armT = type == "brute" ? 0.17f : type == "sprinter" ? 0.09f : 0.115f;
-            z.ArmL = Pivot(z.Body, new Vector3(-armOff, -0.02f, 0), "ArmL"); z.ArmR = Pivot(z.Body, new Vector3(armOff, -0.02f, 0), "ArmR");
+            z.ArmL = rr.armL = Pivot(rr.armL, z.Body, new Vector3(-armOff, -0.02f, 0), "ArmL"); z.ArmR = rr.armR = Pivot(rr.armR, z.Body, new Vector3(armOff, -0.02f, 0), "ArmR");
             foreach (var arm in new[] { z.ArmL, z.ArmR })
             {
                 Part(z, arm, "limb", new Vector3(0, armLen * 0.25f, 0), new Vector3(armT * 1.15f, armLen * 0.52f, armT * 1.15f), Mat(cl), "Sleeve");
                 Part(z, arm, "limb", new Vector3(0, armLen * 0.7f, 0), new Vector3(armT, armLen * 0.5f, armT), Mat(skin), "Forearm");
                 Part(z, arm, "sphere", new Vector3(0, armLen * 0.98f, 0.02f), new Vector3(armT * 1.5f, armT * 1.9f, armT * 0.9f), Mat(skin), "Hand");
             }
-            z.ArmBaseOut = type == "brute" ? 26f : type == "sprinter" ? 10f : 17f;
+            z.ArmBaseOut = rr.armBaseOut;
             float legLen = 0.8f, legT = type == "brute" ? 0.2f : 0.14f;
-            z.LegL = Pivot(z.Body, new Vector3(-W * 0.2f, z.HipY - z.ShoulderY, 0), "LegL"); z.LegR = Pivot(z.Body, new Vector3(W * 0.2f, z.HipY - z.ShoulderY, 0), "LegR");
+            z.LegL = rr.legL = Pivot(rr.legL, z.Body, new Vector3(-W * 0.2f, z.HipY - z.ShoulderY, 0), "LegL"); z.LegR = rr.legR = Pivot(rr.legR, z.Body, new Vector3(W * 0.2f, z.HipY - z.ShoulderY, 0), "LegR");
             foreach (var leg in new[] { z.LegL, z.LegR })
             {
                 Part(z, leg, "limb", new Vector3(0, -legLen / 2, 0), new Vector3(legT, legLen, legT), Mat(pa), "Leg");
@@ -149,7 +165,7 @@ namespace Lightwell.Game
         static void SetFlash(ZombieRig z, bool on)
         {
             if (z.Flashing == on) return; z.Flashing = on;
-            for (int i = 0; i < z.Renderers.Count; i++) z.Renderers[i].sharedMaterial = on ? null : z.BaseMats[i];
+            for (int i = 0; i < z.Renderers.Count; i++) if (!on) z.Renderers[i].sharedMaterial = z.BaseMats[i];
         }
 
         public void Flash(int id, float until)
@@ -159,7 +175,14 @@ namespace Lightwell.Game
             z.Flashing = true; foreach (var r in z.Renderers) r.sharedMaterial = flashMat;
         }
 
-        public void Flinch(int id, float now) { if (live.TryGetValue(id, out var z)) z.FlinchAt = now; }
+        public void Flinch(int id, float now) { if (live.TryGetValue(id, out var z)) { z.FlinchAt = now; if (z.Ref != null && z.Ref.animator != null) z.Ref.animator.SetTrigger(HitId); } }
+
+        readonly int StateId = Animator.StringToHash("State"), HitId = Animator.StringToHash("Hit");
+        void Anim(ZombieRig z, int state)
+        {
+            if (z.AnimState == state || z.Ref == null || z.Ref.animator == null) return;
+            z.AnimState = state; z.Ref.animator.SetInteger(StateId, state);
+        }
 
         public Transform RigRoot(int id) => live.TryGetValue(id, out var z) ? z.Root : null;
 
@@ -212,6 +235,7 @@ namespace Lightwell.Game
                 // slapstick tumble: spin about the lateral axis away from the wall, plus a lazy yaw; arms flung up and out
                 float spin = (float)s.Spin * (float)s.FallT * Mathf.Rad2Deg;
                 z.Root.localRotation = face * Quaternion.Euler(-spin * 0.8f, spin * 0.35f, spin * 0.2f);
+                Anim(z, 2); if (!z.Limbs) return;
                 float fling = Mathf.Min(1f, z.FallAge * 6f);
                 float flap = Mathf.Sin(vt * 14f + ph) * 12f;
                 z.ArmL.localRotation = Quaternion.Euler(-30f * fling + flap, 0, z.ArmBaseOut + 55f * fling);
@@ -229,6 +253,7 @@ namespace Lightwell.Game
                 float strain = Mathf.Sin(rt * 11f + ph) * 3f, pull = (float)(s.GrabT / cfg.GrabDuration);
                 z.Root.localPosition = basePos + Vector3.up * (0.12f * pull) + n * 0.05f;
                 z.Root.localRotation = face * Quaternion.Euler(-6f, 0, strain * 0.5f);
+                Anim(z, 1); if (!z.Limbs) return;
                 z.ArmL.localRotation = Quaternion.Euler(34f + strain, 0, z.ArmBaseOut + 6f);
                 z.ArmR.localRotation = Quaternion.Euler(34f - strain, 0, -z.ArmBaseOut - 6f);
                 z.Neck.localRotation = Quaternion.Euler(-55f, 0, strain);
@@ -240,6 +265,7 @@ namespace Lightwell.Game
             float reach = Mathf.Sin(cyc) * 24f * Mathf.Clamp(speedN, 0.6f, 1.4f);
             z.Root.localPosition = basePos + Vector3.Cross(Vector3.up, n) * (Mathf.Sin(vt * 0.7f * heavy + ph * 1.7f) * 0.04f);
             z.Root.localRotation = face * Quaternion.Euler(-4f, 0, sway + twitch);
+            Anim(z, 0); if (!z.Limbs) return;
             z.Body.localRotation = Quaternion.Euler(flinch, 0, -sway * 0.4f);
             z.ArmL.localRotation = Quaternion.Euler(8f + reach, 0, z.ArmBaseOut + Mathf.Max(0, reach) * 0.25f);
             z.ArmR.localRotation = Quaternion.Euler(8f - reach, 0, -z.ArmBaseOut - Mathf.Max(0, -reach) * 0.25f);
