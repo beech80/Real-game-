@@ -20,6 +20,11 @@ namespace Lightwell.Game
         public Material alphaBlend;       // URP Particles/Unlit, alpha blended
         public Material wall;             // URP Lit with generated brick albedo + normal map
 
+        [Header("Zombie prefabs (optional; generated bodies are used when empty)")]
+        public GameObject climberPrefab;
+        public GameObject sprinterPrefab;
+        public GameObject brutePrefab;
+
         [Header("Generated textures")]
         public Texture2D windowAtlas;     // 2x2: lit room, curtained room, dark glass, TV room
         public Texture2D radial;          // soft radial falloff

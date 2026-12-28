@@ -79,7 +79,7 @@ namespace Lightwell.Game
             var prefab = type == "sprinter" ? assets.sprinterPrefab : type == "brute" ? assets.brutePrefab : assets.climberPrefab;
             z.Go = prefab != null ? Object.Instantiate(prefab, root, false) : new GameObject();
             z.Go.name = "Zombie_" + type; z.Go.transform.SetParent(root, false); z.Root = z.Go.transform;
-            var rr = z.Go.GetComponent<ZombieRigRef>(); if (rr == null) rr = z.Go.AddComponent<ZombieRigRef>();
+            var rr = z.Go.GetComponent<ZombieRigRef>(); if (rr == null) { rr = z.Go.AddComponent<ZombieRigRef>(); rr.armBaseOut = type == "brute" ? 26f : type == "sprinter" ? 10f : 17f; }
             z.Ref = rr; z.Limbs = rr.driveLimbs;
             if (!rr.procedural)
             {
