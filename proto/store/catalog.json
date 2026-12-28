@@ -1,15 +1,109 @@
 {
   "name": "Playmoth",
   "games": [
-    { "id": "lowwater", "title": "LOW WATER", "kind": "Story puzzle", "line": "Turn the tide with your thumb to light the way home.", "story": "The lighthouse keeper is lost, and the sea has swallowed the road to him. Pim, a small girl in a yellow coat, carries the tide in a glass. Raise it and rafts float. Lower it and drowned streets come up for air.", "how": "Slide the glass to move the sea. Tap where Pim should walk. If you get stuck, the game shows the next step.", "length": "10 islands", "content": "Gentle. No fighting.", "color": "#0f5a5e", "icon": [610, 120, 270], "link": "https://claude.ai/artifact/QB1AFN1RJGgjQ8weaL4omy", "added": "2026-12-28" },
-    { "id": "saltglass", "title": "SALTGLASS", "kind": "Story racing", "line": "The road only exists in the reflection.", "story": "A salt desert lies ankle deep in still water. The drowned city, its lamps and the safe road can be seen only in the mirror under your sled. Behind you comes a storm a mile high.", "how": "The sled follows the road. Steer to grab letters and dodge lightning, and hold to slide.", "length": "5 chapters", "content": "Storms, crashes and raiders. No blood.", "color": "#8c3041", "icon": [330, 0, 640], "link": "https://claude.ai/artifact/Fr5AUMK1EnswRfKKnJuP33", "added": "2026-12-28" },
-    { "id": "goldseam", "title": "GOLDSEAM", "kind": "Sword duels", "line": "You are porcelain. Every crack makes you stronger.", "story": "Seven is a fencing doll in a drowned theatre. When she breaks she is mended with gold, and each golden seam gives her something new. Five duels stand between her and the one who made her.", "how": "Swipe to cut where the gold arrow points. Tap when it says so. Hold to guard.", "length": "5 duels", "content": "Sword fights between dolls, who crack and shatter. No blood.", "color": "#1b2350", "icon": [690, 50, 400], "link": "https://claude.ai/artifact/219yjJCPXpNun9TDninhf5", "added": "2026-12-28" },
-    { "id": "helioclast", "title": "HELIOCLAST", "kind": "Jetpack shooter", "line": "A machine closed over the sun. Fly up and break it open.", "story": "The sky went dark when the Shutter closed. Every machine you destroy lets light back in, and you can see the world brighten as you win.", "how": "One thumb flies. The gun aims and fires by itself. Tap Boost to dash.", "length": "3 modes, against computer pilots", "content": "Robots and explosions. No blood.", "color": "#2c4a6b", "icon": [480, 370, 290], "link": "https://claude.ai/artifact/XsnaB1UhgV7etskZao1GBP", "added": "2026-12-28" }
+    {
+      "id": "nightfreight",
+      "title": "NIGHT FREIGHT",
+      "kind": "Zombie shooter",
+      "line": "Zombies are climbing aboard the last train. Pull your own train apart to stop them.",
+      "story": "The last train to the coast is full of people, and the snow is full of the dead. Cut your own wagons loose, let the crowd pile on, then whistle them back and slam the train together.",
+      "how": "One thumb moves you along the roofs. The gun aims and fires by itself. Hold the lever to let a wagon go, then tap to whistle it back.",
+      "length": "5 chapters",
+      "content": "Zombies who shatter into frost. No blood, but it is dark and can be scary.",
+      "color": "#14233f",
+      "icon": [
+        600,
+        215,
+        440
+      ],
+      "link": "https://claude.ai/artifact/SVK6zSvXDkH3oLCuTZWfBM",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "lowwater",
+      "title": "LOW WATER",
+      "kind": "Story puzzle",
+      "line": "Turn the tide with your thumb to light the way home.",
+      "story": "The night the tide stopped, Pim's grandfather rowed out from his lighthouse and never came back. Now the sea listens to Pim, who carries the tide in a glass. Raise it and rafts float. Lower it and drowned streets come up for air.",
+      "how": "Slide the glass to move the sea. Tap where Pim should walk. If you get stuck, the game shows the next step.",
+      "length": "10 islands",
+      "content": "Gentle. No fighting.",
+      "color": "#0f5a5e",
+      "icon": [
+        610,
+        120,
+        270
+      ],
+      "link": "https://claude.ai/artifact/QB1AFN1RJGgjQ8weaL4omy",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "saltglass",
+      "title": "SALTGLASS",
+      "kind": "Story racing",
+      "line": "The road only exists in the reflection.",
+      "story": "A salt desert lies ankle deep in still water. The drowned city, its lamps and the safe road can be seen only in the mirror under your sled. Behind you comes a storm a mile high.",
+      "how": "The sled follows the road. Steer to grab letters and dodge lightning, and hold to slide.",
+      "length": "5 chapters",
+      "content": "Storms, crashes and raiders. No blood.",
+      "color": "#8c3041",
+      "icon": [
+        330,
+        0,
+        640
+      ],
+      "link": "https://claude.ai/artifact/Fr5AUMK1EnswRfKKnJuP33",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "goldseam",
+      "title": "GOLDSEAM",
+      "kind": "Sword duels",
+      "line": "You are porcelain. Every crack makes you stronger.",
+      "story": "Seven is a fencing doll in a drowned theatre. When she breaks she is mended with gold, and each golden seam gives her something new. Five duels stand between her and the one who made her.",
+      "how": "Swipe to cut where the gold arrow points. Tap when it says so. Hold to guard.",
+      "length": "5 duels",
+      "content": "Sword fights between dolls, who crack and shatter. No blood.",
+      "color": "#1b2350",
+      "icon": [
+        690,
+        50,
+        400
+      ],
+      "link": "https://claude.ai/artifact/219yjJCPXpNun9TDninhf5",
+      "added": "2026-12-28"
+    },
+    {
+      "id": "helioclast",
+      "title": "HELIOCLAST",
+      "kind": "Jetpack shooter",
+      "line": "A machine closed over the sun. Fly up and break it open.",
+      "story": "The sky went dark when the Shutter closed. Every machine you destroy lets light back in, and you can see the world brighten as you win.",
+      "how": "One thumb flies. The gun aims and fires by itself. Tap Boost to dash.",
+      "length": "3 modes, against computer pilots",
+      "content": "Robots and explosions. No blood.",
+      "color": "#2c4a6b",
+      "icon": [
+        480,
+        370,
+        290
+      ],
+      "link": "https://claude.ai/artifact/XsnaB1UhgV7etskZao1GBP",
+      "added": "2026-12-28"
+    }
   ],
   "soon": [
-    { "title": "NIGHT FREIGHT", "line": "Zombies are climbing aboard the last train. Pull your own train apart to stop them." },
-    { "title": "BIG MERCY", "line": "A doctor climbs giant monsters to heal them." },
-    { "title": "ACCOMPLICE", "line": "A heist where the whole crew is you." },
-    { "title": "WILDSHOT", "line": "A desert shooter where every bullet is a place." }
+    {
+      "title": "BIG MERCY",
+      "line": "A doctor climbs giant monsters to heal them."
+    },
+    {
+      "title": "ACCOMPLICE",
+      "line": "A heist where the whole crew is you."
+    },
+    {
+      "title": "WILDSHOT",
+      "line": "A desert shooter where every bullet is a place."
+    }
   ]
 }
