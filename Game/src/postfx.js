@@ -62,7 +62,7 @@ function makeAO(E) {
   p.autoDetectTransparency = false; C.transparencyAware = false;
   p.beautyRenderTarget.samples = 4;     // smooth edges: the scene and its depth are multisampled, then resolved
   C.gammaCorrection = false;            // OutputPass does tone mapping and colour space
-  C.aoRadius = 1.5; C.distanceFalloff = 0.8; C.intensity = 4; C.color = new THREE.Color(0x14101f);   // metres; a cool dark, not pure black
+  C.aoRadius = 1.5; C.distanceFalloff = 0.8; C.intensity = 2.8; C.color = new THREE.Color(0x14101f);   // metres; a cool dark, not pure black
   E.composer.insertPass(p, 0);
   return p;
 }
