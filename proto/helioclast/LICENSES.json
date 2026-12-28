@@ -1,0 +1,117 @@
+[
+ {
+  "name": "metal_plate_02",
+  "source": "https://polyhaven.com/a/metal_plate_02",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/helioclast/assets/l0_a.jpg",
+   "proto/helioclast/assets/l0_b.jpg"
+  ]
+ },
+ {
+  "name": "blue_metal_plate",
+  "source": "https://polyhaven.com/a/blue_metal_plate",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/helioclast/assets/l1_a.jpg",
+   "proto/helioclast/assets/l1_b.jpg"
+  ]
+ },
+ {
+  "name": "green_metal_rust",
+  "source": "https://polyhaven.com/a/green_metal_rust",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/helioclast/assets/l2_a.jpg",
+   "proto/helioclast/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "rust_coarse_01",
+  "source": "https://polyhaven.com/a/rust_coarse_01",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/helioclast/assets/l3_a.jpg",
+   "proto/helioclast/assets/l3_b.jpg"
+  ]
+ },
+ {
+  "name": "metal_plate",
+  "source": "https://polyhaven.com/a/metal_plate",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/helioclast/assets/l4_a.jpg",
+   "proto/helioclast/assets/l4_b.jpg"
+  ]
+ },
+ {
+  "name": "corrugated_iron_02",
+  "source": "https://polyhaven.com/a/corrugated_iron_02",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/helioclast/assets/l5_a.jpg",
+   "proto/helioclast/assets/l5_b.jpg"
+  ]
+ },
+ {
+  "name": "rusty_metal_04",
+  "source": "https://polyhaven.com/a/rusty_metal_04",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/helioclast/assets/l6_a.jpg",
+   "proto/helioclast/assets/l6_b.jpg"
+  ]
+ },
+ {
+  "name": "overcast_soil_puresky",
+  "source": "https://polyhaven.com/a/overcast_soil_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/helioclast/assets/sky_storm.jpg"
+  ]
+ },
+ {
+  "name": "belfast_sunset_puresky",
+  "source": "https://polyhaven.com/a/belfast_sunset_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/helioclast/assets/sky_dawn.jpg"
+  ]
+ },
+ {
+  "name": "Helioclast models (pilot, machines, boss, arena)",
+  "source": "original, authored in Sculta for this project",
+  "license": "project-owned",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/helioclast/models"
+  ]
+ },
+ {
+  "name": "Helioclast shaders, effects and synthesised audio",
+  "source": "original code",
+  "license": "project-owned",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/helioclast/src"
+  ]
+ },
+ {
+  "name": "three.js",
+  "source": "https://github.com/mrdoob/three.js",
+  "license": "MIT",
+  "author": "three.js authors",
+  "paths": [
+   "proto/kit/node_modules/three"
+  ]
+ }
+]

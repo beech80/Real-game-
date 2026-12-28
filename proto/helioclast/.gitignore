@@ -2,3 +2,4 @@ dist/
 gen/
 tests/out/
 node_modules
+assets/

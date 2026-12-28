@@ -1,13 +1,25 @@
 # Shared material macros. Z-up, metres, +Y = forward. Part names are "<joint>_<detail>": the build merges parts by joint.
-def ivory(c) = c | mat("ivory", color=(0.86,0.84,0.80), metallic=0.3, roughness=0.4)
-def team(c) = c | mat("team", color=(0.1,0.35,0.95), metallic=0.4, roughness=0.36)
-def dark(c) = c | mat("dark", color=(0.08,0.09,0.11), metallic=0.4, roughness=0.6)
+def ivory(c) = c | mat("ivory", color=(0.80,0.76,0.68), metallic=0.1, roughness=0.42)
+def team(c) = c | mat("team", color=(0.1,0.35,0.95), metallic=0.2, roughness=0.36)
+def dark(c) = c | mat("dark", color=(0.06,0.065,0.08), metallic=0.1, roughness=0.7)
+def rubber(c) = c | mat("rubber", color=(0.03,0.03,0.035), metallic=0.0, roughness=0.55)
 def steel(c) = c | mat("steel", color=(0.45,0.47,0.5), metallic=1.0, roughness=0.3)
 def bronze(c) = c | mat("bronze", color=(0.54,0.35,0.2), metallic=1.0, roughness=0.36)
 def hull(c) = c | mat("hull", color=(0.17,0.18,0.21), metallic=0.75, roughness=0.5)
 def hull2(c) = c | mat("hull2", color=(0.3,0.31,0.34), metallic=0.7, roughness=0.5)
+def tread(c) = c | mat("tread", color=(0.22,0.22,0.24), metallic=0.8, roughness=0.5)
+def stripe(c) = c | mat("stripe", color=(0.8,0.5,0.1), metallic=0.1, roughness=0.5)
+def win(c) = c | mat("win", color=(0.05,0.06,0.08), metallic=0.0, roughness=0.15)
+def slat(c) = c | mat("slat", color=(0.10,0.10,0.12), metallic=0.8, roughness=0.5)
+def glass(c) = c | mat("glass", color=(0.02,0.03,0.05), metallic=0.0, roughness=0.08)
 def glow(c) = c | mat("glow", color=(0.4,0.95,1.0), emissive=(0.4,0.95,1.0))
 def hot(c) = c | mat("hot", color=(1.0,0.3,0.12), emissive=(1.0,0.3,0.12))
 def fin(c) = c | mat("fin", color=(0.3,0.2,0.18), metallic=1.0, roughness=0.4)
 def oct(w, d, c) = [(-w+c,-d),(w-c,-d),(w,-d+c),(w,d-c),(w-c,d),(-w+c,d),(-w,d-c),(-w,-d+c)]
 def bb(x, y, z, b) = box(x,y,z) | bevel(all,b)
+# rounded-square section, centred on (cx,cy)
+def se(w, d, n=20, cx=0, cy=0) = [(cx+w*cos(2*pi*(i+0.5)/n)/sqrt(sqrt(abs(cos(2*pi*(i+0.5)/n)))+0.0001), cy+d*sin(2*pi*(i+0.5)/n)/sqrt(sqrt(abs(sin(2*pi*(i+0.5)/n)))+0.0001)) for i in range(n)]
+# ellipse section
+def el(w, d, n=20, cx=0, cy=0) = [(cx+w*cos(2*pi*(i+0.5)/n), cy+d*sin(2*pi*(i+0.5)/n)) for i in range(n)]
+# hexagonal bolt heads on a horizontal face
+def bolt(r, h) = cyl(r,h,segs=6)

@@ -1,0 +1,22 @@
+{
+ "size": 1024,
+ "layers": [
+  "metal_plate_02",
+  "blue_metal_plate",
+  "green_metal_rust",
+  "rust_coarse_01",
+  "metal_plate",
+  "corrugated_iron_02",
+  "rusty_metal_04"
+ ],
+ "skies": {
+  "storm": {
+   "id": "overcast_soil_puresky",
+   "rot": 11.9
+  },
+  "dawn": {
+   "id": "belfast_sunset_puresky",
+   "rot": 322.2
+  }
+ }
+}

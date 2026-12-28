@@ -36,16 +36,16 @@ void main(){ vec4 p = vec4(position, 1.); vec3 w = vec3(dot(m0,p), dot(m1,p), do
 export const UBER_F = (H) => `
 precision highp sampler2DArray; precision highp sampler2DShadow;
 varying vec3 vW; varying vec3 vN; varying vec3 vO; varying vec3 vON; varying vec4 vC; varying vec4 vE; varying vec3 vAx; varying mat3 vR; varying vec4 vM0; varying vec4 vM1; varying vec4 vM2;
-uniform sampler2DArray tA; uniform sampler2DArray tB; uniform sampler2DShadow tSh; uniform mat4 uShM; uniform vec4 uShP; uniform vec4 uPL[6]; uniform vec3 uPC[6]; uniform vec4 uClip; uniform vec3 uMean[8];
+uniform sampler2DArray tA; uniform sampler2DArray tB; uniform sampler2DShadow tSh; uniform mat4 uShM; uniform vec4 uShP; uniform vec4 uPL[6]; uniform vec3 uPC[6]; uniform vec4 uClip; uniform vec3 uMean[8]; uniform float uLow;
 ${COMMON} ${H.fog} ${H.surf}
 float shadow(vec3 w, vec3 n){ if(uShP.x < .5) return 1.; vec4 q = uShM * vec4(w + n * uShP.y, 1.); vec3 s = q.xyz * .5 + .5; vec2 e = abs(s.xy - .5); float fade = smoothstep(.5, .44, max(e.x, e.y)); if(fade <= 0. || s.z > 1.) return 1.;
-  float a = ign(gl_FragCoord.xy) * 6.283, r = 0.; s.z -= uShP.w; for(int i = 0; i < 8; i++){ float f = (float(i) + .5) / 8.; vec2 o = vec2(cos(a), sin(a)) * sqrt(f) * uShP.z; r += texture(tSh, s + vec3(o, 0.)); a += 2.39996; } return mix(1., r * .125, fade); }
+  float a = ign(gl_FragCoord.xy) * 6.283, r = 0.; s.z -= uShP.w; int sc = uLow > .5 ? 3 : 8; float sn = float(sc); for(int i = 0; i < sc; i++){ float f = (float(i) + .5) / sn; vec2 o = vec2(cos(a), sin(a)) * sqrt(f) * uShP.z; r += texture(tSh, s + vec3(o, 0.)); a += 2.39996; } return mix(1., r / sn, fade); }
 void main(){
   if(dot(vec4(vW, 1.), uClip) < 0.) discard; if(vE.z > 0. && ign(gl_FragCoord.xy + 7.) < vE.z) discard;
   vec3 V = uK - vW; float dist = length(V); V /= dist; vec3 N = normalize(vN), Ng = N; int lay = int(vM1.y + .5); float mat = vAx.z;
   vec3 alb = vM0.rgb, em = vM2.rgb * vE.x; float met = vM0.w, ro = vM1.x, wear = vAx.y, ao = vAx.x;
   // scanned material, triplanar in object space (gradients taken once so branches are safe)
-  if(vM1.w > .001){ vec3 q = (vO + vE.w * 3.71) * vM1.z, dx = dFdx(q), dy = dFdy(q), b = pow(abs(normalize(vON)), vec3(7.)); b /= b.x + b.y + b.z; vec3 ta = vec3(0.), tb = vec3(0.), nn = vec3(0.), on = normalize(vON); float L = float(lay);
+  if(vM1.w > .001){ vec3 q = (vO + vE.w * 3.71) * vM1.z, dx = dFdx(q), dy = dFdy(q), b = pow(abs(normalize(vON)), vec3(7.)); if(uLow > .5) b = step(max(b.x, max(b.y, b.z)), b); b /= b.x + b.y + b.z; vec3 ta = vec3(0.), tb = vec3(0.), nn = vec3(0.), on = normalize(vON); float L = float(lay);
     if(b.x > .03){ vec2 u = vec2(-q.z * sign(on.x), q.y), gx = vec2(-dx.z * sign(on.x), dx.y), gy = vec2(-dy.z * sign(on.x), dy.y); vec3 s = textureGrad(tB, vec3(u, L), gx, gy).rgb; ta += b.x * textureGrad(tA, vec3(u, L), gx, gy).rgb; tb += b.x * s; vec2 t = s.xy * 2. - 1.; nn += b.x * vec3(0., t.y, -t.x * sign(on.x)); }
     if(b.y > .03){ vec2 u = vec2(q.x, -q.z * sign(on.y)), gx = vec2(dx.x, -dx.z * sign(on.y)), gy = vec2(dy.x, -dy.z * sign(on.y)); vec3 s = textureGrad(tB, vec3(u, L), gx, gy).rgb; ta += b.y * textureGrad(tA, vec3(u, L), gx, gy).rgb; tb += b.y * s; vec2 t = s.xy * 2. - 1.; nn += b.y * vec3(t.x, 0., -t.y * sign(on.y)); }
     if(b.z > .03){ vec2 u = vec2(q.x * sign(on.z), q.y), gx = vec2(dx.x * sign(on.z), dx.y), gy = vec2(dy.x * sign(on.z), dy.y); vec3 s = textureGrad(tB, vec3(u, L), gx, gy).rgb; ta += b.z * textureGrad(tA, vec3(u, L), gx, gy).rgb; tb += b.z * s; vec2 t = s.xy * 2. - 1.; nn += b.z * vec3(t.x * sign(on.z), t.y, 0.); }
@@ -56,7 +56,7 @@ void main(){
   vec3 dnx = dFdx(N), dny = dFdy(N); ro = sqrt(sqrt(min(1., ro * ro * ro * ro + min(.18, .5 * (dot(dnx, dnx) + dot(dny, dny))))));
   vec3 F0 = mix(vec3(.04), alb, met), df = alb * (1. - met); float nv = max(dot(N, V), .001), a2 = ro * ro; a2 *= a2; float a = ro * ro, sh = shadow(vW, Ng);
   vec3 Lo = vec3(0.); { vec3 h = normalize(uS + V); float nl = max(dot(N, uS), 0.), nh = max(dot(N, h), 0.), dd = nh * nh * (a2 - 1.) + 1.; vec3 F = F0 + (1. - F0) * pow(1. - max(dot(h, V), 0.), 5.); float vis = .5 / (nl * sqrt(nv * nv * (1. - a2) + a2) + nv * sqrt(nl * nl * (1. - a2) + a2) + 1e-4); Lo += (df / PI * (1. - F) + F * min(a2 / (PI * dd * dd + 1e-6) * vis, 60.)) * nl * sh * uSun * PI; }
-  for(int i = 0; i < 6; i++){ vec3 l = uPL[i].xyz - vW; float d2 = dot(l, l), R2 = uPL[i].w * uPL[i].w; if(d2 < R2){ l *= inversesqrt(d2 + 1e-6); float at = pow(1. - d2 / R2, 2.) / (.35 + d2); vec3 h = normalize(l + V); float nl = max(dot(N, l), 0.), nh = max(dot(N, h), 0.), al = max(a2, .004), dd = nh * nh * (al - 1.) + 1.; Lo += (df / PI + F0 * min(al / (PI * dd * dd) * .25, 12.)) * nl * at * uPC[i] * mix(ao, 1., .4); } }
+  for(int i = 0; i < (uLow > .5 ? 3 : 6); i++){ vec3 l = uPL[i].xyz - vW; float d2 = dot(l, l), R2 = uPL[i].w * uPL[i].w; if(d2 < R2){ l *= inversesqrt(d2 + 1e-6); float at = pow(1. - d2 / R2, 2.) / (.35 + d2); vec3 h = normalize(l + V); float nl = max(dot(N, l), 0.), nh = max(dot(N, h), 0.), al = max(a2, .004), dd = nh * nh * (al - 1.) + 1.; Lo += (df / PI + F0 * min(al / (PI * dd * dd) * .25, 12.)) * nl * at * uPC[i] * mix(ao, 1., .4); } }
   // image-based light: SH diffuse + roughness-blurred sky, with a split-sum fit and AO-based specular occlusion
   vec3 irr = shIrr(N); vec3 mb = mix(vec3(ao), pow(vec3(ao), vec3(1.) / (1. + alb * 1.4)), .6); Lo += df * irr * mb;
   vec3 r = reflect(-V, N); vec4 c0 = vec4(-1., -.0275, -.572, .022), c1 = vec4(1., .0425, 1.04, -.04), rr = ro * c0 + c1; float a4 = min(rr.x * rr.x, exp2(-9.28 * nv)) * rr.x + rr.y; vec2 ab = vec2(-1.04, 1.04) * a4 + rr.zw; float so = sat(pow(nv + ao, exp2(-16. * ro - 1.)) - 1. + ao); so *= mix(1., smoothstep(-.35, .15, r.y + ro * .5), .65);
