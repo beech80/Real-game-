@@ -1,0 +1,10 @@
+1. BOLT THIEF: three laps of the Red Canyon, playable from the title. Rules are in src/sim.js (pure, tested), the road in src/track.js, words in src/story.js.
+2. One thumb steers anywhere on the screen; the gun aims and shoots by itself; a tap on a part picks it; one big button uses the power.
+3. Six parts, twelve named pairs, five side roads that open for WINGS, LEGS, MAGNET, PLOUGH and HARPOON.
+4. Geometry: export SCULTA, then sh tools/models.sh (models, then the canyon with baked light). Always run both parts; it takes about a minute.
+5. Easy has pacing: rivals ahead wait a little, rivals behind try harder, and the player gets a small push when below third (more on the last lap). Hard has none of it.
+6. The first race holds the gun until the player has steered, then holds the lesson until the first theft and the first power.
+7. Test page helpers: __h.at(metres, {wear: ['JET']}), __h.run(frames, skill 0 to 2), __h.snap(), __h.shot('kettle').
+8. kit/tests/controls.mjs needs this in GAMES: boltthief: { s: (n) => `(__h.run(${n * 2}),0)`, stick: "document.getElementById('steer').classList.contains('on')?1:0" }
+9. Licences to write: Poly Haven CC0 cliff_side, rock_face_03, sandstone_cracks, asphalt_04, sandy_gravel_02, rusty_metal_05, denim_fabric, weathered_planks, kloofendal_48d_partly_cloudy_puresky; fonts Big Shoulders Display and Barlow Semi Condensed (OFL). Models, land and sound are ours.
+10. Next: real phone speed, race two (the Storm Sea), and the promise that friends you gave parts to ride with you in the last race (names are already saved).
