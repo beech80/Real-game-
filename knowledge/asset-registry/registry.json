@@ -1844,6 +1844,186 @@
       "shippable": true,
       "date": "2026-12-28",
       "notes": "three.js (MIT) is bundled with its notice."
+    },
+    {
+      "id": "AST-0103",
+      "name": "ACCOMPLICE: Poly Haven black_walnut_veneer_01",
+      "kind": "texture",
+      "paths": [
+        "proto/accomplice/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/black_walnut_veneer_01",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0104",
+      "name": "ACCOMPLICE: Poly Haven velour_velvet",
+      "kind": "texture",
+      "paths": [
+        "proto/accomplice/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/velour_velvet",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0105",
+      "name": "ACCOMPLICE: Poly Haven floral_jacquard",
+      "kind": "texture",
+      "paths": [
+        "proto/accomplice/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/floral_jacquard",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0106",
+      "name": "ACCOMPLICE: Poly Haven painted_plaster_wall",
+      "kind": "texture",
+      "paths": [
+        "proto/accomplice/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/painted_plaster_wall",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0107",
+      "name": "ACCOMPLICE: Poly Haven brown_leather",
+      "kind": "texture",
+      "paths": [
+        "proto/accomplice/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/brown_leather",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0108",
+      "name": "ACCOMPLICE: Poly Haven ballroom",
+      "kind": "hdri",
+      "paths": [
+        "proto/accomplice/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/ballroom",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0109",
+      "name": "ACCOMPLICE: Poly Haven warm_restaurant_night",
+      "kind": "hdri",
+      "paths": [
+        "proto/accomplice/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/warm_restaurant_night",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0110",
+      "name": "ACCOMPLICE: Poly Haven mirrored_hall",
+      "kind": "hdri",
+      "paths": [
+        "proto/accomplice/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/mirrored_hall",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0111",
+      "name": "ACCOMPLICE: models",
+      "kind": "mesh",
+      "paths": [
+        "proto/accomplice/models"
+      ],
+      "source": "original",
+      "source_ref": "Sculta scripts in proto/accomplice/models",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "Sculta (pipeline tool only, not bundled)",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": ""
+    },
+    {
+      "id": "AST-0112",
+      "name": "ACCOMPLICE: shaders, sound, story and code",
+      "kind": "shader",
+      "paths": [
+        "proto/accomplice/src"
+      ],
+      "source": "original",
+      "source_ref": "written for ACCOMPLICE",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "hand-written GLSL, WebAudio and JavaScript",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "three.js (MIT) is bundled with its notice."
     }
   ]
 }

@@ -2,6 +2,24 @@
   "name": "Playmoth",
   "games": [
     {
+      "id": "accomplice",
+      "title": "ACCOMPLICE",
+      "kind": "Time-loop heist",
+      "line": "One minute. One stolen watch. A crew made entirely of you.",
+      "story": "Odile Marr has stolen a watch that holds a single minute. Every time she winds it back, the Odile from before is still there, doing what she did. Pick the pocket, hold the door and keep the lookout, all by yourself.",
+      "how": "Tap where to go and what to use. Then wind back the minute and help yourself. The golden ring shows a good next step.",
+      "length": "6 heists and an interlude, 2 endings",
+      "content": "Gentle crime. Nobody is hurt.",
+      "color": "#1b2a3f",
+      "icon": [
+        700,
+        290,
+        270
+      ],
+      "link": "https://claude.ai/artifact/X7ZE5n51CLjDioRJdhqVFR",
+      "added": "2026-12-28"
+    },
+    {
       "id": "bigmercy",
       "title": "BIG MERCY",
       "kind": "Monster rescue",
@@ -112,12 +130,24 @@
   ],
   "soon": [
     {
-      "title": "ACCOMPLICE",
-      "line": "A heist where the whole crew is you."
-    },
-    {
       "title": "WILDSHOT",
       "line": "A desert shooter where every bullet is a place."
+    },
+    {
+      "title": "KNOCKWOOD",
+      "line": "Survive the wilderness. Whatever you build by day, the forest builds back at night."
+    },
+    {
+      "title": "NAMETAKER",
+      "line": "Monsters wear their powers as words. Shoot a word off and it is yours."
+    },
+    {
+      "title": "IT ANSWERS",
+      "line": "Something in the hotel goes to whatever is ringing. You run the telephones."
+    },
+    {
+      "title": "TUMBLEDEEP",
+      "line": "Wherever you throw the stone, that is down."
     }
   ]
 }
