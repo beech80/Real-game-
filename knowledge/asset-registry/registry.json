@@ -2024,6 +2024,384 @@
       "shippable": true,
       "date": "2026-12-28",
       "notes": "three.js (MIT) is bundled with its notice."
+    },
+    {
+      "id": "AST-0113",
+      "name": "WILDSHOT: Poly Haven cliff_side",
+      "kind": "texture",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/cliff_side",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0114",
+      "name": "WILDSHOT: Poly Haven weathered_planks",
+      "kind": "texture",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/weathered_planks",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0115",
+      "name": "WILDSHOT: Poly Haven rusty_metal_05",
+      "kind": "texture",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/rusty_metal_05",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0116",
+      "name": "WILDSHOT: Poly Haven bark_brown_02",
+      "kind": "texture",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/bark_brown_02",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0117",
+      "name": "WILDSHOT: Poly Haven peeling_painted_wall",
+      "kind": "texture",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/peeling_painted_wall",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0118",
+      "name": "WILDSHOT: Poly Haven denim_fabric",
+      "kind": "texture",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/denim_fabric",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0119",
+      "name": "WILDSHOT: Poly Haven aerial_sand",
+      "kind": "texture",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/aerial_sand",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0120",
+      "name": "WILDSHOT: Poly Haven mud_cracked_dry_03",
+      "kind": "texture",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/mud_cracked_dry_03",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0121",
+      "name": "WILDSHOT: Poly Haven coral_mud_01",
+      "kind": "texture",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/coral_mud_01",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0122",
+      "name": "WILDSHOT: Poly Haven forest_leaves_03",
+      "kind": "texture",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/forest_leaves_03",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0123",
+      "name": "WILDSHOT: Poly Haven snow_02",
+      "kind": "texture",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/snow_02",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0124",
+      "name": "WILDSHOT: Poly Haven asphalt_02",
+      "kind": "texture",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/asphalt_02",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0125",
+      "name": "WILDSHOT: Poly Haven leafy_grass",
+      "kind": "texture",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/leafy_grass",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0126",
+      "name": "WILDSHOT: Poly Haven industrial_sunset_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/industrial_sunset_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0127",
+      "name": "WILDSHOT: Poly Haven wasteland_clouds_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/wasteland_clouds_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0128",
+      "name": "WILDSHOT: Poly Haven pizzo_pernice_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/pizzo_pernice_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0129",
+      "name": "WILDSHOT: Poly Haven qwantani_night_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/qwantani_night_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0130",
+      "name": "WILDSHOT: Poly Haven overcast_soil_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/overcast_soil_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0131",
+      "name": "WILDSHOT: Poly Haven evening_road_01_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/wildshot/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/evening_road_01_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0132",
+      "name": "WILDSHOT: models",
+      "kind": "mesh",
+      "paths": [
+        "proto/wildshot/models"
+      ],
+      "source": "original",
+      "source_ref": "Sculta scripts in proto/wildshot/models",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "Sculta (pipeline tool only, not bundled)",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": ""
+    },
+    {
+      "id": "AST-0133",
+      "name": "WILDSHOT: shaders, sound, story and code",
+      "kind": "shader",
+      "paths": [
+        "proto/wildshot/src"
+      ],
+      "source": "original",
+      "source_ref": "written for WILDSHOT",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "hand-written GLSL, WebAudio and JavaScript",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "three.js (MIT) is bundled with its notice."
     }
   ]
 }

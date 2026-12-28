@@ -29,15 +29,15 @@ vec3 air(vec3 c, vec3 ro, vec3 rd, float t){ vec3 up = shIrr(vec3(0., 1., 0.)); 
     if(i == 0){ float f = 1. - exp(-L * .020 * (.5 + n)); c = mix(c, up * vec3(.50, .92, .98) * .80 + sc * vec3(.8, 1., 1.), f); }
     else if(i == 1){ float f = 1. - exp(-L * .040 * (.35 + n)); vec3 w1 = normalize(cross(uS, vec3(0., 1., 0.)) + 1e-4), w2 = cross(w1, uS); float sh = smoothstep(.45, .75, nzl(vec2(dot(m, w1), dot(m, w2)) * .09 + uT * .004, 0.)); c = mix(c * vec3(.94, 1., .86), up * vec3(.34, .66, .20) * .75 + uSun * vec3(.75, .85, .30) * (.05 + .22 * sh + .5 * su * sh), f); }
     else if(i == 2){ float f = 1. - exp(-L * .034 * (.5 + n)); c = mix(c, (up * vec3(.80, .92, 1.10) + sc * .5) * .95, f); }
-    else if(i == 3){ float f = 1. - exp(-L * .16); c *= mix(vec3(1.), vec3(.20, .22, .34), f); c += (vec3(.10, .035, .16) * (1. - smoothstep(0., .5, rd.y)) + vec3(.010, .022, .06)) * f * (.7 + .6 * n); }
+    else if(i == 3){ float f = 1. - exp(-L * .075); c *= mix(vec3(1.), vec3(.20, .22, .34), f); c += (vec3(.10, .035, .16) * (1. - smoothstep(0., .5, rd.y)) + vec3(.010, .022, .06)) * f * (.7 + .6 * n); }
     else if(i == 4){ float f = 1. - exp(-L * .016 * (.3 + 1.4 * n)); c = mix(c, up * vec3(.72, .90, 1.25) + sc * .8, f); }
-    else { float f = 1. - exp(-L * .022 * (.5 + n)); c = mix(c, up * vec3(1.05, .90, .55) * .9 + vec3(.40, .24, .08) + sc * vec3(1., .8, .45), f); } }
+    else { float f = 1. - exp(-L * .013 * (.5 + n)); c = mix(c, up * vec3(1.05, .90, .55) * .9 + vec3(.40, .24, .08) + sc * vec3(1., .8, .45), f); } }
   return c; }
 #endif
 `;
 const SKYF = ZN + `
 float stars(vec3 d){ vec3 a = abs(d); vec2 p = a.y > max(a.x, a.z) ? d.xz / a.y : a.x > a.z ? d.yz / a.x + 3. : d.xy / a.z + 7.; float s = 0.; for(int k = 0; k < 2; k++){ vec2 q = p * (k == 0 ? 46. : 90.) + float(k) * 13.7, c = floor(q), f = fract(q) - .5; float h = hash21(c), g = hash21(c + 5.3); vec2 o = vec2(g, hash21(c + 9.1)) * .7 - .35; float m = smoothstep(.90, 1., h); s += m * m * smoothstep(.14 + .06 * m, .0, length(f - o)) * (.75 + .25 * sin(uT * (2. + g * 5.) + g * 40.)) * (k == 0 ? 2.6 : 1.); } return s; }
-vec3 skyB(vec3 d){ vec3 c = skyLod(d, 0.); float m = dot(d, uS); c += uSun * (smoothstep(.9994, .9998, m) * 14. + pow(max(m, 0.), 900.) * .35) * (1. - uMood.x); if(uEnv.w > 0.) c += stars(d) * uEnv.w * smoothstep(-.02, .22, d.y);
+vec3 skyB(vec3 d){ vec3 c = skyLod(d, 0.); float m = dot(d, uS); c += uSun * (smoothstep(.9975, .9998, m) * .5 + pow(max(m, 0.), 900.) * .35) * (1. - uMood.x); if(uEnv.w > 0.) c += stars(d) * uEnv.w * smoothstep(-.02, .22, d.y);
   if(uMood.x > 0. && m > 0.){ vec2 q = vec2(dot(d, normalize(cross(vec3(0., 1., 0.), uS))), dot(d, normalize(cross(uS, cross(vec3(0., 1., 0.), uS))))) / .036; float r = length(q); c = mix(c, vec3(.92, .95, 1.) * (1.6 + 1.1 * nz2(q * .14 + .3)) * (1. - .28 * r * r), smoothstep(1., .93, r) * uMood.x); c += vec3(.20, .28, .42) * exp(-r * .55) * .6 * uMood.x; }
   if(uMood.y > 0.){ float az = atan(d.x, d.z); vec2 p = d.xz / (max(d.y, 0.) + .32); vec2 w = vec2(nz2(p * .11 + uT * .006), nz2(p.yx * .13 - uT * .008)) - .5; float n1 = nz2(p * .16 + w * .5 + uT * .012), n2 = nz2(p * .5 + w + vec2(uT * .03, 0.)), n = n1 * .65 + n2 * .35; vec3 k = c * (.22 + 1.1 * smoothstep(.25, .75, n)) + vec3(.55, .60, 1.05) * uMood.z * smoothstep(.35, .8, n) * exp(-pow((mod(az - uMood.w + 3.14159, 6.28318) - 3.14159) * .9, 2.)) * 2.4; c = mix(c, k, uMood.y); }
   float ds = smoothstep(.16, -.02, d.y); if(ds > 0.){ float n = nz2(vec2(atan(d.x, d.z) * 1.1 + uT * .003, d.y * 1.4)); vec3 fc = skyLod(normalize(vec3(d.x, .09, d.z)), 5.); c = mix(c, fc * mix(vec3(1.), uSand * 1.9, .55) * (.85 + .35 * n), ds * (.35 + .6 * uEnv.z)); }

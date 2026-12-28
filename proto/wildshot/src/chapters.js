@@ -7,7 +7,7 @@ const duel = (who, x, z, key, act, o = {}) => ({ cp: o.cp, hint: o.hint, init: (
 const cx = (z) => Math.sin(z / 34) * 13 + Math.sin(z / 13) * 3;
 export const TITLES = ['Dry Harbour', 'The Long Walk', 'Noon', 'The Buried City', 'The Mesa', 'The Last Well'];
 export const CH = [
-  { land: 'harbour', title: TITLES[0], sub: 'A sea that somebody carried off', start: [0, 34], yaw: 0, lim: 70, cx: 0, cz: -8, ship: [0, -41, .12], obs: [[5, -61, 2.4], [-14, 6, 3.2], [17, -12, 3.0], [-19, -26, 2.6], [13, 24, 1.6]], bell: [9, 8], letter: [-13, 11, SEA],
+  { land: 'harbour', title: TITLES[0], sub: 'A sea that somebody carried off', start: [0, 34], yaw: 0, lim: 70, cx: 0, cz: -8, ship: [0, -41, .12], obs: [[1.2, -56.6, 1.0], [5, -61, 2.4], [-14, 6, 3.2], [17, -12, 3.0], [-19, -26, 2.6], [13, 24, 1.6]], bell: [9, 8], letter: [-13, 11, SEA],
     letterText: 'Junie, I put the sea in the first one, because you never would learn to swim. Mum.',
     beats: [
       say([J, 'One box. One address. "Do not open." I opened it, Biscuit.'], [J, 'It is a gun. The address is a harbour with no water in it.'], [J, 'There is a little picture on the first bullet. A wave.']),
@@ -20,10 +20,10 @@ export const CH = [
       { go: [0, -14, 6], hint: 'Go on, to the dock.', lit: 1 },
       { cp: [0, -10], wave: [['burrower', 8, -24, { home: SKY }], ['burrower', -9, -22, { home: SEA }], ['walker', 0, -30, { home: SEA }], ['walker', 6, -28, { home: JUNGLE }]], hint: 'Things that swim in sand hate deep water.' },
       { cp: [0, -14], wave: [['walker', -9, -30, { home: SEA }], ['walker', 9, -31, { home: SEA }], ['burrower', 12, -16, { home: JUNGLE }], ['burrower', -13, -14, { home: SEA }], ['walker', 0, -36, { home: CITY }]], hint: 'More. Wait until they stand close together.' },
-      { init: (S) => { rival(S, 'tallow', 5, -61, SEA, 0, { st: 'wait', fy: S.g.base(5, -61) + 5.95 }); }, time: .4 },
+      { init: (S) => { rival(S, 'tallow', 1.2, -56.6, SEA, 0, { st: 'wait', fy: S.g.base(1.2, -56.6) + 1.24 }); }, time: .4 },
       say(['Mr Tallow', 'Harbourmaster Tallow! This is a private harbour, madam!'], [J, 'There is no harbour. There is a hole with a ship in it.'], ['Mr Tallow', 'Thirty years I have kept the berths clear. Give me the bullet with the wave.'], [J, 'Come down and ask nicely.'], ['Mr Tallow', 'Come UP and say that.']),
       { cp: [0, -20], go: [0, -36.5, 4.5], hint: 'Climb aboard the dead ship.', lit: 1 },
-      { cp: [0, -30], init: (S) => { S.ship.on = 1; S.P.x = .3; S.P.z = -41.5; S.cd[0] = 0; S.Z[0] = null; S.hint = 'Now shoot the ground under it.'; if (!S.E.some((e) => e.who === 'tallow')) rival(S, 'tallow', 5, -61, SEA, 0, { st: 'wait', fy: S.g.base(5, -61) + 5.95 }); }, want: () => ({ k: SEA, x: 0, z: -40, must: true }), tick: (S) => { S.P.x = .3; S.P.z = -41.5; if (S.ship.up > .93) { S.ship.on = 0; S.P.x = -2; S.P.z = -54.5; S.P.vx = S.P.vz = 0; S.evt('leap', {}); return true; } } },
+      { cp: [0, -30], init: (S) => { S.ship.on = 1; S.P.x = .3; S.P.z = -41.5; S.cd[0] = 0; S.Z[0] = null; S.hint = 'Now shoot the ground under it.'; if (!S.E.some((e) => e.who === 'tallow')) rival(S, 'tallow', 1.2, -56.6, SEA, 0, { st: 'wait', fy: S.g.base(1.2, -56.6) + 1.24 }); }, want: () => ({ k: SEA, x: 0, z: -40, must: true }), tick: (S) => { S.P.x = .3; S.P.z = -41.5; if ((S.ship.hold = S.ship.up > .93 ? (S.ship.hold || 0) + 1 / 30 : 0) > 2.6) { S.ship.on = 0; S.P.x = -2; S.P.z = -54.5; S.P.vx = S.P.vz = 0; S.evt('leap', {}); return true; } } },
       say(['Mr Tallow', 'She floats. She... she floats.'], ['Mr Tallow', 'Thirty years I told them. Right! En garde! With anchors!']),
       duel('tallow', 2, -72, SEA, 0, { cp: [-2, -56], hint: 'Bullets bounce off him. Get his boots wet.' }),
       say(['Mr Tallow', 'Oh. That is cold. That is lovely and cold.'], ['Mr Tallow', 'I only wanted to hear it once more, you know. The slapping, against the wall.'], [J, 'Then sit. It lasts twenty seconds.'], ['Mr Tallow', 'And after that?'], [J, 'I have five more bullets. I am as curious as you are.']) ] },

@@ -1,0 +1,57 @@
+[
+ {
+  "name": "Ground, rock, wood, metal, cloth, leaf and bark scans, and six sky panoramas",
+  "source": "Poly Haven (polyhaven.com), listed one by one in assets.json",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "assets/",
+   "assets.json"
+  ]
+ },
+ {
+  "name": "All models: people, horse, Dry, ships, harbour, city, props",
+  "source": "Made for this game with Sculta (tool only, not bundled)",
+  "license": "Original work, REAL Studio",
+  "author": "Claude (Sol) for REAL Studio",
+  "paths": [
+   "tools/"
+  ]
+ },
+ {
+  "name": "Trees, grass, ground, shaders, sound effects and music (synthesised in code), story",
+  "source": "Made for this game",
+  "license": "Original work, REAL Studio",
+  "author": "Claude (Sol) for REAL Studio",
+  "paths": [
+   "src/"
+  ]
+ },
+ {
+  "name": "Rye",
+  "source": "Google Fonts, loaded by the page",
+  "license": "OFL-1.1",
+  "author": "Nicole Fally",
+  "paths": [
+   "index.html"
+  ]
+ },
+ {
+  "name": "Bitter",
+  "source": "Google Fonts, loaded by the page",
+  "license": "OFL-1.1",
+  "author": "Sol Matas, Huerta Tipografica",
+  "paths": [
+   "index.html"
+  ]
+ },
+ {
+  "name": "three.js",
+  "source": "npm three, bundled through proto/kit",
+  "license": "MIT",
+  "author": "three.js authors",
+  "paths": [
+   "dist/main.js"
+  ]
+ }
+]
