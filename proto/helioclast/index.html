@@ -47,7 +47,7 @@ table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:19px;font-
 #cardl{display:grid;gap:10px;margin-top:14px}#cardl button{border:0;text-align:left;padding:15px 18px;background:#17324b;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}#cardl b{display:block;font-size:25px;font-weight:900;color:var(--sun);line-height:1.05}#cardl span{font-size:18px}
 label{display:flex;align-items:center;gap:12px;font-size:18px;margin-top:12px}input[type=range]{flex:1;accent-color:#FFC062;height:44px}dl{margin:12px 0;display:grid;grid-template-columns:auto 1fr;gap:9px 16px;font-size:18px;line-height:1.25}dt{font-weight:900;color:var(--sun)}dd{margin:0}.land .box{width:min(100%,560px)}
 @media(max-height:430px){h2{font-size:34px}.go{min-height:46px;margin-top:7px}dl{font-size:16px;gap:4px 14px;margin:6px 0}#cardl{grid-template-columns:repeat(3,1fr)}#cards .box{width:100%}table{font-size:16px;margin:6px 0}td{padding:2px 8px}#shout b{font-size:40px}.two{display:flex;gap:10px}.two .go{flex:1}#res table{font-size:15px}#res td{padding:1px 8px}}
-</style>
+#tut{position:absolute;left:50%;top:27%;transform:translateX(-50%);width:max-content;max-width:84vw;text-align:center;font-size:23px;font-weight:700;line-height:1.2;color:#fff;background:#0b1118d9;border-radius:12px;padding:12px 20px;opacity:0;transition:opacity .3s;pointer-events:none}#tut.on{opacity:1}#tut.on+#shout{visibility:hidden}.easy #b-lance,.easy #b-roll{display:none}</style>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -63,14 +63,14 @@ label{display:flex;align-items:center;gap:12px;font-size:18px;margin-top:12px}in
 <div class="ui btn" id="b-boost"><svg viewBox="0 0 24 24"><path d="M5 13l7-8 7 8M5 20l7-8 7 8"/></svg>Boost</div>
 <div class="ui btn" id="b-lance"><svg viewBox="0 0 24 24"><path d="M12 2v13M8 6l4-4 4 4M5 21V11M19 21V11"/></svg>Lances</div>
 <div class="ui btn" id="b-roll"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 3v5h-5"/></svg>Roll</div>
-<div class="ui" id="shout"></div><div class="ui" id="dead"><span id="deadn"></span></div>
+<div class="ui" id="tut" role="status"></div><div class="ui" id="shout"></div><div class="ui" id="dead"><span id="deadn"></span></div>
 <button id="pause" aria-label="Pause">Pause</button>
 </div>
 <div class="scr" id="title"><div><h1>HELIO<br>CLAST</h1><p>A machine closed over the sun. Everything you destroy lets the light back in.</p></div>
 <div><div class="modes"><button id="m-assault"><b>Assault</b><span>Six waves of machines, then the Shutter</span><em id="best-assault"></em></button><button id="m-ffa"><b>Free for all</b><span>Eight pilots, first to 15</span><em id="best-ffa"></em></button><button id="m-tdm"><b>Team deathmatch</b><span>Four against four, first to 30</span><em id="best-tdm"></em></button></div>
-<div class="opt"><button data-skill="rookie">Rookie</button><button data-skill="veteran">Veteran</button><button data-skill="ace">Ace</button><button id="how">Controls</button></div></div></div>
+<div class="opt"><button data-skill="rookie">Rookie</button><button data-skill="veteran">Veteran</button><button data-skill="ace">Ace</button><button id="eas"></button><button id="how">Controls</button></div></div></div>
 <div class="scr pan" id="howto"><div class="box"><h2>Controls</h2><dl><dt>Left thumb</dt><dd>Fly. You go where you look, so look up to climb.</dd><dt>Right thumb</dt><dd>Drag to aim. The cannon fires by itself on target.</dd><dt>Heat</dt><dd>Firing and boosting heat your pack. Fill the ring and it stalls.</dd><dt>Lances</dt><dd>Heat is their ammo. Hold to lock on, let go to launch.</dd><dt>Roll</dt><dd>Dodges everything for a moment.</dd><dt>Blue wind</dt><dd>Boost into it and ride the slipstream.</dd></dl><button class="go a" id="gotit">Got it</button></div></div>
-<div class="scr pan" id="pausem"><div class="box"><h2>Paused</h2><label for="sens">Aim speed<input type="range" id="sens" min=".4" max="2.2" step=".05"></label><div class="opt"><button id="snd"></button><button id="inv"></button><button id="gq"></button></div><button class="go a" id="resume">Resume</button><button class="go" id="quit">Leave match</button></div></div>
+<div class="scr pan" id="pausem"><div class="box"><h2>Paused</h2><label for="sens">Aim speed<input type="range" id="sens" min=".4" max="2.2" step=".05"></label><div class="opt"><button id="eas2"></button><button id="snd"></button><button id="inv"></button><button id="gq"></button></div><button class="go a" id="resume">Resume</button><button class="go" id="quit">Leave match</button></div></div>
 <div class="scr pan" id="cards"><div class="box"><h2>Choose an upgrade</h2><p>The next wave starts once you pick.</p><div id="cardl"></div></div></div>
 <div class="scr pan" id="res"><div class="box"><h2 id="rh"></h2><p id="rs"></p><table><tbody id="rt"></tbody></table><div class="two"><button class="go a" id="again">Play again</button><button class="go" id="menu">Main menu</button></div></div></div>
 <div id="load"><b>HELIOCLAST</b><i><span id="ldb"></span></i><span id="ldt"></span></div>

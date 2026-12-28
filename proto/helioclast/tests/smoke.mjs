@@ -15,6 +15,7 @@ const layout = async (n, sel) => { const r = await ev(`(()=>{const o=[...documen
 try {
   await pg.goto(`http://127.0.0.1:${srv.address().port}/`); await pg.waitForFunction('window.__h && __h.state === "title"', null, { timeout: 50000 }); await ev('window.__hold=true'); await run(30);
   await layout('title', '#title button'); await snap('title');
+  ok(await ev('document.documentElement.classList.contains("easy")'), 'easy controls are on for a new player'); await pg.tap('#eas'); ok(!(await ev('document.documentElement.classList.contains("easy")')), 'and can be switched off'); // the rest checks the full controls; tests/easy.mjs covers the easy ones
   await pg.tap('#m-' + mode); ok(await ev('__h.S.mode') === mode, 'mode starts'); ok(await pg.isVisible('#gotit'), 'first run shows how to play'); await layout('howto', '#howto button, #howto h2, #howto p'); await snap('howto');
   await pg.tap('#gotit'); await run(150); ok(await ev('__h.S.t') > 1, 'clock runs');
   await layout('hud', '#radar,#s1,#s2,#pause,#b-boost,#b-lance,#b-roll,#hpw');

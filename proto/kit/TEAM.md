@@ -23,3 +23,11 @@ Good looks and a working loop are not enough. Before you build, write `SURPRISES
 6. **One quiet moment** with nothing to win, that is worth staying for.
 7. **Small secrets.** At least five things that reward poking at the world.
 8. The first 30 seconds show the hook in play, without a page of text.
+
+## The easy bar (director's order: "more easier to use")
+
+- **Easy is the default** for a new player and can be switched off in settings.
+- **One thumb is enough** to get through on Easy. At most one extra button on screen; the game aims, dodges trouble or steers a little for you.
+- **No wall of text.** Teach inside play, one short sentence at a time ("Drag your left thumb to fly"), and move on only when the player has done it. Nothing can hurt them during the lesson.
+- **Always show the next thing to do** on Easy: an arrow, a glow or a light. After about 25 seconds without progress, offer the next step by itself.
+- Prove it with a test like `proto/helioclast/tests/easy.mjs`: a new player using only the easy controls finishes the first chapter.

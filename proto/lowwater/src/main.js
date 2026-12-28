@@ -87,7 +87,7 @@ function run(G) {
   // ---------- frame
   const v = V3(0, 0, 0), foc = V3(0, 0, 0), hv = V3(0, 0, 0); const gulls = Array.from({ length: 5 }, (_, i) => ({ a: i * 1.3, r: 5 + i * 1.7, y: 5.5 + i * .5, s: .16 + i * .02 })), fishes = Array.from({ length: 14 }, (_, i) => ({ a: i * .33, k: i / 14 })), rain = Array.from({ length: 150 }, () => [Math.random(), Math.random(), Math.random()]), motes = Array.from({ length: 34 }, () => [Math.random(), Math.random(), Math.random(), Math.random()]); let gullT = 6, thunderT = 9, lastY = 0;
   function frame(dt, rt) {
-    if (state === 'load' || !isl) return; if (state === 'pause') { dt = 0; } T_ += dt; stateT += dt; idleT += dt; const w = mm('wind'), t = T_;
+    if (state === 'load' || !isl) return; if (state === 'pause') { dt = 0; } T_ += dt; stateT += dt; idleT += dt; if (idleT > 25 && state === 'play' && !fin && !cam.pose && !hintM && !mv && save.nudge !== false) { idleT = 0; hint(); } const w = mm('wind'), t = T_;
     // sea
     const goalT = want ?? S.t, od = tide; if (state === 'title') { tide = 1.25 + Math.sin(t * .22) * .75; } else tide += clamp((goalT - tide) * ez(dt, 6), -dt * 2.4, dt * 2.4); spd = lerp(spd, dt ? (tide - od) / dt : 0, ez(dt, 6)); const wy = waterY(tide); wet = Math.max(wy + .02, wet - dt * .030); G.planeY = wy; G.U.uG0.value.set(wy, wet, w, mm('rain')); G.U.uG1.value.set(spd, REG, clamp(tide, 0, 4), mm('caus') * .9); bobV += -bobA * 60 * dt; bobV *= Math.exp(-dt * 5); bobA += bobV * dt * .4;
     capTick(dt); if (state === 'play') { walkTick(dt); if (fin) finTick(dt); } else if (state === 'page') { pim.pos = posOf(S.p, tide); }
