@@ -24,7 +24,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const ev = (f, a) => p.evaluate(f, a);
   const bad = []; const fail = (m) => { bad.push(m); console.log('FAIL', m); };
   const shot = (n) => p.screenshot({ path: path.join(OUT, `pad_${n}.png`), timeout: 240000 });
-  const tap = async (i, ms = 500) => { await ev((k) => { const b = window.__pad.buttons[k]; b.pressed = true; b.value = 1; }, i); await sleep(ms); await ev((k) => { const b = window.__pad.buttons[k]; b.pressed = false; b.value = 0; }, i); await sleep(700); };
+  // hold until the game's own timer has run a few times: a slow test machine can draw for a whole second without looking at the pad
+  const seen = () => ev(() => new Promise((r) => { let n = 0; const id = setInterval(() => { if (++n >= 3) { clearInterval(id); r(); } }, 40); }));
+  const tap = async (i) => { await ev((k) => { const b = window.__pad.buttons[k]; b.pressed = true; b.value = 1; }, i); await seen(); await ev((k) => { const b = window.__pad.buttons[k]; b.pressed = false; b.value = 0; }, i); await seen(); await sleep(500); };
   await p.goto(`http://localhost:${srv.address().port}/index.html`, { timeout: 240000, waitUntil: 'domcontentloaded' });
   await ev(() => { try { localStorage.clear(); } catch (e) {} });
   await p.waitForFunction(() => window.REAL && window.REAL.mode === 'title', null, { timeout: 180000 });

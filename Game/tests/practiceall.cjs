@@ -23,9 +23,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await ev(() => { for (let i = 0; i < 20 && !document.querySelector('#dialog').hidden; i++) { const x = document.querySelector('#dialog .d-next, #dialog .d-choice'); if (x) x.click(); } window.REAL.state.quest = 'free'; });
   const closeAll = async () => { for (let i = 0; i < 6 && await p.isVisible('#modal .modal'); i++) { await p.$eval('#modal .modal:last-child .sh-x', (e) => e.click()).catch(() => {}); await sleep(250); } };
   const pre = process.env.SKILLS || '';
-  const ids = await ev((x) => window.REAL.skillList().map((k) => k.id).filter((id) => id.startsWith(x) && !/^curs\./.test(id)), pre);
-  const bad = [];
+  const all = await ev((x) => window.REAL.skillList().map((k) => k.id).filter((id) => id.startsWith(x) && !/^curs\./.test(id)), pre);
+  // PART=2/4 checks the second of four equal shares, so the whole list can be split into shorter runs
+  const [part, parts] = (process.env.PART || '1/1').split('/').map(Number), ids = all.filter((_, i) => i % parts === part - 1); console.log(`part ${part} of ${parts}: ${ids.length} of ${all.length} skills`);
+  const bad = []; let done = 0;
   for (const id of ids) {
+    if (++done % 25 === 0) console.log(`${done}/${ids.length}`, new Date().toISOString().slice(11, 19), bad.length, 'bad');
     for (let k = 0; k < 3; k++) {
       await closeAll();
       await ev((i) => { window.__pp = window.REAL.practice(i); }, id);
