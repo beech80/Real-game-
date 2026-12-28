@@ -138,7 +138,7 @@ export class Explore {
   update(dt, ctx) {
     const P = this.player, s = ctx.s, calm = isCalm() || !!(s.settings || {}).calm; this.G = ctx.G; this.t += dt;
     if (ctx.area !== this.area) { if (!ctx.area) this.ride(false); this.enter(ctx.area, ctx); this.last.x = P.pos.x; this.last.y = P.pos.y; }
-    const show = ctx.playing && !!ctx.area; if (this.shown !== show) { this.shown = show; this.bJump.hidden = !show || s.aid === 'chair' || s.aid === 'crutches'; this.slow = 0; if (!show) this.bRide.hidden = true; }
+    const show = ctx.playing && !!ctx.area; if (this.shown !== show) { this.shown = show; this.bJump.hidden = !show || !!P.ride || s.aid === 'chair' || s.aid === 'crutches'; this.slow = 0; if (!show) this.bRide.hidden = true; }
     if (!ctx.area) return;
     const e = exploreState(s), dx = P.pos.x - this.last.x, dy = P.pos.y - this.last.y, d = Math.hypot(dx, dy); this.last.x = P.pos.x; this.last.y = P.pos.y;
     if (ctx.playing && d < 3) { e.c.steps = (e.c.steps || 0) + d; if (P.ride) e.c.ride = (e.c.ride || 0) + d; }
@@ -148,11 +148,11 @@ export class Explore {
       const it = this.items[i], q = Math.hypot(it.x - P.pos.x, it.y - P.pos.y); it.m.visible = q < 55;
       if (it.kind !== 'star' || q > 55) continue;
       if (!calm) { it.m.rotation.y = this.t * 1.6 + i; it.m.position.y = it.z + Math.sin(this.t * 2 + i) * 0.06; }
-      if (ctx.playing && q < 1.1 && (!it.high || s.aid || P.air > 0.12)) this.take(it, i, e);
+      if (ctx.playing && q < 1.1 && (!it.high || s.aid || P.ride || P.air > 0.12)) this.take(it, i, e);
     }
     if (this.moment) this.momentFrame(ctx, e, calm);
     if ((this.slow -= dt) > 0) return; this.slow = 0.5;
-    if (show) { const k = rideKind(s); this.bRide.hidden = !k; if (k !== this.rk) { this.rk = k; this.bRide.textContent = k === 'bike' ? '🚲' : k === 'power' ? '⚡' : '🛴'; } this.bRide.classList.toggle('on', !!P.ride); this.goals(e); }
+    if (show) { this.bJump.hidden = !!P.ride || !!s.aid; const k = rideKind(s); this.bRide.hidden = !k; if (k !== this.rk) { this.rk = k; this.bRide.textContent = k === 'bike' ? '🚲' : k === 'power' ? '⚡' : '🛴'; } this.bRide.classList.toggle('on', !!P.ride); this.goals(e); }
     // street moments: only in free time, never on top of an event, mission or story goal, and never in calm mode
     if (show && !this.moment && !calm && ctx.area !== 'wild' && s.quest === 'free' && !s.event && !s.mission && (this.wait -= 0.5) < 0) this.startMoment(ctx);
   }
@@ -178,6 +178,7 @@ export class Explore {
   }
   goals(e) {
     const c = counts(e), G = this.G, s = G.state;
+    for (const g of e.goals) if (!this.canDo(GOALS[g.i % GOALS.length][0])) { this.nextGoal(e, g, c); return; }   // the player changed how they play: swap a goal that no longer fits
     for (const g of e.goals) {
       const D = GOALS[g.i % GOALS.length]; if (c[D[0]] - (g.base || 0) < D[1]) continue;
       e.paid = e.paid && e.paid.day === s.day ? e.paid : { day: s.day, n: 0 };
@@ -186,12 +187,14 @@ export class Explore {
       this.nextGoal(e, g, c); G.save(); return;   // one at a time, so two never land on top of each other
     }
   }
+  /** goals that depend on how this player plays */
+  canDo(kind) { const s = this.G.state; return !((kind === 'jumps' && s.aid) || (kind === 'ride' && !rideKind(s)) || (kind === 'moments' && (isCalm() || (s.settings || {}).calm))); }
   /** swap a finished goal for the next one that is still possible for this player */
   nextGoal(e, g, c) {
     const s = this.G.state, open = new Set(e.goals.map((q) => GOALS[q.i % GOALS.length][0]).filter((k) => k !== GOALS[g.i % GOALS.length][0]));
     for (let k = 0; k < GOALS.length * 2; k++) {
       const i = e.next++ % GOALS.length, [kind, n] = GOALS[i];
-      if (open.has(kind) || (kind === 'jumps' && s.aid) || (kind === 'ride' && !rideKind(s)) || (kind === 'stars' && c.stars + n > STAR_TOTAL) || (kind === 'views' && c.views + n > VIEW_TOTAL) || (kind === 'places' && c.places + n > Object.keys(AREAS).length) || (kind === 'moments' && isCalm())) continue;
+      if (open.has(kind) || !this.canDo(kind) || (kind === 'stars' && c.stars + n > STAR_TOTAL) || (kind === 'views' && c.views + n > VIEW_TOTAL) || (kind === 'places' && c.places + n > Object.keys(AREAS).length)) continue;
       g.i = i; g.base = c[kind]; return;
     }
     g.i = 0; g.base = c.steps;
@@ -234,7 +237,7 @@ export class Explore {
       P.ride = null; P.lift = 0; ch.root.remove(this.rm); this.rm.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } }); this.rm = null; ch.root.rotation.z = 0;
       ch.lock = false; ch.play('Idle', 0.2); if (this.hadAid && !ch.aid) ch.setAid(this.hadAid);
     }
-    this.bRide.classList.toggle('on', on); P.apply();
+    this.bRide.classList.toggle('on', on); this.bJump.hidden = on || !this.shown || !!this.G.state.aid; P.apply();
   }
   pose() { const ch = this.player.ch, p = this.rm.userData.pose; if (p && ch.currentName !== p) ch.play(p, 0.2); if (p) ch.lock = true; }
   rideFrame(dt, calm) {

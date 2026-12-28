@@ -44,7 +44,7 @@ export async function loadSpecies(id, onProgress) {
 }
 
 const ALL = new Set();   // every character made, so the game can skip drawing the ones the camera cannot see
-const _fr = new THREE.Frustum(), _pm = new THREE.Matrix4(), _sp = new THREE.Sphere();
+const _fr = new THREE.Frustum(), _pm = new THREE.Matrix4(), _sp = new THREE.Sphere(), _wp = new THREE.Vector3();
 /** Once a frame: characters that are far away or outside the view are not drawn or animated, and only nearby ones cast shadows.
  *  This is the game's biggest saving: a street has two dozen detailed characters, and most are behind you or blocks away. */
 export function cullCharacters(camera, keep, far = 70, shadowFar = 22) {
@@ -53,11 +53,12 @@ export function cullCharacters(camera, keep, far = 70, shadowFar = 22) {
   let near = null, nd = 3.2;   // whoever stands closest in front of the player, for the player to look at
   for (const c of ALL) {
     const r = c.root; if (!r.parent) { if ((c.orphan = (c.orphan || 0) + 1) > 600) ALL.delete(c); continue; } c.orphan = 0;
-    if (c === keep) { c.cull(false); c.shadows(true); c.outline(true); continue; }
-    const e = r.matrixWorld.elements; _sp.center.set(e[12], e[13] + 0.8, e[14]); _sp.radius = 1.6;
-    const d = Math.hypot(e[12] - cp.x, e[13] - cp.y, e[14] - cp.z);
+    if (c === keep) { c.cull(false); c.shadows(true); c.outline(true); r.matrixWorldAutoUpdate = true; continue; }
+    const at = r.parent.isScene ? r.position : _wp.setFromMatrixPosition(r.matrixWorld); _sp.center.set(at.x, at.y + 0.8, at.z); _sp.radius = 1.6;
+    const d = Math.hypot(at.x - cp.x, at.y - cp.y, at.z - cp.z);
     c.cull(d > far || !_fr.intersectsSphere(_sp)); c.shadows(d < shadowFar); c.outline(d < 14); c.lively = d < detail; c.farOff = d > 26;
-    if (keep && r.visible && !c.culled) { const k = keep.root.position, q = Math.hypot(e[12] - k.x, e[14] - k.z); if (q < nd && Math.abs(e[13] - k.y) < 1.5) { nd = q; near = r; } }
+    r.matrixWorldAutoUpdate = !r.parent.isScene || !c.culled;   // nobody can see them: skip working out 70 bones each, every frame
+    if (keep && r.visible && !c.culled) { const k = keep.root.position, q = Math.hypot(at.x - k.x, at.z - k.z); if (q < nd && Math.abs(at.y - k.y) < 1.5) { nd = q; near = r; } }
   }
   if (keep) keep.near = near;
 }

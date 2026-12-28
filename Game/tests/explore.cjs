@@ -38,6 +38,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   console.log(JSON.stringify(mv));
   ok(mv.top > 5.2 && mv.stop < 0.3, 'runs at full speed and stops in a quarter second'); ok(mv.slide > 2.5 && Math.abs(mv.into) < 0.5, 'glides along a wall'); ok(mv.pole > 13, 'walks round a pole met head on');
   ok(mv.hop > 0.3 && mv.hop < 0.6 && mv.land === 0, 'jumps and lands'); ok(mv.buffered > 1, 'a jump pressed just before landing counts');
+  // the end of a street is a border, not something to slide along; and opening a talk in mid-jump still lands you
+  const rv = await ev(() => { const P = window.REAL.player(), keep = { ...P.pos }, cam = { yaw: 0 }, none = { resolve: (q) => q }, i = { sprint: false, read: () => ({ x: 0, y: 1 }) }, edge = (q) => { if (q.y > 10) q.y = 10; };
+    P.pos = { x: 0, y: 9 }; P.vel.set(0, 0); for (let k = 0; k < 180; k++) P.update(1 / 60, i, cam, none, () => 0, edge); const drift = Math.abs(P.pos.x);
+    P.vel.set(0, 0); P.jump(); for (let k = 0; k < 10; k++) P.update(1 / 60, i, cam, none, () => 0); const up = P.air; for (let k = 0; k < 60; k++) P.rest(1 / 60); const down = P.air, lock = P.ch.lock; P.pos = keep; P.apply(); return { drift, up, down, lock: !!lock }; });
+  ok(rv.drift < 0.05, 'no sideways slide at the end of a street ' + rv.drift.toFixed(2)); ok(rv.up > 0.1 && rv.down === 0 && !rv.lock, 'a jump finishes when a talk opens ' + JSON.stringify(rv));
+  const gs = await ev(() => { const s = window.REAL.state, E = window.REAL.explore(), e = s.explore, was = e.goals.map((g) => ({ ...g })); s.settings = s.settings || {}; s.settings.calm = true; let n = 0; for (let i = 0; i < 40; i++) { E.nextGoal(e, e.goals[0], { steps: 0, stars: 0, views: 0, places: 0, jumps: 0, ride: 0, moments: 0, goals: 0 }); if (!E.canDo('moments')) n++; } s.settings.calm = false; e.goals = was; return [n, E.canDo('moments')]; });
+  ok(gs[0] === 40 && gs[1], 'street-moment goals are left out when motion is reduced');
   // every star and viewpoint of the first district can be stood on
   const st = await ev(() => { const E = window.REAL.explore(); return E.items.map((i) => [i.kind, i.id, +i.x.toFixed(1), +i.y.toFixed(1), i.high]); }); ok(st.filter((x) => x[0] === 'star').length === 8 && st.filter((x) => x[0] === 'view').length === 2, '8 stars and 2 viewpoints are out');
   const first = st.find((x) => x[0] === 'star' && !x[4]), high = st.find((x) => x[4]);

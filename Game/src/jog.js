@@ -53,12 +53,15 @@ const backdrop = () => sprite('sky', W + 160, HOR + 20, (g, w) => {
 });
 
 /** the runner from behind: jacket, shorts, swinging arms and legs, and the ears and tail of your REAL */
-function runner(g, kind, jacket, ph, air, stumble) {
+function runner(g, kind, jacket, ph, air, stumble, aid) {
   const [fur, two] = FUR[kind] || FUR.Fox, sw = air ? 0.75 : Math.sin(ph), limb = (x0, y0, x1, y1, x2, y2, w, c) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x1, y1, x2, y2); g.stroke(); };
   g.save(); g.lineCap = g.lineJoin = 'round'; if (stumble) g.rotate(Math.sin(ph * 1.7) * 0.12); g.translate(0, air ? 0 : -Math.abs(Math.cos(ph)) * 5);
-  for (const s of [-1, 1]) { const k = sw * s, lift = Math.max(0, k); limb(s * 9, -32, s * 12, -18, s * 10, -4 - lift * 19, 12, '#23283a'); rr(g, s * 10 - 8, -7 - lift * 21, 16, 11 - lift * 2, 5, lift > 0.35 ? '#d23b2a' : '#fff'); }
+  if (aid === 'chair') {   // a sports chair from behind: tilted wheels that turn, a low back, hands on the rims
+    rr(g, -20, -40, 40, 12, 4, '#23283a');
+    for (const s of [-1, 1]) { g.save(); g.translate(s * 25, -21); g.rotate(s * 0.1); g.strokeStyle = '#1b2030'; g.lineWidth = 5; g.beginPath(); g.ellipse(0, 0, 7, 21, 0, 0, 7); g.stroke(); g.strokeStyle = '#c9d2e2'; g.lineWidth = 1.6; for (let i = 0; i < 4; i++) { const a = ph * 0.6 + i * Math.PI / 4; g.beginPath(); g.moveTo(-Math.cos(a) * 6, -Math.sin(a) * 19); g.lineTo(Math.cos(a) * 6, Math.sin(a) * 19); g.stroke(); } g.restore(); }
+  } else for (const s of [-1, 1]) { const k = sw * s, lift = Math.max(0, k); limb(s * 9, -32, s * 12, -18, s * 10, -4 - lift * 19, 12, '#23283a'); rr(g, s * 10 - 8, -7 - lift * 21, 16, 11 - lift * 2, 5, lift > 0.35 ? '#d23b2a' : '#fff'); }
   if (kind === 'Fox' || kind === 'Jax' || kind === 'Lion' || kind === 'Cat' || kind === 'Dog' || kind === 'Horse') { const t = Math.sin(ph * 0.5) * 10, big = kind === 'Fox' || kind === 'Jax' || kind === 'Horse'; limb(0, -34, 14 + t, -30, 21 + t, -50, big ? 15 : 7, kind === 'Horse' ? two : fur); if (kind !== 'Cat') oval(g, 21 + t, -52, big ? 8 : 6, big ? 9 : 7, two); }
-  for (const s of [-1, 1]) { const k = -sw * s; limb(s * 17, -62, s * 29, -50, s * 24, -44 - k * 15, 11, jacket); oval(g, s * 24, -44 - k * 15, 6, 6, fur); }
+  for (const s of [-1, 1]) { const k = -sw * s; limb(s * 17, -62, s * 29, -50, s * 24, -44 - k * 15, 11, jacket); oval(g, s * 24, -44 - k * 15, 6, 6, fur); if (aid === 'crutches') { limb(s * 24, -46 - k * 15, s * 28, -24 - k * 8, s * 31, -1 - Math.max(0, k) * 9, 4.5, '#c9d2e2'); oval(g, s * 31, -1 - Math.max(0, k) * 9, 4, 3, '#23283a'); } }
   rr(g, -19, -70, 38, 42, 13, jacket); rr(g, -19, -70, 11, 42, 9, 'rgba(255,255,255,.12)'); rr(g, -10, -57, 20, 5, 2.5, '#e8b23a'); rr(g, -16, -33, 32, 6, 3, '#fff');
   const hy = -88; const ear = (fn) => { for (const s of [-1, 1]) { g.save(); g.scale(s, 1); fn(); g.restore(); } };
   if (kind === 'Lion') oval(g, 0, hy, 30, 29, two);
@@ -100,6 +103,9 @@ export function parkJog(G) {
     document.addEventListener('keydown', key);
     let from = null;
     cv.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; e.preventDefault(); });
+    // a swipe counts as soon as it is clear, not when the finger lifts (once per touch)
+    cv.addEventListener('pointermove', (e) => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; if (dy < -24 && -dy > Math.abs(dx)) jump(); else if (Math.abs(dx) > 24) move(dx > 0 ? 1 : -1); else return; from = null; });
+    cv.addEventListener('pointercancel', () => { from = null; });
     cv.addEventListener('pointerup', (e) => {
       if (!from) return; const r = cv.getBoundingClientRect(), dx = e.clientX - from[0], dy = e.clientY - from[1], u = (e.clientX - r.left) / r.width; from = null;
       if (dy < -24 && -dy > Math.abs(dx)) jump(); else if (Math.abs(dx) > 24) move(dx > 0 ? 1 : -1); else if (u > 0.36 && u < 0.64) jump(); else move(u < 0.5 ? -1 : 1);
@@ -128,7 +134,7 @@ export function parkJog(G) {
         if (q.me) {
           const p = proj(S.x, RY), sh = 1 - Math.min(0.55, S.z / 130); g.globalAlpha = 0.28 * sh; oval(g, p.x, p.y, 26 * sh, 7 * sh, '#000'); g.globalAlpha = 1;
           if (S.magnet > 0) { g.strokeStyle = 'rgba(255,90,70,.55)'; g.lineWidth = 3; for (let i = 0; i < 2; i++) { const r = calm ? 40 + i * 20 : 34 + ((S.t * 60 + i * 22) % 44); g.beginPath(); g.ellipse(p.x, p.y, r, r * 0.28, 0, 0, 7); g.stroke(); } }
-          g.save(); g.translate(p.x, p.y - S.z); g.rotate((S.lane - S.x) * 0.16); g.scale(1.08, 1.08); runner(g, kind, jacket, calm ? S.dist * 0.045 : S.dist * 0.058, S.z > 0, S.slow > 0); g.restore();
+          g.save(); g.translate(p.x, p.y - S.z); g.rotate((S.lane - S.x) * 0.16); g.scale(1.08, 1.08); runner(g, kind, jacket, calm ? S.dist * 0.045 : S.dist * 0.058, S.z > 0, S.slow > 0, G.state.aid); g.restore();
           if (S.shield) { g.globalAlpha = 0.85; put(ART['🫧'](), p.x, p.y + 12 - S.z, 1.75, 0.6); }
           continue;
         }
@@ -165,7 +171,7 @@ export function parkJog(G) {
       S.items.push({ k, lane, y }); if (k.good && !k.power && k.e !== '⭐' && Math.random() < 0.35) for (let i = 1; i < 3; i++) S.items.push({ k, lane, y: y - i * 62 });   // little lines of treats to follow
     };
     const frame = (now) => {
-      if (!wrap.isConnected) { cancelAnimationFrame(raf); return; }
+      if (!wrap.isConnected) { cancelAnimationFrame(raf); document.removeEventListener('keydown', key); return; }
       const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now; pad();
       if (S.running) {
         S.t += dt; S.slow = Math.max(0, S.slow - dt); S.magnet = Math.max(0, S.magnet - dt);
@@ -181,7 +187,7 @@ export function parkJog(G) {
         }
         S.items = S.items.filter((i) => !i.hit && i.y < RY + 70);
         const m = streakX(S.combo); scoreEl.textContent = String(S.score); multEl.textContent = m > 1 ? `🔥 ×${m}` : ''; timeEl.textContent = `${Math.max(0, Math.ceil(RUN_S - S.t))}s`;
-        if (S.t >= RUN_S) { S.running = false; S.over = true; finish(); }
+        if (S.t >= RUN_S) { S.running = false; S.over = true; document.removeEventListener('keydown', key); finish(); return; }
       } else if (!S.over && !calm) S.dist += dt * 90;   // the park drifts by while you read the rules
       for (const p of S.pop) p.t += dt; S.pop = S.pop.filter((p) => p.t < 0.8); for (const b of S.bits) { b.l -= dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 420 * dt; } S.bits = S.bits.filter((b) => b.l > 0);
       draw(); raf = requestAnimationFrame(frame);

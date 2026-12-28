@@ -350,7 +350,7 @@ async function startGameInner(state, isNew) {
     photoMode: () => photoMode({ canvas: engine.renderer.domElement, render: () => engine.render(), player, sfx: (n) => audio.play(n) }),
     sfx: (n) => { audio.play(n); buzz(n === 'bad' ? [18, 50, 18] : n === 'good' ? 12 : 0); const R = { good: [0.3, 70], bad: [0.6, 140], level: [0.7, 260], coin: [0.2, 40], cash: [0.35, 90] }[n]; if (R) rumble(R[0], R[1]); },
     enterApartment: (silent) => enterApartment(silent), exitApartment: () => exitApartment(),
-    playerAnim: (n, secs) => playerAnim(n, secs), setAid: (a) => { player.ch.setAid(a); fpT = 0; }, setOutfit: (o) => player.ch.setOutfit(o),
+    playerAnim: (n, secs) => playerAnim(n, secs), setAid: (a) => { if (explore) explore.ride(false); player.ch.setAid(a); fpT = 0; }, setOutfit: (o) => player.ch.setOutfit(o),
     npcExpr: (n, e) => npcs[n] && npcs[n].ch.expression(e, 3),
     jaxLeave: () => { if (npcs.Jax) npcs.Jax.hidden = true; },
     goToClub: () => invitation(),
@@ -810,7 +810,7 @@ function miniHud(kind) {
     (kind === 'race' ? `<div class="mh-steer" aria-hidden="true"><span>◀</span><small>${tr('Steer')}</small><span>▶</span></div>` + '<button class="mh-brake">Brake</button><button class="mh-gas">Gas</button>' : '') + (kind === 'pet' ? `<button class="mh-cue">${tr('Boost!')}</button>` : '');
   const hold = (sel, key) => { const b = el.querySelector(sel); if (!b) return; const on = (e) => { e.preventDefault(); race[key] = 1; }, off = () => { race[key] = 0; }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off); };
   hold('.mh-gas', 'gas'); hold('.mh-brake', 'brake');
-  const cue = el.querySelector('.mh-cue'); if (cue) cue.onclick = () => { if (petCourse.cue()) audio.play('good'); };
+  const cue = el.querySelector('.mh-cue'); if (cue) { const go = () => { if (petCourse.cue()) audio.play('good'); }; cue.onpointerdown = (e) => { e.preventDefault(); go(); }; cue.onclick = (e) => { if (e.detail === 0) go(); }; }   // on the press, not the lift (a keyboard press comes as a click)
   return el;
 }
 const HOWTO = {
@@ -1166,7 +1166,7 @@ function loop(now) {
     }   // the countryside walk into the city goes by twice as fast
     autoWalk(dt);
     if (!busy()) for (let left = dt; left > 1e-4; left -= 0.034) player.update(Math.min(left, 0.034), input, fcam, IR ? IR.coll : apt ? aptColl : club ? clubColl : DD ? DD.coll : coll, gfn, IR ? IR.bounds : apt ? W.data.apartment.bounds : club ? W.club.bounds : DD ? (p) => clampToWalk(p, DD.walk) : boundsFn);
-    else player.ch.locomote(0, dt);
+    else player.rest(dt);
     if (apt) player.ch.root.position.y = -500 + player.h + player.air;
   }
   player.ch.update(dt);
@@ -1283,6 +1283,7 @@ window.REAL = {
   camBench: (n = 40) => { const L = camBlockers(), o = fcam.target.clone(), d = new THREE.Vector3(); let a = 0, b = 0, off = 0; for (let i = 0; i < n; i++) { const y = i * 2.4, e = 0.05 + (i % 7) * 0.12; d.set(Math.sin(y) * Math.cos(e), Math.sin(e), Math.cos(y) * Math.cos(e)); let t = performance.now(); camRay.set(o, d); camRay.near = 0.25; camRay.far = 9; const h = camRay.intersectObjects(L, false)[0]; a += performance.now() - t; t = performance.now(); const q = solidRay.cast(o, d, 0.25, 9, L); b += performance.now() - t; if (Math.abs((h ? h.distance : 99) - (q < Infinity ? q : 99)) > 0.01) off++; } return { meshes: L.length, plain: +(a / n).toFixed(3), tree: +(b / n).toFixed(3), off, ...solidRay.stats, left: solidRay.queue.length }; },
   camCheck: () => { const t = fcam.target.clone(), c = camera.position.clone(), dir = t.clone().sub(c), len = dir.length(); camRay.set(c, dir.normalize()); camRay.near = 0.05; camRay.far = Math.max(0.06, len - 0.35); const hit = camRay.intersectObjects(camBlockers(), false)[0]; camRay.near = 0.25; const n = t.project(camera); return { dist: +len.toFixed(2), blocked: !!hit, onScreen: Math.abs(n.x) < 1 && Math.abs(n.y) < 1 && n.z < 1, where: game.state.location }; },
   say: (who, text, choices) => UI.say(who, text, choices),
+  tools: () => import('./manip.js'), tasks: () => import('./taskplay.js'), jogFor: () => parkJog(game),
   explore: () => explore, exploreAreas: () => AREAS, player: () => player,
   teleportXY(x, y) { player.pos = { x, y }; player.apply(); },
   npcPos: (n) => npcs[n] && !npcs[n].hidden && { ...npcs[n].pos },

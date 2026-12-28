@@ -87,7 +87,11 @@
 @media (orientation: landscape) and (max-height: 480px) { .sheet.tp .tp-cook, .tp-plan, .tp-scene, .tp-plate { max-width: 290px; } }
 .tp-drag, .tp-lane, .tp-till, .tp-pieces, .tp-pick { user-select: none; -webkit-user-select: none; }
 .tp-pay { position: sticky; bottom: -1px; z-index: 2; background: #10162c; border-radius: 12px 12px 0 0; padding: 4px 6px 6px; box-shadow: 0 -10px 16px rgba(0, 0, 0, .4); }
-.tp-pay .tp-cart { max-width: 190px; padding-top: 14px; }
+/* on a phone the cart is one row that slides sideways, so it never covers the food above it */
+.tp-pay .tp-cart { max-width: none; padding: 0; display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 8px; }
+.tp-pay .tp-cart > :not(.tp-cartin) { flex: 0 0 76px; width: 76px; }
+.tp-pay .tp-cartin { position: static; flex: 1 1 auto; min-width: 0; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+.tp-pay .tp-cartin button { flex: 0 0 44px; }
 @media (orientation: landscape) and (max-height: 480px) {
   .sheet.tp .act { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: 8px 14px; align-items: center; }
   .sheet.tp .act > .lead { grid-column: 1 / -1; margin: 0; }

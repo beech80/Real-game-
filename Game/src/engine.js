@@ -28,7 +28,7 @@ export class Engine {
     r.shadowMap.enabled = this.quality !== 'low'; setLookQuality(this.quality); setCarQuality(this.quality);
     r.shadowMap.type = (this.quality === 'high' || this.quality === 'ultra') ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     canvasHost.appendChild(r.domElement);
-    this.scene = new THREE.Scene();
+    this.scene = new THREE.Scene(); this.scene.matrixAutoUpdate = false;   // the scene never moves; this lets hidden people skip their work (see cullCharacters)
     this.camera = new THREE.PerspectiveCamera(55, 1, 0.1, 1500);
     this.clock = new THREE.Clock();
     this._setupLights();

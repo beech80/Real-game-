@@ -24,7 +24,9 @@ export class Input {
     addEventListener('keydown', (e) => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (screenOpen()) { this.keys.clear(); return; }   // menus get the keyboard first
       this.keys.add(e.code); if (e.code === 'KeyE' || e.code === 'Space') { e.preventDefault(); if (e.code === 'Space' && this.canInteract && !this.canInteract()) { if (!e.repeat && this.onJump) this.onJump(); } else this.onInteract && this.onInteract(); } if (e.code === 'KeyR' && !e.repeat && !e.ctrlKey && !e.metaKey) this.onRide && this.onRide(); if (e.code === 'KeyP' || e.code === 'Tab') { e.preventDefault(); this.onPhone && this.onPhone(); } });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
-    addEventListener('blur', () => this.keys.clear());
+    // leaving the game (a call, another app) can swallow the finger lifting: let go of everything, so nobody walks on by themselves
+    const letGo = () => { this.keys.clear(); if (this.joy.id !== null) this._up({ pointerId: this.joy.id }); this.cam = { id: null }; };
+    addEventListener('blur', letGo); document.addEventListener('visibilitychange', () => { if (document.hidden) letGo(); });
     setInterval(() => this._padButtons(), 33);
   }
   _down(e) {
@@ -172,6 +174,7 @@ export class FollowCamera {
 // how walking feels: seconds-like rates (higher = snappier). Starting has a little weight, stopping is quick, turning back is quickest.
 const FEEL = { go: 8, stop: 13, turn: 15, rideGo: 2.4, rideStop: 4.2, rideTop: 6.6, rideFast: 8, grav: 13, jump: 3.3, coyote: 0.12, buffer: 0.16 };
 const _f = new THREE.Vector3(), _r = new THREE.Vector3(), _probe = { x: 0, y: 0 };
+const keepIn = (p, b) => { if (typeof b === 'function') b(p); else if (b) { p.x = THREE.MathUtils.clamp(p.x, b[0], b[2]); p.y = THREE.MathUtils.clamp(p.y, b[1], b[3]); } };
 export class Player {
   constructor(character) {
     this.ch = character;
@@ -196,13 +199,15 @@ export class Player {
       if (this.air <= 0) { this.air = 0; this.vz = 0; if (this.up) { this.up = false; this.offT = 0; if (this.onLand) this.onLand(); } if (this.jumpClip) { this.jumpClip = false; this.ch.lock = false; } }
     }
   }
+  /** while a menu or a talk is open: stand still, and finish a jump instead of hanging in the air */
+  rest(dt) { this.vel.set(0, 0); this.jumpT = 9; if (this.air > 0 || this.vz > 0) { this._hop(dt); this.apply(); } this.ch.locomote(0, dt); }
   update(dt, input, cam, collision, groundFn, bounds) {
     const m = input.read(), sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
     _f.set(-sy, 0, -cy); _r.set(cy, 0, -sy);
     let dx = _f.x * m.y + _r.x * m.x, dy = -(_f.z * m.y + _r.z * m.x);   // plan space
     if (input.autoDir && dx * dx + dy * dy < 0.02) { const L = Math.hypot(input.autoDir.x, input.autoDir.y) || 1; dx = input.autoDir.x / L * 0.92; dy = input.autoDir.y / L * 0.92; }   // 🧭 walking to the goal by itself
     const len = Math.hypot(dx, dy), mag = Math.min(1, len), ride = !!this.ride;
-    const top = ride ? (input.sprint ? FEEL.rideFast : FEEL.rideTop * mag) : (input.sprint ? 5.4 : 0.6 + 2.7 * mag * mag * (3 - 2 * mag)) * this.speedMul;   // a gentle push walks, a full push jogs: one smooth ramp, no sudden jump
+    const top = ride ? (input.sprint ? FEEL.rideFast : FEEL.rideTop * mag) * Math.min(1.5, this.speedMul) : (input.sprint ? 5.4 : 0.6 + 2.7 * mag * mag * (3 - 2 * mag)) * this.speedMul;   // a gentle push walks, a full push jogs: one smooth ramp, no sudden jump
     const want = this.want; if (mag < 0.05) want.set(0, 0); else want.set(dx / len * top, dy / len * top);
     const v = this.vel, back = v.x * want.x + v.y * want.y < 0;
     const rate = ride ? (mag < 0.05 || back ? FEEL.rideStop : FEEL.rideGo) : mag < 0.05 ? FEEL.stop : back ? FEEL.turn : FEEL.go;
@@ -210,8 +215,7 @@ export class Player {
     if (mag < 0.05 && v.lengthSq() < 0.0004) v.set(0, 0);
     const p = this.next || (this.next = { x: 0, y: 0 }), ax = this.pos.x + v.x * dt, ay = this.pos.y + v.y * dt; p.x = ax; p.y = ay;
     collision.resolve(p, this.radius);
-    if (typeof bounds === 'function') bounds(p);
-    else if (bounds) { p.x = THREE.MathUtils.clamp(p.x, bounds[0], bounds[2]); p.y = THREE.MathUtils.clamp(p.y, bounds[1], bounds[3]); }
+    keepIn(p, bounds);
     // walls: drop only the part of the speed that points into the wall, so you glide along it instead of sticking
     const nx = p.x - ax, ny = p.y - ay, nl = Math.hypot(nx, ny);
     if (nl > 1e-5 && nl < 0.5) {
@@ -220,7 +224,7 @@ export class Player {
       if (wl > 0.5 && v.lengthSq() < wl * wl * 0.09) {   // nearly head on: if there is a way round close by (a pole, a corner), step to that side
         const s0 = (want.x * -uy + want.y * ux) >= 0 ? 1 : -1;
         for (const s of [s0, -s0]) {
-          const tx = -uy * s, ty = ux * s, qx = p.x + tx * 0.75 + want.x / wl * 0.35, qy = p.y + ty * 0.75 + want.y / wl * 0.35; _probe.x = qx; _probe.y = qy; collision.resolve(_probe, this.radius);
+          const tx = -uy * s, ty = ux * s, qx = p.x + tx * 0.75 + want.x / wl * 0.35, qy = p.y + ty * 0.75 + want.y / wl * 0.35; _probe.x = qx; _probe.y = qy; collision.resolve(_probe, this.radius); keepIn(_probe, bounds);   // an invisible border is no way round
           if (Math.hypot(_probe.x - qx, _probe.y - qy) < 0.02) { v.x += tx * wl * 0.4 * Math.min(1, dt * 14); v.y += ty * wl * 0.4 * Math.min(1, dt * 14); break; }
         }
       }
