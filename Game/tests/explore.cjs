@@ -66,6 +66,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // a street moment, start to finish
   const mo = await ev(() => { const R = window.REAL, E = R.explore(), s = R.state, P = R.player(), c = { s, G: R.game(), playing: true, area: 'start', ox: 0, coll: { resolve: (q) => q }, ground: () => 0.13, bounds: () => {} }; s.event = null; s.mission = null; E.startMoment(c); if (!E.moment) return 'none'; const back = { ...P.pos }; for (const q of [...E.moment.left]) { P.pos = { x: q.x, y: q.y }; E.momentFrame(c, s.explore); } P.pos = back; return [!!E.moment, s.explore.c.moments]; });
   ok(mo[0] === false && mo[1] === 1, 'a street moment can be finished ' + JSON.stringify(mo));
+  await p.waitForFunction(() => !document.getElementById('btn-jump').hidden, null, { timeout: 20000 }).catch(() => {});   // it checks twice a second
   const nb = await ev(() => { const R = (id) => { const e = document.getElementById(id); if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }; return ['btn-jump', 'btn-ride', 'btn-sprint', 'btn-interact', 'btn-phone', 'minimap'].map((i) => [i, R(i)]); });
   const live = nb.filter((x) => x[1] && x[1][2] > x[1][0]), hit = []; for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) { const A = live[i][1], C = live[j][1]; if (A[0] < C[2] - 1 && C[0] < A[2] - 1 && A[1] < C[3] - 1 && C[1] < A[3] - 1) hit.push(live[i][0] + '/' + live[j][0]); }
   ok(!hit.length && live.some((x) => x[0] === 'btn-jump'), 'touch buttons do not overlap ' + hit.join());

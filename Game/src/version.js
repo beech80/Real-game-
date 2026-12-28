@@ -12,6 +12,7 @@ export const NOTES = [
     ['🍔', 'Real kitchens', 'Corner Kitchen, the Main St Diner and the coffee shop have stoves, fridges, tables and food.'],
     ['📚', 'Friendlier lessons', 'See your path through each lesson. If you miss one, you get a clue and another try. New math tools move with your finger.'],
     ['⭐', 'Reasons to explore', 'Jump, ride a scooter or a bike, and find 30 hidden stars and 9 viewpoints. Open Explore on your phone to see them.'],
+    ['📱', 'Lighter on phones', 'People take much less work to draw, saving is safer, and the volume sliders feel even.'],
   ]],
   ['1.19.0', [
     ['🚗', 'New cars and buses', 'Sedans, SUVs and city buses are fully modeled now, with real windows, mirrors and shiny wheels that roll and steer.'],

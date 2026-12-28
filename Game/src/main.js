@@ -1284,6 +1284,7 @@ window.REAL = {
   camCheck: () => { const t = fcam.target.clone(), c = camera.position.clone(), dir = t.clone().sub(c), len = dir.length(); camRay.set(c, dir.normalize()); camRay.near = 0.05; camRay.far = Math.max(0.06, len - 0.35); const hit = camRay.intersectObjects(camBlockers(), false)[0]; camRay.near = 0.25; const n = t.project(camera); return { dist: +len.toFixed(2), blocked: !!hit, onScreen: Math.abs(n.x) < 1 && Math.abs(n.y) < 1 && n.z < 1, where: game.state.location }; },
   say: (who, text, choices) => UI.say(who, text, choices),
   tools: () => import('./manip.js'), tasks: () => import('./taskplay.js'), jogFor: () => parkJog(game),
+  skeletons: () => { const a = new Set(), b = []; player.ch.root.traverse((o) => { if (o.isSkinnedMesh) { a.add(o.skeleton); b.push(o); } }); return { skeletons: a.size, pieces: b.length, inked: b.filter((o) => o.userData.lkOutline).length, shadow: b.filter((o) => o.castShadow).length }; },
   explore: () => explore, exploreAreas: () => AREAS, player: () => player,
   teleportXY(x, y) { player.pos = { x, y }; player.apply(); },
   npcPos: (n) => npcs[n] && !npcs[n].hidden && { ...npcs[n].pos },

@@ -63,10 +63,17 @@ export function cullCharacters(camera, keep, far = 70, shadowFar = 22) {
   if (keep) keep.near = near;
 }
 
+/** The copy gives each of a character's 30 pieces its own identical skeleton, all worked out and sent to the graphics chip every frame.
+ *  Pieces with the same bones in the same rest pose share one. */
+function oneSkeleton(root) {
+  const kept = [], same = (a, b) => a.bones.length === b.bones.length && a.bones.every((x, i) => x === b.bones[i]) && (a.boneInverses === b.boneInverses || a.boneInverses.every((m, i) => m.elements.every((v, k) => Math.abs(v - b.boneInverses[i].elements[k]) < 1e-6)));
+  root.traverse((o) => { if (!o.isSkinnedMesh) return; const k = kept.find((s) => same(s, o.skeleton)); if (k) o.skeleton = k; else kept.push(o.skeleton); });
+  return kept.length;
+}
 export class Character {
   constructor(gltf, opts = {}) {
     ALL.add(this);
-    this.root = SkeletonUtils.clone(gltf.scene);
+    this.root = SkeletonUtils.clone(gltf.scene); oneSkeleton(this.root);
     this.root.traverse((o) => {
       if (o.isMesh) {
         o.castShadow = castsShadow(o); o.receiveShadow = true; o.frustumCulled = false;
