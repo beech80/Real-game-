@@ -103,6 +103,7 @@ export class RaceSound {
 // ------------------------------------------------------------------------------------------------ display
 const CSS = `
 .minihud.race .rx-map { position: absolute; left: max(12px, env(safe-area-inset-left)); top: calc(max(14px, env(safe-area-inset-top)) + 50px); width: 118px; padding: 8px; border-radius: 14px; background: rgba(14,19,34,.72); color: #fff; font: 600 15px/1.35 "Barlow Condensed", sans-serif; }
+@media (orientation: portrait) { .minihud.race .mh-tip { left: 144px; right: 12px; width: auto; } }   /* beside the lap panel, not under it */
 .minihud.race .rx-map svg { display: block; width: 100%; height: 74px; overflow: visible; }
 .minihud.race .rx-map .t { display: flex; justify-content: space-between; gap: 4px; white-space: nowrap; font-size: 14px; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .minihud.race .rx-map .t i { font-style: normal; color: #b9c4de; }
