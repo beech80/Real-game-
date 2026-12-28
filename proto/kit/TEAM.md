@@ -39,3 +39,15 @@ Good looks and a working loop are not enough. Before you build, write `SURPRISES
 - **Order:** idea and BRIEF.md, build, own tests, a critic from another discipline, fixes, tests again, licence records, private artifact, store entry.
 - **A game goes in the store list only when** rules tests, an easy-mode test and touch playthroughs in both shapes pass, its stills meet the look bar, and `node proto/store/test.mjs` shows that it starts offline. A day with 3 good games beats a day with 7 weak ones: never lower the bar to hit the number, and report the real count.
 - **Store entry:** `node proto/store/capture.mjs <game> cover 1200 675 "<js>"`, three landscape stills as `store/art/<game>-shot1..3.jpg`, an entry at the top of `catalog.json`, `python3 proto/store/icons.py`, `node proto/store/build.mjs <dir>`, then the test.
+
+## Saving tokens (director's order: spend less, never on the graphics)
+
+Where the look comes from: the engine, the scans, the models and the light, all on the player's phone. That costs no tokens. **Never save on:** models of heroes and faces, light, animation, sound, the look review, or any test. Save here:
+
+1. **One command to check:** `node proto/kit/tools/check.mjs <game>` builds, runs every test and prints failures only, with one picture sheet per shape. `--quick` while coding (build and rules). Run the full check at the end of a chapter, not after each edit.
+2. **Pictures cost much more than text.** Look at one sheet, then open at most two stills at full size: the weakest ones. Never look at the same picture twice.
+3. **Copy, then change.** Start from the closest finished game: touch controls, lesson, settings, save, captions, sound engine, body rig, `tests/drive.mjs`, `tests/easy.mjs`, squeeze tools. Write from scratch only what makes this game itself.
+4. **Read parts, not files.** Search, then read the lines you need. Print at most 40 short lines per command.
+5. **Make things once.** Reuse scenery, props and crowd bodies through parameters; spend the effort on the one thing players will remember.
+6. **Plan first:** BRIEF.md and SURPRISES.md are the plan. Build the signature mechanic, prove it, then one finished chapter, then the rest. No rewrites for taste after a chapter passes.
+7. **Hand over early.** When a stage is finished, write ten lines in `NOTES.md` (what exists, where, what is next) so that a fresh teammate can go on without the whole history.
