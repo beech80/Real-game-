@@ -17,12 +17,14 @@ export function draggable(el, zone, drop) {
     const x0 = e.clientX, y0 = e.clientY; let g = null, moved = false;
     const over = (ev) => { const z = zone(); if (!z || !z.isConnected) return null; const r = z.getBoundingClientRect(), p = 14; return ev.clientX > r.left - p && ev.clientX < r.right + p && ev.clientY > r.top - p && ev.clientY < r.bottom + p ? z : null; };
     const move = (ev) => {
+      if (ev.pointerId !== e.pointerId) return;   // a second finger never moves this piece
       if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return;
       if (!moved) { moved = true; const r = el.getBoundingClientRect(); g = el.cloneNode(true); g.classList.add('tp-ghost'); Object.assign(g.style, { width: r.width + 'px', height: r.height + 'px', left: r.left + 'px', top: r.top + 'px' }); document.body.append(g); el.classList.add('tp-lift'); }
       g.style.transform = `translate(${ev.clientX - x0}px, ${ev.clientY - y0}px) scale(1.06)`;
       const z = zone(); if (z) z.classList.toggle('tp-over', !!over(ev));
     };
     const end = (ev) => {
+      if (ev.pointerId !== e.pointerId) return;
       removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
       const z = zone(); if (z) z.classList.remove('tp-over'); el.classList.remove('tp-lift'); if (g) g.remove();
       if (!moved) return;
@@ -62,11 +64,11 @@ export function cashDrawer(tray, label, onChange, onTake) {
 }
 
 // ------------------------------------------------------------------------------------ Fresh Mart: stockroom
-const CAN = (bad) => `<svg viewBox="0 0 24 30" aria-hidden="true"><rect x="3" y="4" width="18" height="23" rx="2" fill="${bad ? '#8d3c34' : '#d8473a'}"/><rect x="3" y="11" width="18" height="9" fill="#f6e7c8"/><circle cx="12" cy="15.5" r="3" fill="#d8473a"/><ellipse cx="12" cy="4.5" rx="9" ry="2.6" fill="#cfd5dd"/><ellipse cx="12" cy="26.5" rx="9" ry="2.2" fill="#9aa3ae"/></svg>`;
+const CAN = (bad) => `<svg viewBox="0 0 24 30" aria-hidden="true"><rect x="3" y="4" width="18" height="23" rx="2" fill="${bad ? '#8d3c34' : '#d8473a'}"/><rect x="3" y="11" width="18" height="9" fill="#f6e7c8"/><circle cx="12" cy="15.5" r="3" fill="#d8473a"/><ellipse cx="12" cy="4.5" rx="9" ry="2.6" fill="#cfd5dd"/><ellipse cx="12" cy="26.5" rx="9" ry="2.2" fill="#9aa3ae"/>${bad ? '<path d="M22 7l-7 5 4 3-5 4 8 5z" fill="#10162c"/><path d="M15 12l4 3-5 4" fill="none" stroke="#fff" stroke-width="1.4"/>' : ''}</svg>`;
 const press = (el, f) => { el.tabIndex = 0; el.setAttribute('role', 'button'); el.addEventListener('click', f); el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); f(); } }); return el; };
 /** a shelf of cans: tap each one to mark it as counted (the number is still the player's to find) */
 export function canShelf(n, per, sfx) {
-  return h('div', { class: 'tp-shelf' }, h('div', { class: 'cangrid', style: { gridTemplateColumns: `repeat(${per}, 40px)` } }, [...Array(n)].map(() => { const c = h('span', { class: 'tp-can', html: CAN(), 'aria-label': 'Can', 'aria-pressed': 'false' }); return press(c, () => { sfx('click'); c.setAttribute('aria-pressed', String(c.classList.toggle('on'))); }); })), h('p', { class: 'tip' }, 'Tap a can to mark it as counted.'));
+  return h('div', { class: 'tp-shelf' }, h('div', { class: 'cangrid', style: { gridTemplateColumns: `repeat(${per}, 44px)` } }, [...Array(n)].map(() => { const c = h('span', { class: 'tp-can', html: CAN(), 'aria-label': 'Can', 'aria-pressed': 'false' }); return press(c, () => { sfx('click'); c.setAttribute('aria-pressed', String(c.classList.toggle('on'))); }); })), h('p', { class: 'tip' }, 'Tap a can to mark it as counted.'));
 }
 /** closed cases that open to show the cans inside, plus the loose ones */
 export function caseStack(cases, per, loose, sfx) {
@@ -75,7 +77,7 @@ export function caseStack(cases, per, loose, sfx) {
 /** one case split into equal rows: move rows into the box that goes back */
 export function splitCase(total, den, sfx) {
   const back = h('div', { class: 'tp-back' }, h('small', {}, 'Goes back')), keep = h('div', { class: 'tp-keep' }, h('small', {}, 'Good cans'));
-  for (let r = 0; r < den; r++) { const row = h('button', { class: 'tp-row', html: CAN().repeat(total / den), 'aria-label': 'Move this row', onclick: () => { sfx('click'); (row.parentNode === keep ? back : keep).append(row); } }); draggable(row, () => (row.parentNode === keep ? back : keep), () => row.click()); keep.append(row); }
+  for (let r = 0; r < den; r++) { const row = h('button', { class: 'tp-row', html: CAN(r === den - 1).repeat(total / den), 'aria-label': 'Move this row', onclick: () => { sfx('click'); (row.parentNode === keep ? back : keep).append(row); } }); draggable(row, () => (row.parentNode === keep ? back : keep), () => row.click()); keep.append(row); }
   return h('div', { class: 'tp-shelf' }, h('div', { class: 'tp-split' }, keep, back), h('p', { class: 'tip' }, 'The case is in equal rows. Move the dented part to the box.'));
 }
 
@@ -83,7 +85,7 @@ export function splitCase(total, den, sfx) {
 export function cartView(onRemove) {
   const items = h('div', { class: 'tp-cartin' });
   const el = h('div', { class: 'tp-cart', role: 'group', 'aria-label': 'Your cart' }, items, art(svg(260, 76, '<path d="M6 4h22l12 46h190l14-38H34" fill="none" stroke="#c9d2e2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 24h204M41 36h197M80 13l6 36M125 13l2 36M170 13l-2 36M212 13l-6 36" stroke="#8290ab" stroke-width="2"/><circle cx="70" cy="65" r="8" fill="#20283c" stroke="#c9d2e2" stroke-width="3"/><circle cx="206" cy="65" r="8" fill="#20283c" stroke="#c9d2e2" stroke-width="3"/>')));
-  return { el, draw(cart, foods) { items.replaceChildren(...foods.flatMap((f) => [...Array(Math.min(6, cart[f.id] || 0))].map(() => h('button', { 'aria-label': 'Remove one', onclick: () => onRemove(f.id) }, f.icon)))); } };
+  return { el, draw(cart, foods) { items.replaceChildren(...foods.filter((f) => cart[f.id]).map((f) => h('button', { 'aria-label': 'Remove one', onclick: () => onRemove(f.id) }, f.icon, cart[f.id] > 1 ? h('b', {}, '×' + cart[f.id]) : null))); } };
 }
 
 // ------------------------------------------------------------------------------------ the cook-off kitchen
@@ -107,7 +109,7 @@ export function cookDish(dish, sfx) {
   return UI.sheet('At the stove', (close) => {
     const pic = h('div', { class: 'tp-cook' }), tip = h('p', { class: 'tip readable', 'aria-live': 'polite' }), btn = h('button', { class: 'primary' }), dots = h('div', { class: 'tp-dots', 'aria-hidden': 'true' }, steps.map(() => h('i', {})));
     const show = () => { const [name, picture, note] = steps[i]; pic.replaceChildren(art(picture)); tip.textContent = ''; tip.append(...(note ? h('span', {}, note).childNodes : [])); btn.replaceChildren(...h('span', {}, name).childNodes); [...dots.children].forEach((d, k) => d.classList.toggle('on', k <= i)); };
-    const go = () => { sfx(i === 1 ? 'click' : 'click'); if (++i >= steps.length) { sfx('good'); close(true); } else show(); };
+    const go = () => { sfx('click'); if (++i >= steps.length) { sfx('good'); close(true); } else show(); };
     btn.onclick = go; pic.onclick = go; show();
     return h('div', { class: 'act' }, pic, dots, tip, btn);
   }, { icon: '🍳', noClose: true, cls: 'tp' });
@@ -168,18 +170,18 @@ const SCENES = {
 };
 /** look around a drawn place and find what the detective would. `texts` are the story lines, shown as clues turn up. */
 export function searchScene(key, texts, sfx) {
-  const S = SCENES[key]; let found = 0;
+  const S = SCENES[key]; let found = 0, readyAt = 0;
   const say = S.clues.length > 1 ? texts : [texts.join(' ')];
   return UI.sheet('Look for clues', (close) => {
     const notes = h('div', { class: 'tp-notes', 'aria-live': 'polite' }), btn = h('button', { class: 'primary tp-soft' }, 'Show me a clue'), tip = h('p', { class: 'tip', 'aria-live': 'polite' }, 'Tap anything that looks out of place.');
     const spot = (s, clue) => { const b = h('button', { class: 'tp-spot', 'aria-label': 'Look closer', style: { left: s.x + '%', top: s.y + '%' }, html: `<svg viewBox="-36 -30 72 76" xmlns="http://www.w3.org/2000/svg">${s.g}</svg>`, onclick: () => {
       if (b.classList.contains('found')) return;
       if (!clue) { sfx('click'); tip.replaceChildren(...h('p', {}, s.t).childNodes); b.classList.add('seen'); return; }
-      b.classList.add('found'); sfx('good'); if (say[found]) notes.append(h('p', { class: 'readable' }, say[found])); found++;
-      if (found >= S.clues.length) { btn.className = 'primary'; btn.replaceChildren(...h('span', {}, 'Continue').childNodes); tip.hidden = true; }
+      b.classList.add('found'); sfx('good'); const k = S.clues.indexOf(s); if (say[k]) notes.append(h('p', { class: 'readable' }, say[k])); found++;   // the words belong to this clue
+      if (found >= S.clues.length) { readyAt = Date.now() + 700; btn.className = 'primary'; btn.replaceChildren(...h('span', {}, 'Continue').childNodes); tip.hidden = true; }
     } }); return b; };
     const clues = S.clues.map((s) => spot(s, true)), other = S.other.map((s) => spot(s, false));
-    btn.onclick = () => { if (found >= S.clues.length) close(true); else clues.find((b) => !b.classList.contains('found')).click(); };
+    btn.onclick = () => { if (Date.now() < readyAt) return; if (found >= S.clues.length) close(true); else clues.find((b) => !b.classList.contains('found')).click(); };
     return h('div', { class: 'act' }, h('div', { class: 'tp-scene' }, art(svg(320, 210, S.bg)), ...other, ...clues), notes, tip, btn);
   }, { icon: '🔍', noClose: true, cls: 'tp' });
 }

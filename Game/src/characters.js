@@ -1,6 +1,6 @@
 // REAL — characters: species models, animation state, outfits/tints, facial expressions.
 import * as THREE from 'three';
-import { lookCharacter } from './lookfx.js';
+import { lookCharacter, castsShadow } from './lookfx.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { loadGLB } from './world.js';
 import { Gait, Life, LIFE, SHEEN, lifeFrame, softMaterial } from './charlife.js';
@@ -68,7 +68,7 @@ export class Character {
     this.root = SkeletonUtils.clone(gltf.scene);
     this.root.traverse((o) => {
       if (o.isMesh) {
-        o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
+        o.castShadow = castsShadow(o); o.receiveShadow = true; o.frustumCulled = false;
         o.material = o.material.clone();
         o.material.userData.base = o.material.color.clone();
       }
@@ -99,7 +99,7 @@ export class Character {
   /** not drawn and not animated while the camera cannot see it (the root's own `visible` stays free for game logic) */
   cull(on) { if (on === !!this.culled) return; this.culled = on; for (const k of this.root.children) k.visible = !on; }
   outline(on) { if (on === (this.outlineOn !== false)) return; this.outlineOn = on; this.root.traverse((o) => { if (o.isSkinnedMesh && o.userData.lkOutline) o.visible = on; }); }   // the ink outline is a second copy of the body: only worth drawing up close
-  shadows(on) { if (on === (this.shadowOn !== false)) return; this.shadowOn = on; this.root.traverse((o) => { if (o.isMesh && !o.userData.lkOutline && !o.userData.lkInk) o.castShadow = on; }); }
+  shadows(on) { if (on === (this.shadowOn !== false)) return; this.shadowOn = on; this.root.traverse((o) => { if (o.isMesh && !o.userData.lkOutline && !o.userData.lkInk) o.castShadow = on && castsShadow(o); }); }
 
   /** A mobility aid the player can choose: 'chair' (wheelchair), 'crutches', or none. */
   setAid(kind) {

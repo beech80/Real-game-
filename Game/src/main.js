@@ -1127,7 +1127,7 @@ function storyTriggers() {
 let saveT = 0, last = performance.now(), lastObjective = null;
 function loop(now) {
   requestAnimationFrame(loop);
-  const dt = Math.min(0.1, (now - last) / 1000); last = now;   // on a slow device the game keeps its real speed down to 10 frames a second (it used to go into slow motion below 20)
+  const real = (now - last) / 1000, dt = Math.min(0.1, real); last = now;   // on a slow device the game keeps its real speed down to 10 frames a second (it used to go into slow motion below 20)
   const t = now / 1000;
   if (mode === 'title' || mode === 'loading' || mode === 'creator') {
     titleT += dt;
@@ -1145,10 +1145,10 @@ function loop(now) {
     return;
   }
   if (!player) { engine.render(); return; }
-  if (mode === 'mini' && mini) { const f = mini.update(dt); engine.setTime(12.5, f || new THREE.Vector3()); engine.scene.fog.near = 120; engine.scene.fog.far = 700; engine.render(); return; }
+  if (mode === 'mini' && mini) { engine.adapt(real); const f = mini.update(dt); engine.setTime(12.5, f || new THREE.Vector3()); engine.scene.fog.near = 120; engine.scene.fog.far = 700; engine.render(); return; }
   if ((markT -= dt) < 0) try { markT = 0.5; for (const n of [...Object.values(npcs), ...Object.values(W.d).flatMap((D) => D.friends)]) if (n.mark) n.mark.visible = game.state.flags.housed && game.advOffer(n.advId); } catch (e) { markT = 1e9; console.warn('markers off', e); }
   updateLook(engine, dt); if (nature) { const l = game.state.location; nature.update(dt, l === 'district' ? (player.pos.y < -80 ? 'wild' : 'district') : W.d[l] ? l : null, player.pos); }
-  const adapted = engine.adapt(dt);
+  const adapted = engine.adapt(real);
   if (adapted) UI.toast(`Graphics set to ${adapted} for smoother play (change in 📱 Settings)`, 'info', 3500);
   const s = game.state;
   const playing = mode === 'play' && !busy();

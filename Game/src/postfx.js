@@ -83,7 +83,9 @@ export function postQuality(E) {
   E.renderPass.enabled = !use;
   // with the shade on, only the scene's own target needs smoothing; the full-screen passes after it get lighter
   const s = use || !E.renderer.capabilities.isWebGL2 ? 0 : 4;
-  for (const t of [E.composer.renderTarget1, E.composer.renderTarget2]) if (t.samples !== s) { t.samples = s; t.dispose(); }
+  // the scene is drawn into renderTarget2 (two swaps a frame bring it back there); renderTarget1 only holds a full-screen picture
+  const c = E.composer; c.writeBuffer = c.renderTarget1; c.readBuffer = c.renderTarget2;
+  for (const [t, n] of [[c.renderTarget1, 0], [c.renderTarget2, s]]) if (t.samples !== n) { t.samples = n; t.dispose(); }
 }
 function dropAO(E) {
   const p = E.ao; if (!p) return; E.ao = null; E.composer.removePass(p);

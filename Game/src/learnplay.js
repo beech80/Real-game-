@@ -44,10 +44,10 @@ const LEARNED = [['This one was hard. Now you have seen how it works.', 'Esta er
 const LEVEL = { 2: ['Now you’re practicing this!', '¡Ya estás practicando esto!'], 3: ['You can do this on your own!', '¡Ya puedes hacerlo por tu cuenta!'], 4: ['You mastered this skill!', '¡Dominas esta habilidad!'] };
 /** r: { ok, tries, helped, tool, check, before, after, name } → { el, result } */
 export function answerNote(r) {
-  const result = !r.ok ? 'learned' : r.tries <= 1 ? 'first' : 'later';
+  const result = !r.ok ? 'learned' : r.tries <= 1 && !r.nearly ? 'first' : 'later';
   if (result === 'first') run++; else run = 0;
   const line = r.check ? (r.ok ? L('Got it.', 'Correcto.') : L('Thanks for trying. Here is how it works.', 'Gracias por intentarlo. Así funciona.'))
-    : say(!r.ok ? LEARNED : r.tool ? TOOL : r.helped ? HELPED : r.tries > 1 ? AGAIN : FIRST);
+    : say(!r.ok ? LEARNED : r.tool ? TOOL : r.helped ? HELPED : r.tries > 1 || r.nearly ? AGAIN : FIRST);
   const up = !r.check && r.after > r.before && LEVEL[r.after];
   const el = h('div', { class: `lp-note ${result}`, role: 'status' }, h('span', { class: 'lp-ic', 'aria-hidden': 'true' }, result === 'learned' ? '💡' : result === 'first' ? '⭐' : '💪'), h('b', {}, line),
     !r.check && result === 'first' && run >= 3 ? h('span', { class: 'lp-run' }, L(`🔥 ${run} in a row`, `🔥 ${run} seguidas`)) : null,

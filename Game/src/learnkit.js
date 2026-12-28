@@ -208,7 +208,7 @@ export function runActivity(G, gen, ctx = 'world', title = 'Task', icon = '🧩'
     const hp = helpFor(G, id);
     const why = h('div', { class: 'whybox', hidden: true });
     const done = h('button', { class: 'primary', hidden: true }, 'Continue');
-    const finish = (ok) => { retry.hidden = true; const N = answerNote({ ok, tries, helped: hp.hinted() || usedExample, tool: usedTool, check: CHECK, before, after: G.edu.state(id), name: sk.name }); note.replaceChildren(N.el); path.mark(N.result);
+    const finish = (ok, nearly = false) => { retry.hidden = true; const N = answerNote({ ok, nearly, tries, helped: hp.hinted() || usedExample, tool: usedTool, check: CHECK, before, after: G.edu.state(id), name: sk.name }); note.replaceChildren(N.el); path.mark(N.result);
       if (body && Q.type === 'choice') { const r = [...body.querySelectorAll('.opt')].find((b) => b.textContent === String(Q.a)); if (r) { if (ok) burst(r); else r.classList.add('lp-reveal'); } } else if (ok) requestAnimationFrame(() => burst(N.el));
       if (body) body.querySelectorAll('button').forEach((b) => { if (!b.classList.contains('right')) b.disabled = true; }); why.hidden = false; why.replaceChildren(h('b', {}, ok ? '✓ ' : '💡 '), ...wordful(G, Q.why || (ok ? 'Nice work.' : ''), sk.band || 1, hp.card)); done.hidden = false; done.onclick = () => close({ ok: tries === 1 && ok }); if (heartOn(G) && !CHECK) heartAnswer(G, ok, { tries, why: Q.why && (settings.readAloud || (sk.band || 1) <= 2 || !ok) ? Q.why : '' }); else if (settings.readAloud && Q.why) speak(Q.why); };
     const attempt = (ok, err) => {
@@ -302,7 +302,7 @@ export function runActivity(G, gen, ctx = 'world', title = 'Task', icon = '🧩'
           fb.replaceChildren(...checks.map(([l, ok]) => h('li', { class: ok ? 'ok' : 'todo' }, (ok ? '✓ ' : '○ ') + l, !ok && starters[l] ? h('small', { class: 'starter' }, ` Try: “${starters[l]}”`) : null)));
           const passed = checks.filter((c) => c[1]).length, ok = passed === checks.length;
           if (!ok && !revised) { revised = true; UI.toast('Good start! Add what’s missing (○), then check again.', 'info', 3200); return; }   // one revision round before it counts
-          if (ok || passed >= checks.length - 1) { tries++; G.edu.record(id, ok, { ctx, hinted: hp.hinted() || ta.value === Q.model }); G.sfx('good'); finish(true); why.firstChild.textContent = ok ? '✓ ' : '✓ Almost there. '; why.lastChild && why.append(h('div', { class: 'tip' }, 'Example: ' + Q.model)); }
+          if (ok || passed >= checks.length - 1) { tries++; G.edu.record(id, ok, { ctx, hinted: hp.hinted() || ta.value === Q.model }); G.sfx('good'); finish(true, !ok); why.firstChild.textContent = ok ? '✓ ' : '✓ Almost there. '; why.lastChild && why.append(h('div', { class: 'tip' }, 'Example: ' + Q.model)); }
           else { tries++; G.edu.record(id, false, { ctx, err: 'rubric' }); G.sfx('bad'); hp.show(); }
         } }, 'Check my writing')));
       Q.why = Q.why || 'Good writing says what you mean. Use whole sentences. Add the facts the reader needs.';

@@ -135,6 +135,7 @@ void main(){
 const level = (q) => (q === 'low' ? 0 : q === 'medium' ? 1 : 2);
 const ENV_LEVEL = 0.95;   // how bright the sky's own light is on average, set to match the room light the game was balanced with
 
+const phone = matchMedia('(pointer: coarse)').matches;
 export class SkyFx {
   constructor(engine) {
     this.e = engine; const C = () => ({ value: new THREE.Color() });
@@ -209,7 +210,7 @@ export class SkyFx {
     const k = this.key, t = U.top.value, m = U.mid.value, s = U.sunCol.value;
     k[0] = t.r; k[1] = t.g; k[2] = t.b; k[3] = m.r; k[4] = m.g; k[5] = m.b; k[6] = s.r * 0.5; k[7] = s.g * 0.5; k[8] = this.overcast * 0.5; k[9] = U.sunDir.value.x * 0.25;
     let diff = 0; for (let i = 0; i < 10; i++) diff = Math.max(diff, Math.abs(k[i] - this.last[i]));
-    if (!this.skyRT || (diff > 0.035 && now - this.lastT > (diff > 0.3 ? 300 : 3000))) {
+    if (!this.skyRT || (diff > 0.035 && now - this.lastT > (diff > 0.3 ? 300 : phone ? 6000 : 3000))) {
       const day = clamp((e.sunBase || 0) / 2.4, 0, 1);
       U.groundCol.value.copy(e.hemi.groundColor).multiplyScalar(1.1).lerp(m, 0.3);
       const est = lum(t) * 0.2 + lum(m) * 0.35 + lum(U.fogCol.value) * 0.15 + lum(U.groundCol.value) * 0.3;

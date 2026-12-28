@@ -49,11 +49,12 @@
 .tp-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .tp-keep, .tp-back { min-height: 96px; border-radius: 10px; padding: 8px; background: rgba(63, 191, 122, .14); border: 2px dashed rgba(63, 191, 122, .5); display: flex; flex-direction: column; gap: 6px; }
 .tp-back { background: rgba(255, 178, 74, .12); border-color: rgba(255, 178, 74, .55); }
-.tp-row { display: flex; flex-wrap: wrap; min-height: 44px; align-items: center; background: rgba(255, 255, 255, .08); border-radius: 8px; padding: 4px; } .tp-row svg { width: 15px; }
+.tp-split .tp-row { display: flex; flex-wrap: wrap; min-height: 44px; align-items: center; background: rgba(255, 255, 255, .08); border-radius: 8px; padding: 4px; } .tp-split .tp-row svg { width: 15px; }
 /* cart */
 .tp-cart { position: relative; width: 100%; max-width: 300px; margin: 0 auto; padding-top: 34px; }
 .tp-cartin { position: absolute; left: 18%; right: 10%; bottom: 34%; min-height: 44px; display: flex; flex-wrap: wrap-reverse; justify-content: center; }
-.tp-cartin button { width: 32px; height: 44px; margin: -8px -3px 0; font-size: 25px; background: none; }
+.tp-cartin button { position: relative; min-width: 44px; height: 44px; padding: 0; font-size: 25px; background: none; }
+.tp-cartin b { position: absolute; right: 0; bottom: 2px; font-size: 13px; line-height: 1; padding: 2px 4px; border-radius: 8px; background: #10162c; color: #fff; }
 /* kitchen */
 .tp-cook { cursor: pointer; }
 .tp-pour { transform-origin: 150px 124px; animation: tp-pour .5s ease-out; }

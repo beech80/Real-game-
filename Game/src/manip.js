@@ -38,21 +38,21 @@ function numberLine(Q) {
   const n = nums(Q.q).filter((x) => Math.abs(x) <= 10000);
   let lo = Math.min(0, ...n), hi = Math.max(10, ...n);
   if (hi - lo > 40) { const span = hi - lo; const step0 = span > 400 ? 100 : span > 100 ? 25 : 10; lo = Math.floor(lo / step0) * step0; hi = Math.ceil(hi / step0) * step0; }
-  const span = hi - lo, step = span <= 20 ? 1 : span <= 40 ? 2 : span <= 100 ? 5 : span <= 200 ? 10 : span <= 500 ? 25 : 100;
+  const stepFor = (span) => span <= 20 ? 1 : span <= 40 ? 2 : span <= 100 ? 5 : span <= 200 ? 10 : span <= 500 ? 25 : 100; let step = stepFor(hi - lo);
   let at = n.length ? n[0] : lo; const hops = [];
-  const W = 320, X = (v) => 16 + (W - 32) * (v - lo) / (span || 1);
+  const W = 320, X = (v) => 16 + (W - 32) * (v - lo) / ((hi - lo) || 1);   // always today's range: the line can grow
   const NS = 'http://www.w3.org/2000/svg', el = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; };
   const svg = el('svg', { viewBox: `0 0 ${W} 86`, class: 'nl-svg', role: 'img', 'aria-label': 'number line' });
   const readout = h('p', { class: 'manip-read' });
   const draw = () => {
     svg.replaceChildren(el('line', { x1: 10, y1: 56, x2: W - 10, y2: 56, stroke: '#cfd6ff', 'stroke-width': 2 }));
-    for (let v = lo; v <= hi + 1e-9; v += step) { svg.append(el('line', { x1: X(v), y1: 50, x2: X(v), y2: 62, stroke: '#cfd6ff', 'stroke-width': v === 0 ? 3 : 1.5 })); if ((v - lo) / step % (span / step > 12 ? 2 : 1) === 0) svg.append(el('text', { x: X(v), y: 78, 'text-anchor': 'middle', 'font-size': 11, fill: '#e8ecff' }, String(v))); }
+    for (let v = lo; v <= hi + 1e-9; v += step) { svg.append(el('line', { x1: X(v), y1: 50, x2: X(v), y2: 62, stroke: '#cfd6ff', 'stroke-width': v === 0 ? 3 : 1.5 })); if ((v - lo) / step % ((hi - lo) / step > 12 ? 2 : 1) === 0) svg.append(el('text', { x: X(v), y: 78, 'text-anchor': 'middle', 'font-size': 11, fill: '#e8ecff' }, String(v))); }
     let from = n.length ? n[0] : lo;
     for (const d of hops) { const to = from + d, mid = (X(from) + X(to)) / 2; svg.append(el('path', { d: `M${X(from)},50 Q${mid},${18} ${X(to)},50`, fill: 'none', stroke: d > 0 ? '#3fbf7a' : '#e86a5a', 'stroke-width': 2.5 })); svg.append(el('text', { x: mid, y: 22, 'text-anchor': 'middle', 'font-size': 11, fill: d > 0 ? '#7fe0a5' : '#ff9d90' }, (d > 0 ? '+' : '') + d)); from = to; }
     svg.append(el('circle', { cx: X(Math.max(lo, Math.min(hi, at))), cy: 56, r: 7, fill: '#e9a93a', stroke: '#1c2148', 'stroke-width': 2 }));
     readout.textContent = hops.length ? `Start ${n.length ? n[0] : lo}, ${hops.map((d) => (d > 0 ? '+ ' : '− ') + Math.abs(d)).join(' ')} → you are on ${at}` : `You are on ${at}. Tap a hop to move.`;
   };
-  const hop = (d) => { at = +(at + d).toFixed(2); hops.push(d); if (at < lo) { lo = Math.floor(at / step) * step; } if (at > hi) { hi = Math.ceil(at / step) * step; } draw(); };
+  const hop = (d) => { at = +(at + d).toFixed(2); hops.push(d); if (at < lo) { lo = Math.floor(at / step) * step; } if (at > hi) { hi = Math.ceil(at / step) * step; } const s = stepFor(hi - lo); if (s !== step) { step = s; lo = Math.floor(lo / s) * s; hi = Math.ceil(hi / s) * s; } draw(); };
   draw();
   // drag the marker (or touch the line): it slides, snaps to a number, and the trip becomes one hop. The buttons do the same.
   { let from = null; const val = (e) => { const b = svg.getBoundingClientRect(), v = lo + ((e.clientX - b.left) / b.width * W - 16) / (W - 32) * span0(), s = span0() > 100 ? step : 1; return Math.max(lo, Math.min(hi, Math.round(v / s) * s)); }, span0 = () => (hi - lo) || 1;

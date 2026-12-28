@@ -65,7 +65,7 @@ export function lookMaterial(m) {
   else if (/Leaf/.test(n)) patch(m, 'leaf', GROUND.leaf);
   else if (/Bark/.test(n)) patch(m, 'bark', GROUND.bark);
   else if (/Glass$/.test(n)) {
-    patch(m, 'glass', null, { out: `{ vec3 V = normalize(vViewPosition); float f = pow(1.0 - abs(dot(V, normal)), 2.0);
+    patch(m, 'glass', null, { out: `{ vec3 V = normalize(vViewPosition); float f = pow(max(0.0, 1.0 - abs(dot(V, normal))), 2.0);
       float up = clamp(reflect(-normalize(cameraPosition - lkW), lkN).y * 0.5 + 0.5, 0.0, 1.0);
       vec3 sky = mix(lkSkyMid, lkSkyTop, up) * 0.95;
       float streak = smoothstep(0.45, 0.5, fract((lkW.x + lkW.z) * 0.35 + lkW.y * 0.2)) * 0.12;
@@ -79,6 +79,11 @@ export function lookMaterial(m) {
   }
 }
 
+/** a character is about 30 small pieces: buttons, eyes and soles inside the outline need no ink of their own */
+const partSize = (o) => (o.geometry.index || o.geometry.attributes.position).count;
+const inkable = (o) => partSize(o) >= 500;
+/** only the big pieces make the shadow's shape */
+export const castsShadow = (o) => !o.isSkinnedMesh || (partSize(o) >= 1200 && !/Eye|Mouth/.test(o.material.name || ''));
 /** Rim light + outline for a character's meshes. */
 export function lookCharacter(root) {
   const add = [];
@@ -94,9 +99,9 @@ export function lookCharacter(root) {
       const POP = 'diffuseColor.rgb = mix(vec3(dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114))), diffuseColor.rgb, 1.18);';   // bolder: richer colour that reads on a small screen
       const tone = /Fur_/.test(n) ? POP + 'diffuseColor.rgb *= mix(vec3(1.06, 1.0, 0.94), vec3(0.86, 0.85, 0.9), smoothstep(0.25, 1.45, lkO.y));'   // fur: warmer below, deeper on top
         : /Clothing|Shoe/.test(n) ? POP + 'diffuseColor.rgb = max(diffuseColor.rgb, vec3(0.022, 0.022, 0.027)) * (0.94 + 0.12 * lk_n(lkO.xy * 9.0 + lkO.z * 5.0));' : '';   // charcoal, never flat black; soft fabric variation
-      patch(m, 'rim' + (tone ? (/Fur_/.test(n) ? 'F' : 'C') : ''), tone || null, { emissive: `{ float r = pow(1.0 - abs(dot(normalize(vViewPosition), normal)), 2.5); totalEmissiveRadiance += lkRim * r * lkRimStr * (0.6 + 0.4 * diffuseColor.r); }` });
+      patch(m, 'rim' + (tone ? (/Fur_/.test(n) ? 'F' : 'C') : ''), tone || null, { emissive: `{ float r = pow(max(0.0, 1.0 - abs(dot(normalize(vViewPosition), normal))), 2.5); totalEmissiveRadiance += lkRim * r * lkRimStr * (0.6 + 0.4 * diffuseColor.r); }` });
     }
-    if (o.isSkinnedMesh && /Body|Head|Jacket|Pants|Tail|Hands|Shoes/.test(o.name)) add.push(o);
+    if (o.isSkinnedMesh && /Body|Head|Jacket|Pants|Tail|Hands|Shoes/.test(o.name) && !/Eye|Mouth|Nose|Highlight/.test(n) && inkable(o)) add.push(o);
   });
   if (!root.getObjectByName('LK_contact')) {
     const blob = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.95), CONTACT()); blob.name = 'LK_contact';
