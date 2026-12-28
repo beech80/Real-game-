@@ -1,0 +1,33 @@
+{
+ "size": 1024,
+ "layers": [
+  "green_metal_rust",
+  "rusty_metal_05",
+  "denim_fabric",
+  "coral_fort_wall_01",
+  "weathered_planks",
+  "peeling_painted_wall"
+ ],
+ "skies": {
+  "dusk": {
+   "id": "belfast_sunset_puresky",
+   "rot": -18
+  },
+  "gold": {
+   "id": "wasteland_clouds_puresky",
+   "rot": -14
+  },
+  "night": {
+   "id": "qwantani_night_puresky",
+   "rot": 0
+  },
+  "red": {
+   "id": "industrial_sunset_puresky",
+   "rot": -52
+  },
+  "hush": {
+   "id": "overcast_soil_puresky",
+   "rot": 0
+  }
+ }
+}

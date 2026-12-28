@@ -1178,6 +1178,240 @@
       "shippable": true,
       "date": "2026-12-28",
       "notes": "three.js (MIT) is bundled with its notice."
+    },
+    {
+      "id": "AST-0066",
+      "name": "SALTGLASS: Poly Haven green_metal_rust",
+      "kind": "texture",
+      "paths": [
+        "proto/saltglass/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/green_metal_rust",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0067",
+      "name": "SALTGLASS: Poly Haven rusty_metal_05",
+      "kind": "texture",
+      "paths": [
+        "proto/saltglass/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/rusty_metal_05",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0068",
+      "name": "SALTGLASS: Poly Haven denim_fabric",
+      "kind": "texture",
+      "paths": [
+        "proto/saltglass/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/denim_fabric",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0069",
+      "name": "SALTGLASS: Poly Haven coral_fort_wall_01",
+      "kind": "texture",
+      "paths": [
+        "proto/saltglass/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/coral_fort_wall_01",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0070",
+      "name": "SALTGLASS: Poly Haven weathered_planks",
+      "kind": "texture",
+      "paths": [
+        "proto/saltglass/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/weathered_planks",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0071",
+      "name": "SALTGLASS: Poly Haven peeling_painted_wall",
+      "kind": "texture",
+      "paths": [
+        "proto/saltglass/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/peeling_painted_wall",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0072",
+      "name": "SALTGLASS: Poly Haven belfast_sunset_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/saltglass/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/belfast_sunset_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0073",
+      "name": "SALTGLASS: Poly Haven wasteland_clouds_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/saltglass/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/wasteland_clouds_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0074",
+      "name": "SALTGLASS: Poly Haven qwantani_night_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/saltglass/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/qwantani_night_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0075",
+      "name": "SALTGLASS: Poly Haven industrial_sunset_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/saltglass/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/industrial_sunset_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0076",
+      "name": "SALTGLASS: Poly Haven overcast_soil_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/saltglass/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/overcast_soil_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0077",
+      "name": "SALTGLASS: models",
+      "kind": "mesh",
+      "paths": [
+        "proto/saltglass/models"
+      ],
+      "source": "original",
+      "source_ref": "Sculta scripts in proto/saltglass/models",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "Sculta (pipeline tool only, not bundled)",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": ""
+    },
+    {
+      "id": "AST-0078",
+      "name": "SALTGLASS: shaders, sound, story and code",
+      "kind": "shader",
+      "paths": [
+        "proto/saltglass/src"
+      ],
+      "source": "original",
+      "source_ref": "written for SALTGLASS",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "hand-written GLSL, WebAudio and JavaScript",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "three.js (MIT) is bundled with its notice."
     }
   ]
 }

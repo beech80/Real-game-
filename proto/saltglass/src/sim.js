@@ -1,0 +1,60 @@
+// Rules of SALTGLASS. Pure and seeded: x across, s along, y up. heading a: 0 = straight on, + = right.
+import { clamp, rng } from '../../kit/src/vec.js'; import { buildCourse, RAMP } from './course.js';
+export const K = { top: 44, accel: 13, turn: 1.18, carveTurn: 2.05, grip: 7.5, carveGrip: 1.75, maxSlip: .8, crust: 29, burst: 21, hush: 43.6, gap0: 240, gapMax: 320, g: 17, near: 5.5, sled: 1.35 };
+const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
+export function createRun(ch, o = {}) {
+  const C = o.course || buildCourse(ch), S = { ch, C, R: rng(900 + ch), t: 0, x: C.road.x(6), s: 6, y: 0, vy: 0, a: 0, va: 0, v: 26, slip: 0, steer: 0, carve: false, charge: 0, near: 0, boost: 0, boostT: 0, air: false, off: 0, stun: 0, gap: K.gap0, beacon: -1, letters: [], motes: 0, combo: 0, hits: 0, caught: 0, thrown: 0, over: null, raiders: [], ev: [], bi: 0, safe: 0, inv: 0, ease: o.ease || 1, push: 0 };
+  S.a = S.va = Math.atan(C.road.slope(6)); return S;
+}
+const E = (S, t, d = {}) => S.ev.push({ t, ...d });
+export function restart(S) { const b = S.C.beacons[S.beacon], s = b ? b.s + 4 : 6; Object.assign(S, { s, x: S.C.road.x(s), y: 0, vy: 0, v: 30, slip: 0, charge: 0, boostT: 0, air: false, stun: 0, gap: K.gap0 - 20, over: null, raiders: [], push: 0, inv: 1.5, carve: false }); S.a = S.va = Math.atan(S.C.road.slope(s)); S.ease = Math.max(.72, S.ease - .05); for (const r of S.C.raiders) if (r.s > s) r.done = false; for (const k of S.C.strikes) if (k.s > s + 60) { k.st = 0; k.t = 0; } }
+const rampY = (S, x, s) => { for (const r of S.C.ramps) { const ds = s - r.s, dx = x - r.x, c = Math.cos(r.a), q = Math.sin(r.a), f = (ds * c + dx * q) / r.sc, l = (dx * c - ds * q) / r.sc; if (f >= 0 && f <= RAMP.len && Math.abs(l) < RAMP.w) return { y: f / RAMP.len * RAMP.h * r.sc, sl: RAMP.h / RAMP.len }; } return null; };
+export function solids(S, s, d, fn) { const L = S.C.solid; let lo = 0, hi = L.length; while (lo < hi) { const m = (lo + hi) >> 1; if (L[m].s < s - d) lo = m + 1; else hi = m; } for (let i = lo; i < L.length && L[i].s < s + d; i++) if (fn(L[i]) === false) return; }
+function hurt(S, k, stun) { S.v *= k; S.stun = stun; S.inv = .55; S.hits++; S.charge = 0; S.boostT = 0; S.combo = 0; }
+export function step(S, inp, dt) {
+  if (S.over) return; const C = S.C, R = C.road; S.t += dt; S.inv = Math.max(0, S.inv - dt); S.stun = Math.max(0, S.stun - dt); const steer = clamp(inp.steer || 0, -1, 1) * (S.stun > .25 ? .35 : 1); S.steer = damp(S.steer, steer, 11, dt);
+  // --- turning. A carve turns hard but keeps sliding the old way: that slide is the slip angle
+  const carve = !!inp.carve && !S.air && S.stun <= 0, was = S.carve; if (carve && !was) E(S, 'carve', { d: Math.sign(S.steer) }); S.carve = carve; const lat = S.x - R.x(S.s), ra = Math.atan(R.slope(S.s + 14)); S.off = Math.max(0, Math.abs(lat) - C.half);
+  let w = S.steer * (carve ? K.carveTurn : K.turn) * (S.air ? .35 : 1); const lim = 1.15; if (S.a * w > 0 && Math.abs(S.a) > lim - .4) w *= clamp((lim - Math.abs(S.a)) / .4, 0, 1); S.a += w * dt; if (Math.abs(steer) < .06) S.a = damp(S.a, ra, carve ? 1.6 : 1.1, dt); // hands off: the sled settles along the road
+  S.va = damp(S.va, S.a, carve ? K.carveGrip : K.grip, dt); S.slip = clamp(S.a - S.va, -K.maxSlip, K.maxSlip); S.va = S.a - S.slip;
+  // --- charge
+  let nd = 99, nx = 0; solids(S, S.s, 12, (o) => { const d = Math.hypot(o.x - S.x, o.s - S.s) - o.r - K.sled; if (d < nd && S.y < o.h) { nd = d; nx = o.x - S.x; } }); S.near = nd < K.near ? 1 - nd / K.near : 0; S.nearSide = Math.sign(nx);
+  if (carve) { const q = Math.min(1, Math.abs(S.slip) / .26), l0 = Math.floor(S.charge * 3); S.charge = Math.min(1, S.charge + (.62 * q + (q > .3 && S.near > 0 ? .9 : 0)) * dt); if (Math.floor(S.charge * 3) > l0) E(S, 'level', { n: Math.floor(S.charge * 3) }); }
+  else if (was && S.charge > .12 && S.stun <= 0) { S.boostT = .45 + 1.15 * S.charge; S.boost = 6 + K.burst * S.charge * .85; S.va = S.a - S.slip * .35; S.v += 3 + 7 * S.charge; E(S, 'burst', { p: S.charge }); S.charge = 0; } else if (!carve) S.charge = 0;
+  // --- speed
+  S.boostT = Math.max(0, S.boostT - dt); let top = K.top + (S.boostT > 0 ? S.boost : 0) - (carve ? 2.5 : 0); const soft = clamp(S.off / 7, 0, 1); if (!S.air && soft > 0) top = top + (K.crust - top) * soft; if (S.air) top = S.v; S.v += S.v < top ? Math.min((K.accel + (S.boostT > 0 ? 26 : 0)) * dt, top - S.v) : -Math.min((5 + 16 * soft) * dt, S.v - top);
+  S.push = damp(S.push, 0, 3, dt); S.x += (Math.sin(S.va) * S.v + S.push) * dt; const ds = Math.cos(S.va) * S.v * dt; S.s += ds;
+  // --- ramps and flight
+  const rp = rampY(S, S.x, S.s); if (rp && S.y <= rp.y + .35) { S.y = rp.y; S.vy = rp.sl * Math.cos(S.va) * S.v; S.air = false; S.ramp = true; } else { if (S.ramp && !S.air) { S.air = true; S.vy = Math.max(S.vy, 5); E(S, 'jump'); } S.ramp = false; if (S.y > 0 || S.air) { S.air = true; S.vy -= K.g * dt; S.y += S.vy * dt; if (S.y <= 0) { S.y = 0; S.air = false; E(S, 'land', { v: -S.vy }); S.vy = 0; S.boostT = Math.max(S.boostT, .5); S.boost = 9; } } }
+  // --- collisions
+  if (S.inv <= 0) solids(S, S.s, 9, (o) => { const dx = S.x - o.x, dz = S.s - o.s, d = Math.hypot(dx, dz), m = o.r + K.sled; if (d < m && S.y < o.h) { const n = [dx / (d || 1), dz / (d || 1)], vn = Math.sin(S.va) * n[0] + Math.cos(S.va) * n[1]; S.x = o.x + n[0] * (m + .05); S.s = Math.max(S.s - 3, o.s + n[1] * (m + .05)); const hard = clamp(-vn, 0, 1); if (hard > .75 && Math.abs(dx) < o.r * .7) { const sd = Math.sign(dx || R.x(S.s) - S.x || 1); S.x = o.x + sd * (m + .1); } const side = Math.sign(S.x - o.x) || 1; S.push = side * (4 + 6 * hard); S.va = S.a = clamp(S.va + side * .18 * hard, -.6, .6) * .6 + ra * .4; hurt(S, 1 - .22 - .42 * hard, .25 + .5 * hard); E(S, 'hit', { x: o.x + n[0] * o.r, s: o.s + n[1] * o.r, p: hard, k: o.k }); return false; } });
+  if (Math.abs(lat) > 150) { S.a = damp(S.a, -Math.sign(lat) * .5 + ra, 2, dt); }
+  // --- pick-ups
+  for (const m of C.motes) if (!m.got && Math.abs(m.s - S.s) < 3 + ds && Math.abs(m.x - S.x) < 3.1 && S.y < 3) { m.got = true; S.motes++; S.combo++; S.v = Math.min(S.v + .55, K.top + 12); E(S, 'mote', { n: S.combo, x: m.x, s: m.s }); } else if (!m.got && !m.miss && m.s < S.s - 6) { m.miss = true; S.combo = 0; }
+  for (const l of C.letters) if (!l.got && Math.abs(l.s - S.s) < 4 + ds && Math.abs(l.x - S.x) < 3.6 && S.y < 3) { l.got = true; S.letters.push(l.id); E(S, 'letter', { id: l.id, x: l.x, s: l.s }); }
+  C.beacons.forEach((b, i) => { if (i > S.beacon && S.s >= b.s) { S.beacon = i; S.gap = Math.max(S.gap, K.gap0 * .8); E(S, 'beacon', { i, x: b.x, s: b.s }); } });
+  // --- lightning: the mirror glows first, the bolt follows
+  for (const k of C.strikes) { if (k.st === 0 && k.s - S.s < 62 + S.v * 1.35 && k.s > S.s) { k.st = 1; k.t = 0; E(S, 'glow', { x: k.x, s: k.s }); } else if (k.st === 1) { k.t += dt; if (k.t > 1.55) { k.st = 2; k.t = 0; E(S, 'bolt', { x: k.x, s: k.s }); if (Math.hypot(k.x - S.x, k.s - S.s) < 5.2 && S.inv <= 0) { hurt(S, .42, .7); E(S, 'zap'); } } } else if (k.st === 2) k.t += dt; if (k.st === 2 && k.t < .35 && S.inv <= 0 && Math.hypot(k.x - S.x, k.s - S.s) < 4.6) { hurt(S, .42, .7); E(S, 'zap'); } }
+  raiders(S, dt, inp);
+  // --- the Hush. It never sleeps; it closes when you slow, and it never lets you get far away
+  const far = Math.max(0, S.gap - 190) * .07, mercy = S.gap < 80 ? -3.4 : 0, vh = (K.hush + far + mercy) * S.ease + (S.stun > 0 ? 1.5 : 0); S.vh = vh; S.gap = Math.min(K.gapMax, S.gap + ds - vh * dt); if (S.gap <= 0) { S.gap = 0; S.over = 'caught'; S.caught++; E(S, 'caught'); return; }
+  if (S.s >= C.len) { S.over = 'done'; E(S, 'done'); }
+}
+// Wreckers: come up from behind, hold beside you, rear back (you can see it), then throw themselves sideways. Slide away and they hit whatever is there.
+function raiders(S, dt) {
+  const C = S.C; for (const r of C.raiders) if (!r.done && S.s > r.s && S.raiders.filter((q) => q.st !== 'dead').length < 2) { r.done = true; S.raiders.push({ x: S.x + r.side * 13, s: S.s - 34, y: 0, a: 0, side: r.side, st: 'come', t: 0, tries: 0, ghost: !!r.ghost, vx: 0, id: r.s }); E(S, 'raider', { ghost: !!r.ghost }); }
+  for (const q of S.raiders) { q.t += dt; const dx = S.x - q.x, ds = S.s - q.s; let vs = S.v * Math.cos(S.va), tx = 0;
+    if (q.st === 'come' || q.st === 'hold') { vs += clamp((ds + 2) * 1.6, -9, 15); const want = S.x + q.side * 7.6; tx = clamp((want - q.x) * 2.2, -11, 11); if (!q.ghost) solids(S, q.s + 26, 26, (o) => { const d = q.x - o.x; if (Math.abs(d) < o.r + 3.2 && o.s > q.s - 2) tx = (Math.sign(d) || 1) * 13; }); if (q.st === 'come' && Math.abs(ds) < 5 && Math.abs(dx) < 11) { q.st = 'hold'; q.t = 0; } if (q.st === 'hold' && q.t > .8 && Math.abs(ds) < 6 && !S.air) { q.st = 'rear'; q.t = 0; E(S, 'rear', { side: q.side, ghost: q.ghost }); } if (q.st === 'come' && q.t > 14) q.st = 'gone'; }
+    else if (q.st === 'rear') { vs += clamp((ds + 1) * 2, -8, 10); tx = clamp((S.x + q.side * 8.6 - q.x) * 3, -8, 8); if (q.t > .75) { q.st = 'dash'; q.t = 0; q.vx = -q.side * 17; q.tries++; E(S, 'dash', { side: q.side }); } }
+    else if (q.st === 'dash') { tx = q.vx; vs = q.vs ?? (q.vs = vs); if (Math.abs(dx) < 2.7 && Math.abs(ds) < 4.4 && S.y < 1.5 && !q.hit) { q.hit = true; if (S.boostT > .1 && !q.ghost) { kill(S, q, 'ram'); continue; } if (S.inv <= 0) { S.push = -q.side * 15; S.v *= .72; S.stun = Math.max(S.stun, .28); S.inv = .4; S.charge *= .5; S.hits++; E(S, 'clash', { side: q.side, ghost: q.ghost }); } } if (q.t > (q.hit ? .45 : 1.25)) { q.st = q.tries >= (q.ghost ? 1 : 3) ? 'gone' : 'come'; q.side = -q.side * (q.hit ? -1 : 1); q.t = 0; q.hit = false; q.vs = undefined; } if (!q.ghost && Math.abs(q.x - C.road.x(q.s)) > C.half + 17 && !q.hit) { kill(S, q, 'bog'); continue; } }
+    else if (q.st === 'gone') { vs = Math.max(8, 30 - q.t * 12); } else { vs = Math.max(0, 26 - q.t * 40); tx = q.vx * Math.max(0, 1 - q.t * 2); }
+    q.vx = q.st === 'dash' || q.st === 'dead' ? q.vx : damp(q.vx, tx, 7, dt); q.x += (q.st === 'dash' ? q.vx : q.vx) * (q.st === 'dead' ? Math.max(0, 1 - q.t * 2) : 1) * dt; q.s += vs * dt; q.v = vs; q.a = damp(q.a, Math.atan2(q.vx, Math.max(12, vs)), 8, dt);
+    if (!q.ghost && q.st !== 'dead' && q.t > .05) solids(S, q.s, 8, (o) => { if (Math.hypot(q.x - o.x, q.s - o.s) < o.r + 1.1) { if (q.st === 'dash') { kill(S, q, 'wreck'); return false; } q.x = o.x + (Math.sign(q.x - o.x) || 1) * (o.r + 1.2); } }); }
+  S.raiders = S.raiders.filter((q) => !(q.s < S.s - 70 && q.t > 1.2) && !(q.st === 'dead' && q.t > 5));
+}
+function kill(S, q, how) { q.st = 'dead'; q.t = 0; S.thrown++; S.v = Math.min(S.v + 4, 62); S.gap = Math.min(K.gapMax, S.gap + 25); E(S, 'wrecked', { x: q.x, s: q.s, how, ghost: q.ghost }); }
+// A decent driver for tests and the title scene: looks ahead along the road, dodges, and carves through bends.
+export function bot(S, skill = 1) { const R = S.C.road, look = 16 + S.v * .42; let tx = R.x(S.s + look); const l = S.C.letters.find((l) => !l.got && l.s > S.s + 4 && l.s < S.s + 70); if (l && skill > .5) tx = S.x + (l.x - S.x) * Math.min(2, look / Math.max(6, l.s - S.s));
+  if (skill > .5) for (const k of S.C.strikes) if (k.st === 1 && k.s > S.s - 4 && k.s < S.s + 95 && Math.abs(k.x - tx) < 7.5) tx = k.x + (R.x(k.s) > k.x ? 7.8 : -7.8); if (S.raiders.some((q) => q.st === 'dash' && Math.abs(q.s - S.s) < 8)) tx += S.raiders.find((q) => q.st === 'dash').side * -2;
+  solids(S, S.s + 30, 30, (o) => { if (S.C.ramps.some((r) => o.s > r.s && o.s < r.s + 70 && S.s < o.s + 4)) return; const m = o.r + 2.9, at = S.x + (tx - S.x) * clamp((o.s - S.s) / look, 0, 1); if (Math.abs(at - o.x) < m) tx = o.x + (at > o.x ? m : -m) * 1.1; }); for (const r of S.C.ramps) if (S.s < r.s + 14 && S.s > r.s - 90) tx = r.x + Math.tan(r.a) * (S.s + look - r.s);
+  const want = Math.atan2(tx - S.x, look), e = want - S.va, steer = clamp((want - S.a) * 3.2, -1, 1); return { steer: skill < .2 ? 0 : steer, carve: skill > .7 && !S.air && (S.carve ? S.charge < .7 && Math.abs(e) > .05 : Math.abs(e) > .17) }; }

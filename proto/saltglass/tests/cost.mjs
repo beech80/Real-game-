@@ -1,0 +1,5 @@
+// Worst triangles and draw calls over every chapter, sampled each 1.5 s of a driven run. node tests/cost.mjs
+import { open } from '../../kit/tests/page.mjs'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
+const p = await open(join(dirname(fileURLToPath(import.meta.url)), '..'), { w: 422, h: 195, storage: { 'saltglass.v1': '{"reached":4,"sound":0}' } });
+for (let c = 0; c < 5; c++) console.log('chapter', c + 1, await p.pg.evaluate(`(async()=>{const h=__h;h.load(${c});h.set({cine:null,st:'run',seen:true});h.S.v=40;h.dpr=1;h.auto=1;let T=[0,0],D=[0,0],n=0,sd=0,over=0;while(h.state==='run'&&n<75){const r=h.G.render;h.G.render=h.G.skip;for(let i=0;i<90&&h.state==='run';i++)h.frame(1/60);h.G.render=r;if(h.state!=='run')break;h.snap();h.auto=1;const s=h.G.stats;n++;sd+=s.calls;if(s.calls>90)over++;if(s.tris>T[0])T=[s.tris,Math.round(h.S.s)];if(s.calls>D[0])D=[s.calls,Math.round(h.S.s)];await 0}return JSON.stringify({samples:n,maxTris:T[0],atS:T[1],maxCalls:D[0],atM:D[1],meanCalls:Math.round(sd/n),over90:over})})()`));
+console.log(p.errs.length ? p.errs.slice(0, 3) : 'no console errors'); await p.close();

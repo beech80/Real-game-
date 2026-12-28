@@ -1,0 +1,22 @@
+# Shared macros. Z-up, metres, +Y = forward. Part names are "<group>_<detail>".
+def cream(c) = c | mat("cream", color=(0.80,0.74,0.62), metallic=0.1, roughness=0.45)
+def teal(c) = c | mat("teal", color=(0.10,0.34,0.36), metallic=0.1, roughness=0.45)
+def red(c) = c | mat("red", color=(0.62,0.12,0.07), metallic=0.1, roughness=0.45)
+def steel(c) = c | mat("steel", color=(0.55,0.56,0.58), metallic=1.0, roughness=0.3)
+def rust(c) = c | mat("rust", color=(0.32,0.16,0.09), metallic=0.4, roughness=0.75)
+def wood(c) = c | mat("wood", color=(0.36,0.24,0.15), roughness=0.75)
+def cloth(c) = c | mat("cloth", color=(0.80,0.74,0.62), roughness=0.9)
+def coat(c) = c | mat("coat", color=(0.62,0.44,0.14), roughness=0.8)
+def leather(c) = c | mat("leather", color=(0.25,0.13,0.07), roughness=0.6)
+def salt(c) = c | mat("salt", color=(0.85,0.83,0.80), roughness=0.8)
+def glow(c) = c | mat("glow", color=(0.5,1.0,0.95), emissive=(0.5,1.0,0.95))
+def win(c) = c | mat("win", color=(1.0,0.7,0.3), emissive=(1.0,0.7,0.3))
+def plaster(c) = c | mat("plaster", color=(0.6,0.52,0.46), roughness=0.85)
+def roof(c) = c | mat("roof", color=(0.16,0.17,0.2), roughness=0.7)
+def skin(c) = c | mat("skin", color=(0.60,0.38,0.27), roughness=0.6)
+def dark(c) = c | mat("dark", color=(0.05,0.05,0.06), metallic=0.2, roughness=0.4)
+def oct(w, d, c) = [(-w+c,-d),(w-c,-d),(w,-d+c),(w,d-c),(w-c,d),(-w+c,d),(-w,d-c),(-w,-d+c)]
+def bb(x, y, z, b) = box(x,y,z) | bevel(all,b)
+# trigonometry in degrees
+def sd(a) = sin(a*0.01745329)
+def cd(a) = cos(a*0.01745329)

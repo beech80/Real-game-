@@ -1,0 +1,5 @@
+export default { mats: ['cream', 'teal', 'red', 'steel', 'rust', 'wood', 'cloth', 'coat', 'leather', 'salt', 'glow', 'win', 'plaster', 'roof', 'skin', 'dark'], emissive: ['glow', 'win'],
+  files: { sled: { edge: .7, ao: .7, bevel: .03 }, rider: { edge: .5, ao: .25, bevel: .02 }, raider: { edge: .9, ao: .8, bevel: .03 }, ships: { edge: 3.5, ao: 4, bevel: .06 }, salt: { edge: 3, ao: 5, bevel: 0 }, power: { edge: 12, ao: 1.5, bevel: .03 }, town: { edge: 4, ao: 2.5, bevel: .05 } },
+  organic: { spireA: { amp: .95, freq: .5, edge: .75, oct: 5 }, spireB: { amp: 1.0, freq: .45, edge: .8, oct: 5 }, spireC: { amp: .8, freq: .5, edge: .85, oct: 5 }, arch: { amp: 1.2, freq: .32, edge: 1.1, oct: 5 }, mound: { amp: .7, freq: .5, edge: .55, oct: 5 }, slab: { amp: .16, freq: 1.4, edge: .42, oct: 4 } },
+  lod: { spireA: .22, spireB: .22, spireC: .22, arch: .3, mound: .3, bow: .4, rib: .5, slab: .22, pylon: .34, church: .4, houseA: .3, houseB: .3, houseC: .35 },
+  pivots: { outL: [-.3, -.25, .62], outR: [.3, -.25, .62], sail: [0, .55, .92] } };

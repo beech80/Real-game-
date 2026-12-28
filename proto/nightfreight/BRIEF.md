@@ -1,0 +1,19 @@
+# NIGHT FREIGHT: story zombie shooter on a moving train (touch, portrait and landscape)
+
+- **Hook:** Hold the last train out of the winter against the dead, and choose what to cut loose.
+- **Promise:** Desperate, loud and heroic, then a hard choice in the quiet.
+- **Signature mechanic: the coupling.** The dead climb aboard from the rear. You can pull the pin on the last wagon at any time: it falls away with everything on it, and goes up in a fireball behind you. Every wagon you lose also loses what it carried (ammunition, the heavy gun, medicine, people with names). Saving everyone is possible, and hard.
+
+**World.** An alpine railway in a permanent winter night, twenty years of snow. An armoured steam locomotive, riveted steel, frosted timber, ice on glass, lamp glow, coal fire, sparks from the wheels, snow streaming past in the headlamp. Drowned-in-snow villages, a viaduct, a frozen lake that cracks, a burning refinery, tunnels, dawn at the coast. The train and the snow are the stars. It must look like a console game: real scanned metal, timber and snow, strong key light, volumetric lamps, muzzle flashes that light the scene, steam and powder snow. Fast parallax: the player must feel 90 km/h.
+
+**The dead.** The Frostbound: people the cold took and did not let go. Frozen clothing, rime, pale light in the eyes. They burst into ice, frost and splinters: no blood, no gore. Kinds, each with its own silhouette, gait and answer: runners that sprint beside the train and leap; climbers that come along the roofs; a shield-bearer with a train door; a howler that calls the others (kill it first); riders on frozen horses; a giant that wades through the drifts and grabs wagons (weak spots glow). Crowds matter: aim for 40 or more visible at the peak, cheaply (batched, lighter far models).
+
+**You** are Tamsin Voss, signalwoman, last hand on the crew who can shoot. First or close third person from the gun platform, whichever looks and plays best on a phone; justify the pick with stills.
+
+**Play.** Left thumb moves you along the train between firing positions (or swipe to change wagon), right thumb aims, large fire button with generous aim help and a firing-while-aiming option; auto-fire setting for one-thumb play. Weapons: repeating rifle, coach gun, the wagon-mounted heavy gun, flares that light the dark and burn, dynamite. Quick reload tap. Things to shoot: signal arms, fuel drums, icicles in tunnels, points levers that change the track. The pin is a big physical lever you hold, never pressed by accident. Between chapters, a quiet stop: talk to the passengers, spend scrap on one upgrade out of three.
+
+**Five chapters** of about 3-4 minutes: the yard at midnight; the viaduct; the frozen lake; the refinery (the giant); the tunnel and the coast. Each adds one new enemy and one twist to the track. Beginners must get through: losing eases the next try clearly. Prove it with simulated players of three skill levels (see `proto/goldseam/tests/campaign.mjs`): an average one needs at most 2 tries for each chapter, a clumsy one at most 5. Add a Gentle setting.
+
+**Story.** Six passengers with names, trades and secrets, one to a wagon, heard over the speaking tube while you fight. The driver, Oren, has not left the footplate since midnight and will not let anybody in. Truth, in steps: he is freezing from the inside, nearly one of them, and is holding on until the coast. Whoever you cut loose is missed by name in every later scene. Last choice: take the footplate yourself, or pull his pin. The epilogue follows who is still aboard. Dry humour, warmth, no clichés, no real countries, no brands.
+
+**Rules for all studio games:** original (nothing taken from an existing game, film or book), models in Sculta and Poly Haven CC0 scans only, no Meshy, a licence record for everything, no purchases or loot boxes. Limits: 15 MB, about 350k triangles, 90 draw calls. Weak phones matter: check quality tier 3 as well.

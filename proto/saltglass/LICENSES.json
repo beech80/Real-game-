@@ -1,0 +1,154 @@
+[
+ {
+  "name": "Green Metal Rust",
+  "source": "https://polyhaven.com/a/green_metal_rust",
+  "license": "CC0-1.0",
+  "author": "Rob Tuytel",
+  "paths": [
+   "assets/l0_a.jpg",
+   "assets/l0_b.jpg"
+  ]
+ },
+ {
+  "name": "Rusty Metal 05",
+  "source": "https://polyhaven.com/a/rusty_metal_05",
+  "license": "CC0-1.0",
+  "author": "Amal Kumar",
+  "paths": [
+   "assets/l1_a.jpg",
+   "assets/l1_b.jpg"
+  ]
+ },
+ {
+  "name": "Denim Fabric",
+  "source": "https://polyhaven.com/a/denim_fabric",
+  "license": "CC0-1.0",
+  "author": "Rob Tuytel",
+  "paths": [
+   "assets/l2_a.jpg",
+   "assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "Coral Fort Wall 01",
+  "source": "https://polyhaven.com/a/coral_fort_wall_01",
+  "license": "CC0-1.0",
+  "author": "Dimitrios Savva, Rico Cilliers",
+  "paths": [
+   "assets/l3_a.jpg",
+   "assets/l3_b.jpg"
+  ]
+ },
+ {
+  "name": "Weathered Planks",
+  "source": "https://polyhaven.com/a/weathered_planks",
+  "license": "CC0-1.0",
+  "author": "Dario Barresi, Dimitrios Savva",
+  "paths": [
+   "assets/l4_a.jpg",
+   "assets/l4_b.jpg"
+  ]
+ },
+ {
+  "name": "Peeling Painted Wall",
+  "source": "https://polyhaven.com/a/peeling_painted_wall",
+  "license": "CC0-1.0",
+  "author": "Dimitrios Savva",
+  "paths": [
+   "assets/l5_a.jpg",
+   "assets/l5_b.jpg"
+  ]
+ },
+ {
+  "name": "Belfast Sunset (Pure Sky)",
+  "source": "https://polyhaven.com/a/belfast_sunset_puresky",
+  "license": "CC0-1.0",
+  "author": "Greg Zaal, Dimitrios Savva, Jarod Guest",
+  "paths": [
+   "assets/sky_dusk.jpg"
+  ]
+ },
+ {
+  "name": "Wasteland Clouds (Pure Sky)",
+  "source": "https://polyhaven.com/a/wasteland_clouds_puresky",
+  "license": "CC0-1.0",
+  "author": "Jarod Guest, Sergej Majboroda",
+  "paths": [
+   "assets/sky_gold.jpg"
+  ]
+ },
+ {
+  "name": "Qwantani Night (Pure Sky)",
+  "source": "https://polyhaven.com/a/qwantani_night_puresky",
+  "license": "CC0-1.0",
+  "author": "Greg Zaal, Jarod Guest",
+  "paths": [
+   "assets/sky_night.jpg"
+  ]
+ },
+ {
+  "name": "Industrial Sunset (Pure Sky)",
+  "source": "https://polyhaven.com/a/industrial_sunset_puresky",
+  "license": "CC0-1.0",
+  "author": "Jarod Guest, Sergej Majboroda",
+  "paths": [
+   "assets/sky_red.jpg"
+  ]
+ },
+ {
+  "name": "Overcast Soil (Pure Sky)",
+  "source": "https://polyhaven.com/a/overcast_soil_puresky",
+  "license": "CC0-1.0",
+  "author": "Jarod Guest, Sergej Majboroda",
+  "paths": [
+   "assets/sky_hush.jpg"
+  ]
+ },
+ {
+  "name": "SALTGLASS models",
+  "source": "made for this game with Sculta (build tool only, not shipped)",
+  "license": "Original work",
+  "author": "Wren, REAL Studio",
+  "paths": [
+   "models/*.sculta",
+   "gen/"
+  ]
+ },
+ {
+  "name": "SALTGLASS shaders, code, story, sound and music",
+  "source": "made for this game; all sound is synthesised in the browser",
+  "license": "Original work",
+  "author": "Wren, REAL Studio",
+  "paths": [
+   "src/",
+   "index.html"
+  ]
+ },
+ {
+  "name": "three.js",
+  "source": "https://github.com/mrdoob/three.js",
+  "license": "MIT",
+  "author": "three.js authors",
+  "paths": [
+   "dist/main.js"
+  ]
+ },
+ {
+  "name": "Federo",
+  "source": "https://fonts.google.com/specimen/Federo",
+  "license": "OFL-1.1",
+  "author": "Cyreal",
+  "paths": [
+   "index.html (loaded from Google Fonts, not shipped)"
+  ]
+ },
+ {
+  "name": "Alegreya Sans",
+  "source": "https://fonts.google.com/specimen/Alegreya+Sans",
+  "license": "OFL-1.1",
+  "author": "Juan Pablo del Peral, Huerta Tipografica",
+  "paths": [
+   "index.html (loaded from Google Fonts, not shipped)"
+  ]
+ }
+]
