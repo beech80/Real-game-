@@ -16,7 +16,9 @@ async function connect() {
 /* ---------- stations ---------- */
 const FIX = ['producer', 'saltglass', 'goldseam', 'lowwater', 'helioclast'], ROWS = [-4, -12, -20, -28], PITCH = 5;
 const ST = Array.from({ length: 8 }, (_, i) => { const s = i % 2 ? 1 : -1, z = ROWS[i >> 1]; return { i, s, z, a: null, x: s * 5.35, turn: 0, look: [0, 0], head: V(s * 5.35, 1.35, z - .55), speak: 0 }; });
-function seat() { const pick = {}; D.agents.forEach((a) => { const k = FIX.indexOf(a.id); if (k >= 0) pick[k] = a; }); const rest = D.agents.filter((a) => !FIX.includes(a.id)).sort((a, b) => (busy(b) - busy(a)) || (b.t || 0) - (a.t || 0)); for (const k of [6, 7]) if (rest.length) pick[k] = rest.shift(); ST.forEach((s) => { s.a = pick[s.i] || null; }); }
+function seat() { // the Producer by the door, then everybody at work, then finished teams while desks last. Nobody changes desk without need
+  const all = D.agents.filter((a) => a.id !== 'producer'), order = all.sort((a, b) => busy(b) - busy(a) || (b.t || 0) - (a.t || 0) || (a.id < b.id ? -1 : 1)), free = [1, 2, 3, 4, 6, 7], pick = {}, sit = order.slice(0, free.length), was = {}; ST.forEach((s) => { if (s.a) was[s.a.id] = s.i; });
+  pick[0] = D.agents.find((a) => a.id === 'producer'); const wait = sit.filter((a) => { const k = was[a.id] ?? FIX.indexOf(a.id); if (k > 0 && !pick[k]) { pick[k] = a; return false; } return true; }); for (const k of free) if (!pick[k] && wait.length) pick[k] = wait.shift(); ST.forEach((s) => { s.a = pick[s.i] || null; }); }
 let G, B, P, live = false, dirtyScreens = true; const cam = { x: .4, z: 2.2, yaw: .02, pitch: -.03 }, keys = {}; let talk = null, near = null, tk = 0;
 /* ---------- wall screens (drawn on a canvas from real reports and real screenshots) ---------- */
 const pics = {}; function pic(id) { if (!id || !/^[\w.-]+$/.test(id)) return null; if (pics[id] !== undefined) return pics[id]; pics[id] = null; const i = new Image(); i.onload = () => { pics[id] = i; dirtyScreens = true; }; i.src = '/_blob/' + id; return null; }
