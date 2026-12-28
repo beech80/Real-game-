@@ -1,4 +1,5 @@
 // REAL — Learn • Live • Grow. Boot, title, creator, prologue, wilderness, city, invitation, endings, loop.
+import { loadKitchenKit, KITCHEN_ROOMS } from './kitchenkit.js';
 import * as THREE from 'three';
 import { Engine, makeSurfaceTextures, isMobile } from './engine.js';
 import { loadGLB, mergeStatic, Collision, districtGround, P2W } from './world.js';
@@ -685,7 +686,8 @@ async function ensureDistrict(id) {
 const ROOM_KEYS = Object.keys(BUILDING_ROOMS);
 async function ensureRoom(key, name) {
   if (W.rooms[key]) return W.rooms[key];
-  const R = buildInterior(key, name, 20000 + ROOM_KEYS.indexOf(key) * 40, textures);
+  const kit = KITCHEN_ROOMS.has(BUILDING_ROOMS[key][0]) ? await loadKitchenKit() : null;
+  const R = buildInterior(key, name, 20000 + ROOM_KEYS.indexOf(key) * 40, textures, kit);
   R.coll = new Collision(R.colliders); scene.add(R.group); R.group.visible = false;
   try { const ch = new Character(await loadSpecies(R.staff), { outfit: { jacket: BUILDING_ROOMS[key][4], hoodie: 0xe6dccb } }); scene.add(ch.root); R.npc = new StoryNPC(ch, { x: R.staffPos.x, y: R.staffPos.y, r: 0, z: 0 }, 'Staff'); R.npc.h = 0; ch.root.position.y = 0; R.coll.dynamic.push(R.npc.collider); } catch (e) {}
   W.rooms[key] = R; return R;
