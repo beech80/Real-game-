@@ -1,0 +1,16 @@
+[
+  { "name": "Doll, costume, stage and prop models", "source": "Written for this game in Sculta (tools/*.mjs, models/*.sculta)", "license": "Own work, all rights with the studio", "author": "REAL Studio", "paths": ["models/", "gen/", "tools/"] },
+  { "name": "Story, code, shaders, painted faces, music and sound effects (synthesised at run time)", "source": "Written for this game", "license": "Own work, all rights with the studio", "author": "REAL Studio", "paths": ["src/", "index.html"] },
+  { "name": "dark_wooden_planks (texture)", "source": "https://polyhaven.com/a/dark_wooden_planks", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"] },
+  { "name": "snow_02 (texture)", "source": "https://polyhaven.com/a/snow_02", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"] },
+  { "name": "velour_velvet (texture)", "source": "https://polyhaven.com/a/velour_velvet", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"] },
+  { "name": "caban (texture)", "source": "https://polyhaven.com/a/caban", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"] },
+  { "name": "floral_jacquard (texture)", "source": "https://polyhaven.com/a/floral_jacquard", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"] },
+  { "name": "bark_brown_02 (texture)", "source": "https://polyhaven.com/a/bark_brown_02", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"] },
+  { "name": "kloppenheim_02_puresky (sky)", "source": "https://polyhaven.com/a/kloppenheim_02_puresky", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"] },
+  { "name": "qwantani_moonrise_puresky (sky)", "source": "https://polyhaven.com/a/qwantani_moonrise_puresky", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"] },
+  { "name": "three.js", "source": "https://github.com/mrdoob/three.js", "license": "MIT", "author": "three.js authors", "paths": ["dist/main.js"] },
+  { "name": "Limelight (font, loaded from Google Fonts)", "source": "https://fonts.google.com/specimen/Limelight", "license": "OFL-1.1", "author": "Nicole Fally, Sorkin Type", "paths": ["index.html"] },
+  { "name": "Alegreya (font, loaded from Google Fonts)", "source": "https://fonts.google.com/specimen/Alegreya", "license": "OFL-1.1", "author": "Juan Pablo del Peral, Huerta Tipografica", "paths": ["index.html"] },
+  { "name": "Sculta (build tool only, not in the game)", "source": "npm sculta-3d", "license": "GPL-3.0", "author": "Sculta authors", "paths": ["tools/", "models/"] }
+]

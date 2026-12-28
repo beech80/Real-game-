@@ -1,0 +1,5 @@
+const doll = { edge: .5, ao: .16, bevel: 0, together: true };
+const RULES = ['Head', 'Neck', 'Che', 'Pel', 'Torso', 'Hips', 'Sword', 'Rib', 'Skirt', 'Cape', ...['Ua', 'Fa', 'Ha', 'Sl', 'Th', 'Sh', 'Ft', 'Lg'].flatMap((k) => [k + 'R', k + 'L'])];
+export default { mats: ['porc', 'face', 'hair', 'cloth1', 'cloth2', 'cloth3', 'lace', 'trim', 'leath', 'blade', 'wood', 'snow', 'velvet', 'gilt', 'iron', 'glow'], emissive: ['glow'],
+  files: { seven: doll, under: doll, twins: doll, captain: doll, first: doll, puppet: doll, oskar: doll, stage: { edge: 1.1, edges: { prosc: 2.6 }, ao: .7, bevel: .03 }, nature: { edge: 2, edges: { ridge: 14 }, ao: .9, bevel: 0 } }, organic: { bank: { amp: .30, freq: .75, edge: .30, oct: 5 } },
+  lod: { ...Object.fromEntries([...'sutcfmo'].flatMap((p) => RULES.map((r) => [p + r, .16]))), prosc: .42, bank: .3, ridge: .3, treeA: .33, treeB: .33, chand: .36, drapeA: .4, drapeB: .5, glass: .26, ship: .4, walk: .35, lamp: .4, post: .4, handL: .3, handR: .3, wave: .4, swag: .45, foot: .5 } };

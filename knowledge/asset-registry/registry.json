@@ -1016,6 +1016,168 @@
       "shippable": true,
       "date": "2026-12-28",
       "notes": "Also https://fonts.google.com/specimen/Homemade+Apple"
+    },
+    {
+      "id": "AST-0057",
+      "name": "GOLDSEAM: Poly Haven dark_wooden_planks",
+      "kind": "texture",
+      "paths": [
+        "proto/goldseam/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/dark_wooden_planks",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0058",
+      "name": "GOLDSEAM: Poly Haven snow_02",
+      "kind": "texture",
+      "paths": [
+        "proto/goldseam/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/snow_02",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0059",
+      "name": "GOLDSEAM: Poly Haven velour_velvet",
+      "kind": "texture",
+      "paths": [
+        "proto/goldseam/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/velour_velvet",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0060",
+      "name": "GOLDSEAM: Poly Haven floral_jacquard",
+      "kind": "texture",
+      "paths": [
+        "proto/goldseam/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/floral_jacquard",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0061",
+      "name": "GOLDSEAM: Poly Haven bark_brown_02",
+      "kind": "texture",
+      "paths": [
+        "proto/goldseam/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/bark_brown_02",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0062",
+      "name": "GOLDSEAM: Poly Haven kloppenheim_02_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/goldseam/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/kloppenheim_02_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0063",
+      "name": "GOLDSEAM: Poly Haven qwantani_moonrise_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/goldseam/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/qwantani_moonrise_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0064",
+      "name": "GOLDSEAM: models",
+      "kind": "mesh",
+      "paths": [
+        "proto/goldseam/models"
+      ],
+      "source": "original",
+      "source_ref": "Sculta scripts in proto/goldseam/models",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "Sculta (pipeline tool only, not bundled)",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": ""
+    },
+    {
+      "id": "AST-0065",
+      "name": "GOLDSEAM: shaders, sound, story and code",
+      "kind": "shader",
+      "paths": [
+        "proto/goldseam/src"
+      ],
+      "source": "original",
+      "source_ref": "written for GOLDSEAM",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "hand-written GLSL, WebAudio and JavaScript",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "three.js (MIT) is bundled with its notice."
     }
   ]
 }

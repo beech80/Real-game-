@@ -1,0 +1,3 @@
+// How many tries does each duel take, with the help a player gets after each loss?  node tests/campaign.mjs
+import { duel, step, bot, tally, FOES, BOONS } from '../src/sim.js';
+for (const sk of [.7, .45, .3]) for (let ch = 0; ch < 5; ch++) { const N = 40, tries = []; for (let k = 0; k < N; k++) { let n = 0; for (; n < 25; n++) { const S = duel(ch, { seed: k * 31 + n + 1, mercy: n }), m = { skill: sk }; for (let i = 0; i < 24000 && S.phase === 'fight'; i++) { bot(S, m, 1 / 60); step(S, 1 / 60); } if (S.phase === 'win') break; } tries.push(n + 1); } tries.sort((a, b) => a - b); console.log(sk, FOES[ch].id.padEnd(8), 'usual tries', tries[N >> 1], ' unlucky', tries[Math.floor(N * .9)]); }
