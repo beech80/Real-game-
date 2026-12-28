@@ -36,6 +36,7 @@ import { Voice, Brain, askNPC } from './voice.js';
 import { buildInterior, BUILDING_ROOMS, ROOM } from './interiors.js';
 import { MapView } from './mapview.js';
 import { installEvents } from './events.js';
+import { Explore, AREAS } from './explore.js';
 import { scatterFlora, updateLook, inkEdges } from './lookfx.js';
 import { Nature } from './nature.js';
 import { schoolFromLink, enableSchool, teacherDashboard, assignFromLink, setAssignment } from './school.js';
@@ -402,6 +403,8 @@ async function startGameInner(state, isNew) {
       tutorialTick({ playing: !busy(), moved, dialog, activity, phone: !!game.state.flags.phone, busyOther: sheet && !activity });
     } catch (e) {} }, 600); }
   $('#btn-voice').onclick = () => { if (mode === 'play' && !busy()) voicePanel(); };
+  input.canInteract = () => mode !== 'play' || busy() || !!nearest;
+  input.onJump = () => { if (mode === 'play' && !busy()) player.jump(); }; input.onRide = () => { if (mode === 'play' && !busy() && explore) explore.toggleRide(); };
   $('#btn-sprint').onclick = (e) => { input.sprintLatch = !input.sprintLatch; e.currentTarget.classList.toggle('on', input.sprintLatch); };
   startLoader(true, 0.35, 'Meeting the residents…');
   await spawnStoryNPCs();
@@ -933,6 +936,14 @@ async function exitApartment() {
 
 // ------------------------------------------------------------------------------------------ interactions
 let nearest = null;
+let explore = null;   // stars, viewpoints, side goals, street moments and the scooter (explore.js)
+function exploreTick(dt, playing, s, area, DD, gfn) {
+  if (s.chapter === 'prologue' || !player) return;
+  try {
+    if (!explore || explore.player !== player) { explore = new Explore({ scene, player, sfx: (n) => audio.play(n), tap: (f, ms) => { rumble(f, ms); buzz(ms); } }); player.onLand = () => { audio.play('step'); rumble(0.15, 30); buzz(10); }; }
+    explore.update(dt, { s, G: game, playing: playing && mode === 'play' && fcam.mode === 'follow', area, ox: DD ? DD.def.ox : 0, coll: DD ? DD.coll : coll, ground: gfn, bounds: DD ? (p) => clampToWalk(p, DD.walk) : boundsFn });
+  } catch (e) { if (!exploreTick.warned) { exploreTick.warned = true; console.warn('explore off', e); } }
+}
 const near = (o, r) => o && Math.hypot(o.x - player.pos.x, o.y - player.pos.y) < r;
 function findInteraction() {
   const s = game.state, where = s.location, P = player.pos;
@@ -954,6 +965,7 @@ function findInteraction() {
     for (const pt of D.points) { const d = Math.hypot(pt.x - P.x, pt.y - P.y); if (d < 2.6 && d < bd) { const it = game.districtInteraction(where, pt); if (it) { best = it; bd = d; } } }
     for (const f of D.friends) if (near(f.pos, 2.4)) best = f.advId ? { label: `Talk to ${f.name}`, run: () => game.advTalk(f.advId), npc: f } : { label: `Talk to ${f.name}`, run: () => game.talkFriend(f.name, f.role), npc: f };
     const M = s.mission; if (M && M.loc === where && near({ x: D.def.ox + M.x, y: M.y }, 2.4)) best = { label: M.label, run: () => game.missionArrive() };
+    if (!best && explore) best = explore.interaction();
     if (!best && pet && near(pet.pos, 2)) best = { label: `Play with ${s.pet.name}`, run: () => game.petCare('play') };
     return best;
   }
@@ -985,6 +997,7 @@ function findInteraction() {
   if (near(npcs.Dee && npcs.Dee.pos, 2)) best = best || { label: 'Talk to Dee', run: () => askNPC(game, { name: 'Dee' }), npc: npcs.Dee };
   for (const n of Object.values(npcs)) if (n.advId && !n.hidden && near(n.pos, 2.4)) best = { label: `Talk to ${n.name}`, run: () => game.advTalk(n.advId), npc: n };
   if (s.mission && s.mission.loc === 'district' && near(s.mission, 2.6)) best = { label: s.mission.label, run: () => game.missionArrive() };
+  if (!best && explore) best = explore.interaction();
   if (!best && pet && near(pet.pos, 1.8)) best = { label: `Play with ${s.pet.name}`, run: () => game.petCare('play') };
   return best;
 }
@@ -996,12 +1009,12 @@ function faceNPC(n) {
   const two = fcam.startTalk(player.ch.root, n.ch && n.ch.root);   // both of you in the picture; if there is no room, a close view from behind
   fcam.yaw = -player.heading + (fcam.first ? 0 : 0.45); if (!two) { fcam.pitch = 0.18; fcam.dist = Math.min(fcam.dist, 4.2); }
 }
-const buzz = (p) => { try { if (p && navigator.vibrate && !((game && game.state.settings) || {}).calm && !isCalm()) navigator.vibrate(p); } catch (e) {} };   // a tiny tap you can feel (phones that support it)
+const buzz = (p) => { try { if (p && navigator.vibrate && controlPrefs().rumble && !((game && game.state.settings) || {}).calm && !isCalm()) navigator.vibrate(p); } catch (e) {} };   // a tiny tap you can feel (phones that support it)
 async function doInteract() {
   buzz(8);
   if (mode === 'mini' && petCourse && document.querySelector('#minihud.pet:not([hidden])')) { if (petCourse.cue()) audio.play('good'); return; }   // Space / E / controller A cue your pet too
   if (mode !== 'play' || busy() || !nearest) return;
-  audio.play('click');
+  audio.play('click'); if (explore) explore.ride(false);
   if (nearest.npc) faceNPC(nearest.npc);
   game.busy = true; input.enabled = false; UI.interact(null);
   try { await nearest.run(); } finally { fcam.endTalk(); game.busy = false; input.enabled = true; }
@@ -1152,7 +1165,7 @@ function loop(now) {
     autoWalk(dt);
     if (!busy()) for (let left = dt; left > 1e-4; left -= 0.034) player.update(Math.min(left, 0.034), input, fcam, IR ? IR.coll : apt ? aptColl : club ? clubColl : DD ? DD.coll : coll, gfn, IR ? IR.bounds : apt ? W.data.apartment.bounds : club ? W.club.bounds : DD ? (p) => clampToWalk(p, DD.walk) : boundsFn);
     else player.ch.locomote(0, dt);
-    if (apt) player.ch.root.position.y = -500 + player.h;
+    if (apt) player.ch.root.position.y = -500 + player.h + player.air;
   }
   player.ch.update(dt);
   for (const m of members) m.update(dt);
@@ -1205,6 +1218,7 @@ function loop(now) {
     for (const n of Object.values(npcs)) n.update(dt, player.pos, camera.position);
   }
   if (mode === 'play') storyTriggers();
+  exploreTick(dt, playing, s, apt || club || IR || inFreshMart(player.pos) ? null : DD ? s.location : wild ? 'wild' : 'start', DD, gfn);
   lampsUpdate();
   if (mode === 'play') {
     UI.updateHUD(s);
@@ -1267,6 +1281,7 @@ window.REAL = {
   camBench: (n = 40) => { const L = camBlockers(), o = fcam.target.clone(), d = new THREE.Vector3(); let a = 0, b = 0, off = 0; for (let i = 0; i < n; i++) { const y = i * 2.4, e = 0.05 + (i % 7) * 0.12; d.set(Math.sin(y) * Math.cos(e), Math.sin(e), Math.cos(y) * Math.cos(e)); let t = performance.now(); camRay.set(o, d); camRay.near = 0.25; camRay.far = 9; const h = camRay.intersectObjects(L, false)[0]; a += performance.now() - t; t = performance.now(); const q = solidRay.cast(o, d, 0.25, 9, L); b += performance.now() - t; if (Math.abs((h ? h.distance : 99) - (q < Infinity ? q : 99)) > 0.01) off++; } return { meshes: L.length, plain: +(a / n).toFixed(3), tree: +(b / n).toFixed(3), off, ...solidRay.stats, left: solidRay.queue.length }; },
   camCheck: () => { const t = fcam.target.clone(), c = camera.position.clone(), dir = t.clone().sub(c), len = dir.length(); camRay.set(c, dir.normalize()); camRay.near = 0.05; camRay.far = Math.max(0.06, len - 0.35); const hit = camRay.intersectObjects(camBlockers(), false)[0]; camRay.near = 0.25; const n = t.project(camera); return { dist: +len.toFixed(2), blocked: !!hit, onScreen: Math.abs(n.x) < 1 && Math.abs(n.y) < 1 && n.z < 1, where: game.state.location }; },
   say: (who, text, choices) => UI.say(who, text, choices),
+  explore: () => explore, exploreAreas: () => AREAS, player: () => player,
   teleportXY(x, y) { player.pos = { x, y }; player.apply(); },
   npcPos: (n) => npcs[n] && !npcs[n].hidden && { ...npcs[n].pos },
   wildSign: (i) => ({ ...W.wild.signs[i] }), club: () => ({ ...CLUB }),
