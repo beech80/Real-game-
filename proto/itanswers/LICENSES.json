@@ -1,0 +1,162 @@
+[
+ {
+  "name": "black_walnut_veneer_01",
+  "source": "https://polyhaven.com/a/black_walnut_veneer_01",
+  "license": "CC0-1.0",
+  "author": "Jenelle van Heerden (Poly Haven)",
+  "paths": [
+   "proto/itanswers/assets/l0_a.jpg",
+   "proto/itanswers/assets/l0_b.jpg"
+  ]
+ },
+ {
+  "name": "velour_velvet",
+  "source": "https://polyhaven.com/a/velour_velvet",
+  "license": "CC0-1.0",
+  "author": "colormass, Rico Cilliers (Poly Haven)",
+  "paths": [
+   "proto/itanswers/assets/l1_a.jpg",
+   "proto/itanswers/assets/l1_b.jpg"
+  ]
+ },
+ {
+  "name": "dirty_carpet",
+  "source": "https://polyhaven.com/a/dirty_carpet",
+  "license": "CC0-1.0",
+  "author": "Rohit Seervi (Poly Haven)",
+  "paths": [
+   "proto/itanswers/assets/l2_a.jpg",
+   "proto/itanswers/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "decrepit_wallpaper",
+  "source": "https://polyhaven.com/a/decrepit_wallpaper",
+  "license": "CC0-1.0",
+  "author": "Rob Tuytel (Poly Haven)",
+  "paths": [
+   "proto/itanswers/assets/l3_a.jpg",
+   "proto/itanswers/assets/l3_b.jpg"
+  ]
+ },
+ {
+  "name": "brown_leather",
+  "source": "https://polyhaven.com/a/brown_leather",
+  "license": "CC0-1.0",
+  "author": "Rob Tuytel (Poly Haven)",
+  "paths": [
+   "proto/itanswers/assets/l4_a.jpg",
+   "proto/itanswers/assets/l4_b.jpg"
+  ]
+ },
+ {
+  "name": "painted_plaster_wall",
+  "source": "https://polyhaven.com/a/painted_plaster_wall",
+  "license": "CC0-1.0",
+  "author": "Amal Kumar (Poly Haven)",
+  "paths": [
+   "proto/itanswers/assets/l5_a.jpg",
+   "proto/itanswers/assets/l5_b.jpg"
+  ]
+ },
+ {
+  "name": "warm_restaurant_night (captured light)",
+  "source": "https://polyhaven.com/a/warm_restaurant_night",
+  "license": "CC0-1.0",
+  "author": "Greg Zaal, Jarod Guest (Poly Haven)",
+  "paths": [
+   "proto/itanswers/assets/sky_lounge.jpg",
+   "proto/itanswers/assets/skies.json"
+  ]
+ },
+ {
+  "name": "blaubeuren_church_square (captured light)",
+  "source": "https://polyhaven.com/a/blaubeuren_church_square",
+  "license": "CC0-1.0",
+  "author": "Andreas Mischok (Poly Haven)",
+  "paths": [
+   "proto/itanswers/assets/sky_night.jpg",
+   "proto/itanswers/assets/skies.json"
+  ]
+ },
+ {
+  "name": "Guest models (ambrose and odile)",
+  "source": "Reused from proto/accomplice (proto/accomplice/models/ambrose.sculta and odile.sculta); modelled in-house with Sculta. No generated or bought meshes.",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/accomplice/models/ambrose.sculta",
+   "proto/accomplice/models/odile.sculta",
+   "proto/itanswers/gen"
+  ]
+ },
+ {
+  "name": "Desk, hotel model, corridor, board and props",
+  "source": "Modelled in-house with Sculta from the tools here.",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/itanswers/models",
+   "proto/itanswers/gen",
+   "proto/itanswers/tools/rooms.mjs",
+   "proto/itanswers/tools/shape.mjs",
+   "proto/itanswers/tools/pack.mjs",
+   "proto/itanswers/tools/squeeze.py"
+  ]
+ },
+ {
+  "name": "Story, words, code, shaders, music and sound (synthesised at run time)",
+  "source": "Written in-house",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/itanswers/src",
+   "proto/itanswers/index.html",
+   "proto/itanswers/tools",
+   "proto/itanswers/tests"
+  ]
+ },
+ {
+  "name": "Studio game kit (renderer, DOM and phone helpers)",
+  "source": "Written in-house",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/kit/src"
+  ]
+ },
+ {
+  "name": "three.js",
+  "source": "https://github.com/mrdoob/three.js",
+  "license": "MIT",
+  "author": "three.js authors",
+  "paths": [
+   "proto/itanswers/dist/main.js"
+  ]
+ },
+ {
+  "name": "Limelight (font, loaded from Google Fonts, not embedded)",
+  "source": "https://fonts.google.com/specimen/Limelight",
+  "license": "OFL-1.1",
+  "author": "Nicole Fally, Sorkin Type",
+  "paths": [
+   "proto/itanswers/index.html"
+  ]
+ },
+ {
+  "name": "Alegreya Sans (font, loaded from Google Fonts, not embedded)",
+  "source": "https://fonts.google.com/specimen/Alegreya+Sans",
+  "license": "OFL-1.1",
+  "author": "Juan Pablo del Peral, Huerta Tipografica",
+  "paths": [
+   "proto/itanswers/index.html"
+  ]
+ },
+ {
+  "name": "Sculta (modelling tool only; not in the game download)",
+  "source": "Pipeline tool",
+  "license": "GPL-3.0",
+  "author": "Sculta authors",
+  "paths": []
+ }
+]
