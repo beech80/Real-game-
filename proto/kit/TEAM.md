@@ -10,3 +10,16 @@
    - Before starting a new step, `db_list` or `db_get` for orders is not needed: the Producer passes on what the director asks.
    - Report only what is true. If something fails, write that. If HQ does not answer, carry on with the game.
 6. Finish with a short report: what is done, test output, what does not work or is weak, download size, triangles and draw calls, and what you would do next. Your work is then reviewed by someone else.
+
+## The surprise bar (director's order: "more interesting and creative")
+
+Good looks and a working loop are not enough. Before you build, write `SURPRISES.md` in your game folder, and meet it in the finished game:
+
+1. **The one-breath test.** The hook in one sentence that makes a stranger say "wait, what?". If the game still works without that idea, the idea is decoration: push it into the rules.
+2. **Every chapter changes the rules once,** and has one moment players would tell a friend about. List them. No chapter may be the previous one with more enemies.
+3. **The player causes it.** The best moments come from something the player does with the signature mechanic, not from a cutscene.
+4. **Cut the first idea.** For each chapter write three ideas, throw away the obvious one, and build the strangest one that is still clear on a phone.
+5. **People, not lore.** Characters want something, are funny, and react to what the player just did.
+6. **One quiet moment** with nothing to win, that is worth staying for.
+7. **Small secrets.** At least five things that reward poking at the world.
+8. The first 30 seconds show the hook in play, without a page of text.
