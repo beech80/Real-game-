@@ -1,0 +1,3 @@
+import { open } from '../../kit/tests/page.mjs'; import { readFileSync } from 'node:fs'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
+const dir = join(dirname(fileURLToPath(import.meta.url)), '..'), [name = 'a', w = 1280, hh = 720, js = ''] = process.argv.slice(2), p = await open(dir, { w: +w, h: +hh, init: readFileSync(join(dir, 'tests/mock.js'), 'utf8') });
+try { console.log(await p.pg.evaluate(`(async()=>{const h=__h; await new Promise(r=>setTimeout(r,300)); ${js}; h.snap(); return JSON.stringify(h.G.stats)})()`)); } catch (e) { p.errs.push(e.message); } await p.shot(join(dir, 'tests/out', name + '.png')); console.log([...new Set(p.errs)].join('\n').slice(0, 4000) || 'no errors'); await p.close();

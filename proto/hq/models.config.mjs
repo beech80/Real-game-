@@ -1,0 +1,3 @@
+export default { mats: ['brick', 'concrete', 'wood', 'iron', 'cloth', 'skin', 'hair', 'trouser', 'leather', 'white', 'gloss', 'glow', 'leaf', 'brass', 'rug', 'lip'], emissive: ['glow'],
+  files: { room: { edge: 1.2, ao: 2.2, bevel: .05, edges: { wall: 2.2, end: 1.2, floor: 4, truss: 2.5, front: 2, roof: 3 } }, props: { edge: .5, ao: .7, bevel: .03, edges: { desk: 1, screen: 2.5, rugs: 3, shelf: 1, board: 2, plant: 1 } }, people: { edge: .2, ao: .25, bevel: 0 }, icons: { edge: .3, ao: .4, bevel: .02 } },
+  pivots: { head: [0, 0, 1.46], torso: [0, 0, .95], uarmL: [-.19, 0, 1.40], uarmR: [.19, 0, 1.40], farm: [0, 0, 1], thigh: [0, 0, 1], shin: [0, 0, 1], hairA: [0, 0, 1.46], hairB: [0, 0, 1.46], hairC: [0, 0, 1.46], hairD: [0, 0, 1.46], glasses: [0, 0, 1.46] } };

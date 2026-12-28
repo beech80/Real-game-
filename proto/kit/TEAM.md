@@ -1,0 +1,12 @@
+# Working on a game team
+
+1. Read `proto/kit/GUIDE.md`, your game's `BRIEF.md`, `proto/kit-demo/`, then the kit source you use. `proto/helioclast/` is a finished game to learn structure from (input, HUD, menus, tests).
+2. Order of work: rules (`sim.js`) with tests; models; first playable; look at stills; story and menus; sound and music; polish passes. Get to playable early, then use most of the effort on the look and feel.
+3. **A finished game** has: title screen with a live 3D scene, all chapters with their story, pause, settings (sound, sensitivity or equivalent, quality Auto/High/Low), saved progress, chapter select once reached, an ending with credits, and works in portrait and landscape by touch, plus a keyboard fallback. Respect safe areas (`env(safe-area-inset-*)`). First input starts the audio.
+4. **Proof:** Node rules tests pass; a touch smoke test plays the real page with no console errors in portrait 390x844 and landscape 844x390, reaches each chapter and the ending (test hooks may set the state, but input must be real touches for the core verbs); stills of every chapter in both shapes, which you have looked at critically and improved at least three times.
+5. **Report to Studio HQ** (the director watches it live). Artifact slug `4e46dee3-eb49-43eb-810c-567e1d43f863`. Load the tools with ToolSearch `select:mcp__claude-artifacts__db_write,mcp__claude-artifacts__db_get,mcp__claude-artifacts__upload_asset`. At each real step (about every 10-15 minutes, not more often):
+   - `db_write` with two ops: `merge` `agents/<id>` `{status: "working"|"blocked"|"done", task: "<what you are doing now, plain words, under 70 characters>", progress: <honest 0-100>, t: <epoch ms>}` with `ifVersion` from your last write or a `db_get`; and `set` `log/<id>-<3-digit number>` `{agent: "<id>", text: "<what was just finished, or what went wrong, one plain sentence>", t: <epoch ms>}`.
+   - When you have a new still that you are proud of (real game image, no mock-ups): make a JPEG at most 960 px wide, `upload_asset`, then `merge` `{shot: "<opaque_id>"}` into both `agents/<id>` and `games/<id>`.
+   - Before starting a new step, `db_list` or `db_get` for orders is not needed: the Producer passes on what the director asks.
+   - Report only what is true. If something fails, write that. If HQ does not answer, carry on with the game.
+6. Finish with a short report: what is done, test output, what does not work or is weak, download size, triangles and draw calls, and what you would do next. Your work is then reviewed by someone else.
