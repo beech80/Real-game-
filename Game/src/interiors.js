@@ -79,7 +79,7 @@ export function buildInterior(key, name, ox, textures, kit = null) {
   for (const x of [-5.5, 5.5]) box(2.6, 0.05, 1.8, mat('MAT_I_WindowEmit', 0xdbe9ff, { emissive: 0xcfe2ff, ei: 1.2 }), x, 0.02, 1.1);
   // back-wall sign with the building's name
   const st = textTexture([name], { w: 1024, h: 160, bg: '#' + accent.toString(16).padStart(6, '0'), border: '#ffffff', font: 'bold 72px "Barlow Condensed", Arial' });
-  add(new THREE.PlaneGeometry(7, 1.1), new THREE.MeshStandardMaterial({ map: st, emissive: 0xffffff, emissiveMap: st, emissiveIntensity: 0.35 }), 0, D - 0.04, 3.1, Math.PI, loose);
+  add(new THREE.PlaneGeometry(7, 1.1), new THREE.MeshStandardMaterial({ map: st, emissive: 0xffffff, emissiveMap: st, emissiveIntensity: 0.35 }), 0, D - 0.12, 3.1, 0, loose);
   // the counter with the staff member behind it
   solid(5, 0.8, 1.05, acc, 0, 9.6); box(5.3, 1.0, 0.06, type === 'bank' ? mat('MAT_I_Marble', 0xf2ede4, { rough: 0.1 }) : woodM, 0, 9.6, 1.05);
   points.push({ act: 'counter', x: ox, y: 8.6, label: name });

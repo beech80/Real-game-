@@ -1194,7 +1194,7 @@ function loop(now) {
     if (!fcam.first && m.position.distanceToSquared(camera.position) < 90) for (const k of [0, 0.35]) { carV.lerpVectors(camera.position, player.ch.root.position, k); carV.y = camera.position.y + (player.ch.root.position.y + 1 - camera.position.y) * k; m.worldToLocal(carV); if (Math.abs(carV.x) < u.W / 2 + 0.5 && Math.abs(carV.z) < u.L / 2 + 0.6 && carV.y < (u.L > 6 ? 3.6 : 2.1)) hit = true; }
     if (hit) { u.camHidden = true; m.visible = false; } else if (u.camHidden) { u.camHidden = false; m.visible = true; } }
   engine.setTime(IR ? 12.5 : apt ? Math.min(Math.max(s.time, 6), 23.9) : s.time % 24, apt ? new THREE.Vector3(0, -500, 0) : focus);
-  if (IR) { engine.sun.intensity *= 0.4; engine.renderer.toneMappingExposure *= 0.9; }
+  if (IR) { engine.sun.intensity *= 0.4; engine.hemi.intensity *= 0.5; engine.renderer.toneMappingExposure *= 0.86; }   // softer than noon outside
   engine.updateFx(dt, { indoor: !!(IR || apt || club), weather: s.weather || 'clear', day: s.day, cover: !DD && inFreshMart(player.pos), ground: gfn });   // rain and drifting leaves
   if (s.weather === 'rain' && !IR && !apt) { engine.sun.intensity *= 0.55; engine.hemi.intensity *= 0.85; }   // an overcast sky
   if (IR && IR.npc) IR.npc.update(dt, player.pos, camera.position);
