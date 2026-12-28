@@ -1,0 +1,58 @@
+// Sculta sources -> compact meshes.  SCULTA=path/to/sculta.mjs node ../kit/tools/build-models.mjs <game dir> [file ...]
+// Reads <game>/models.config.mjs: export default { mats: ['name', ...], pivots: {group:[x,y,z] /*Sculta coords*/}, files: { name: { edge, ao, bevel, together } },
+//   organic: { group: { amp, freq, edge, oct } } /* noise-displaced rock */, lod: { group: ratio } /* adds groupF, a simplified copy */ }
+// Part names are "<group>_<detail>"; parts merge by group. Bakes ray-traced AO and bevel edge wear per vertex. Each file is cached by content hash.
+import { execFileSync } from 'node:child_process'; import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os'; import { join, dirname, resolve } from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
+import { BufferGeometry, BufferAttribute, Vector3, Matrix3, Matrix4, Quaternion, Ray, DoubleSide } from 'three';
+import { MeshBVH } from 'three-mesh-bvh'; import { MeshoptSimplifier } from 'meshoptimizer';
+await MeshoptSimplifier.ready;
+const kit = join(dirname(fileURLToPath(import.meta.url)), '..'), root = resolve(process.argv[2] || '.'), cfg = (await import(pathToFileURL(join(root, 'models.config.mjs')))).default, only = process.argv.slice(3), cache = join(kit, 'cache'); mkdirSync(cache, { recursive: true });
+const MATS = cfg.mats, pivots = cfg.pivots || {}, lib = existsSync(join(root, 'models/_lib.sculta')) ? readFileSync(join(root, 'models/_lib.sculta'), 'utf8') : '';
+function sculta(name) {
+  const src = lib + '\n' + readFileSync(join(root, `models/${name}.sculta`), 'utf8'), h = createHash('sha1').update(src).digest('hex').slice(0, 16), glb = join(cache, h + '.glb'); if (existsSync(glb)) return [glb, h];
+  const f = join(tmpdir(), h + process.pid + '.sculta'), tmp = glb + process.pid + '.glb'; writeFileSync(f, src); const S = process.env.SCULTA;
+  execFileSync(S ? 'node' : 'npx', [...(S ? [S] : ['-y', 'sculta-3d@0.4.7']), 'eval', '--strict', '--scene', '--out', tmp, f], { stdio: ['ignore', 'ignore', 'inherit'] }); writeFileSync(glb, readFileSync(tmp)); rmSync(tmp); rmSync(f); return [glb, h];
+}
+function readGlb(p) {
+  const b = readFileSync(p), jl = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + jl)), bin = b.subarray(20 + jl + 8), parts = [];
+  const acc = (i) => { const a = j.accessors[i], v = j.bufferViews[a.bufferView], n = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[a.type] * a.count, T = { 5126: Float32Array, 5125: Uint32Array, 5123: Uint16Array }[a.componentType], o = (v.byteOffset || 0) + (a.byteOffset || 0); return new T(bin.buffer.slice(bin.byteOffset + o, bin.byteOffset + o + n * T.BYTES_PER_ELEMENT)); };
+  for (const n of j.nodes) { if (n.mesh === undefined) continue; for (const pr of j.meshes[n.mesh].primitives) {
+    const m4 = new Matrix4().compose(new Vector3(...(n.translation || [0, 0, 0])), new Quaternion(...(n.rotation || [0, 0, 0, 1])), new Vector3(...(n.scale || [1, 1, 1]))), m3 = new Matrix3().getNormalMatrix(m4), v = new Vector3(), P = acc(pr.attributes.POSITION), N = acc(pr.attributes.NORMAL);
+    for (let i = 0; i < P.length; i += 3) { v.fromArray(P, i).applyMatrix4(m4).toArray(P, i); v.fromArray(N, i).applyMatrix3(m3).normalize().toArray(N, i); }
+    const mn = pr.material === undefined ? '' : j.materials[pr.material].name, m = MATS.findIndex((x) => mn === x || mn.split(/[ _:.]/)[0] === x); if (m < 0) throw new Error(`${p}: part ${n.name} has unknown material "${mn}"`); parts.push({ name: n.name, P, N, m, I: pr.indices === undefined ? Uint32Array.from({ length: P.length / 3 }, (_, i) => i) : acc(pr.indices) }); } }
+  return parts;
+}
+const A = new Vector3(), B = new Vector3(), C = new Vector3(), D = new Vector3();
+function tris(parts, bevel) { const T = []; for (const p of parts) {
+    const key = (i) => `${Math.round(p.P[i * 3] * 2e3)},${Math.round(p.P[i * 3 + 1] * 2e3)},${Math.round(p.P[i * 3 + 2] * 2e3)}`, fn = [], ed = new Map();
+    for (let t = 0; t < p.I.length; t += 3) { A.fromArray(p.P, p.I[t] * 3); B.fromArray(p.P, p.I[t + 1] * 3); C.fromArray(p.P, p.I[t + 2] * 3); const n = B.clone().sub(A).cross(D.copy(C).sub(A)); fn.push({ n: n.clone().normalize(), a: n.length() }); const k = [0, 1, 2].map((q) => key(p.I[t + q])); for (let q = 0; q < 3; q++) { const a = k[q], b = k[(q + 1) % 3], e = a < b ? a + '|' + b : b + '|' + a; (ed.get(e) || ed.set(e, []).get(e)).push(t / 3); } }
+    for (let t = 0; t < p.I.length; t += 3) { const id = [p.I[t], p.I[t + 1], p.I[t + 2]], V = id.map((i) => new Vector3().fromArray(p.P, i * 3)), N = id.map((i) => new Vector3().fromArray(p.N, i * 3)), L = [0, 1, 2].map((q) => V[q].distanceTo(V[(q + 1) % 3])), f = fn[t / 3], alt = f.a / Math.max(...L); let bends = 0; if (f.a < 1e-12) continue;
+      if (alt < bevel) for (let q = 0; q < 3; q++) { const a = key(id[q]), b = key(id[(q + 1) % 3]), o = ed.get(a < b ? a + '|' + b : b + '|' + a).find((x) => x !== t / 3); if (o !== undefined) { const d = fn[o].n.dot(f.n); if (d < .94 && d > .2) bends++; } } T.push({ V, N, m: p.m, w: bends ? 1 : 0 }); } } return T; }
+function subdivide(T, max) { const o = [], st = [...T]; let guard = 0; while (st.length && guard++ < 6e5) { const t = st.pop(); let bi = 0, bl = 0; for (let q = 0; q < 3; q++) { const l = t.V[q].distanceTo(t.V[(q + 1) % 3]); if (l > bl) { bl = l; bi = q; } } if (bl <= max) { o.push(t); continue; }
+    const a = bi, b = (bi + 1) % 3, c = (bi + 2) % 3, mv = t.V[a].clone().lerp(t.V[b], .5), mn = t.N[a].clone().add(t.N[b]).normalize(); st.push({ V: [t.V[a], mv, t.V[c]], N: [t.N[a], mn, t.N[c]], m: t.m, w: t.w }, { V: [mv, t.V[b], t.V[c]], N: [mn, t.N[b], t.N[c]], m: t.m, w: t.w }); } return o; }
+// ridged value noise for organic displacement
+const hsh = (x, y, z) => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 2147483647) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; }, sm = (t) => t * t * (3 - 2 * t);
+const vn = (x, y, z) => { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), u = sm(x - i), v = sm(y - j), w = sm(z - k), L = (a, b, t) => a + (b - a) * t; return L(L(L(hsh(i, j, k), hsh(i + 1, j, k), u), L(hsh(i, j + 1, k), hsh(i + 1, j + 1, k), u), v), L(L(hsh(i, j, k + 1), hsh(i + 1, j, k + 1), u), L(hsh(i, j + 1, k + 1), hsh(i + 1, j + 1, k + 1), u), v), w); };
+const fbm = (p, f, o) => { let s = 0, a = .5; for (let i = 0; i < o; i++) { const n = vn(p.x * f + 31, p.y * f + 17, p.z * f + 5); s += a * (i ? 1 - Math.abs(2 * n - 1) - .5 : n - .5) * 2; a *= .5; f *= 2.07; } return s; };
+function organic(T, o) { T = subdivide(T, o.edge); const M = new Map(), K = (v) => `${Math.round(v.x * 1e3)},${Math.round(v.y * 1e3)},${Math.round(v.z * 1e3)}`; for (const t of T) { const n = t.V[1].clone().sub(t.V[0]).cross(D.copy(t.V[2]).sub(t.V[0])); for (const v of t.V) { const k = K(v), e = M.get(k) || M.set(k, { v: v.clone(), n: new Vector3(), m: new Vector3() }).get(k); e.n.add(n); } }
+  for (const e of M.values()) { e.n.normalize(); e.p = e.v.clone().addScaledVector(e.n, fbm(e.v, o.freq, o.oct || 5) * o.amp); } for (const t of T) { t.E = t.V.map((v) => M.get(K(v))); t.V = t.E.map((e) => e.p.clone()); const n = t.V[1].clone().sub(t.V[0]).cross(D.copy(t.V[2]).sub(t.V[0])); t.E.forEach((e) => e.m.add(n)); } for (const e of M.values()) e.m.normalize(); for (const t of T) { t.N = t.E.map((e) => e.m.clone()); delete t.E; } return T; }
+const bvhOf = (T) => { const p = new Float32Array(T.length * 9); T.forEach((t, i) => t.V.forEach((v, q) => v.toArray(p, i * 9 + q * 3))); const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(p, 3)); return new MeshBVH(g); };
+const NR = 48, RAYS = Array.from({ length: NR }, (_, i) => { const z = 1 - (i + .5) / NR * .98, r = Math.sqrt(1 - z * z), a = i * 2.39996; return new Vector3(r * Math.cos(a), r * Math.sin(a), z); });
+function bake(bvh, v, n, max) { const t = Math.abs(n.y) < .9 ? new Vector3(0, 1, 0) : new Vector3(1, 0, 0), x = t.clone().cross(n).normalize(), y = n.clone().cross(x), ray = new Ray(); let s = 0, w = 0; ray.origin.copy(v).addScaledVector(n, max * .008); for (const r of RAYS) { ray.direction.set(0, 0, 0).addScaledVector(x, r.x).addScaledVector(y, r.y).addScaledVector(n, r.z); const h = bvh.raycastFirst(ray, DoubleSide, 0, max); w += r.z; s += r.z * (h ? Math.pow(h.distance / max, .7) : 1); } return s / w; }
+const out = {}, chunks = []; let off = 0, total = 0; const push = (ta) => { const b = Buffer.from(ta.buffer, ta.byteOffset, ta.byteLength), o = off; chunks.push(b); off += b.length; const p = (4 - off % 4) % 4; if (p) { chunks.push(Buffer.alloc(p)); off += p; } return o; };
+const KH = createHash('sha1').update(readFileSync(fileURLToPath(import.meta.url))).digest('hex');
+for (const [f, o] of Object.entries(cfg.files)) {
+  if (only.length && !only.includes(f)) { /* still built, from cache when unchanged */ }
+  const [glb, h] = sculta(f), ck = join(cache, createHash('sha1').update(KH + h + JSON.stringify([o, pivots, MATS, cfg.organic, cfg.lod, cfg.emissive])).digest('hex').slice(0, 16) + '.json'); let R;
+  if (existsSync(ck)) R = JSON.parse(readFileSync(ck)); else { R = {};
+    const groups = {}; for (const p of readGlb(glb)) (groups[p.name.split('_')[0]] ||= []).push(p); const TT = Object.fromEntries(Object.entries(groups).map(([k, g]) => [k, cfg.organic?.[k] ? organic(tris(g, 0), cfg.organic[k]) : tris(g, o.bevel)])), all = o.together ? bvhOf(Object.values(TT).flat()) : null;
+    for (const [k, base] of Object.entries(TT)) { const T = cfg.organic?.[k] ? base : subdivide(base, o.edges?.[k] || o.edge), bvh = all || bvhOf(base), pv = pivots[k] ? new Vector3(pivots[k][0], pivots[k][2], -pivots[k][1]) : new Vector3(), map = new Map(), P = [], N = [], X = [], I = []; let S = 0;
+      for (const t of T) t.V.forEach((v, q) => { const n = t.N[q], key = [v.x, v.y, v.z].map((a) => Math.round(a * 4e3)).join() + '|' + [n.x, n.y, n.z].map((a) => Math.round(a * 40)).join() + t.m + t.w; let i = map.get(key); if (i === undefined) { i = P.length / 3; map.set(key, i); const a = (cfg.emissive || []).includes(MATS[t.m]) ? 1 : bake(bvh, v, n, o.ao), p = v.clone().sub(pv); P.push(p.x, p.y, p.z); S = Math.max(S, Math.abs(p.x), Math.abs(p.y), Math.abs(p.z)); N.push(n.x * 127, n.y * 127, n.z * 127, 0); X.push(a * 255, t.w * 255, t.m, 0); } I.push(i); });
+      const nv = P.length / 3; if (nv > 65535) throw new Error(k + ' too many verts'); const q = []; for (let i = 0; i < nv; i++) q.push(...[0, 1, 2].map((c) => Math.round(P[i * 3 + c] / S * 32767)), 0);
+      R[k] = { s: S, q, N: N.map(Math.round), X: X.map(Math.round), I }; const lr = cfg.lod?.[k]; if (lr) { const [J] = MeshoptSimplifier.simplifySloppy ? MeshoptSimplifier.simplify(Uint32Array.from(I), Float32Array.from(P), 3, Math.floor(I.length * lr / 3) * 3, .05, ['Permissive']) : [I]; R[k + 'F'] = { of: k, I: [...J] }; } }
+    writeFileSync(ck, JSON.stringify(R)); }
+  for (const k in R) { const g = R[k]; if (g.of) out[k] = { ...out[g.of], ni: g.I.length, i: push(Uint16Array.from(g.I)) }; else out[k] = { s: g.s, nv: g.q.length / 4, ni: g.I.length, p: push(Int16Array.from(g.q)), n: push(Int8Array.from(g.N)), x: push(Uint8Array.from(g.X)), i: push(Uint16Array.from(g.I)) }; total += g.I.length / 3; console.log(k.padEnd(12), out[k].nv, 'verts', g.I.length / 3, 'tris r', out[k].s.toFixed(2)); }
+}
+mkdirSync(join(root, 'gen'), { recursive: true }); const bin = Buffer.concat(chunks); writeFileSync(join(root, 'gen/models.js'), `export const META=${JSON.stringify(out)};\n`); writeFileSync(join(root, 'gen/models.bin'), bin); console.log('total', total, 'tris', (bin.length / 1024).toFixed(0), 'KB');

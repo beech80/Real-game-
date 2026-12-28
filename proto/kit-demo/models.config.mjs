@@ -1,0 +1,1 @@
+export default { mats: ['steel', 'rock', 'wood', 'paint', 'glow'], emissive: ['glow'], files: { props: { edge: .5, ao: 1.5, bevel: .1 } }, organic: { rock: { amp: .9, freq: .55, edge: .28, oct: 5 } }, lod: { rock: .3 } };

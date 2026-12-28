@@ -1,0 +1,4 @@
+dist/
+gen/
+tests/out/
+assets/
