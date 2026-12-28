@@ -32,9 +32,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const st = await ev(() => ({ btn: !document.getElementById('btn-calm').hidden, motion: document.body.classList.contains('a11y-calm'), music: window.REAL.game() && 1 }));
   if (!st.btn) fail('the 🌿 calm space button is not shown'); if (!st.motion) fail('calm & clear should also reduce motion');
   // the calm space pauses the game
-  const t0 = await ev(() => window.REAL.state.time);
-  await p.click('#btn-calm'); await p.waitForSelector('.calm-room', { timeout: 30000 }); await sleep(5000); await shot('2_calm_space');
-  const t1 = await ev(() => window.REAL.state.time); if (Math.abs(t1 - t0) > 0.01) fail(`game time moved while in the calm space (${t0} → ${t1})`);
+  // the clock is read once the calm space is open (the tap itself can take a second on a slow computer), then must stand still
+  const tap = await ev(() => window.REAL.state.time);
+  await p.click('#btn-calm'); await p.waitForSelector('.calm-room', { timeout: 30000 }); const t0 = await ev(() => window.REAL.state.time); await sleep(5000); await shot('2_calm_space');
+  const t1 = await ev(() => window.REAL.state.time); console.log('clock: before the tap', tap, '| open', t0, '| 5 s later', t1); if (Math.abs(t1 - t0) > 0.001) fail(`game time moved while in the calm space (${t0} → ${t1})`);
   const circle = await ev(() => getComputedStyle(document.querySelector('.calm-circle')).animationDuration); if (circle !== '8s') fail('the breathing circle should move slowly (8s), got ' + circle);
   await p.click('.calm-room button.primary'); await sleep(800);
   if (await p.isVisible('.calm-room')) fail('“I’m ready” did not close the calm space');

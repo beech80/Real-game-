@@ -8,9 +8,20 @@ const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1
 const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayKey(d); };
 export const streakBonus = (n) => Math.min(50, 5 + (n - 1) * 5);
 
+/** the learning streak's own place in the save. (1.18 kept it in s.streak, which belongs to the daily goals' calendar in
+ *  rewards.js, and that stopped the daily goals reward: old saves are split into the two here, and nothing is lost.) */
+export function ownStreak(s) {
+  if (!s.qstreak) {
+    const o = s.streak;
+    s.qstreak = o && o.last ? { n: o.n || 0, best: o.best || 0, last: o.last, count: o.count || 0, paid: !!o.paid } : { n: 0, best: 0 };
+    if (o) { for (const k of ['n', 'last', 'count', 'paid']) delete o[k]; if (!Array.isArray(o.days)) o.days = []; }
+  }
+  return s.qstreak;
+}
+
 /** the streak as it stands today (a broken streak shows as 0 until the first answer of the day) */
 export function streakInfo(s) {
-  const st = s.streak || { n: 0, best: 0 }, today = dayKey();
+  const st = ownStreak(s), today = dayKey();
   const alive = st.last === today || st.last === yesterday();
   return { n: alive ? st.n || 0 : 0, best: st.best || 0, today: st.last === today ? st.count || 0 : 0, paid: st.last === today && !!st.paid, startedToday: st.last === today };
 }
@@ -18,7 +29,7 @@ export function streakInfo(s) {
 /** called for every answered question */
 export function streakAnswer(G) {
   const s = G.state, today = dayKey();
-  const st = s.streak = s.streak || { n: 0, best: 0 };
+  const st = ownStreak(s);
   if (st.last !== today) { st.n = st.last === yesterday() ? (st.n || 0) + 1 : 1; st.last = today; st.count = 0; st.paid = false; }
   st.count = (st.count || 0) + 1;
   if (!st.paid && st.count >= STREAK_GOAL) {
