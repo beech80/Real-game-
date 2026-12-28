@@ -1,0 +1,24 @@
+# Shared material macros. Z-up, metres, +Y = forward. One tile of the game is 1 m, one tide level 0.6 m.
+def rock(c) = c | mat("rock", color=(0.42,0.40,0.38), roughness=0.9)
+def wood(c) = c | mat("wood", color=(0.40,0.33,0.26), roughness=0.85)
+def slate(c) = c | mat("slate", color=(0.22,0.24,0.27), roughness=0.6)
+def iron(c) = c | mat("iron", color=(0.30,0.22,0.18), metallic=0.8, roughness=0.6)
+def stone(c) = c | mat("stone", color=(0.52,0.48,0.42), roughness=0.9)
+def coat(c) = c | mat("coat", color=(0.95,0.68,0.10), roughness=0.4)
+def skin(c) = c | mat("skin", color=(0.86,0.62,0.50), roughness=0.6)
+def brass(c) = c | mat("brass", color=(0.80,0.58,0.26), metallic=1.0, roughness=0.3)
+def glow(c) = c | mat("glow", color=(1.0,0.75,0.4), emissive=(1.0,0.7,0.3))
+def rope(c) = c | mat("rope", color=(0.62,0.52,0.36), roughness=0.95)
+def cloth(c) = c | mat("cloth", color=(0.72,0.20,0.13), roughness=0.95)
+def lime(c) = c | mat("lime", color=(0.84,0.82,0.77), roughness=0.9)
+def paint(c) = c | mat("paint", color=(0.16,0.34,0.38), roughness=0.55)
+def weed(c) = c | mat("weed", color=(0.30,0.30,0.10), roughness=0.5)
+def tar(c) = c | mat("tar", color=(0.13,0.12,0.11), roughness=0.7)
+def dark(c) = c | mat("dark", color=(0.05,0.06,0.07), roughness=0.45)
+def bb(x, y, z, b) = box(x,y,z) | bevel(all,b)
+# ring of n points, radii a (x) and b (y), centre (cx,cy), with k folds of depth f
+def ring(a, b, n=24, cx=0, cy=0, k=0, f=0, ph=0) = [(cx+a*cos(2*pi*i/n)*(1+f*sin(k*2*pi*i/n+ph)), cy+b*sin(2*pi*i/n)*(1+f*sin(k*2*pi*i/n+ph))) for i in range(n)]
+def h1(i) = (sin(i*12.9898)*43758.5453) % 1
+def hs(i) = h1(i)*2-1
+# one weathered board along Y with worn corners
+def board(w, l, t, b=0.006) = box(w,l,t) | bevel(all,b)

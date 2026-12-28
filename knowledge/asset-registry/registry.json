@@ -476,6 +476,546 @@
       "shippable": true,
       "date": "2026-12-28",
       "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0027",
+      "name": "LOW WATER: Poly Haven rock_boulder_dry",
+      "kind": "texture",
+      "paths": [
+        "proto/lowwater/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/rock_boulder_dry",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0028",
+      "name": "LOW WATER: Poly Haven wood_planks_grey",
+      "kind": "texture",
+      "paths": [
+        "proto/lowwater/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/wood_planks_grey",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0029",
+      "name": "LOW WATER: Poly Haven roof_slates_03",
+      "kind": "texture",
+      "paths": [
+        "proto/lowwater/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/roof_slates_03",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0030",
+      "name": "LOW WATER: Poly Haven rusty_metal_02",
+      "kind": "texture",
+      "paths": [
+        "proto/lowwater/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/rusty_metal_02",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0031",
+      "name": "LOW WATER: Poly Haven castle_wall_slates",
+      "kind": "texture",
+      "paths": [
+        "proto/lowwater/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/castle_wall_slates",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0032",
+      "name": "LOW WATER: Poly Haven coast_sand_01",
+      "kind": "texture",
+      "paths": [
+        "proto/lowwater/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/coast_sand_01",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0033",
+      "name": "LOW WATER: Poly Haven kloofendal_overcast_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/lowwater/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0034",
+      "name": "LOW WATER: Poly Haven overcast_soil_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/lowwater/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/overcast_soil_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0035",
+      "name": "LOW WATER: Poly Haven kloppenheim_02_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/lowwater/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/kloppenheim_02_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0036",
+      "name": "LOW WATER: Poly Haven kloppenheim_06_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/lowwater/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/kloppenheim_06_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0037",
+      "name": "LOW WATER: models",
+      "kind": "mesh",
+      "paths": [
+        "proto/lowwater/models"
+      ],
+      "source": "original",
+      "source_ref": "Sculta scripts in proto/lowwater/models",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "Sculta (pipeline tool only, not bundled)",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": ""
+    },
+    {
+      "id": "AST-0038",
+      "name": "LOW WATER: shaders, sound, story and code",
+      "kind": "shader",
+      "paths": [
+        "proto/lowwater/src"
+      ],
+      "source": "original",
+      "source_ref": "written for LOW WATER",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "hand-written GLSL, WebAudio and JavaScript",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "three.js (MIT) is bundled with its notice."
+    },
+    {
+      "id": "AST-0039",
+      "name": "Studio HQ: Poly Haven factory_brick",
+      "kind": "texture",
+      "paths": [
+        "proto/hq/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/factory_brick",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0040",
+      "name": "Studio HQ: Poly Haven concrete_floor_worn_001",
+      "kind": "texture",
+      "paths": [
+        "proto/hq/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/concrete_floor_worn_001",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0041",
+      "name": "Studio HQ: Poly Haven dark_wooden_planks",
+      "kind": "texture",
+      "paths": [
+        "proto/hq/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/dark_wooden_planks",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0042",
+      "name": "Studio HQ: Poly Haven poly_wool_herringbone",
+      "kind": "texture",
+      "paths": [
+        "proto/hq/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/poly_wool_herringbone",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0043",
+      "name": "Studio HQ: Poly Haven brown_leather",
+      "kind": "texture",
+      "paths": [
+        "proto/hq/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/brown_leather",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0044",
+      "name": "Studio HQ: Poly Haven painted_metal_shutter",
+      "kind": "texture",
+      "paths": [
+        "proto/hq/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/painted_metal_shutter",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0045",
+      "name": "Studio HQ: Poly Haven industrial_sunset_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/hq/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/industrial_sunset_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0046",
+      "name": "Studio HQ: models",
+      "kind": "mesh",
+      "paths": [
+        "proto/hq/models"
+      ],
+      "source": "original",
+      "source_ref": "Sculta scripts in proto/hq/models",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "Sculta (pipeline tool only, not bundled)",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": ""
+    },
+    {
+      "id": "AST-0047",
+      "name": "Studio HQ: shaders, sound, story and code",
+      "kind": "shader",
+      "paths": [
+        "proto/hq/src"
+      ],
+      "source": "original",
+      "source_ref": "written for Studio HQ",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "hand-written GLSL, WebAudio and JavaScript",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "three.js (MIT) is bundled with its notice."
+    },
+    {
+      "id": "AST-0048",
+      "name": "Kit demo: Poly Haven rusty_metal_02",
+      "kind": "texture",
+      "paths": [
+        "proto/kit-demo/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/rusty_metal_02",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0049",
+      "name": "Kit demo: Poly Haven coast_sand_rocks_02",
+      "kind": "texture",
+      "paths": [
+        "proto/kit-demo/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/coast_sand_rocks_02",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0050",
+      "name": "Kit demo: Poly Haven brown_planks_09",
+      "kind": "texture",
+      "paths": [
+        "proto/kit-demo/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/brown_planks_09",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0051",
+      "name": "Kit demo: Poly Haven painted_metal_shutter",
+      "kind": "texture",
+      "paths": [
+        "proto/kit-demo/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/painted_metal_shutter",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0052",
+      "name": "Kit demo: Poly Haven marble_cliff_01",
+      "kind": "texture",
+      "paths": [
+        "proto/kit-demo/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/marble_cliff_01",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0053",
+      "name": "Kit demo: Poly Haven belfast_sunset_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/kit-demo/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/belfast_sunset_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0054",
+      "name": "Kit demo: models",
+      "kind": "mesh",
+      "paths": [
+        "proto/kit-demo/models"
+      ],
+      "source": "original",
+      "source_ref": "Sculta scripts in proto/kit-demo/models",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "Sculta (pipeline tool only, not bundled)",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": ""
+    },
+    {
+      "id": "AST-0055",
+      "name": "Kit demo: shaders, sound, story and code",
+      "kind": "shader",
+      "paths": [
+        "proto/kit-demo/src"
+      ],
+      "source": "original",
+      "source_ref": "written for Kit demo",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "hand-written GLSL, WebAudio and JavaScript",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "three.js (MIT) is bundled with its notice."
+    },
+    {
+      "id": "AST-0056",
+      "name": "LOW WATER: fonts Special Elite and Homemade Apple",
+      "kind": "data",
+      "paths": [
+        "proto/lowwater/src/fonts.js"
+      ],
+      "source": "google-fonts",
+      "source_ref": "https://fonts.google.com/specimen/Special+Elite",
+      "license": "Apache-2.0",
+      "author": "Astigmatic; Font Diner",
+      "tool": "embedded woff2, latin subset",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Also https://fonts.google.com/specimen/Homemade+Apple"
     }
   ]
 }

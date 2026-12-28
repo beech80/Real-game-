@@ -1,0 +1,21 @@
+// Everything heard is synthesised. The theme is five notes; every lit lamp lets one more of them play.
+import { createAudio } from '../../kit/src/audio.js';
+const HZ = (n) => 440 * Math.pow(2, (n - 69) / 12), MODE = [0, 2, 3, 5, 7, 9, 10], deg = (d, root = 50) => root + MODE[((d % 7) + 7) % 7] + 12 * Math.floor(d / 7), THEME = [4, 7, 8, 6, 4, 2, 3, 4], CH = [[0, 2, 4], [5, 7, 9], [3, 5, 7], [4, 6, 8]];
+export function gameAudio() {
+  const M = { lamps: 0, mood: 0, theme: 0 }; const A = createAudio({ bpm: 66, musicGain: .55, wet: .5, reverb: 3.4,
+    loops: { sea: { f: 420, q: .4, type: 'lowpass' }, wind: { f: 500, q: 1.6 }, rush: { f: 900, q: .6 }, rain: { f: 3600, q: .3 }, hum: { f: 147, q: 26 } },
+    sfx: {
+      step(t, v, p, k) { k.N(t, .07, 900 + Math.random() * 500, 260, .10 * v, { pan: p, q: .7 }); k.O(t, .05, 130, 80, .05 * v, { pan: p }); }, wood(t, v, p, k) { k.O(t, .09, 210 + Math.random() * 40, 120, .10 * v, { type: 'triangle', pan: p }); k.N(t, .05, 1200, 500, .06 * v, { pan: p }); }, wet(t, v, p, k) { k.N(t, .16, 1900, 500, .10 * v, { type: 'bandpass', q: 1.2, pan: p }); },
+      hop(t, v, p, k) { k.N(t, .10, 500, 1500, .05 * v, { type: 'bandpass', pan: p }); }, land(t, v, p, k) { k.O(t, .12, 120, 60, .16 * v, { pan: p }); k.N(t, .10, 700, 200, .10 * v, { pan: p }); }, no(t, v, p, k) { k.O(t, .10, 196, 180, .05, { type: 'triangle', wet: .3 }); k.O(t + .13, .16, 165, 150, .05, { type: 'triangle', wet: .3 }); },
+      tick(t, v, p, k) { k.O(t, .035, 1500, 900, .05 * v, { type: 'square' }); k.O(t, .12, 330, 300, .04 * v, { type: 'triangle' }); }, stop(t, v, p, k) { k.O(t, .18, 110, 70, .16, {}); k.N(t, .25, 1200, 250, .07, { type: 'bandpass' }); },
+      light(t, v, p, k) { k.N(t, .5, 600, 5200, .09, { type: 'bandpass', at: .1, wet: .4 }); [62, 69, 74, 77, 81].forEach((n, i) => k.P(t + .12 + i * .10, HZ(n), .10, { inh: .0012, dur: 3.2, wet: .8, roll: 1.8 })); k.O(t + .1, 2.4, 73.4, 73.4, .12, { at: .3, wet: .3 }); },
+      bell(t, v, p, k) { [1, 2, 2.4, 3, 4.2, 5.4].forEach((m, i) => k.O(t, 4.6 / (1 + i * .5), 196 * m, 196 * m, .16 * v / (1 + i), { wet: .8, at: .002 })); k.N(t, .05, 3000, 900, .1 * v); }, far(t, v, p, k) { [1, 2, 2.4, 3].forEach((m, i) => k.O(t, 3.4 / (1 + i * .5), 196 * m, 196 * m, .03 / (1 + i), { wet: 1.6, at: .02, pan: -.7 })); },
+      page(t, v, p, k) { k.N(t, .28, 2500, 5200, .07, { type: 'bandpass', at: .08 }); k.N(t + .16, .18, 4200, 1600, .05, { type: 'bandpass' }); }, ui(t, v, p, k) { k.O(t, .07, 520, 390, .05, { type: 'triangle' }); }, undo(t, v, p, k) { k.N(t, .3, 2400, 500, .06, { type: 'bandpass', at: .12 }); },
+      gull(t, v, p, k) { for (let i = 0; i < 3; i++) k.O(t + i * .23, .19, 1150 - i * 60, 820, .018 * v, { type: 'triangle', pan: p, wet: .9, at: .03 }); }, thunder(t, v, p, k) { k.N(t, 3.2, 260, 40, .42 * v, { at: .08, pan: p, wet: .4 }); k.N(t + .3, 2.2, 140, 35, .3 * v, { at: .3 }); }, creak(t, v, p, k) { k.O(t, .32, 180 + Math.random() * 60, 250, .018 * v, { type: 'sawtooth', pan: p, at: .08, wet: .3 }); }, plop(t, v, p, k) { k.O(t, .10, 300, 700, .05 * v, { pan: p, wet: .3 }); },
+      go(t, v, p, k) { k.N(t, 6, 180, 1400, .30, { at: 2.4, wet: .5 }); [38, 45, 50, 57, 62, 66, 69, 74].forEach((n, i) => k.V(t + i * .35, 7, HZ(n), .035, { type: 'triangle' })); } },
+    music(t, st, k, A2) { // quiet harp and soft pads; more voices as the lamps are lit
+      const bar = st >> 4, q = st & 15, c = CH[(bar >> 1) % 4], w = 60 / 66 / 4, maj = M.mood === 4 ? 1 : 0, note = (d) => HZ(deg(d) + (maj && ((d % 7) + 7) % 7 === 2 ? 1 : 0)); if (q === 0 && !(bar & 1)) { c.forEach((d) => k.V(t, w * 34, note(d), .020 + .006 * M.mood, { type: M.mood === 2 ? 'sawtooth' : 'triangle', f0: 260, f1: 620 })); k.O(t, w * 30, note(c[0] - 7), note(c[0] - 7), .05, { dst: k.mus, at: 1.2 }); }
+      const dens = .16 + .05 * Math.min(5, M.lamps) + (maj ? .18 : 0); if (!(q & 1) && Math.random() < dens) k.P(t, note(c[Math.random() * 3 | 0] + 7 * (1 + (Math.random() < .3))), .045, { dst: k.mus, wet: .9, dur: 2.6, roll: 1.9 });
+      if ((bar & 7) < 4 && q % 8 === 0) { const i = (bar & 7) * 2 + (q >> 3), n = Math.min(8, 2 + M.lamps + M.theme * 8); if (i < n) k.P(t, note(THEME[i] + 7), .085, { dst: k.mus, wet: 1, dur: 3.4, roll: 1.6, inh: .0004 }); } } });
+  A.M = M; return A;
+}

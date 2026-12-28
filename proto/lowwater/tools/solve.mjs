@@ -1,0 +1,2 @@
+import { parse, solve, audit, initial, height } from '../src/sim.js'; import { LEVELS } from '../src/levels.js';
+for (const d of LEVELS) { if (process.argv[2] && d.id !== process.argv[2]) continue; const L = parse(d), s = solve(L), a = audit(L), xy = (p) => `${p % L.W},${p / L.W | 0}`; console.log(d.id.padEnd(8), 'cost', s?.cost, 'states', a.states, 'dead', a.dead.length, a.dead.slice(0, 4).map((s) => xy(s.p) + ' t' + s.t + ' l' + s.lit).join(' | ')); console.log('   ', s?.acts.map((x) => (x.kind === 'w' ? '>' + xy(x.to) : (x.kind) + x.to)).join('  ')); }
