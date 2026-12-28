@@ -1,0 +1,130 @@
+[
+  {
+    "name": "Figures, rooms, props and clockwork",
+    "source": "Written for this game in Sculta (tools/*.mjs, models/*.sculta). Sculta is GPL-3.0, used as a tool only and not shipped.",
+    "license": "Own work, all rights with the studio",
+    "author": "REAL Studio",
+    "paths": [
+      "models/",
+      "gen/",
+      "tools/"
+    ]
+  },
+  {
+    "name": "Story, code, shaders, painted faces, music and sound effects (synthesised at run time)",
+    "source": "Written for this game",
+    "license": "Own work, all rights with the studio",
+    "author": "REAL Studio",
+    "paths": [
+      "src/",
+      "index.html"
+    ]
+  },
+  {
+    "name": "black_walnut_veneer_01 (texture)",
+    "source": "https://polyhaven.com/a/black_walnut_veneer_01",
+    "license": "CC0-1.0",
+    "author": "Jenelle van Heerden (Poly Haven)",
+    "paths": [
+      "assets/l0_a.jpg",
+      "assets/l0_b.jpg"
+    ]
+  },
+  {
+    "name": "velour_velvet (texture)",
+    "source": "https://polyhaven.com/a/velour_velvet",
+    "license": "CC0-1.0",
+    "author": "colormass, Rico Cilliers (Poly Haven)",
+    "paths": [
+      "assets/l1_a.jpg",
+      "assets/l1_b.jpg"
+    ]
+  },
+  {
+    "name": "floral_jacquard (texture)",
+    "source": "https://polyhaven.com/a/floral_jacquard",
+    "license": "CC0-1.0",
+    "author": "colormass, Rico Cilliers (Poly Haven)",
+    "paths": [
+      "assets/l2_a.jpg",
+      "assets/l2_b.jpg"
+    ]
+  },
+  {
+    "name": "painted_plaster_wall (texture)",
+    "source": "https://polyhaven.com/a/painted_plaster_wall",
+    "license": "CC0-1.0",
+    "author": "Amal Kumar (Poly Haven)",
+    "paths": [
+      "assets/l3_a.jpg",
+      "assets/l3_b.jpg"
+    ]
+  },
+  {
+    "name": "brown_leather (texture)",
+    "source": "https://polyhaven.com/a/brown_leather",
+    "license": "CC0-1.0",
+    "author": "Rob Tuytel (Poly Haven)",
+    "paths": [
+      "assets/l4_a.jpg",
+      "assets/l4_b.jpg"
+    ]
+  },
+  {
+    "name": "ballroom (captured light)",
+    "source": "https://polyhaven.com/a/ballroom",
+    "license": "CC0-1.0",
+    "author": "Sergej Majboroda (Poly Haven)",
+    "paths": [
+      "assets/sky_hall.jpg",
+      "assets/skies.json"
+    ]
+  },
+  {
+    "name": "warm_restaurant_night (captured light)",
+    "source": "https://polyhaven.com/a/warm_restaurant_night",
+    "license": "CC0-1.0",
+    "author": "Greg Zaal, Jarod Guest (Poly Haven)",
+    "paths": [
+      "assets/sky_lounge.jpg",
+      "assets/skies.json"
+    ]
+  },
+  {
+    "name": "mirrored_hall (captured light)",
+    "source": "https://polyhaven.com/a/mirrored_hall",
+    "license": "CC0-1.0",
+    "author": "Grzegorz Wronkowski (Poly Haven)",
+    "paths": [
+      "assets/sky_studio.jpg",
+      "assets/skies.json"
+    ]
+  },
+  {
+    "name": "three.js",
+    "source": "https://github.com/mrdoob/three.js",
+    "license": "MIT",
+    "author": "three.js authors",
+    "paths": [
+      "node_modules/three/ (bundled in dist/main.js)"
+    ]
+  },
+  {
+    "name": "Federo (font, loaded from Google Fonts)",
+    "source": "https://fonts.google.com/specimen/Federo",
+    "license": "OFL-1.1",
+    "author": "Olexa Volochay, Cyreal",
+    "paths": [
+      "index.html"
+    ]
+  },
+  {
+    "name": "Alegreya Sans (font, loaded from Google Fonts)",
+    "source": "https://fonts.google.com/specimen/Alegreya+Sans",
+    "license": "OFL-1.1",
+    "author": "Juan Pablo del Peral, Huerta Tipografica",
+    "paths": [
+      "index.html"
+    ]
+  }
+]
