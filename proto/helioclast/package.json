@@ -1,0 +1,1 @@
+{"type":"module","private":true,"name":"helioclast","scripts":{"models":"node tools/build-models.mjs","build":"node build.mjs","test":"node --test tests/"}}

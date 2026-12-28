@@ -266,6 +266,69 @@
    "shippable": true,
    "date": "2026-12-15",
    "notes": "1k resolution for mobile. Poly Haven assets are CC0 1.0; attribution optional and given here."
+  },
+  {
+   "id": "AST-0015",
+   "name": "HELIOCLAST models (pilot, machines, arena, boss)",
+   "kind": "mesh",
+   "paths": [
+    "proto/helioclast/models/_lib.sculta",
+    "proto/helioclast/models/pilot.sculta",
+    "proto/helioclast/models/enemies.sculta",
+    "proto/helioclast/models/arena.sculta",
+    "proto/helioclast/models/boss.sculta"
+   ],
+   "source": "original",
+   "source_ref": "modelled for this game in Sculta source",
+   "license": "Proprietary (studio original)",
+   "author": "REAL Studio",
+   "tool": "Sculta 0.4.7 (GPL-3.0, pipeline tool only)",
+   "status": "imported",
+   "hero": false,
+   "shippable": true,
+   "date": "2026-12-28",
+   "notes": "Only exported geometry is in the build; no Sculta code is bundled. Pilot and boss are hero art and still need director approval before any public release."
+  },
+  {
+   "id": "AST-0016",
+   "name": "HELIOCLAST detail textures",
+   "kind": "texture",
+   "paths": [
+    "proto/helioclast/assets/hull_n.jpg",
+    "proto/helioclast/assets/hull_m.jpg",
+    "proto/helioclast/assets/armor_n.jpg",
+    "proto/helioclast/assets/armor_m.jpg"
+   ],
+   "source": "original",
+   "source_ref": "proto/helioclast/tools/textures.py",
+   "license": "Proprietary (studio original)",
+   "author": "REAL Studio",
+   "tool": "numpy script",
+   "status": "imported",
+   "hero": false,
+   "shippable": true,
+   "date": "2026-12-28",
+   "notes": "Fully procedural; no photo sources."
+  },
+  {
+   "id": "AST-0017",
+   "name": "HELIOCLAST shaders and synthesised audio",
+   "kind": "shader",
+   "paths": [
+    "proto/helioclast/src/glsl.js",
+    "proto/helioclast/src/gfx.js",
+    "proto/helioclast/src/audio.js"
+   ],
+   "source": "original",
+   "source_ref": "written for this game",
+   "license": "Proprietary (studio original)",
+   "author": "REAL Studio",
+   "tool": "hand-written GLSL and WebAudio",
+   "status": "imported",
+   "hero": false,
+   "shippable": true,
+   "date": "2026-12-28",
+   "notes": "Uses published techniques (GGX, ACES fit, value noise). Runtime library three.js is MIT; its notice is kept in the bundle. Fonts are loaded from Google Fonts (SIL OFL)."
   }
  ]
 }

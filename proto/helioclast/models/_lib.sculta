@@ -1,0 +1,13 @@
+# Shared material macros. Z-up, metres, +Y = forward. Part names are "<joint>_<detail>": the build merges parts by joint.
+def ivory(c) = c | mat("ivory", color=(0.86,0.84,0.80), metallic=0.3, roughness=0.4)
+def team(c) = c | mat("team", color=(0.1,0.35,0.95), metallic=0.4, roughness=0.36)
+def dark(c) = c | mat("dark", color=(0.08,0.09,0.11), metallic=0.4, roughness=0.6)
+def steel(c) = c | mat("steel", color=(0.45,0.47,0.5), metallic=1.0, roughness=0.3)
+def bronze(c) = c | mat("bronze", color=(0.54,0.35,0.2), metallic=1.0, roughness=0.36)
+def hull(c) = c | mat("hull", color=(0.17,0.18,0.21), metallic=0.75, roughness=0.5)
+def hull2(c) = c | mat("hull2", color=(0.3,0.31,0.34), metallic=0.7, roughness=0.5)
+def glow(c) = c | mat("glow", color=(0.4,0.95,1.0), emissive=(0.4,0.95,1.0))
+def hot(c) = c | mat("hot", color=(1.0,0.3,0.12), emissive=(1.0,0.3,0.12))
+def fin(c) = c | mat("fin", color=(0.3,0.2,0.18), metallic=1.0, roughness=0.4)
+def oct(w, d, c) = [(-w+c,-d),(w-c,-d),(w,-d+c),(w,d-c),(w-c,d),(-w+c,d),(-w,d-c),(-w,-d+c)]
+def bb(x, y, z, b) = box(x,y,z) | bevel(all,b)

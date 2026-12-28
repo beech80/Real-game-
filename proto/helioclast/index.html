@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>HELIOCLAST</title>
+<meta name="claude:search" content="HELIOCLAST is a 3D jetpack shooter for phones. A machine has closed over the sun, and every machine or rival you destroy lets light back in. Fly freely with twin thumbs, build heat, and throw it back as homing sun-lances. Three modes: Assault waves with a giant boss, eight-pilot free for all, and four against four team deathmatch, all against computer pilots.">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--cy:#8FEBFF;--sun:#FFC062;--red:#FF6A4A;--ink:#EAF4F8;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0E1A2B;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:"Saira Condensed","Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;color:var(--ink)}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ui{position:fixed;pointer-events:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:#0E1A2B;z-index:9;padding:24px}#load b{font-size:44px;font-weight:900;letter-spacing:.06em}#load i{display:block;width:220px;height:4px;background:#ffffff22;margin:auto}#ldb{display:block;height:100%;background:var(--sun);transform:scaleX(.05);transform-origin:0 0}
+/* hud */
+#hud{display:none}
+#score{top:calc(8px + var(--st));left:50%;transform:translateX(-50%);text-align:center;text-shadow:0 1px 6px #000a}
+#s1{font-size:15px;font-weight:500;opacity:.85}#s2{font-size:38px;line-height:.95;font-weight:900;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;gap:10px}#s2 i{font-style:normal;min-width:1.1em}#s2 u{width:3px;height:26px;background:#fff6;transform:skewX(-14deg)}#s3{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+#radar{top:calc(8px + var(--st));left:calc(10px + var(--sl));width:88px;height:88px}
+#feed{top:calc(64px + var(--st));right:calc(12px + var(--sr));text-align:right;font-size:14px;font-weight:500;text-shadow:0 1px 4px #000}#feed b{font-weight:700}
+#pause{position:fixed;pointer-events:auto;top:calc(8px + var(--st));right:calc(10px + var(--sr));width:46px;height:46px;border:0;background:#0a1622aa;clip-path:polygon(18% 0,100% 0,100% 82%,82% 100%,0 100%,0 18%);font-size:0}#pause:before{content:"";position:absolute;inset:14px 15px;border:solid var(--ink);border-width:0 5px}
+#cross{left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;overflow:visible;filter:drop-shadow(0 0 3px #000a)}#cross path,#cross circle{fill:none;stroke:var(--ink);stroke-width:2.4}#cross .d{fill:var(--ink);stroke:none}#cross #heat{stroke:url(#hg);stroke-width:5;stroke-dasharray:126 400;stroke-dashoffset:126}#cross .hb{stroke:#0a162299;stroke-width:5}#cross.tgt .t{stroke:var(--red)}#cross.tgt .d{fill:var(--red)}#cross.stall #heat{stroke:#fff}
+#hit{left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;opacity:0;background:linear-gradient(45deg,transparent 47%,#fff 47% 53%,transparent 53%),linear-gradient(-45deg,transparent 47%,#fff 47% 53%,transparent 53%);-webkit-mask:radial-gradient(circle,transparent 7px,#000 8px);mask:radial-gradient(circle,transparent 7px,#000 8px)}
+#dir{left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;opacity:0;border-radius:50%;background:conic-gradient(from -22deg,transparent 0,var(--red) 22deg,transparent 44deg);-webkit-mask:radial-gradient(circle,transparent 101px,#000 102px 112px,transparent 113px);mask:radial-gradient(circle,transparent 101px,#000 102px 112px,transparent 113px);animation:fd 1s ease-out}@keyframes fd{from{opacity:1}to{opacity:0}}
+#hpw{left:calc(18px + var(--sl));bottom:calc(18px + var(--sb));width:min(38vw,210px)}#hpn{font-size:34px;font-weight:900;line-height:1;text-shadow:0 1px 6px #000a;font-variant-numeric:tabular-nums}.bar{height:9px;background:#0a1622aa;transform:skewX(-20deg);padding:2px;margin-top:3px}.bar i{display:block;height:100%;background:var(--ink);transform-origin:0 0}#hpw.low .bar i{background:var(--red)}#hpw.low #hpn{color:#FFB3A1}
+#bossw{display:none;left:50%;transform:translateX(-50%);top:calc(92px + var(--st));width:min(74vw,460px);text-align:center;font-weight:700;font-size:17px;text-shadow:0 1px 5px #000}#bossb{background:linear-gradient(90deg,#FF4A2A,#FFB35C)!important}
+.land #bossw{top:calc(80px + var(--st))}
+#shout{left:0;right:0;top:27%;text-align:center;opacity:0}#shout.show{animation:sh 2.2s ease-out both}#shout b{display:block;font-size:clamp(34px,10vw,58px);line-height:.95;font-weight:900;text-shadow:0 2px 18px #000b;color:#fff}#shout.hot b{color:var(--sun)}#shout span{font-size:19px;font-weight:500;text-shadow:0 1px 6px #000}@keyframes sh{0%{opacity:0;transform:scale(1.25)}9%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}.land #shout{top:16%}
+#dead{display:none;left:0;right:0;bottom:26%;text-align:center;font-size:24px;font-weight:700;text-shadow:0 1px 8px #000}
+.tag{position:fixed;left:0;top:0;font-size:13px;font-weight:700;color:var(--c);text-shadow:0 1px 3px #000;white-space:nowrap}.tag:after{content:"";position:absolute;left:-19px;top:-3px;width:38px;height:3px;background:linear-gradient(90deg,var(--c) calc(var(--h)*100%),#0009 0)}.tag{margin-top:-16px;text-align:center;width:0;display:none;overflow:visible;text-indent:-1.3em}
+.lk{position:fixed;left:-22px;top:-22px;width:44px;height:44px;display:none;border:2.5px solid var(--cy);-webkit-mask:conic-gradient(#000 40deg,transparent 40deg 50deg,#000 0) ;clip-path:polygon(0 0,34% 0,34% 100%,66% 100%,66% 0,100% 0,100% 34%,0 34%,0 66%,100% 66%,100% 100%,0 100%);filter:drop-shadow(0 0 5px var(--cy))}
+#stick{left:-52px;top:-52px;width:104px;height:104px;border-radius:50%;border:2px solid #fff3;background:#0a162244;opacity:0;transition:opacity .15s}#stick.on{opacity:1}#knob{position:absolute;inset:28px;border-radius:50%;background:#EAF4F8cc}
+.btn{display:grid;place-content:center;text-align:center;font-weight:700;font-size:15px;line-height:1;background:#0a162299;border-radius:50%;border:2px solid #fff4;color:var(--ink);text-shadow:0 1px 3px #000}.btn svg{width:30px;height:30px;margin:0 auto 1px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+#b-lance{right:calc(20px + var(--sr));bottom:calc(76px + var(--sb));width:92px;height:92px}#b-lance.rdy{border-color:var(--cy);color:var(--cy);box-shadow:0 0 22px #6ff3ff66,inset 0 0 18px #6ff3ff33}#b-boost{right:calc(122px + var(--sr));bottom:calc(36px + var(--sb));width:76px;height:76px}#b-roll{right:calc(26px + var(--sr));bottom:calc(8px + var(--sb));width:58px;height:58px;font-size:13px}#b-roll svg{width:22px;height:22px}.btn.on{background:#EAF4F8;color:#0E1A2B!important;text-shadow:none}.btn.cd{opacity:.4}
+/* menus */
+.scr{position:fixed;inset:0;display:none;padding:calc(18px + var(--st)) calc(20px + var(--sr)) calc(18px + var(--sb)) calc(20px + var(--sl));overflow:auto;touch-action:pan-y;z-index:5}.scr.show{display:flex;flex-direction:column}
+#title{background:linear-gradient(#0E1A2B00 34%,#0B1523d9 74%);justify-content:space-between}
+h1{margin:0;font-size:clamp(52px,17.5vw,104px);line-height:.84;font-weight:900;letter-spacing:-.01em;text-shadow:0 3px 30px #0B1523cc}.land h1{font-size:clamp(48px,11vw,96px)}h2{margin:0 0 4px;font-size:44px;line-height:.95;font-weight:900}p{margin:0;font-size:19px;line-height:1.3;font-weight:500;max-width:34ch}h1+p{margin-top:10px;text-shadow:0 1px 8px #000}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.modes{display:grid;gap:9px}.modes button{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;border:0;padding:12px 18px 13px;background:#12263ae6;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}.modes b{font-size:27px;line-height:1;font-weight:900}.modes span{font-size:16px;opacity:.86;grid-column:1}.modes em{font-style:normal;font-size:16px;font-weight:700;color:var(--sun);grid-column:2;grid-row:1/3}.modes button:first-child{background:var(--sun);color:#201205}.modes button:first-child em{color:#201205}.modes button:active,.opt button:active,.go:active{filter:brightness(1.25)}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.opt button{min-height:44px;padding:0 15px;border:0;background:#12263ae6;font-size:17px;font-weight:700}.opt button[aria-pressed=true]{background:var(--ink);color:#0E1A2B}
+.land #title{flex-direction:row;align-items:flex-end;gap:24px;background:linear-gradient(90deg,#0E1A2B00 30%,#0B1523cc)}.land #title>div:first-child{align-self:flex-start}.land #title>div:last-child{width:min(48%,430px)}.land .modes button{padding:8px 16px}
+.pan{background:#0B1523cc;justify-content:center;align-items:center}.box{width:min(100%,430px)}.go{display:block;width:100%;min-height:54px;margin-top:10px;border:0;background:#1b3550;font-size:22px;font-weight:700}.go.a{background:var(--sun);color:#201205}
+#res,#cards{background:linear-gradient(#0B152366,#0B1523e6 45%)}
+table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}td{padding:4px 8px;text-align:right}td:first-child{text-align:left}tr.me{background:#ffffff1f}
+#cardl{display:grid;gap:10px;margin-top:14px}#cardl button{border:0;text-align:left;padding:15px 18px;background:#17324b;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}#cardl b{display:block;font-size:25px;font-weight:900;color:var(--sun);line-height:1.05}#cardl span{font-size:18px}
+label{display:flex;align-items:center;gap:12px;font-size:18px;margin-top:12px}input[type=range]{flex:1;accent-color:#FFC062;height:44px}dl{margin:12px 0;display:grid;grid-template-columns:auto 1fr;gap:9px 16px;font-size:18px;line-height:1.25}dt{font-weight:900;color:var(--sun)}dd{margin:0}.land .box{width:min(100%,560px)}
+@media(max-height:430px){h2{font-size:34px}.go{min-height:46px;margin-top:7px}dl{font-size:16px;gap:4px 14px;margin:6px 0}#cardl{grid-template-columns:repeat(3,1fr)}#cards .box{width:100%}table{font-size:16px;margin:6px 0}td{padding:2px 8px}#shout b{font-size:40px}.two{display:flex;gap:10px}.two .go{flex:1}#res table{font-size:15px}#res td{padding:1px 8px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+<div class="ui" id="score"><div id="s1"></div><div id="s2"></div><div id="s3"></div></div>
+<canvas class="ui" id="radar" width="176" height="176"></canvas><div class="ui" id="feed"></div>
+<div class="ui" id="bossw">The Shutter<div class="bar"><i id="bossb"></i></div></div>
+<div id="marks" class="ui"></div>
+<svg class="ui" id="cross" viewBox="-42 -42 84 84"><defs><linearGradient id="hg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF7A2E"/><stop offset=".7" stop-color="#FFD98A"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><circle class="d" r="2.2"/><path class="t" d="M-17 0h-7M17 0h7M0 17v6"/><path class="hb" d="M20.5 32.2A38.2 38.2 0 0 0 20.5-32.2"/><path id="heat" pathLength="126" d="M20.5 32.2A38.2 38.2 0 0 0 20.5-32.2"/></svg>
+<div class="ui" id="hit"></div><div class="ui" id="dir"></div>
+<div class="ui" id="hpw"><div id="hpn">100</div><div class="bar"><i id="hp"></i></div></div>
+<div class="ui" id="stick"><div id="knob"></div></div>
+<div class="ui btn" id="b-boost"><svg viewBox="0 0 24 24"><path d="M5 13l7-8 7 8M5 20l7-8 7 8"/></svg>Boost</div>
+<div class="ui btn" id="b-lance"><svg viewBox="0 0 24 24"><path d="M12 2v13M8 6l4-4 4 4M5 21V11M19 21V11"/></svg>Lances</div>
+<div class="ui btn" id="b-roll"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 3v5h-5"/></svg>Roll</div>
+<div class="ui" id="shout"></div><div class="ui" id="dead"><span id="deadn"></span></div>
+<button id="pause" aria-label="Pause">Pause</button>
+</div>
+<div class="scr" id="title"><div><h1>HELIO<br>CLAST</h1><p>A machine closed over the sun. Everything you destroy lets the light back in.</p></div>
+<div><div class="modes"><button id="m-assault"><b>Assault</b><span>Six waves of machines, then the Shutter</span><em id="best-assault"></em></button><button id="m-ffa"><b>Free for all</b><span>Eight pilots, first to 15</span><em id="best-ffa"></em></button><button id="m-tdm"><b>Team deathmatch</b><span>Four against four, first to 30</span><em id="best-tdm"></em></button></div>
+<div class="opt"><button data-skill="rookie">Rookie</button><button data-skill="veteran">Veteran</button><button data-skill="ace">Ace</button><button id="how">Controls</button></div></div></div>
+<div class="scr pan" id="howto"><div class="box"><h2>Controls</h2><dl><dt>Left thumb</dt><dd>Fly. You go where you look, so look up to climb.</dd><dt>Right thumb</dt><dd>Drag to aim. The cannon fires by itself on target.</dd><dt>Heat</dt><dd>Firing and boosting heat your pack. Fill the ring and it stalls.</dd><dt>Lances</dt><dd>Heat is their ammo. Hold to lock on, let go to launch.</dd><dt>Roll</dt><dd>Dodges everything for a moment.</dd><dt>Blue wind</dt><dd>Boost into it and ride the slipstream.</dd></dl><button class="go a" id="gotit">Got it</button></div></div>
+<div class="scr pan" id="pausem"><div class="box"><h2>Paused</h2><label for="sens">Aim speed<input type="range" id="sens" min=".4" max="2.2" step=".05"></label><div class="opt"><button id="snd"></button><button id="inv"></button><button id="gq"></button></div><button class="go a" id="resume">Resume</button><button class="go" id="quit">Leave match</button></div></div>
+<div class="scr pan" id="cards"><div class="box"><h2>Choose an upgrade</h2><p>The next wave starts once you pick.</p><div id="cardl"></div></div></div>
+<div class="scr pan" id="res"><div class="box"><h2 id="rh"></h2><p id="rs"></p><table><tbody id="rt"></tbody></table><div class="two"><button class="go a" id="again">Play again</button><button class="go" id="menu">Main menu</button></div></div></div>
+<div id="load"><b>HELIOCLAST</b><i><span id="ldb"></span></i><span id="ldt"></span></div>
+<script src="main.js"></script>
+</body>
+</html>
