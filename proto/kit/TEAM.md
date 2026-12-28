@@ -66,3 +66,11 @@ The director's order: "make sure the game controls work" and that games "work sm
 - `kit/src/phone.js` does the phone part for you: use `createGfx` and `loop`, and handle `pointercancel` exactly like `pointerup`. A game with its own loop uses `pacer`.
 - Never swallow taps for longer than 450 ms after a screen changes, keep every option on the screen in 844x390, and never lay a fixed button over a list.
 - Stay under 330k triangles and 85 draw calls: a phone needs the room.
+
+## The order of work (director, 2026-12-28)
+
+"After you are done make sure these games look photorealistic but finish the games first that you are starting."
+
+1. Finish the games already started, start to end: BOLT THIEF, TUMBLEDEEP, IT ANSWERS, NAMETAKER, KNOCKWOOD, WILDSHOT. No new games before that.
+2. Then a photoreal pass over every game, one at a time, before and after pictures from the same camera: people first (skin, eyes, hair, cloth, how they move), then light (baked bounce light, contact shadows, true exposure), then surfaces (scans everywhere, wear, dirt, no plain colours), then air and lens. Same limits for triangles, draw calls and size; the phone must stay smooth.
+3. Say plainly where a picture still looks like a game, and what it would take.
