@@ -5,8 +5,8 @@ const h = window.__h = { ready: false }, SLUG = /^https:\/\/claude\.ai\//, V = (
 /* ---------- live data ---------- */
 const D = { agents: [], games: [], log: [], orders: [], live: 'connecting', db: null, ask: null };
 const ago = (t) => { const m = Math.max(0, Math.round((Date.now() - t) / 6e4)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
-const game = (id) => D.games.find((g) => g.id === id), stale = (a) => Date.now() - (a.t || 0) > 45 * 6e4, busy = (a) => a.status === 'working' && !stale(a);
-const state = (a) => a.status === 'working' ? (stale(a) ? 'No report since ' + ago(a.t || 0) : 'Working') : ({ done: 'Finished', blocked: 'Stuck', reviewing: 'Reviewing', idle: 'Off shift' })[a.status] || 'Off shift';
+const game = (id) => D.games.find((g) => g.id === id), stale = (a) => Date.now() - (a.t || 0) > 45 * 6e4, WORK = { working: 'Working', testing: 'Testing', reviewing: 'Reviewing' }, busy = (a) => !!WORK[a.status] && !stale(a);
+const state = (a) => WORK[a.status] ? (stale(a) ? 'Last report ' + ago(a.t || 0) : WORK[a.status]) : ({ done: 'Finished', blocked: 'Stuck', reviewing: 'Reviewing', idle: 'Off shift' })[a.status] || 'Off shift';
 async function connect() {
   const cl = window.claude; if (!cl?.use) { D.live = 'off'; changed(); return; } const late = setTimeout(() => { if (D.live === 'connecting') { D.live = 'slow'; changed(); } }, 10000);
   cl.use('sample').then((s) => { D.ask = s; }).catch(() => {}); let db = null; try { db = await cl.use('db'); } catch {} if (!db) { clearTimeout(late); D.live = 'off'; changed(); return; } D.db = db;
