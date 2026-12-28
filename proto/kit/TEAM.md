@@ -51,3 +51,9 @@ Where the look comes from: the engine, the scans, the models and the light, all 
 5. **Make things once.** Reuse scenery, props and crowd bodies through parameters; spend the effort on the one thing players will remember.
 6. **Plan first:** BRIEF.md and SURPRISES.md are the plan. Build the signature mechanic, prove it, then one finished chapter, then the rest. No rewrites for taste after a chapter passes.
 7. **Hand over early.** When a stage is finished, write ten lines in `NOTES.md` (what exists, where, what is next) so that a fresh teammate can go on without the whole history.
+
+## Two kinds of hands (approved by the director)
+
+- **Lead (best model):** idea, story, signature mechanic, models, faces, light, animation, sound, difficulty, and the critical look at the pictures.
+- **Helper (Sonnet, started by the Producer with `model: "sonnet"`):** touch, easy and smoke tests, menus and settings, saves, text fitting, licence records, download size, store entry, and fixing whatever `check.mjs` reports. A helper changes nothing about look, story or difficulty, and never edits a check to make it pass.
+- **Hand-over:** the lead stops when the game looks and plays right, writes `NOTES.md` (ten lines: what exists, where, what is missing) and reports. The helper reads only NOTES.md and this file. The Producer reviews the pictures and the diff of tests before a game is listed.
