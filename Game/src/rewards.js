@@ -70,6 +70,7 @@ export function checkDaily(G) {
   if (s.daily.done || !gs.every((g) => g.have >= g.n)) return;
   s.daily.done = true;
   const st = s.streak || (s.streak = { days: [], best: 0 });
+  if (!Array.isArray(st.days)) st.days = [];
   if (!st.days.includes(s.daily.date)) st.days.push(s.daily.date);
   if (st.days.length > 400) st.days.splice(0, st.days.length - 400);
   const cur = streakNow(G); st.best = Math.max(st.best || 0, cur);

@@ -13,6 +13,7 @@ export const NOTES = [
     ['🌧️', 'Better weather and light', 'Rain leaves splashes and puddles, lamps glow at night, windows light up one by one, and soft shadows sit in the corners.'],
     ['🎥', 'Smoother camera and characters', 'The camera glides, frames your conversations, and shows off each district when you arrive. Characters lean, look at each other and move more naturally.'],
     ['✨', 'Cleaner screens', 'A new look for the title, map, menus and rewards, with bigger buttons.'],
+    ['🎯', 'Daily goals pay again', 'Finish your 3 daily goals to get your $25, a sticker and a streak day. A mistake in the last version stopped these. It is fixed.'],
   ]],
   ['1.18.1', [
     ['🔇', 'No talking voice', 'The game no longer reads out loud or talks over you. All the words stay on screen to read, and music and sounds still play.'],

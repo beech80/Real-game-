@@ -382,7 +382,7 @@ async function startGameInner(state, isNew) {
       if (navigator.webdriver && !window.__rewards) return;   // tests opt in (money changing mid-test confuses them)
       checkDaily(game); unlockOutfits(game);
       const lv = game.life().level; if (lastLevel != null && lv > lastLevel) celebrate(game, `Life Level ${lv}!`, 'You are growing. New places and jobs open up.', { big: true }); lastLevel = lv;
-    } catch (e) {} }, 3000); }
+    } catch (e) { console.warn('rewards', e); } }, 3000); }
   // the soundtrack follows you: district, indoors, night, lessons; footsteps as you walk; a soft whoosh for screens
   { let lastP = null, walked = 0, sheets = 0; setInterval(() => { try {
       if (!game || mode !== 'play' || !audio.ctx) return;
