@@ -1,0 +1,149 @@
+[
+ {
+  "name": "leather_red_02",
+  "source": "https://polyhaven.com/a/leather_red_02",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/bigmercy/assets/l0_a.jpg",
+   "proto/bigmercy/assets/l0_b.jpg"
+  ]
+ },
+ {
+  "name": "marble_cliff_03",
+  "source": "https://polyhaven.com/a/marble_cliff_03",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/bigmercy/assets/l1_a.jpg",
+   "proto/bigmercy/assets/l1_b.jpg"
+  ]
+ },
+ {
+  "name": "red_brick",
+  "source": "https://polyhaven.com/a/red_brick",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/bigmercy/assets/l2_a.jpg",
+   "proto/bigmercy/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "cobblestone_floor_08",
+  "source": "https://polyhaven.com/a/cobblestone_floor_08",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/bigmercy/assets/l3_a.jpg",
+   "proto/bigmercy/assets/l3_b.jpg"
+  ]
+ },
+ {
+  "name": "rusty_metal_04",
+  "source": "https://polyhaven.com/a/rusty_metal_04",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/bigmercy/assets/l4_a.jpg",
+   "proto/bigmercy/assets/l4_b.jpg"
+  ]
+ },
+ {
+  "name": "concrete_wall_006",
+  "source": "https://polyhaven.com/a/concrete_wall_006",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/bigmercy/assets/l5_a.jpg",
+   "proto/bigmercy/assets/l5_b.jpg"
+  ]
+ },
+ {
+  "name": "overcast_soil_puresky",
+  "source": "https://polyhaven.com/a/overcast_soil_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/bigmercy/assets/sky_storm.jpg"
+  ]
+ },
+ {
+  "name": "qwantani_dusk_2_puresky",
+  "source": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/bigmercy/assets/sky_dusk.jpg"
+  ]
+ },
+ {
+  "name": "kloofendal_misty_morning_puresky",
+  "source": "https://polyhaven.com/a/kloofendal_misty_morning_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/bigmercy/assets/sky_mist.jpg"
+  ]
+ },
+ {
+  "name": "qwantani_sunrise_puresky",
+  "source": "https://polyhaven.com/a/qwantani_sunrise_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/bigmercy/assets/sky_rise.jpg"
+  ]
+ },
+ {
+  "name": "Giants, people, props, town and handholds",
+  "source": "Modelled in-house with Sculta (proto/bigmercy/tools). No generated or bought meshes.",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/bigmercy/tools/sculpt.mjs",
+   "proto/bigmercy/tools/props.mjs",
+   "proto/bigmercy/tools/people.mjs",
+   "proto/bigmercy/tools/holds.mjs",
+   "proto/bigmercy/gen"
+  ]
+ },
+ {
+  "name": "Body and costume modelling tools",
+  "source": "Adapted from the studio's own proto/goldseam/tools",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/bigmercy/tools/body.mjs",
+   "proto/bigmercy/tools/costume.mjs",
+   "proto/bigmercy/tools/shape.mjs",
+   "proto/bigmercy/tools/squeeze.py"
+  ]
+ },
+ {
+  "name": "Story, code, shaders, music and sound (synthesised at run time)",
+  "source": "Written in-house",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/bigmercy/src",
+   "proto/bigmercy/index.html"
+  ]
+ },
+ {
+  "name": "three.js",
+  "source": "https://github.com/mrdoob/three.js",
+  "license": "MIT",
+  "author": "three.js authors",
+  "paths": [
+   "proto/bigmercy/dist/main.js"
+  ]
+ },
+ {
+  "name": "Sculta (modelling tool only; not in the game download)",
+  "source": "Pipeline tool",
+  "license": "GPL-3.0",
+  "author": "Sculta authors",
+  "paths": []
+ }
+]

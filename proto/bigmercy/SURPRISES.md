@@ -26,7 +26,7 @@
 1. Tap an eye: it blinks, then looks closely at you.
 2. Tap the lighthouse in chapter 1: Marigold thinks the foghorn is a friend and answers.
 3. Gerald the gull: tap him in each chapter where he turns up. After five he moves into the satchel.
-4. Tap the flock in chapter 4: every flyer answers with its own note; play the lullaby and they all join in.
+4. Tap the flock in chapter 4: every flyer answers with its own note.
 5. Tap the moon, sun or lamp of the lighthouse boat: Pip waves and says something she should not have on an open channel.
 6. In the heart: tap the old brass hooks in the wall. They are your make, nine hundred years older.
 7. The patient chart remembers a pun if nobody got hurt.

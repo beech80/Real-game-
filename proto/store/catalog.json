@@ -2,6 +2,24 @@
   "name": "Playmoth",
   "games": [
     {
+      "id": "bigmercy",
+      "title": "BIG MERCY",
+      "kind": "Monster rescue",
+      "line": "The monster is not angry. It is in pain. Climb it and make it better.",
+      "story": "Doctor Ottoline Reyes treats patients the size of buildings. The army wants to shoot them. She has a few minutes to climb each one, find what hurts and heal it, before the guns are ready.",
+      "how": "Tap the glowing hold to climb. When the giant shakes, press Hold and keep a warm hand on it. Each patient is healed in a different way.",
+      "length": "5 giant patients, 2 endings",
+      "content": "Gentle. Animals in pain who get better. Nobody is hurt.",
+      "color": "#1d2f4f",
+      "icon": [
+        290,
+        0,
+        300
+      ],
+      "link": "https://claude.ai/artifact/18ivtVizidy9JHWd8JNnyq",
+      "added": "2026-12-28"
+    },
+    {
       "id": "nightfreight",
       "title": "NIGHT FREIGHT",
       "kind": "Zombie shooter",
@@ -93,10 +111,6 @@
     }
   ],
   "soon": [
-    {
-      "title": "BIG MERCY",
-      "line": "A doctor climbs giant monsters to heal them."
-    },
     {
       "title": "ACCOMPLICE",
       "line": "A heist where the whole crew is you."
