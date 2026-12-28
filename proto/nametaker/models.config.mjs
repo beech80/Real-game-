@@ -1,0 +1,4 @@
+const RULES = ['Head', 'Neck', 'Che', 'Pel', 'Torso', 'Hips', 'Rib', 'Skirt'];
+import { existsSync } from 'node:fs'; const has = (n) => existsSync(new URL('models/' + n + '.sculta', import.meta.url)), doll = { edge: .5, ao: .22, bevel: 0 }, only = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => has(k)));
+export default { mats: ['wall', 'trim', 'tile', 'paint', 'roof', 'cloth', 'metal', 'leaf', 'bark', 'stone', 'glow', 'win', 'brass', 'enamel', 'ink', 'shell'], emissive: ['glow'],
+  files: only({ beasts: { edge: .5, ao: .5, bevel: 0 }, boss: { edge: 1.4, ao: 1.2, bevel: .03 }, gear: { edge: .6, ao: .3, bevel: .006 }, town: { edge: 2.6, ao: 1.5, bevel: .035, edges: { vtower: 6, vtowerX: 9, houseAX: 9, houseBX: 9, houseCX: 9, libX: 9, arcX: 9, baluX: 9, stallX: 9 } }, houses: {}, market: { edge: 1.3, ao: .7, bevel: .02 }, tamar: doll, folk: doll }), organic: { rock: { amp: .32, freq: .9, edge: .4, oct: 4 } }, lod: {}, pivots: {} };

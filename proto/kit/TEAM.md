@@ -57,3 +57,12 @@ Where the look comes from: the engine, the scans, the models and the light, all 
 - **Lead (best model):** idea, story, signature mechanic, models, faces, light, animation, sound, difficulty, and the critical look at the pictures.
 - **Helper (Sonnet, started by the Producer with `model: "sonnet"`):** touch, easy and smoke tests, menus and settings, saves, text fitting, licence records, download size, store entry, and fixing whatever `check.mjs` reports. A helper changes nothing about look, story or difficulty, and never edits a check to make it pass.
 - **Hand-over:** the lead stops when the game looks and plays right, writes `NOTES.md` (ten lines: what exists, where, what is missing) and reports. The helper reads only NOTES.md and this file. The Producer reviews the pictures and the diff of tests before a game is listed.
+
+## Controls and real phones
+
+The director's order: "make sure the game controls work" and that games "work smoothly with all the features". So, for every game:
+
+- `node proto/kit/tests/controls.mjs proto/<game> portrait|land` must pass before the director sees it, besides check.mjs. It presses every button, uses two or three wild fingers, turns the phone, interrupts a drag with a call, loses a download, loses the graphics memory and pretends to be a slow phone. Add one line for your game to GAMES in that file (how to step it, and how to see that its stick is pushed); the Producer does this if you may not edit the kit.
+- `kit/src/phone.js` does the phone part for you: use `createGfx` and `loop`, and handle `pointercancel` exactly like `pointerup`. A game with its own loop uses `pacer`.
+- Never swallow taps for longer than 450 ms after a screen changes, keep every option on the screen in 844x390, and never lay a fixed button over a list.
+- Stay under 330k triangles and 85 draw calls: a phone needs the room.

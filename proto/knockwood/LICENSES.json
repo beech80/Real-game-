@@ -1,0 +1,192 @@
+[
+ {
+  "name": "forest_leaves_03",
+  "source": "https://polyhaven.com/a/forest_leaves_03",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/knockwood/assets/l0_a.jpg",
+   "proto/knockwood/assets/l0_b.jpg"
+  ]
+ },
+ {
+  "name": "snow_02",
+  "source": "https://polyhaven.com/a/snow_02",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/knockwood/assets/l1_a.jpg",
+   "proto/knockwood/assets/l1_b.jpg"
+  ]
+ },
+ {
+  "name": "pine_bark",
+  "source": "https://polyhaven.com/a/pine_bark",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/knockwood/assets/l2_a.jpg",
+   "proto/knockwood/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "bark_willow",
+  "source": "https://polyhaven.com/a/bark_willow",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/knockwood/assets/l3_a.jpg",
+   "proto/knockwood/assets/l3_b.jpg"
+  ]
+ },
+ {
+  "name": "rock_face_03",
+  "source": "https://polyhaven.com/a/rock_face_03",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/knockwood/assets/l4_a.jpg",
+   "proto/knockwood/assets/l4_b.jpg"
+  ]
+ },
+ {
+  "name": "poly_wool_herringbone",
+  "source": "https://polyhaven.com/a/poly_wool_herringbone",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/knockwood/assets/l5_a.jpg",
+   "proto/knockwood/assets/l5_b.jpg"
+  ]
+ },
+ {
+  "name": "brown_mud_leaves_01",
+  "source": "https://polyhaven.com/a/brown_mud_leaves_01",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/knockwood/assets/l6_a.jpg",
+   "proto/knockwood/assets/l6_b.jpg"
+  ]
+ },
+ {
+  "name": "qwantani_late_afternoon_puresky",
+  "source": "https://polyhaven.com/a/qwantani_late_afternoon_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/knockwood/assets/sky_gold.jpg",
+   "proto/knockwood/assets/skies.json"
+  ]
+ },
+ {
+  "name": "kloofendal_overcast_puresky",
+  "source": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/knockwood/assets/sky_grey.jpg",
+   "proto/knockwood/assets/skies.json"
+  ]
+ },
+ {
+  "name": "qwantani_dusk_2_puresky",
+  "source": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/knockwood/assets/sky_dusk.jpg",
+   "proto/knockwood/assets/skies.json"
+  ]
+ },
+ {
+  "name": "qwantani_moonrise_puresky",
+  "source": "https://polyhaven.com/a/qwantani_moonrise_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/knockwood/assets/sky_night.jpg",
+   "proto/knockwood/assets/skies.json"
+  ]
+ },
+ {
+  "name": "qwantani_sunrise_puresky",
+  "source": "https://polyhaven.com/a/qwantani_sunrise_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/knockwood/assets/sky_dawn.jpg",
+   "proto/knockwood/assets/skies.json"
+  ]
+ },
+ {
+  "name": "The woman, the Neighbour, the raven, every building piece, camp props, tools and rocks",
+  "source": "Modelled in-house with Sculta (proto/knockwood/tools writes the sources, proto/knockwood/models). No generated or bought meshes.",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/knockwood/tools/pieces.mjs",
+   "proto/knockwood/tools/people.mjs",
+   "proto/knockwood/tools/pack.mjs",
+   "proto/knockwood/models",
+   "proto/knockwood/gen"
+  ]
+ },
+ {
+  "name": "Body, costume and shape modelling tools",
+  "source": "Copied unchanged from the studio's own modelling tools (the same files as in proto/goldseam/tools)",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/knockwood/tools/body.mjs",
+   "proto/knockwood/tools/costume.mjs",
+   "proto/knockwood/tools/shape.mjs"
+  ]
+ },
+ {
+  "name": "Land, forest, roots, story, code, shaders, pictures drawn on screen, music and sound (synthesised at run time)",
+  "source": "Written in-house",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/knockwood/src",
+   "proto/knockwood/index.html",
+   "proto/knockwood/models.config.mjs",
+   "proto/kit/src"
+  ]
+ },
+ {
+  "name": "three.js",
+  "source": "https://github.com/mrdoob/three.js",
+  "license": "MIT",
+  "author": "three.js authors",
+  "paths": [
+   "proto/knockwood/dist/main.js"
+  ]
+ },
+ {
+  "name": "Germania One (font; loaded from Google Fonts while online, not in the game download)",
+  "source": "https://fonts.google.com/specimen/Germania+One",
+  "license": "OFL-1.1",
+  "author": "The Germania One Project Authors",
+  "paths": [
+   "proto/knockwood/index.html"
+  ]
+ },
+ {
+  "name": "Mulish (font; loaded from Google Fonts while online, not in the game download)",
+  "source": "https://fonts.google.com/specimen/Mulish",
+  "license": "OFL-1.1",
+  "author": "The Mulish Project Authors",
+  "paths": [
+   "proto/knockwood/index.html"
+  ]
+ },
+ {
+  "name": "Sculta (modelling tool only; not in the game download)",
+  "source": "Pipeline tool",
+  "license": "GPL-3.0",
+  "author": "Sculta authors",
+  "paths": []
+ }
+]

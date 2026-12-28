@@ -1,0 +1,196 @@
+[
+ {
+  "name": "damaged_plaster",
+  "source": "https://polyhaven.com/a/damaged_plaster",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/assets/l0_a.jpg",
+   "proto/nametaker/assets/l0_b.jpg"
+  ]
+ },
+ {
+  "name": "worn_mossy_plasterwall",
+  "source": "https://polyhaven.com/a/worn_mossy_plasterwall",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/assets/l1_a.jpg",
+   "proto/nametaker/assets/l1_b.jpg"
+  ]
+ },
+ {
+  "name": "marble_mosaic_tiles",
+  "source": "https://polyhaven.com/a/marble_mosaic_tiles",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/assets/l2_a.jpg",
+   "proto/nametaker/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "distressed_painted_planks",
+  "source": "https://polyhaven.com/a/distressed_painted_planks",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/assets/l3_a.jpg",
+   "proto/nametaker/assets/l3_b.jpg"
+  ]
+ },
+ {
+  "name": "clay_roof_tiles_02",
+  "source": "https://polyhaven.com/a/clay_roof_tiles_02",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/assets/l4_a.jpg",
+   "proto/nametaker/assets/l4_b.jpg"
+  ]
+ },
+ {
+  "name": "denim_fabric",
+  "source": "https://polyhaven.com/a/denim_fabric",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/assets/l5_a.jpg",
+   "proto/nametaker/assets/l5_b.jpg"
+  ]
+ },
+ {
+  "name": "rusty_metal_05",
+  "source": "https://polyhaven.com/a/rusty_metal_05",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/assets/l6_a.jpg",
+   "proto/nametaker/assets/l6_b.jpg"
+  ]
+ },
+ {
+  "name": "seaworn_stone_tiles",
+  "source": "https://polyhaven.com/a/seaworn_stone_tiles",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/assets/l7_a.jpg",
+   "proto/nametaker/assets/l7_b.jpg"
+  ]
+ },
+ {
+  "name": "kloofendal_48d_partly_cloudy_puresky",
+  "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/assets/sky_day.jpg",
+   "proto/nametaker/assets/skies.json"
+  ]
+ },
+ {
+  "name": "citrus_orchard_puresky",
+  "source": "https://polyhaven.com/a/citrus_orchard_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/assets/sky_storm.jpg",
+   "proto/nametaker/assets/skies.json"
+  ]
+ },
+ {
+  "name": "Tamar, townsfolk, beasts, the boss, gear and town models",
+  "source": "Modelled in-house with Sculta from the tools here. No generated or bought meshes.",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/nametaker/models",
+   "proto/nametaker/gen",
+   "proto/nametaker/tools/people.mjs",
+   "proto/nametaker/tools/beasts.mjs",
+   "proto/nametaker/tools/town.mjs",
+   "proto/nametaker/tools/kit.mjs"
+  ]
+ },
+ {
+  "name": "Body, costume and shape modelling tools",
+  "source": "Copies of the studio's own modelling tools, shared between prototypes",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/nametaker/tools/body.mjs",
+   "proto/nametaker/tools/costume.mjs",
+   "proto/nametaker/tools/shape.mjs"
+  ]
+ },
+ {
+  "name": "Story, words, code, shaders, music and sound (synthesised at run time)",
+  "source": "Written in-house",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/nametaker/src/main.js",
+   "proto/nametaker/src/sim.js",
+   "proto/nametaker/src/district.js",
+   "proto/nametaker/src/words.js",
+   "proto/nametaker/src/look.js",
+   "proto/nametaker/src/stage.js",
+   "proto/nametaker/src/build.js",
+   "proto/nametaker/src/cast.js",
+   "proto/nametaker/src/rig.js",
+   "proto/nametaker/src/foliage.js",
+   "proto/nametaker/src/words3d.js",
+   "proto/nametaker/src/audio.js",
+   "proto/nametaker/index.html",
+   "proto/nametaker/tools",
+   "proto/nametaker/tests"
+  ]
+ },
+ {
+  "name": "Studio game kit (renderer, DOM and phone helpers)",
+  "source": "Written in-house",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/kit/src"
+  ]
+ },
+ {
+  "name": "Bungee font (embedded, latin subset; also its letter outlines for the 3D signs)",
+  "source": "https://github.com/djrrb/Bungee",
+  "license": "OFL-1.1",
+  "author": "David Jonathan Ross",
+  "paths": [
+   "proto/nametaker/src/fonts.js",
+   "proto/nametaker/src/glyphs.js",
+   "proto/nametaker/dist/main.js"
+  ]
+ },
+ {
+  "name": "Rubik font (embedded, latin subset)",
+  "source": "https://github.com/googlefonts/rubik",
+  "license": "OFL-1.1",
+  "author": "Hubert & Fischer, The Rubik Project Authors",
+  "paths": [
+   "proto/nametaker/src/fonts.js",
+   "proto/nametaker/dist/main.js"
+  ]
+ },
+ {
+  "name": "three.js",
+  "source": "https://github.com/mrdoob/three.js",
+  "license": "MIT",
+  "author": "three.js authors",
+  "paths": [
+   "proto/nametaker/dist/main.js"
+  ]
+ },
+ {
+  "name": "Sculta (modelling tool only; not in the game download)",
+  "source": "Pipeline tool",
+  "license": "GPL-3.0",
+  "author": "Sculta authors",
+  "paths": []
+ }
+]
