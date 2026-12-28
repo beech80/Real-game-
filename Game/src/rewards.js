@@ -2,6 +2,7 @@
 // a sticker book, trophies (achievements + learning badges), outfits you unlock, and celebrations when you grow.
 import { isCalm } from './calm.js';
 import { h, UI } from './ui.js';
+import { dressUp } from './learnplay.js';
 import { SKILLS, SUBJECTS } from './edu.js';
 import { ACHIEVEMENTS } from './life.js';
 import { say } from './readalong.js';
@@ -14,10 +15,12 @@ const today = (t = Date.now()) => new Date(t).toISOString().slice(0, 10);
 const es = () => lang() === 'es';
 
 // ------------------------------------------------------------------------------------------- celebrations
+let party = 0;
 /** confetti, a banner, a sound, and Heart cheering */
 export function celebrate(G, title, sub = '', { big = false, heart = true, art = null } = {}) {
   const old = document.querySelector('.celebrate'); if (old) old.remove();
-  const conf = isCalm() ? null : h('div', { class: 'confetti', 'aria-hidden': 'true' }, ...[...Array(big ? 60 : 34)].map((_, i) => h('i', { style: { left: Math.random() * 100 + '%', background: ['#e9a93a', '#3fbf7a', '#4f8cff', '#e96fa0', '#8f7bff', '#ffd27a'][i % 6], animationDelay: Math.random() * 0.6 + 's', animationDuration: 1.6 + Math.random() * 1.2 + 's', transform: `rotate(${Math.random() * 360}deg)` } })));
+  dressUp(); const shape = ['50%', '2px', '50% 0'][party++ % 3];   // dots, paper squares or leaves: each party looks a little different
+  const conf = isCalm() ? null : h('div', { class: 'confetti', 'aria-hidden': 'true' }, ...[...Array(big ? 60 : 34)].map((_, i) => h('i', { style: { borderRadius: shape, left: Math.random() * 100 + '%', background: ['#e9a93a', '#3fbf7a', '#4f8cff', '#e96fa0', '#8f7bff', '#ffd27a'][i % 6], animationDelay: Math.random() * 0.6 + 's', animationDuration: 1.6 + Math.random() * 1.2 + 's', transform: `rotate(${Math.random() * 360}deg)` } })));
   const card = h('div', { class: 'celebrate' + (big ? ' big' : ''), role: 'status', 'aria-live': 'polite' }, conf, h('div', { class: 'cel-card' }, h('div', { class: 'cel-burst' }, art || heartEl('cheer')), h('b', {}, title), sub ? h('small', {}, sub) : null));
   document.body.append(card); dispatchEvent(new CustomEvent('real:cheer', { detail: big }));   // confetti in the world too (see particles.js)
   G.sfx && G.sfx('reward');

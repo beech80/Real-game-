@@ -1,4 +1,5 @@
 // REAL — Learn • Live • Grow. Boot, title, creator, prologue, wilderness, city, invitation, endings, loop.
+import { loadKitchenKit, KITCHEN_ROOMS } from './kitchenkit.js';
 import * as THREE from 'three';
 import { Engine, makeSurfaceTextures, isMobile } from './engine.js';
 import { loadGLB, mergeStatic, Collision, districtGround, P2W } from './world.js';
@@ -36,6 +37,7 @@ import { Voice, Brain, askNPC } from './voice.js';
 import { buildInterior, BUILDING_ROOMS, ROOM } from './interiors.js';
 import { MapView } from './mapview.js';
 import { installEvents } from './events.js';
+import { Explore, AREAS } from './explore.js';
 import { scatterFlora, updateLook, inkEdges } from './lookfx.js';
 import { Nature } from './nature.js';
 import { schoolFromLink, enableSchool, teacherDashboard, assignFromLink, setAssignment } from './school.js';
@@ -348,7 +350,7 @@ async function startGameInner(state, isNew) {
     photoMode: () => photoMode({ canvas: engine.renderer.domElement, render: () => engine.render(), player, sfx: (n) => audio.play(n) }),
     sfx: (n) => { audio.play(n); buzz(n === 'bad' ? [18, 50, 18] : n === 'good' ? 12 : 0); const R = { good: [0.3, 70], bad: [0.6, 140], level: [0.7, 260], coin: [0.2, 40], cash: [0.35, 90] }[n]; if (R) rumble(R[0], R[1]); },
     enterApartment: (silent) => enterApartment(silent), exitApartment: () => exitApartment(),
-    playerAnim: (n, secs) => playerAnim(n, secs), setAid: (a) => { player.ch.setAid(a); fpT = 0; }, setOutfit: (o) => player.ch.setOutfit(o),
+    playerAnim: (n, secs) => playerAnim(n, secs), setAid: (a) => { if (explore) explore.ride(false); player.ch.setAid(a); fpT = 0; }, setOutfit: (o) => player.ch.setOutfit(o),
     npcExpr: (n, e) => npcs[n] && npcs[n].ch.expression(e, 3),
     jaxLeave: () => { if (npcs.Jax) npcs.Jax.hidden = true; },
     goToClub: () => invitation(),
@@ -402,6 +404,8 @@ async function startGameInner(state, isNew) {
       tutorialTick({ playing: !busy(), moved, dialog, activity, phone: !!game.state.flags.phone, busyOther: sheet && !activity });
     } catch (e) {} }, 600); }
   $('#btn-voice').onclick = () => { if (mode === 'play' && !busy()) voicePanel(); };
+  input.canInteract = () => mode !== 'play' || busy() || !!nearest;
+  input.onJump = () => { if (mode === 'play' && !busy()) player.jump(); }; input.onRide = () => { if (mode === 'play' && !busy() && explore) explore.toggleRide(); };
   $('#btn-sprint').onclick = (e) => { input.sprintLatch = !input.sprintLatch; e.currentTarget.classList.toggle('on', input.sprintLatch); };
   startLoader(true, 0.35, 'Meeting the residents…');
   await spawnStoryNPCs();
@@ -682,7 +686,8 @@ async function ensureDistrict(id) {
 const ROOM_KEYS = Object.keys(BUILDING_ROOMS);
 async function ensureRoom(key, name) {
   if (W.rooms[key]) return W.rooms[key];
-  const R = buildInterior(key, name, 20000 + ROOM_KEYS.indexOf(key) * 40, textures);
+  const kit = KITCHEN_ROOMS.has(BUILDING_ROOMS[key][0]) ? await loadKitchenKit() : null;
+  const R = buildInterior(key, name, 20000 + ROOM_KEYS.indexOf(key) * 40, textures, kit);
   R.coll = new Collision(R.colliders); scene.add(R.group); R.group.visible = false;
   try { const ch = new Character(await loadSpecies(R.staff), { outfit: { jacket: BUILDING_ROOMS[key][4], hoodie: 0xe6dccb } }); scene.add(ch.root); R.npc = new StoryNPC(ch, { x: R.staffPos.x, y: R.staffPos.y, r: 0, z: 0 }, 'Staff'); R.npc.h = 0; ch.root.position.y = 0; R.coll.dynamic.push(R.npc.collider); } catch (e) {}
   W.rooms[key] = R; return R;
@@ -805,12 +810,12 @@ function miniHud(kind) {
     (kind === 'race' ? `<div class="mh-steer" aria-hidden="true"><span>◀</span><small>${tr('Steer')}</small><span>▶</span></div>` + '<button class="mh-brake">Brake</button><button class="mh-gas">Gas</button>' : '') + (kind === 'pet' ? `<button class="mh-cue">${tr('Boost!')}</button>` : '');
   const hold = (sel, key) => { const b = el.querySelector(sel); if (!b) return; const on = (e) => { e.preventDefault(); race[key] = 1; }, off = () => { race[key] = 0; }; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off); };
   hold('.mh-gas', 'gas'); hold('.mh-brake', 'brake');
-  const cue = el.querySelector('.mh-cue'); if (cue) cue.onclick = () => { if (petCourse.cue()) audio.play('good'); };
+  const cue = el.querySelector('.mh-cue'); if (cue) { const go = () => { if (petCourse.cue()) audio.play('good'); }; cue.onpointerdown = (e) => { e.preventDefault(); go(); }; cue.onclick = (e) => { if (e.detail === 0) go(); }; }   // on the press, not the lift (a keyboard press comes as a click)
   return el;
 }
 const HOWTO = {
-  race: ['🏎️ How to drive', [['🟢', 'Hold Gas to go (or the up arrow, Space, or a controller trigger).'], ['🕹️', 'Steer with the stick on the left (or the arrow keys).'], ['🔴', 'Tap Brake before sharp turns.'], ['🛣️', 'Don’t worry: your car helps you stay on the road.']]],
-  pet: ['🐾 How to race your pet', [['🏃', 'Your pet runs by itself.'], ['⭐', 'When the Boost button turns gold, tap it! (or press Space)'], ['🎯', 'A Boost at the right time makes your pet run faster.']]],
+  race: ['🏎️ How to drive', [['🟢', 'Hold Gas to go (or the up arrow, Space, or a controller trigger).'], ['🕹️', 'Steer with the stick on the left (or the arrow keys).'], ['🔴', 'Tap Brake before sharp turns. Tap it while you steer to drift!'], ['⚡', 'Clean driving and drifts fill your Boost. Tap Boost (or press Shift) to zoom.'], ['🛣️', 'Don’t worry: your car helps you stay on the road.']]],
+  pet: ['🐾 How to race your pet', [['🏃', 'Your pet runs by itself.'], ['🟩', 'Tap the button when the pad on the track turns green (or press Space).'], ['🔥', 'Perfect taps in a row make your pet run faster.']]],
   robot: ['🤖 Watch your robot', [['📋', 'Your robot follows the steps you planned.'], ['⚡', 'Each step uses energy.'], ['👀', 'Just watch! You can change the plan after.']]],
 };
 function howTo(kind) {
@@ -828,7 +833,7 @@ async function runMini(kind, a, b, c) {
   let res;
   const start = () => {
     if (kind === 'race') {
-      race = race || new Race(scene, textures);
+      race = race || new Race(scene, textures); race.audio = audio;
       const hud = (d) => { q('.mh-a').textContent = `${tr('Lap')} ${d.lap}/${d.laps}`; q('.mh-b').textContent = `${tr('Place')} ${d.pos}/${d.of}`; q('.mh-c').textContent = `${d.kmh} km/h`; q('.mh-count').textContent = d.count; q('.mh-tip').textContent = d.slide ? 'Sliding! Ease off the steering' : d.off ? 'Off the track!' : d.dirt ? 'Dirt section' : ''; };
       const p = race.start(a, b, input, camera, hud, c && c.laps);
       mini = race; return p;
@@ -836,13 +841,13 @@ async function runMini(kind, a, b, c) {
     if (kind === 'pet') {
       petCourse = petCourse || new PetCourse(scene);
       const tier = c || 0, rivals = [['Dash', 'puppy', 0xc98a4a], ['Mochi', 'kitten', 0x8a8d96], ['Bun', 'bunny', 0xf1ece4]].map(([n, t, col], i) => ({ name: n, type: t, color: col, speed: 6.4 + tier * 0.6 + i * 0.25 }));
-      const hud = (d) => { q('.mh-a').textContent = `${b >= 1 ? 'Happy & healthy' : 'Needs care'}`; q('.mh-b').textContent = `${tr('Place')} ${d.pos}/${d.of}`; q('.mh-c').textContent = ''; q('.mh-count').textContent = d.count; const cb = q('.mh-cue'); cb.textContent = d.cue || 'Cue!'; cb.classList.toggle('ready', !!d.cue); q('.mh-tip').textContent = d.cue ? `Tap “${d.cue}” now!` : ''; };
+      const hud = (d) => { q('.mh-a').textContent = `${b >= 1 ? 'Happy & healthy' : 'Needs care'}`; q('.mh-b').textContent = `${tr('Place')} ${d.pos}/${d.of}`; q('.mh-c').textContent = d.combo > 1 ? `🔥 ×${d.combo}` : ''; q('.mh-count').textContent = typeof d.count === 'string' ? tr(d.count) : d.count; const cb = q('.mh-cue'); cb.textContent = tr(d.cue || 'Cue!'); cb.classList.toggle('ready', !!d.now); q('.mh-tip').textContent = d.now ? tr('Now!') : d.cue ? tr('Wait for green…') : ''; };
       const p = petCourse.start(a, b, rivals, camera, hud); mini = petCourse; return p;
     }
     if (kind === 'robot') {
       arena = arena || new RobotArena(scene);
       const hud = (d) => { q('.mh-a').textContent = `${tr('Step')} ${Math.min(d.step + 1, d.prog.length)}/${d.prog.length}`; q('.mh-b').textContent = `⚡ ${Math.max(0, d.energy).toFixed(1)}/${d.energy0}`; q('.mh-c').textContent = ''; };
-      mini = { update: () => arena.g ? P2W(-10000 + 4.4, 4.4, 0) : null }; return arena.run(a, b, c, camera, hud);
+      mini = arena; return arena.run(a, b, c, camera, hud);
     }
   };
   const p = start();
@@ -933,6 +938,14 @@ async function exitApartment() {
 
 // ------------------------------------------------------------------------------------------ interactions
 let nearest = null;
+let explore = null;   // stars, viewpoints, side goals, street moments and the scooter (explore.js)
+function exploreTick(dt, playing, s, area, DD, gfn) {
+  if (s.chapter === 'prologue' || !player) return;
+  try {
+    if (!explore || explore.player !== player) { explore = new Explore({ scene, player, sfx: (n) => audio.play(n), tap: (f, ms) => { rumble(f, ms); buzz(ms); } }); player.onLand = () => { audio.play('step'); rumble(0.15, 30); buzz(10); }; }
+    explore.update(dt, { s, G: game, playing: playing && mode === 'play' && fcam.mode === 'follow', area, ox: DD ? DD.def.ox : 0, coll: DD ? DD.coll : coll, ground: gfn, bounds: DD ? (p) => clampToWalk(p, DD.walk) : boundsFn });
+  } catch (e) { if (!exploreTick.warned) { exploreTick.warned = true; console.warn('explore off', e); } }
+}
 const near = (o, r) => o && Math.hypot(o.x - player.pos.x, o.y - player.pos.y) < r;
 function findInteraction() {
   const s = game.state, where = s.location, P = player.pos;
@@ -954,6 +967,7 @@ function findInteraction() {
     for (const pt of D.points) { const d = Math.hypot(pt.x - P.x, pt.y - P.y); if (d < 2.6 && d < bd) { const it = game.districtInteraction(where, pt); if (it) { best = it; bd = d; } } }
     for (const f of D.friends) if (near(f.pos, 2.4)) best = f.advId ? { label: `Talk to ${f.name}`, run: () => game.advTalk(f.advId), npc: f } : { label: `Talk to ${f.name}`, run: () => game.talkFriend(f.name, f.role), npc: f };
     const M = s.mission; if (M && M.loc === where && near({ x: D.def.ox + M.x, y: M.y }, 2.4)) best = { label: M.label, run: () => game.missionArrive() };
+    if (!best && explore) best = explore.interaction();
     if (!best && pet && near(pet.pos, 2)) best = { label: `Play with ${s.pet.name}`, run: () => game.petCare('play') };
     return best;
   }
@@ -985,6 +999,7 @@ function findInteraction() {
   if (near(npcs.Dee && npcs.Dee.pos, 2)) best = best || { label: 'Talk to Dee', run: () => askNPC(game, { name: 'Dee' }), npc: npcs.Dee };
   for (const n of Object.values(npcs)) if (n.advId && !n.hidden && near(n.pos, 2.4)) best = { label: `Talk to ${n.name}`, run: () => game.advTalk(n.advId), npc: n };
   if (s.mission && s.mission.loc === 'district' && near(s.mission, 2.6)) best = { label: s.mission.label, run: () => game.missionArrive() };
+  if (!best && explore) best = explore.interaction();
   if (!best && pet && near(pet.pos, 1.8)) best = { label: `Play with ${s.pet.name}`, run: () => game.petCare('play') };
   return best;
 }
@@ -996,12 +1011,12 @@ function faceNPC(n) {
   const two = fcam.startTalk(player.ch.root, n.ch && n.ch.root);   // both of you in the picture; if there is no room, a close view from behind
   fcam.yaw = -player.heading + (fcam.first ? 0 : 0.45); if (!two) { fcam.pitch = 0.18; fcam.dist = Math.min(fcam.dist, 4.2); }
 }
-const buzz = (p) => { try { if (p && navigator.vibrate && !((game && game.state.settings) || {}).calm && !isCalm()) navigator.vibrate(p); } catch (e) {} };   // a tiny tap you can feel (phones that support it)
+const buzz = (p) => { try { if (p && navigator.vibrate && controlPrefs().rumble && !((game && game.state.settings) || {}).calm && !isCalm()) navigator.vibrate(p); } catch (e) {} };   // a tiny tap you can feel (phones that support it)
 async function doInteract() {
   buzz(8);
   if (mode === 'mini' && petCourse && document.querySelector('#minihud.pet:not([hidden])')) { if (petCourse.cue()) audio.play('good'); return; }   // Space / E / controller A cue your pet too
   if (mode !== 'play' || busy() || !nearest) return;
-  audio.play('click');
+  audio.play('click'); if (explore) explore.ride(false);
   if (nearest.npc) faceNPC(nearest.npc);
   game.busy = true; input.enabled = false; UI.interact(null);
   try { await nearest.run(); } finally { fcam.endTalk(); game.busy = false; input.enabled = true; }
@@ -1112,7 +1127,7 @@ function storyTriggers() {
 let saveT = 0, last = performance.now(), lastObjective = null;
 function loop(now) {
   requestAnimationFrame(loop);
-  const dt = Math.min(0.1, (now - last) / 1000); last = now;   // on a slow device the game keeps its real speed down to 10 frames a second (it used to go into slow motion below 20)
+  const real = (now - last) / 1000, dt = Math.min(0.1, real); last = now;   // on a slow device the game keeps its real speed down to 10 frames a second (it used to go into slow motion below 20)
   const t = now / 1000;
   if (mode === 'title' || mode === 'loading' || mode === 'creator') {
     titleT += dt;
@@ -1130,10 +1145,10 @@ function loop(now) {
     return;
   }
   if (!player) { engine.render(); return; }
-  if (mode === 'mini' && mini) { const f = mini.update(dt); engine.setTime(12.5, f || new THREE.Vector3()); engine.scene.fog.near = 120; engine.scene.fog.far = 700; engine.render(); return; }
+  if (mode === 'mini' && mini) { engine.adapt(real); const f = mini.update(dt); engine.setTime(12.5, f || new THREE.Vector3()); engine.scene.fog.near = 120; engine.scene.fog.far = 700; engine.render(); return; }
   if ((markT -= dt) < 0) try { markT = 0.5; for (const n of [...Object.values(npcs), ...Object.values(W.d).flatMap((D) => D.friends)]) if (n.mark) n.mark.visible = game.state.flags.housed && game.advOffer(n.advId); } catch (e) { markT = 1e9; console.warn('markers off', e); }
   updateLook(engine, dt); if (nature) { const l = game.state.location; nature.update(dt, l === 'district' ? (player.pos.y < -80 ? 'wild' : 'district') : W.d[l] ? l : null, player.pos); }
-  const adapted = engine.adapt(dt);
+  const adapted = engine.adapt(real);
   if (adapted) UI.toast(`Graphics set to ${adapted} for smoother play (change in 📱 Settings)`, 'info', 3500);
   const s = game.state;
   const playing = mode === 'play' && !busy();
@@ -1151,8 +1166,8 @@ function loop(now) {
     }   // the countryside walk into the city goes by twice as fast
     autoWalk(dt);
     if (!busy()) for (let left = dt; left > 1e-4; left -= 0.034) player.update(Math.min(left, 0.034), input, fcam, IR ? IR.coll : apt ? aptColl : club ? clubColl : DD ? DD.coll : coll, gfn, IR ? IR.bounds : apt ? W.data.apartment.bounds : club ? W.club.bounds : DD ? (p) => clampToWalk(p, DD.walk) : boundsFn);
-    else player.ch.locomote(0, dt);
-    if (apt) player.ch.root.position.y = -500 + player.h;
+    else player.rest(dt);
+    if (apt) player.ch.root.position.y = -500 + player.h + player.air;
   }
   player.ch.update(dt);
   for (const m of members) m.update(dt);
@@ -1205,6 +1220,7 @@ function loop(now) {
     for (const n of Object.values(npcs)) n.update(dt, player.pos, camera.position);
   }
   if (mode === 'play') storyTriggers();
+  exploreTick(dt, playing, s, apt || club || IR || inFreshMart(player.pos) ? null : DD ? s.location : wild ? 'wild' : 'start', DD, gfn);
   lampsUpdate();
   if (mode === 'play') {
     UI.updateHUD(s);
@@ -1267,6 +1283,9 @@ window.REAL = {
   camBench: (n = 40) => { const L = camBlockers(), o = fcam.target.clone(), d = new THREE.Vector3(); let a = 0, b = 0, off = 0; for (let i = 0; i < n; i++) { const y = i * 2.4, e = 0.05 + (i % 7) * 0.12; d.set(Math.sin(y) * Math.cos(e), Math.sin(e), Math.cos(y) * Math.cos(e)); let t = performance.now(); camRay.set(o, d); camRay.near = 0.25; camRay.far = 9; const h = camRay.intersectObjects(L, false)[0]; a += performance.now() - t; t = performance.now(); const q = solidRay.cast(o, d, 0.25, 9, L); b += performance.now() - t; if (Math.abs((h ? h.distance : 99) - (q < Infinity ? q : 99)) > 0.01) off++; } return { meshes: L.length, plain: +(a / n).toFixed(3), tree: +(b / n).toFixed(3), off, ...solidRay.stats, left: solidRay.queue.length }; },
   camCheck: () => { const t = fcam.target.clone(), c = camera.position.clone(), dir = t.clone().sub(c), len = dir.length(); camRay.set(c, dir.normalize()); camRay.near = 0.05; camRay.far = Math.max(0.06, len - 0.35); const hit = camRay.intersectObjects(camBlockers(), false)[0]; camRay.near = 0.25; const n = t.project(camera); return { dist: +len.toFixed(2), blocked: !!hit, onScreen: Math.abs(n.x) < 1 && Math.abs(n.y) < 1 && n.z < 1, where: game.state.location }; },
   say: (who, text, choices) => UI.say(who, text, choices),
+  tools: () => import('./manip.js'), tasks: () => import('./taskplay.js'), jogFor: () => parkJog(game),
+  skeletons: () => { const a = new Set(), b = []; player.ch.root.traverse((o) => { if (o.isSkinnedMesh) { a.add(o.skeleton); b.push(o); } }); return { skeletons: a.size, pieces: b.length, inked: b.filter((o) => o.userData.lkOutline).length, shadow: b.filter((o) => o.castShadow).length }; },
+  explore: () => explore, exploreAreas: () => AREAS, player: () => player,
   teleportXY(x, y) { player.pos = { x, y }; player.apply(); },
   npcPos: (n) => npcs[n] && !npcs[n].hidden && { ...npcs[n].pos },
   wildSign: (i) => ({ ...W.wild.signs[i] }), club: () => ({ ...CLUB }),
@@ -1292,7 +1311,7 @@ window.REAL = {
   travel: (loc) => travelTo(loc, true), districtPoints: () => (W.d[game.state.location] || { points: [] }).points.map((p) => ({ ...p })),
   uiDemo: (k) => (k === 'arrive' ? arrivalCard('opportunity') : celebrate(game, 'Shift complete!', 'You helped 3 customers · +$48.00', { big: true })),
   showLoading: (on) => startLoader(on, 0.55, 'Heading to Midtown…'), propsInfo: () => ({ n: W.props ? W.props.children.length : -1, loading: !!W.propsLoading, vis: W.props ? W.props.visible : null, first: W.props && W.props.children[0] ? W.props.children[0].position.toArray().map((v) => +v.toFixed(1)) : null }), refresh: () => refreshWorld(), askNPC: (n) => askNPC(game, { name: n }), speakPractice: async (k = 'cashier', i = 0) => { const V = await import('./voice.js'); return V.speakTask(game, V.SPEAK_TASKS[k][i], 'Rosa · Manager'); }, camPos: () => camera.position.toArray().map((v) => Math.round(v)), mini: () => mode === 'mini', raceState: () => race && race.player && { x: race.player.x, y: race.player.y, v: race.player.v, lap: race.player.lap, idx: race.player.idx, t: race.t }, petCue: () => petCourse && petCourse.cue(), openMap: () => openMap(), mapOpen: () => !!(mapView && mapView.open), roomPoints: () => { const R = curRoom(); return R ? R.points.map((p) => ({ ...p })) : []; }, leave: () => leaveBuilding(),
-  info: () => ({ draws: engine.renderer.info.render.calls, tris: engine.renderer.info.render.triangles, peds: peds.length, quality: engine.quality, ao: !!engine.ao }),
+  info: () => ({ geos: engine.renderer.info.memory.geometries, texs: engine.renderer.info.memory.textures, progs: engine.renderer.info.programs.length, draws: engine.renderer.info.render.calls, tris: engine.renderer.info.render.triangles, peds: peds.length, quality: engine.quality, ao: !!engine.ao }),
 };
 
 requestAnimationFrame(loop);

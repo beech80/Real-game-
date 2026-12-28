@@ -72,6 +72,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await q.fill('.modal textarea.writebox', code); await q.click('button:has-text("Load this game")'); await sleep(1200);
   const c2 = await q.textContent('#btn-continue').catch(() => ''); console.log('new device continue:', c2.replace(/\s+/g, ' '));
   if (!/Nia/.test(c2) || !/Day 4/.test(c2)) fail('save code did not load on the new device');
+  // a device with no space left: the game must say so (not lose progress in silence), then save again once there is room
+  await q.click('#btn-continue'); await q.waitForFunction(() => window.REAL.mode === 'play', null, { timeout: 400000 });
+  const full = await q.evaluate(async () => { const G = window.REAL.game(), put = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };
+    const no = G.save(); Storage.prototype.setItem = put; const said = [...document.querySelectorAll('.toast')].some((t) => /could not save/.test(t.textContent)); return { no, said, yes: G.save() }; });
+  console.log('full device:', JSON.stringify(full)); if (full.no || !full.said || !full.yes) fail('a full device must warn the player and recover');
   if (errors.length) fail('page errors: ' + errors.slice(0, 3).join(' | '));
   console.log(bad.length ? 'SAVE FAILED' : 'SAVE PASSED');
   await b.close(); srv.close(); process.exit(bad.length ? 1 : 0);

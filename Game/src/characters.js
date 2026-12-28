@@ -1,6 +1,6 @@
 // REAL — characters: species models, animation state, outfits/tints, facial expressions.
 import * as THREE from 'three';
-import { lookCharacter } from './lookfx.js';
+import { lookCharacter, castsShadow } from './lookfx.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { loadGLB } from './world.js';
 import { Gait, Life, LIFE, SHEEN, lifeFrame, softMaterial } from './charlife.js';
@@ -44,7 +44,7 @@ export async function loadSpecies(id, onProgress) {
 }
 
 const ALL = new Set();   // every character made, so the game can skip drawing the ones the camera cannot see
-const _fr = new THREE.Frustum(), _pm = new THREE.Matrix4(), _sp = new THREE.Sphere();
+const _fr = new THREE.Frustum(), _pm = new THREE.Matrix4(), _sp = new THREE.Sphere(), _wp = new THREE.Vector3();
 /** Once a frame: characters that are far away or outside the view are not drawn or animated, and only nearby ones cast shadows.
  *  This is the game's biggest saving: a street has two dozen detailed characters, and most are behind you or blocks away. */
 export function cullCharacters(camera, keep, far = 70, shadowFar = 22) {
@@ -53,22 +53,30 @@ export function cullCharacters(camera, keep, far = 70, shadowFar = 22) {
   let near = null, nd = 3.2;   // whoever stands closest in front of the player, for the player to look at
   for (const c of ALL) {
     const r = c.root; if (!r.parent) { if ((c.orphan = (c.orphan || 0) + 1) > 600) ALL.delete(c); continue; } c.orphan = 0;
-    if (c === keep) { c.cull(false); c.shadows(true); c.outline(true); continue; }
-    const e = r.matrixWorld.elements; _sp.center.set(e[12], e[13] + 0.8, e[14]); _sp.radius = 1.6;
-    const d = Math.hypot(e[12] - cp.x, e[13] - cp.y, e[14] - cp.z);
+    if (c === keep) { c.cull(false); c.shadows(true); c.outline(true); r.matrixWorldAutoUpdate = true; continue; }
+    const at = r.parent.isScene ? r.position : _wp.setFromMatrixPosition(r.matrixWorld); _sp.center.set(at.x, at.y + 0.8, at.z); _sp.radius = 1.6;
+    const d = Math.hypot(at.x - cp.x, at.y - cp.y, at.z - cp.z);
     c.cull(d > far || !_fr.intersectsSphere(_sp)); c.shadows(d < shadowFar); c.outline(d < 14); c.lively = d < detail; c.farOff = d > 26;
-    if (keep && r.visible && !c.culled) { const k = keep.root.position, q = Math.hypot(e[12] - k.x, e[14] - k.z); if (q < nd && Math.abs(e[13] - k.y) < 1.5) { nd = q; near = r; } }
+    r.matrixWorldAutoUpdate = !r.parent.isScene || !c.culled;   // nobody can see them: skip working out 70 bones each, every frame
+    if (keep && r.visible && !c.culled) { const k = keep.root.position, q = Math.hypot(at.x - k.x, at.z - k.z); if (q < nd && Math.abs(at.y - k.y) < 1.5) { nd = q; near = r; } }
   }
   if (keep) keep.near = near;
 }
 
+/** The copy gives each of a character's 30 pieces its own identical skeleton, all worked out and sent to the graphics chip every frame.
+ *  Pieces with the same bones in the same rest pose share one. */
+function oneSkeleton(root) {
+  const kept = [], same = (a, b) => a.bones.length === b.bones.length && a.bones.every((x, i) => x === b.bones[i]) && (a.boneInverses === b.boneInverses || a.boneInverses.every((m, i) => m.elements.every((v, k) => Math.abs(v - b.boneInverses[i].elements[k]) < 1e-6)));
+  root.traverse((o) => { if (!o.isSkinnedMesh) return; const k = kept.find((s) => same(s, o.skeleton)); if (k) o.skeleton = k; else kept.push(o.skeleton); });
+  return kept.length;
+}
 export class Character {
   constructor(gltf, opts = {}) {
     ALL.add(this);
-    this.root = SkeletonUtils.clone(gltf.scene);
+    this.root = SkeletonUtils.clone(gltf.scene); oneSkeleton(this.root);
     this.root.traverse((o) => {
       if (o.isMesh) {
-        o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false;
+        o.castShadow = castsShadow(o); o.receiveShadow = true; o.frustumCulled = false;
         o.material = o.material.clone();
         o.material.userData.base = o.material.color.clone();
       }
@@ -99,7 +107,7 @@ export class Character {
   /** not drawn and not animated while the camera cannot see it (the root's own `visible` stays free for game logic) */
   cull(on) { if (on === !!this.culled) return; this.culled = on; for (const k of this.root.children) k.visible = !on; }
   outline(on) { if (on === (this.outlineOn !== false)) return; this.outlineOn = on; this.root.traverse((o) => { if (o.isSkinnedMesh && o.userData.lkOutline) o.visible = on; }); }   // the ink outline is a second copy of the body: only worth drawing up close
-  shadows(on) { if (on === (this.shadowOn !== false)) return; this.shadowOn = on; this.root.traverse((o) => { if (o.isMesh && !o.userData.lkOutline && !o.userData.lkInk) o.castShadow = on; }); }
+  shadows(on) { if (on === (this.shadowOn !== false)) return; this.shadowOn = on; this.root.traverse((o) => { if (o.isMesh && !o.userData.lkOutline && !o.userData.lkInk) o.castShadow = on && castsShadow(o); }); }
 
   /** A mobility aid the player can choose: 'chair' (wheelchair), 'crutches', or none. */
   setAid(kind) {

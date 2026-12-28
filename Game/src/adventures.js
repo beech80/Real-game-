@@ -9,6 +9,7 @@ import { T, workShift } from './careers.js';
 import { CAREERS, careerStatus } from './life.js';
 import { PARTS, COLORS, TRACKS, carStats, buildCost } from './race.js';
 import { ROBOT_PARTS, ROBOT_LEVELS, CUES } from './arenas.js';
+import { cookDish, platePlay, buildStage, searchScene, inventBench } from './taskplay.js';
 import { BUSINESSES } from './expansion.js';
 import { askNPC } from './voice.js';
 
@@ -269,19 +270,19 @@ const EPISODES = {
   // ============================================================== 5. CULINARY
   culinary: [
     { title: 'The Pancake Cook-off', offer: 'Round one: pancakes for six judges. Follow the recipe, scale it, time it.', run: async (G, A, who) => {
-      const pts = await G.cookRound(['recipe', 'sci.heat#0', 'orders'], who);
+      const pts = await G.cookRound(['recipe', 'sci.heat#0', 'orders'], who, 'pancakes');
       await G.judges(pts, who, 'pancakes');
       await G.advFinishEpisode('culinary', A, who, { reward: 30 + pts * 10, msg: 'You have a feel for the kitchen. Next round: a food truck menu.' });
     } },
     { title: 'Food-truck menu challenge', offer: 'Plan a food truck menu with three things. Set prices so you make money.', run: async (G, A, who) => {
       const dish = await UI.sheet('Your signature dish', (close) => h('div', { class: 'opts' }, [['🌮 Veggie tacos', 'tacos'], ['🍜 Noodle bowls', 'noodles'], ['🥪 Grilled sandwiches', 'sandwich']].map(([l, k]) => h('button', { class: 'opt', onclick: () => close(k) }, l))), { icon: '🚚', noClose: true });
       G.state.flags.signatureDish = dish;
-      const pts = await G.cookRound(['fin.margins#0', 'math.ratio#1', 'sci.nutrition#0'], who);
+      const pts = await G.cookRound(['fin.margins#0', 'math.ratio#1', 'sci.nutrition#0'], who, dish);
       await G.judges(pts, who, dish);
       await G.advFinishEpisode('culinary', A, who, { reward: 40 + pts * 10, msg: 'That menu could sell. One more: the Grand Cook-off.' });
     } },
     { title: 'The Grand Cook-off', offer: 'The Grand Cook-off! Three courses, tough judges, a trophy.', repeat: 'Cook again', run: async (G, A, who) => {
-      const pts = await G.cookRound(['recipe', 'sci.heat#0', 'math.ratio#0', 'orders'], who);
+      const pts = await G.cookRound(['recipe', 'sci.heat#0', 'math.ratio#0', 'orders'], who, 'grand');
       await G.judges(pts, who, 'grand');
       if (pts >= 4) G.achieve('cookchamp');
       G.earn(30 + pts * 15, 'Cook-off prize');
@@ -486,13 +487,13 @@ Object.assign(MISSION_STEPS, {
     await G.advFinishEpisode('rescue', A, who, { reward: 60, msg: 'Found, safe and on the way to the clinic. That’s what rescue is: calm, careful, kind.' });
   },
   clue1: async (G) => {
-    await UI.caption(['A bus chart is taped to the wall.', 'Someone wrote on it: “Dee — 8:10 bus. Pass in pocket?”'], 2200);
+    await searchScene('stop', ['A bus chart is taped to the wall.', 'Someone wrote on it: “Dee — 8:10 bus. Pass in pocket?”'], G.sfx.bind(G));
     await act(G, 'sci.observe#0', 'mystery', 'Clue: the bus stop', '🔍');
     G.state.case.found.push('The 8:10 bus note');
     G.setMission({ adv: 'mystery', step: 'clue2', loc: 'district', x: 33, y: -34.4, label: 'Examine the park bench', text: 'Clue 2 of 3: check the benches in Brighter Park' });
   },
   clue2: async (G) => {
-    await UI.caption(['Under the bench: a coffee cup from Daily Grind.', 'The lid says “Dee” and the receipt shows 8:02 AM.'], 2200);
+    await searchScene('bench', ['Under the bench: a coffee cup from Daily Grind.', 'The lid says “Dee” and the receipt shows 8:02 AM.'], G.sfx.bind(G));
     await act(G, 'read.inference#0', 'mystery', 'Clue: the bench', '🔍');
     G.state.case.found.push('Dee’s coffee cup at 8:02');
     G.setMission({ adv: 'mystery', step: 'clue3', loc: 'district', x: -32, y: 6, label: 'Ask at Daily Grind', text: 'Clue 3 of 3: ask at Daily Grind' });
@@ -502,17 +503,17 @@ Object.assign(MISSION_STEPS, {
     G.state.case.found.push('Dee sat on the bench with full hands');
     const who = 'Detective Ivy · Detective', A = G.state.adv.mystery;
     await act(G, { type: 'choice', skill: 'think.evidence', q: 'Clues: a note about the 8:10 bus. Dee’s 8:02 coffee cup under the park bench. Dee with her hands full. What do you think happened?', a: 'The pass slipped out of her pocket at the bench', o: ['The pass slipped out of her pocket at the bench', 'Jax stole it', 'The bus driver kept it', 'It was never lost'], why: 'Every clue points to the bench at about 8:05, with full hands. No clue points to anyone taking it. Good detectives trust clues, not a guess.' }, 'mystery', 'Solve the case', '🧠');
-    await UI.caption(['You check the grass behind the bench…', 'There it is: Dee’s bus pass!'], 2000);
+    await searchScene('pass', ['You check the grass behind the bench…', 'There it is: Dee’s bus pass!'], G.sfx.bind(G));
     G.befriend('Dee', 1);
     await G.advFinishEpisode('mystery', A, who, { reward: 40, msg: 'Case closed. We did not blame a soul with no proof. That is real detective work.' });
   },
   light1: async (G) => {
-    await UI.caption(['Tiny footprints and a dropped battery by the bench.', 'A note: “Club meeting, 9 PM, bring flashlights.”'], 2200);
+    await searchScene('nightbench', ['Tiny footprints and a dropped battery by the bench.', 'A note: “Club meeting, 9 PM, bring flashlights.”'], G.sfx.bind(G));
     await act(G, 'sci.observe#0', 'mystery', 'Clue: the benches', '🔍');
     G.setMission({ adv: 'mystery', step: 'light2', loc: 'district', x: 38, y: -46, label: 'Check the jogging path', text: 'Clue 2 of 2: check the jogging path' });
   },
   light2: async (G) => {
-    await UI.caption(['A sign on the path: “Brighter Park Star Club. Tuesdays, 9 PM.”'], 2000);
+    await searchScene('path', ['A sign on the path: “Brighter Park Star Club. Tuesdays, 9 PM.”'], G.sfx.bind(G));
     const who = 'Detective Ivy · Detective', A = G.state.adv.mystery;
     await act(G, { type: 'choice', skill: 'read.inference', q: 'Flashlights, a 9 PM club note, and a stargazing sign. What are the night lights?', a: 'The Star Club meets in the park', o: ['The Star Club meets in the park', 'Aliens', 'Burglars', 'A fire'], why: 'All three clues fit: a club that meets at 9 PM with flashlights. The plain answer that fits each clue wins.' }, 'mystery', 'Solve the case', '🧠');
     await G.advFinishEpisode('mystery', A, who, { reward: 40, msg: 'Mystery solved, and nothing scary after all. Want a quick case any time? Just ask.' });
@@ -554,11 +555,12 @@ export function installAdventureHelpers(Game) {
       return h('div', { class: 'act center' }, face, lead, btn, log, h('p', { class: 'tip' }, 'Reward the good things your pet does. Never yell or punish.'));
     }, { icon: '🐾', noClose: true });
   };
-  P.cookRound = async function (ids, who) {
+  P.cookRound = async function (ids, who, dish = 'pancakes') {
     let pts = 0;
     for (const id of ids) { const r = await act(this, id, 'cookoff', 'Cook-off', '👩‍🍳'); if (r && r.ok) pts++; }
-    const plate = await UI.sheet('Plating', (close) => h('div', { class: 'opts' }, [['Neat and bright, with a little bit on top', 2], ['Piled on quickly', 0], ['Simple and tidy', 1]].map(([l, v]) => h('button', { class: 'opt', onclick: () => close(v) }, l))), { icon: '🍽️', noClose: true });
-    return pts + (plate >= 1 ? 1 : 0);
+    await cookDish(dish, this.sfx.bind(this));
+    const plate = await platePlay(dish, this.sfx.bind(this));
+    return pts + (plate >= 1 && plate <= 7 ? 1 : 0);   // neat: something on top, but not piled on
   };
   P.judges = async function (pts, who, dish) {
     const stars = Math.max(1, Math.min(5, pts + 1));
@@ -613,7 +615,7 @@ export function installAdventureHelpers(Game) {
   P.buildProject = async function (key, A, who) {
     const Pj = PROJECTS[key];
     await UI.say(who, `The ${Pj.name} has a ${money(Pj.budget)} budget from the city. Plan, measure, build.`);
-    for (const st of Pj.steps) await act(this, st, 'construction', `Build: ${Pj.name}`, '🏗️');
+    for (const [i, st] of Pj.steps.entries()) { await act(this, st, 'construction', `Build: ${Pj.name}`, '🏗️'); await buildStage(key, i, this.sfx.bind(this)); }
     this.state.built = this.state.built || []; if (!this.state.built.includes(key)) this.state.built.push(key);
     this.hooks.refreshWorld && this.hooks.refreshWorld();
     await this.advFinishEpisode('construction', A, who, { reward: Pj.reward, msg: `It’s built! Go see your ${Pj.name} in Brighter Park. People will use it every day.` });
@@ -630,7 +632,7 @@ export function installAdventureHelpers(Game) {
     for (let tries = 0; tries < 4; tries++) {
       const chosen = {};
       const ASK = { sensor: ['How will it notice?', 'A sensor is like the invention’s eyes or ears. It notices something.'], power: ['What gives it energy?', 'Power makes the invention work, like a battery in a toy.'], action: ['What should it do?', 'The action is what the invention does when it notices.'] };
-      for (const [slot, opts] of Object.entries(I.parts)) chosen[slot] = await UI.sheet(ASK[slot] ? ASK[slot][0] : `Choose: ${slot}`, (close) => h('div', { class: 'act' }, h('div', { class: 'npc-said' }, h('b', {}, '💡 ' + I.name), h('p', { class: 'readable' }, `${I.need}. ${ASK[slot] ? ASK[slot][1] : ''}`)), h('div', { class: 'opts' }, opts.map(([n, ok]) => h('button', { class: 'opt', onclick: () => close([n, ok]) }, n)))), { icon: '💡', noClose: true });
+      for (const [slot, opts] of Object.entries(I.parts)) chosen[slot] = await UI.sheet(ASK[slot] ? ASK[slot][0] : `Choose: ${slot}`, (close) => h('div', { class: 'act' }, inventBench(I.parts, chosen, slot), h('div', { class: 'npc-said' }, h('b', {}, '💡 ' + I.name), h('p', { class: 'readable' }, `${I.need}. ${ASK[slot] ? ASK[slot][1] : ''}`)), h('div', { class: 'opts' }, opts.map(([n, ok]) => h('button', { class: 'opt', onclick: () => close([n, ok]) }, n)))), { icon: '💡', noClose: true });
       const fails = Object.entries(chosen).filter(([, v]) => !v[1]);
       this.edu.record('sci.design', !fails.length, { ctx: 'inventor' });
       if (!fails.length) { this.state.inventions = (this.state.inventions || []).concat(I.name); this.achieve('inventor'); await this.advFinishEpisode('inventor', A, who, { reward: 60, msg: `Test passed! ${I.why.join(', ')}. You invented a ${I.name}!` }); return; }

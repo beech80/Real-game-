@@ -14,6 +14,7 @@ import { likes } from './learnstyle.js';
 import { manipulatives } from './manip.js';
 import { heartOn, heartAnswer, heartSays, askHeart } from './heart.js';
 import { skT, lang, translateQuestion } from './i18n.js';
+import { questPath, answerNote, retryNote, burst, dressUp } from './learnplay.js';
 
 /** Who answers a wrong pick: the person you were just talking to (Rosa at work, Mr. Okafor at the center…), else the coach. */
 function coachName(G) {
@@ -201,16 +202,21 @@ export function runActivity(G, gen, ctx = 'world', title = 'Task', icon = '🧩'
   if (ctx !== 'check') G.state.stats.lessons = (G.state.stats.lessons || 0) + 1;
   const settings = G.state.settings || {};
   let tries = 0, usedExample = false, stuck = () => {}; const CHECK = ctx === 'check';
+  dressUp(); const before = G.edu.state(id), path = questPath(title, opts.quest); let usedTool = false;   // looks only (see learnplay.js)
   return UI.sheet(title, (close) => {
+    const note = h('div', { class: 'lp-slot' }), retry = h('p', { class: 'lp-retry readable', role: 'status', hidden: true });
     const hp = helpFor(G, id);
     const why = h('div', { class: 'whybox', hidden: true });
     const done = h('button', { class: 'primary', hidden: true }, 'Continue');
-    const finish = (ok) => { if (body) body.querySelectorAll('button').forEach((b) => { if (!b.classList.contains('right')) b.disabled = true; }); why.hidden = false; why.replaceChildren(h('b', {}, ok ? '✓ ' : '💡 '), ...wordful(G, Q.why || (ok ? 'Nice work.' : ''), sk.band || 1, hp.card)); done.hidden = false; done.onclick = () => close({ ok: tries === 1 && ok }); if (heartOn(G) && !CHECK) heartAnswer(G, ok, { tries, why: Q.why && (settings.readAloud || (sk.band || 1) <= 2 || !ok) ? Q.why : '' }); else if (settings.readAloud && Q.why) speak(Q.why); };
+    const finish = (ok, nearly = false) => { retry.hidden = true; const N = answerNote({ ok, nearly, tries, helped: hp.hinted() || usedExample, tool: usedTool, check: CHECK, before, after: G.edu.state(id), name: sk.name }); note.replaceChildren(N.el); path.mark(N.result);
+      if (body && Q.type === 'choice') { const r = [...body.querySelectorAll('.opt')].find((b) => b.textContent === String(Q.a)); if (r) { if (ok) burst(r); else r.classList.add('lp-reveal'); } } else if (ok) requestAnimationFrame(() => burst(N.el));
+      if (body) body.querySelectorAll('button').forEach((b) => { if (!b.classList.contains('right')) b.disabled = true; }); why.hidden = false; why.replaceChildren(h('b', {}, ok ? '✓ ' : '💡 '), ...wordful(G, Q.why || (ok ? 'Nice work.' : ''), sk.band || 1, hp.card)); done.hidden = false; done.onclick = () => close({ ok: tries === 1 && ok }); if (heartOn(G) && !CHECK) heartAnswer(G, ok, { tries, why: Q.why && (settings.readAloud || (sk.band || 1) <= 2 || !ok) ? Q.why : '' }); else if (settings.readAloud && Q.why) speak(Q.why); };
     const attempt = (ok, err) => {
       tries++;
       if (CHECK) { G.sfx(ok ? 'good' : 'bad'); finish(ok); return ok; }   // pre/post check: one try, no help, not counted as practice
       G.edu.record(id, ok, { ctx, hinted: hp.hinted() || tries > 1 || usedExample, err });
       if (ok) { G.sfx('good'); finish(true); return true; }
+      retry.hidden = false; retry.textContent = retryNote(tries);
       G.sfx('bad'); G.state.stats.mistakes = (G.state.stats.mistakes || 0) + 1; hp.show(); stuck();
       const pre = G.edu.struggling(id);
       if (pre) {   // step back to the skill this one builds on, right now, with one tap
@@ -296,7 +302,7 @@ export function runActivity(G, gen, ctx = 'world', title = 'Task', icon = '🧩'
           fb.replaceChildren(...checks.map(([l, ok]) => h('li', { class: ok ? 'ok' : 'todo' }, (ok ? '✓ ' : '○ ') + l, !ok && starters[l] ? h('small', { class: 'starter' }, ` Try: “${starters[l]}”`) : null)));
           const passed = checks.filter((c) => c[1]).length, ok = passed === checks.length;
           if (!ok && !revised) { revised = true; UI.toast('Good start! Add what’s missing (○), then check again.', 'info', 3200); return; }   // one revision round before it counts
-          if (ok || passed >= checks.length - 1) { tries++; G.edu.record(id, ok, { ctx, hinted: hp.hinted() || ta.value === Q.model }); G.sfx('good'); finish(true); why.firstChild.textContent = ok ? '✓ ' : '✓ Almost there. '; why.lastChild && why.append(h('div', { class: 'tip' }, 'Example: ' + Q.model)); }
+          if (ok || passed >= checks.length - 1) { tries++; G.edu.record(id, ok, { ctx, hinted: hp.hinted() || ta.value === Q.model }); G.sfx('good'); finish(true, !ok); why.firstChild.textContent = ok ? '✓ ' : '✓ Almost there. '; why.lastChild && why.append(h('div', { class: 'tip' }, 'Example: ' + Q.model)); }
           else { tries++; G.edu.record(id, false, { ctx, err: 'rubric' }); G.sfx('bad'); hp.show(); }
         } }, 'Check my writing')));
       Q.why = Q.why || 'Good writing says what you mean. Use whole sentences. Add the facts the reader needs.';
@@ -331,7 +337,7 @@ export function runActivity(G, gen, ctx = 'world', title = 'Task', icon = '🧩'
     // math you can move: number line, blocks, fraction bars, coins (thinking tools, not hints; allowed in checks too)
     const mathy = ['math', 'finance'].includes(sk.subj) && ['choice', 'number'].includes(Q.type) && /\d/.test(Q.q + ' ' + (Q.o || []).join(' ') + ' ' + JSON.stringify(Q.v || '')) && !Q.decode;
     const toolBox = h('div', { class: 'toolbox', hidden: true });
-    const toolBtn = mathy ? h('button', { class: 'ghost sm tool', onclick: () => { if (!toolBox.firstChild) toolBox.append(manipulatives(Q, { ...sk, id })); toolBox.hidden = !toolBox.hidden; toolBtn.textContent = toolBox.hidden ? '🧮 Use a tool' : '🧮 Hide the tool'; } }, '🧮 Use a tool') : null;
+    const toolBtn = mathy ? h('button', { class: 'ghost sm tool', onclick: () => { if (!toolBox.firstChild) { const M = manipulatives(Q, { ...sk, id }); M.querySelector('.manip-stage').addEventListener('click', () => { usedTool = true; }); toolBox.append(M); } toolBox.hidden = !toolBox.hidden; toolBtn.textContent = toolBox.hidden ? '🧮 Use a tool' : '🧮 Hide the tool'; } }, '🧮 Use a tool') : null;
     if (mathy && likes(G, 'see') && (sk.band || 1) <= 3) setTimeout(() => toolBtn.click(), 0);   // picture learners start with the tool open
     // 🌎 the question in Spanish (Spanish players and English learners); English stays on screen to learn from
     const esBox = h('div', { class: 'esbox', hidden: true });
@@ -345,6 +351,6 @@ export function runActivity(G, gen, ctx = 'world', title = 'Task', icon = '🧩'
     hp.btn.addEventListener('click', () => { if (heartOn(G)) heartSays(G, 'hint', hp.box.textContent.replace(/^💡\s*/, '')); });
     const askBtn = h('button', { class: 'ghost sm ask', onclick: () => askHeart(G, { q: Q.q, skill: id }) }, '✨ Ask Heart');
     if (CHECK) { hp.box.hidden = true; hp.btn.hidden = true; howBtn.hidden = true; askBtn.hidden = true; }
-    return h('div', { class: 'act activity' + (sk.band === 1 ? ' lv1' : '') + (CHECK ? ' check' : '') }, CHECK ? h('p', { class: 'tip' }, '📋 Check: one try, no hints. Just do your best.') : null, ...head.filter(Boolean), hp.card, hp.box, body, wwBox, hint2, why, h('div', { class: 'row' }, speakRow, toolBtn, esBtn, hp.btn, howBtn, askBtn), esBox, toolBox, done);
+    return h('div', { class: 'act activity' + (sk.band === 1 ? ' lv1' : '') + (CHECK ? ' check' : '') }, CHECK ? h('p', { class: 'tip' }, '📋 Check: one try, no hints. Just do your best.') : null, path.el, ...head.filter(Boolean), hp.card, hp.box, body, retry, wwBox, hint2, note, why, done, h('div', { class: 'row' }, speakRow, toolBtn, esBtn, hp.btn, howBtn, askBtn), esBox, toolBox);
   }, { icon, noClose: true });
 }

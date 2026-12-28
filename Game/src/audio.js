@@ -113,7 +113,8 @@ export class Audio {
   setMood(m) { if (!Audio.MOODS[m] || m === this.wantMood) return; this.wantMood = m; }
   vol() { try { return Object.assign({ music: 0.8, sfx: 0.9, voice: 1 }, JSON.parse(localStorage.getItem('real.vol') || '{}')); } catch (e) { return { music: 0.8, sfx: 0.9, voice: 1 }; } }
   setVol(k, v) { const V = this.vol(); V[k] = Math.max(0, Math.min(1, v)); try { localStorage.setItem('real.vol', JSON.stringify(V)); } catch (e) {} this.applyVol(); }
-  applyVol() { if (!this.ctx) return; const V = this.vol(), t = this.ctx.currentTime; this.musicBus.gain.setTargetAtTime(0.26 * V.music * ((Audio.MOODS[this.mood] || {}).vol || 1), t, 0.3); this.sfxBus.gain.setTargetAtTime(V.sfx, t, 0.05); }
+  /** ears hear loudness in steps, so the sliders are squared: every part of the slider makes a clear change (the normal settings sound the same) */
+  applyVol() { if (!this.ctx) return; const V = this.vol(), t = this.ctx.currentTime; this.musicBus.gain.setTargetAtTime(0.26 * (V.music * V.music / 0.8) * ((Audio.MOODS[this.mood] || {}).vol || 1), t, 0.3); this.sfxBus.gain.setTargetAtTime(V.sfx * V.sfx / 0.9, t, 0.05); }
   _kick(t) { const c = this.ctx, o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.18); g.gain.setValueAtTime(0.22, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22); o.connect(g); g.connect(this.musicBus); o.start(t); o.stop(t + 0.25); }
   _hat(t, v) { const c = this.ctx, s = c.createBufferSource(); s.buffer = this.noise; const g = c.createGain(); g.gain.value = v; const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 6500; s.connect(hp); hp.connect(g); g.connect(this.musicBus); s.start(t); }
   _pad(f, t, dur, v) { const c = this.ctx; for (const det of [-6, 6]) { const o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det; lp.type = 'lowpass'; lp.frequency.value = 900; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + dur * 0.35); g.gain.linearRampToValueAtTime(0.0001, t + dur); o.connect(lp); lp.connect(g); g.connect(this.musicBus); o.start(t); o.stop(t + dur + 0.1); } }
@@ -128,7 +129,7 @@ export class Audio {
       while (next < c.currentTime + 1.5) {
         if (this.wantMood && this.wantMood !== this.mood) {   // crossfade: dip, switch on the bar line, rise
           const t0 = next; this.musicBus.gain.setTargetAtTime(0.0001, t0 - 0.9, 0.25);
-          this.mood = this.wantMood; const V = this.vol(); this.musicBus.gain.setTargetAtTime(0.26 * V.music * (Audio.MOODS[this.mood].vol || 1), t0 + 0.1, 0.6); bar = 0;
+          this.mood = this.wantMood; const V = this.vol(); this.musicBus.gain.setTargetAtTime(0.26 * (V.music * V.music / 0.8) * (Audio.MOODS[this.mood].vol || 1), t0 + 0.1, 0.6); bar = 0;
         }
         const M = Audio.MOODS[this.mood], beat = 60 / M.bpm, ch = M.chords[bar % M.chords.length];
         // Calm, smooth music with no beat at all: soft chords that swell in and fade (nothing plucked or struck), a slow

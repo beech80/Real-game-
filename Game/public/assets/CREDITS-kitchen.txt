@@ -1,0 +1,3 @@
+Kitchen, dining and food models: KayKit Restaurant Bits 1.0 by Kay Lousberg (www.kaylousberg.com), CC0.
+https://github.com/KayKit-Game-Assets/KayKit-Restaurant-Bits-1.0
+51 of its models, packed into one file with the texture resized to 512 px.

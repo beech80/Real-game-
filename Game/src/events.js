@@ -37,6 +37,12 @@ export const EVENTS = {
   cooking: { title: 'Free cooking demo in the park', at: 'Interact_ParkBench_02', who: 'Chef Tia', icon: '🍳',
     intro: 'Cooking at home saves money. Let’s learn to do it safely. Free samples!', skills: ['hl.foodsafety', 'sci.nutrition', 'sci.heat', 'fin.needs'],
     reward: (G) => { G.feed(20); return 'Free samples. +Food'; } },
+  music: { title: 'A street musician needs a beat', at: 'Interact_ParkBench_01', who: 'Remy · Street music', icon: '🎶',
+    intro: 'Clap with me! Music is made of patterns and parts you can count.', skills: ['math.patterns', 'sci.sound', 'math.fractions', 'math.ratio'],
+    reward: (G) => { G.state.mood = Math.min(100, G.state.mood + 8); return 'You kept the beat. +Mood'; } },
+  chalk: { title: 'Chalk art day in the park', at: 'Interact_ParkBench_03', who: 'Wren · Chalk artist', icon: '🖍️',
+    intro: 'We are drawing big shapes on the path. Help me plan mine?', skills: ['math.shapes', 'math.measure', 'math.geometry', 'soc.cultures'],
+    reward: (G) => { G.state.mood = Math.min(100, G.state.mood + 8); return 'What a picture! +Mood'; } },
 };
 
 export function installEvents(Game) {

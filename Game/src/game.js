@@ -57,9 +57,19 @@ export class Game {
     this.busy = false;
   }
   sfx(n) { this.hooks.sfx(n); }
+  /** Save on this device. If the storage is full, make room (saved translations can be made again) and try once more; if it
+   *  still fails, tell the player, so progress is never lost in silence. */
   save() {
-    try { const j = JSON.stringify(this.state); localStorage.setItem(SAVE_KEY, j); this.state.savedAt = Date.now();
-      if (!this._bak || Date.now() - this._bak > 60000) { this._bak = Date.now(); localStorage.setItem(SAVE_KEY + '.bak', j); } } catch (e) {}
+    const j = JSON.stringify(this.state), put = (k) => { try { localStorage.setItem(k, j); return true; } catch (e) { return false; } };
+    let ok = put(SAVE_KEY);
+    if (!ok) { try { for (const k of Object.keys(localStorage)) if (k.startsWith('real.tq.')) localStorage.removeItem(k); } catch (e) {} ok = put(SAVE_KEY); }
+    if (ok) {
+      this.state.savedAt = Date.now(); this._saveWarn = 0;
+      if (!this._bak || Date.now() - this._bak > 60000) { this._bak = Date.now(); put(SAVE_KEY + '.bak'); }
+    } else if (!this._saveWarn || Date.now() - this._saveWarn > 300000) {
+      this._saveWarn = Date.now(); UI.toast(tr('This device could not save your game. It may be out of space. Open Settings and copy your save code to keep your progress.'), 'warn', 9000);
+    }
+    return ok;
   }
   life() { return lifeLevel(this.state, this.edu); }
   /** How hard the game's own words may be (1–6). It follows the player's reading: one level above the highest
@@ -637,7 +647,7 @@ export function openPhone(G) {
   G.sfx('phone');
   return UI.sheet('', (close, body) => {
     const apps = [['Bank', '🏦', '#2f5bd2'], ['Jobs', '💼', '#8b2f3c'], ['Map', '📍', '#2f8f5a'], ['Messages', '💬', '#2f8f5a'], ['Bills', '🧾', '#2a9fd6'], ['Calendar', '📅', '#d24f2f'],
-      ['Learn', '📚', '#5a3fd2'], ['School', '🏫', '#2f8f5a'], ['Business', '🚀', '#b2632a'], ['Builder', '🏗️', '#c98a1a'], ['Writing Lab', '✏️', '#7a4fd2'], ['Goals', '🎯', '#2a9fd6'], ['Stats', '📊', '#2f5bd2'], ['Discover', '🧭', '#e8823a'], ['Home', '🏡', '#2f8f5a'], ['Pal', '🧸', '#d24f9a'], ['Neighbors', '👋', '#2a9fd6'], ['Club', '♛', '#e8a33a'], ['Words', '📖', '#b5651d'], ['Cursive', '✍️', '#7a4fd2'], ['Talks', '🗨️', '#7a4fd2'], ['Toolbox', '🧰', '#d2552f'], ['Story', '📖', '#8b2f3c'], ['Trophies', '🏆', '#c9a227'], ['Camera', '📸', '#1b1b1f'], ...(s.assign ? [['Assignment', '📋', '#2f8f5a']] : []), ['Settings', '⚙️', '#55607e'], ['Feedback', '📝', '#7a7f99']];
+      ['Learn', '📚', '#5a3fd2'], ['School', '🏫', '#2f8f5a'], ['Business', '🚀', '#b2632a'], ['Builder', '🏗️', '#c98a1a'], ['Writing Lab', '✏️', '#7a4fd2'], ['Goals', '🎯', '#2a9fd6'], ['Stats', '📊', '#2f5bd2'], ['Discover', '🧭', '#e8823a'], ['Explore', '⭐', '#c9861a'], ['Home', '🏡', '#2f8f5a'], ['Pal', '🧸', '#d24f9a'], ['Neighbors', '👋', '#2a9fd6'], ['Club', '♛', '#e8a33a'], ['Words', '📖', '#b5651d'], ['Cursive', '✍️', '#7a4fd2'], ['Talks', '🗨️', '#7a4fd2'], ['Toolbox', '🧰', '#d2552f'], ['Story', '📖', '#8b2f3c'], ['Trophies', '🏆', '#c9a227'], ['Camera', '📸', '#1b1b1f'], ...(s.assign ? [['Assignment', '📋', '#2f8f5a']] : []), ['Settings', '⚙️', '#55607e'], ['Feedback', '📝', '#7a7f99']];
     const unread = s.messages.filter((m) => !m.read).length;
     const home = () => body.replaceChildren(h('div', { class: 'phone' },
       h('div', { class: 'ph-top' }, h('b', {}, clock(s.time)), h('small', {}, `Day ${s.day} · ${money(s.money)}`)),
@@ -730,6 +740,7 @@ export function openPhone(G) {
         Cursive: () => cursiveClass(G, A),
         School: () => citySchool(G, close),
         Talks: () => talkLog(),
+        Explore: () => { const x = window.REAL.explore(); return x ? x.page(G, close) : h('p', { class: 'tip' }, 'Step outside first, then look around.'); },
         Toolbox: () => toolbox(G, A.PRACTICE, close),
         Story: () => storyApp(G),
         Builder: () => G.townApp(close),
@@ -754,11 +765,11 @@ export function openPhone(G) {
           h('div', { class: 'tier-h' }, 'Controls'),
           (() => { const cp = controlPrefs(), lab = { 0.6: 'Slow', 1: 'Normal', 1.5: 'Fast' }; return h('div', { class: 'row' }, h('span', {}, '🎥 Camera speed'), h('button', { class: 'primary sm', id: 'set-camspeed', onclick: () => { const n = cp.sens < 0.8 ? 1 : cp.sens < 1.2 ? 1.5 : 0.6; setControlPref('sens', n); UI.toast(`Camera speed: ${lab[n]}`, 'good'); open('Settings'); } }, lab[cp.sens] || 'Normal')); })(),
           h('div', { class: 'row' }, h('span', {}, '↕️ Invert camera up and down'), h('button', { class: controlPrefs().invert ? 'primary sm' : 'ghost sm', id: 'set-invert', onclick: () => { setControlPref('invert', !controlPrefs().invert); open('Settings'); } }, controlPrefs().invert ? 'On' : 'Off')),
-          h('div', { class: 'row' }, h('span', {}, '📳 Controller vibration'), h('button', { class: controlPrefs().rumble ? 'primary sm' : 'ghost sm', id: 'set-rumble', onclick: () => { setControlPref('rumble', !controlPrefs().rumble); open('Settings'); } }, controlPrefs().rumble ? 'On' : 'Off')),
+          h('div', { class: 'row' }, h('span', {}, '📳 Vibration (phone and controller)'), h('button', { class: controlPrefs().rumble ? 'primary sm' : 'ghost sm', id: 'set-rumble', onclick: () => { setControlPref('rumble', !controlPrefs().rumble); open('Settings'); } }, controlPrefs().rumble ? 'On' : 'Off')),
           h('details', { class: 'howto-ctl' }, h('summary', {}, '🎮 How to play: touch, keyboard and controller'),
-            h('ul', {}, h('li', {}, '📱 Touch: drag the left side to walk, drag the right side to look, tap the big button to talk or use.'),
-              h('li', {}, '⌨️ Keyboard: WASD or arrows to walk, Shift to run, E or Space to talk or use, P for the phone, Tab and Enter in menus.'),
-              h('li', {}, '🎮 Controller (Xbox, PlayStation, Switch): left stick to walk, right stick to look, A / ✕ to talk, use or choose, B / ◯ to go back, Start for the phone, a trigger to run. The D-pad moves between buttons in every menu.'))),
+            h('ul', {}, h('li', {}, '📱 Touch: drag the left side to walk, drag the right side to look, tap the big button to talk or use. ⤴ jumps.'),
+              h('li', {}, '⌨️ Keyboard: WASD or arrows to walk, Shift to run, E or Space to talk or use, Space to jump, R to ride, P for the phone, Tab and Enter in menus.'),
+              h('li', {}, '🎮 Controller (Xbox, PlayStation, Switch): left stick to walk, right stick to look, A / ✕ to talk, use or choose, B / ◯ to go back, Start for the phone, a trigger to run, X / □ to jump, View to ride. The D-pad moves between buttons in every menu.'))),
           h('div', { class: 'tier-h' }, 'Accessibility'),
           h('div', { class: 'row' }, h('span', {}, '🌿 Calm & clear: softer sounds, no surprises, a calm space'), h('button', { class: isCalm() ? 'primary sm' : 'ghost sm', id: 'set-calm', onclick: () => { setCalm(!isCalm()); UI.toast(isCalm() ? 'Calm & clear is on. Tap 🌿 any time to take a break.' : 'Calm & clear is off.', 'good'); open('Settings'); } }, isCalm() ? 'On' : 'Off')),
           h('div', { class: 'row' }, h('span', {}, 'How my REAL gets around'), h('button', { class: 'primary sm', onclick: () => { const order = ['', 'chair', 'crutches']; s.aid = order[(order.indexOf(s.aid || '') + 1) % 3]; if (!s.aid) delete s.aid; G.hooks.setAid(s.aid); G.save(); open('Settings'); } }, s.aid === 'chair' ? '♿ Wheelchair' : s.aid === 'crutches' ? '🩼 Crutches' : '🚶 Walking')),

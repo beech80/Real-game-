@@ -1032,3 +1032,6 @@ body.photo #root > *:not(#view) { visibility: hidden !important; }
 
 .streak-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; margin: 10px 0; border-radius: 14px; background: linear-gradient(135deg, rgba(233,120,40,.22), rgba(233,169,58,.12)); border: 1px solid rgba(233,169,58,.45); text-align: left; }
 .streak-card .load-track { width: 100%; margin-top: 4px; }
+
+/* phones: blurring what is behind a panel means re-reading the moving 3D picture every frame; the panels are nearly solid already */
+@media (pointer: coarse) { .glass, .cr-panel, .toast, .dialog, .task-panel { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }

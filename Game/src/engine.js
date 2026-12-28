@@ -28,7 +28,7 @@ export class Engine {
     r.shadowMap.enabled = this.quality !== 'low'; setLookQuality(this.quality); setCarQuality(this.quality);
     r.shadowMap.type = (this.quality === 'high' || this.quality === 'ultra') ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     canvasHost.appendChild(r.domElement);
-    this.scene = new THREE.Scene();
+    this.scene = new THREE.Scene(); this.scene.matrixAutoUpdate = false;   // the scene never moves; this lets hidden people skip their work (see cullCharacters)
     this.camera = new THREE.PerspectiveCamera(55, 1, 0.1, 1500);
     this.clock = new THREE.Clock();
     this._setupLights();
@@ -136,11 +136,17 @@ export class Engine {
   /** Frame-rate guard: steps graphics down when the device can't keep up (unless the player chose a level). */
   adapt(dt) {
     if (this.manualQuality || this.quality === 'low') return null;
+    if (dt > 1) { this._fa = 0; this._fn = 0; this._grace = Math.max(this._grace || 0, 1); return null; }   // a loading pause says nothing about how fast the device is
     this._fa = (this._fa || 0) + dt; this._fn = (this._fn || 0) + 1;
     if (this._fa < 3) return null;
     const fps = this._fn / this._fa; this._fa = 0; this._fn = 0;
     if (this._grace > 0) { this._grace--; return null; }
-    if (fps < 40 && shedAO(this)) { this._grace = 1; return null; }   // soft shade goes first
+    if (this._capped && fps >= 26) return null;
+    const steady30 = fps > 28.5 && fps < 31.5;
+    if (fps < 40 && shedAO(this)) { this._was30 = steady30; this._grace = 1; return null; }   // soft shade goes first
+    // exactly 30 before and after dropping it: the phone is holding the game at 30 (Low Power Mode), so dropping more would only look worse
+    if (this._was30 && steady30) { this._capped = true; this._was30 = false; this.aoOff = false; postQuality(this); this._grace = 1; return null; }
+    this._was30 = false;
     // then make the picture a little less sharp (hard to notice on a small screen); only then drop effects
     if (fps < 40 && (this.resScale || 1) > 0.7) { this.resScale = Math.max(0.7, (this.resScale || 1) - 0.15); this.resize(); this._grace = 1; return null; }
     if (fps < 26) { this.setQuality(this.quality === 'ultra' ? 'high' : this.quality === 'high' ? 'medium' : 'low', true); this._grace = 1; return this.quality; }

@@ -3,8 +3,17 @@
 import { h, UI } from './ui.js';
 import { lang } from './i18n.js';
 
-export const VERSION = '1.19.0';
+export const VERSION = '1.20.0';
 export const NOTES = [
+  ['1.20.0', [
+    ['🏎️', 'Races with real driving', 'Drift around corners, fill your Boost by driving clean, and follow close behind a car to go faster. Race Rita, Dash and Sky, and beat your best lap.'],
+    ['🏃', 'Better sports', 'The Park Jog, pet races and robot challenges look new and feel better to play.'],
+    ['🔨', 'Jobs you do with your hands', 'Build a shed or a playground piece by piece, look for clues, cook, pack groceries and count change from the drawer.'],
+    ['🍔', 'Real kitchens', 'Corner Kitchen, the Main St Diner and the coffee shop have stoves, fridges, tables and food.'],
+    ['📚', 'Friendlier lessons', 'See your path through each lesson. If you miss one, you get a clue and another try. New math tools move with your finger.'],
+    ['⭐', 'Reasons to explore', 'Jump, ride a scooter or a bike, and find 30 hidden stars and 9 viewpoints. Open Explore on your phone to see them.'],
+    ['📱', 'Lighter on phones', 'People take much less work to draw, saving is safer, and the volume sliders feel even.'],
+  ]],
   ['1.19.0', [
     ['🚗', 'New cars and buses', 'Sedans, SUVs and city buses are fully modeled now, with real windows, mirrors and shiny wheels that roll and steer.'],
     ['🏙️', 'A city with detail', 'Midtown, the Opportunity District and The Heights have deep windows, balconies, awnings and shops you can see into. Streets have bus shelters, hydrants, mailboxes, cafe tables and new lamps.'],
