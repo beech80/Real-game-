@@ -167,8 +167,8 @@ const haloMaterial = () => haloMat || (haloMat = new THREE.ShaderMaterial({
 function lampHeads(group) {
   const out = [], v = new THREE.Vector3();
   group.traverse((o) => { if (!o.isMesh || !/LampEmit/.test((o.material && o.material.name) || '')) return;
-    const p = o.geometry.attributes.position;
-    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); let c = out.find((q) => Math.abs(q.x / q.n - v.x) < 1.1 && Math.abs(q.z / q.n - v.z) < 1.1);
+    const p = o.geometry.attributes.position, copies = o.isInstancedMesh ? o.count : 1, M = new THREE.Matrix4();
+    for (let j = 0; j < copies; j++) for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); if (o.isInstancedMesh) { o.getMatrixAt(j, M); v.applyMatrix4(M); } v.applyMatrix4(o.matrixWorld); let c = out.find((q) => Math.abs(q.x / q.n - v.x) < 1.1 && Math.abs(q.z / q.n - v.z) < 1.1);
       if (!c) out.push(c = { x: 0, y: 0, z: 0, n: 0 }); c.x += v.x; c.y += v.y; c.z += v.z; c.n++; } });
   return out.map((c) => new THREE.Vector3(c.x / c.n, c.y / c.n, c.z / c.n));
 }

@@ -322,7 +322,7 @@ export function enhanceMaterial(m, T) {
   };
   if (/Brick/.test(n)) set(T.brick, T.brickN, 0.9, 1, 'brick');
   else if (/Sidewalk/.test(n)) { set(T.paving, T.pavingN, 0.85, 0.5, 'paving'); WET.add(m); }
-  else if (/Asphalt/.test(n)) { set(T.asphalt, null, 0.92, 0.25, 'asphalt'); WET.add(m); }
+  else if (/Asphalt/.test(n)) { set(T.asphalt, null, 0.92, 0.25, 'asphalt'); m.color.setRGB(0.085, 0.087, 0.094); WET.add(m); }   // sun-worn grey, not black
   else if (/Concrete|Plaster/.test(n)) set(T.concrete, null, 0.85, 0.5, 'concrete');
   else if (/Grass/.test(n)) set(T.grass, null, 0.95, 0.5, 'grass');
   else if (/Wood/.test(n)) set(T.wood, null, 0.6, 1, 'wood');

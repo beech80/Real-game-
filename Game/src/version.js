@@ -3,8 +3,17 @@
 import { h, UI } from './ui.js';
 import { lang } from './i18n.js';
 
-export const VERSION = '1.18.1';
+export const VERSION = '1.19.0';
 export const NOTES = [
+  ['1.19.0', [
+    ['🚗', 'New cars and buses', 'Sedans, SUVs and city buses are fully modeled now, with real windows, mirrors and shiny wheels that roll and steer.'],
+    ['🏙️', 'A city with detail', 'Midtown, the Opportunity District and The Heights have deep windows, balconies, awnings and shops you can see into. Streets have bus shelters, hydrants, mailboxes, cafe tables and new lamps.'],
+    ['🌤️', 'A living sky', 'Glowing clouds, a sun, a moon that changes shape, and twinkling stars. Cars, glass and wet streets reflect the sky.'],
+    ['🌿', 'Nature that moves', 'Grass sways in the wind and parts around your feet. Trees have real leaves, the fountain flows, and there is a creek and a pond to find. Look for butterflies by day and fireflies at night.'],
+    ['🌧️', 'Better weather and light', 'Rain leaves splashes and puddles, lamps glow at night, windows light up one by one, and soft shadows sit in the corners.'],
+    ['🎥', 'Smoother camera and characters', 'The camera glides, frames your conversations, and shows off each district when you arrive. Characters lean, look at each other and move more naturally.'],
+    ['✨', 'Cleaner screens', 'A new look for the title, map, menus and rewards, with bigger buttons.'],
+  ]],
   ['1.18.1', [
     ['🔇', 'No talking voice', 'The game no longer reads out loud or talks over you. All the words stay on screen to read, and music and sounds still play.'],
   ]],

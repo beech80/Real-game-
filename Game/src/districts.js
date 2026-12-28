@@ -91,6 +91,7 @@ export function buildDistrict(id, textures) {
   const D = DISTRICTS[id], ox = D.ox; seed = id.length * 977 + 13;
   const root = new THREE.Group(); root.name = 'district_' + id;
   const loose = new THREE.Group();   // unmerged: signs (unique textures), transparent glass
+  const oldStreet = new THREE.Group(); oldStreet.name = 'oldstreet'; loose.add(oldStreet);   // lamps and shelter: replaced when the street kit loads
   const colliders = [], points = [], lamps = [], walk = [[-AVE.walk + 0.35, AVE.y0, AVE.walk - 0.35, AVE.y1], [-AVE.crossX, AVE.crossY - AVE.walk + 0.35, AVE.crossX, AVE.crossY + AVE.walk - 0.35]];
   const add = (geo, m, x, y, z, ry = 0, parent = root) => { const o = new THREE.Mesh(geo, m); o.position.copy(P2W(ox + x, y, z)); o.rotation.y = ry; parent.add(o); return o; };
   const box = (w, d, hgt, m, x, y, z0 = 0, ry = 0, parent) => add(uvBox(w, hgt, d), m, x, y, z0 + hgt / 2, ry, parent);
@@ -157,15 +158,15 @@ export function buildDistrict(id, textures) {
   for (const s of [-1, 1]) for (let y = AVE.y0 + 4; y < AVE.y1; y += 16) {
     if (Math.abs(y - AVE.crossY) < 10) continue;
     const x = s * (AVE.half + 0.7);
-    add(new THREE.CylinderGeometry(0.07, 0.1, 5.4, 8), pole, x, y, 2.7);
-    box(0.9, 0.12, 0.08, pole, x - s * 0.45, y, 5.3); box(0.5, 0.3, 0.14, lampM, x - s * 0.85, y, 5.12);
+    add(new THREE.CylinderGeometry(0.07, 0.1, 5.4, 8), pole, x, y, 2.7, 0, oldStreet);
+    box(0.9, 0.12, 0.08, pole, x - s * 0.45, y, 5.3, 0, oldStreet); box(0.5, 0.3, 0.14, lampM, x - s * 0.85, y, 5.12, 0, oldStreet);
     lamps.push({ x: ox + x - s * 0.85, y }); colliders.push({ t: 'circle', x: ox + x, y, r: 0.15, n: 'pole' });
     if (id !== 'opportunity' || (y / 16) % 2 < 1) tree(s * (AVE.half + 0.75), y + 8, 0.9);
   }
   // bus stop (south end, east side)
   const shelterM = mat('MAT_D_Frame', 0x2a2d33, { metal: 0.6, rough: 0.4 });
-  box(0.12, 4, 2.6, shelterM, AVE.walk - 0.4, 2, 0); box(1.8, 4.4, 0.1, mat('MAT_D_Concrete', 0x2a5bd2), AVE.walk - 1.1, 2, 2.6);
-  box(0.5, 3, 0.45, mat('MAT_D_Wood', 0x7a5230), AVE.walk - 0.9, 2, 0);
+  box(0.12, 4, 2.6, shelterM, AVE.walk - 0.4, 2, 0, 0, oldStreet); box(1.8, 4.4, 0.1, mat('MAT_D_Concrete', 0x2a5bd2), AVE.walk - 1.1, 2, 2.6, 0, oldStreet);
+  box(0.5, 3, 0.45, mat('MAT_D_Wood', 0x7a5230), AVE.walk - 0.9, 2, 0, 0, oldStreet);
   const busTex = textTexture(['🚌 BUS', D.name.toUpperCase()], { w: 512, h: 256, bg: '#2a5bd2', font: 'bold 54px "Barlow Condensed", Arial' });
   add(new THREE.PlaneGeometry(1.2, 0.6), new THREE.MeshStandardMaterial({ map: busTex, emissive: 0xffffff, emissiveMap: busTex, emissiveIntensity: 0.3 }), AVE.walk - 1.95, 0.2, 2.2, 0, loose).rotation.y = Math.PI;
   colliders.push({ t: 'box', x: ox + AVE.walk - 0.4, y: 2, hx: 0.1, hy: 2, r: 0, n: 'shelter' });

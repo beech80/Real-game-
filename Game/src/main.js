@@ -22,6 +22,7 @@ import { loadScreen } from './loadscreen.js';
 import { photoMode } from './photo.js';
 import { streakHello } from './streak.js';
 import { addStreetProps, districtSpots } from './props.js';
+import { holdOldStreet, placeKit, cityKit, avenueKit } from './streetkit.js';
 import { AvenueTraffic, rainGear, benchRest } from './citylife.js';
 import { installNewtown, syncTown, LOTS, doorOf, BUILDS, population } from './newtown.js';
 import { loadArch } from './facades.js';
@@ -154,14 +155,16 @@ async function boot() {
   await learnP;
   await wait(30);
   roomierFreshMart(g.scene, data.district);
+  const oldStreet = holdOldStreet(g.scene);
   W.district = mergeStatic(g.scene, textures, 40);
   try { inkEdges(W.district); } catch (e) { console.warn('ink off', e); }
   scene.add(W.district);
   try { const fl = scatterFlora(W.district, isMobile ? { tufts: 2200, flowers: 450 } : {}); if (fl) W.district.add(W.flora = fl); } catch (e) { console.warn('flora off', e); }
   try { nature = new Nature(engine); nature.addArea('district', W.district, [-80, -80, 80, 80], { fountain: [38, 0.765, 38, 2.95, 1.9] }); } catch (e) { console.warn('nature off', e); }
-  W.lamps = W.district.userData.lamps;
+  W.lamps = W.district.userData.lamps; W.district.add(oldStreet);
   for (const m of W.lamps) m.userData.lamp = m.emissiveIntensity;
   coll = new Collision(data.district.colliders);
+  placeKit(P2W, groundAt, coll, cityKit(data.district.colliders)).then((k) => { oldStreet.removeFromParent(); W.district.add(k); W.lamps.push(k.userData.lampMat); }).catch((e) => console.warn('street kit off', e));
   progress(0.8, 'Laying the old road…');
   await wait(20);
   W.wild = buildWilderness(textures);
@@ -661,6 +664,7 @@ async function ensureDistrict(id) {
   scene.add(D.group); W.d[id] = D;
   try { D.traffic = new AvenueTraffic(scene, D.coll, DISTRICTS[id].ox, AVE, isMobile ? 4 : 6); } catch (e) { console.warn('avenue traffic off', e); }
   { const avoid = D.points.concat(D.colliders.filter((c) => c.n === 'car')); addStreetProps(scene, P2W, () => 0.13, D.coll, districtSpots(DISTRICTS[id].ox, AVE, avoid)).then((g) => { D.props = g; g.visible = D.group.visible; }).catch((e) => console.warn('district props off', e)); }
+  placeKit(P2W, () => 0.13, D.coll, avenueKit(DISTRICTS[id].ox, AVE, D.lamps, D.points.concat(D.colliders.filter((c) => c.n === 'car')))).then((k) => { const old = D.group.getObjectByName('oldstreet'); if (old) old.removeFromParent(); D.group.add(k); D.lampMats.push(k.userData.lampMat); }).catch((e) => console.warn('street kit off', e));
   const pk = (a) => a[Math.floor(Math.random() * a.length)];
   for (let i = 0; i < (isMobile ? 6 : 10); i++) {
     const sp = SPECIES[(i * 3 + id.length) % SPECIES.length].id;
@@ -1027,6 +1031,7 @@ function boundsFn(p) {
   else { const b = W.data.district.bounds; p.x = THREE.MathUtils.clamp(p.x, b[0], b[2]); p.y = Math.min(p.y, b[3]); if (p.y < b[1] && Math.abs(p.x) > 9) p.y = b[1]; }
 }
 // anything solid between the player and the camera (walls, buildings, trees, hills) pulls the camera in front of it
+const carV = new THREE.Vector3();
 const camRay = new THREE.Raycaster(), solidRay = new CameraRay(), camDir = new THREE.Vector3(); let camBlk = { key: null, list: [] };
 function camBlockers() {
   const s = game.state, IR = curRoom(), DD = W.d[s.location];
@@ -1169,6 +1174,10 @@ function loop(now) {
     for (const r of roots) { if (!r || r === player.ch.root) continue; const v = r.position.clone().add(new THREE.Vector3(0, 0.9, 0)), t = Math.max(0, Math.min(1, v.clone().sub(cp).dot(seg) / L2)), near = cp.clone().addScaledVector(seg, t).distanceTo(v);
       const block = !fcam.first && t < 0.92 && near < 0.75;
       if (block && !r.userData.camHidden && r.visible) { r.userData.camHidden = true; r.visible = false; } else if (!block && r.userData.camHidden) { r.userData.camHidden = false; r.visible = true; } } }   // only un-hide what this hid
+  // a car that drives into the camera, or between it and you, is not drawn for that moment
+  for (const T of [traffic, DD && DD.traffic]) if (T) for (const { m } of T.cars) { const u = m.userData; let hit = false;
+    if (!fcam.first && m.position.distanceToSquared(camera.position) < 90) for (const k of [0, 0.35]) { carV.lerpVectors(camera.position, player.ch.root.position, k); carV.y = camera.position.y + (player.ch.root.position.y + 1 - camera.position.y) * k; m.worldToLocal(carV); if (Math.abs(carV.x) < u.W / 2 + 0.5 && Math.abs(carV.z) < u.L / 2 + 0.6 && carV.y < (u.L > 6 ? 3.6 : 2.1)) hit = true; }
+    if (hit) { u.camHidden = true; m.visible = false; } else if (u.camHidden) { u.camHidden = false; m.visible = true; } }
   engine.setTime(IR ? 12.5 : apt ? Math.min(Math.max(s.time, 6), 23.9) : s.time % 24, apt ? new THREE.Vector3(0, -500, 0) : focus);
   if (IR) { engine.sun.intensity *= 0.4; engine.renderer.toneMappingExposure *= 0.9; }
   engine.updateFx(dt, { indoor: !!(IR || apt || club), weather: s.weather || 'clear', day: s.day, cover: !DD && inFreshMart(player.pos), ground: gfn });   // rain and drifting leaves
