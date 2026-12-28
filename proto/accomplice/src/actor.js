@@ -1,0 +1,6 @@
+// Plays a script the way a person does: each step is done when it can be, plus a hesitation.
+import { Hand, H, S, sf, plan, LEN } from './sim.js';
+export function perform(L, script, { late = () => 0, log } = {}) { const h = new Hand(L, [plan()]); for (let i = 0; i < script.length; i++) { if (i) h.wind(); const r = act(h, script[i], late); if (log) log(i, r, h); if (!r.ok) return { ok: false, at: i, h, ...r }; } return { ok: !!h.W[H.won], h }; }
+export function act(h, steps, late) { for (let k = 0; k < steps.length; k++) { const s = steps[k]; if (s.w) { while (!s.w(h.L, h.W)) if (!h.tick()) return { ok: false, step: k, why: h.W[H.why] }; } for (let d = late(); d > 0; d--) if (!h.tick()) return { ok: !!h.W[H.won], step: k, why: h.W[H.why] };
+    if (s.u || s.g || s.wh) { if (s.u) h.use(h.L.pid[s.u]); else if (s.g) { const c = h.L.mark[s.g]; h.goTo(...c); if (!h.wish && !c.includes(h.cell)) return { ok: false, step: k, stuck: 1 }; } else h.whistle(); h.wish && (h.wish.patience = 30); let g = 0; while ((h.wish || !h.idle) && g++ < 700) { if (!h.tick()) return { ok: !!h.W[H.won], step: k, why: h.W[H.why], who: h.W[H.who] }; if (h.stuck) return { ok: false, step: k, stuck: 1 }; } } }
+  return { ok: true }; }

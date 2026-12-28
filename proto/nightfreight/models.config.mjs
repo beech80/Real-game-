@@ -1,0 +1,4 @@
+const p = { edge: .4, ao: .16, bevel: 0, together: true }, P = ['tam', 'oren', 'bram', 'ilse', 'dov', 'thole', 'pell', 'odile', 'dea', 'deb', 'dec', 'bru', 'how', 'gia'];
+export default { mats: ['snow', 'steel', 'rust', 'paint', 'wood', 'brass', 'cloth', 'cloth2', 'leather', 'skin', 'hair', 'ice', 'glow', 'win', 'rock', 'eye'], emissive: ['glow', 'win', 'eye'],
+  files: { ...Object.fromEntries(P.map((k) => [k, p])), horse: { edge: .5, ao: .3, bevel: 0, together: true }, wagons: { edge: 3.3, ao: .5, bevel: .02 }, engine: { edge: 2, ao: .5, bevel: .02 }, arms: { edge: 1, ao: .12, bevel: .006 }, track: { edge: 7.1, ao: 1.1, bevel: .03 }, scenery: { edge: 6, edges: { mont: 60, ship: 14, lite: 5 }, ao: .9, bevel: .03 } },
+  organic: { rckA: { amp: .85, freq: .42, edge: .75, oct: 4 }, mont: { amp: 26, freq: .018, edge: 15, oct: 4 } }, lod: {} };

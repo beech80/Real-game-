@@ -1,0 +1,18 @@
+[
+  {"name": "Train, people, dead, horses, giant and scenery models", "source": "Written for this game in Sculta (tools/*.mjs, models/*.sculta)", "license": "Own work, all rights with the studio", "author": "REAL Studio", "paths": ["models/", "gen/", "tools/"]},
+  {"name": "Story, code, shaders, music and sound effects (synthesised at run time)", "source": "Written for this game", "license": "Own work, all rights with the studio", "author": "REAL Studio", "paths": ["src/", "index.html"]},
+  {"name": "snow_02 (texture)", "source": "https://polyhaven.com/a/snow_02", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"]},
+  {"name": "blue_metal_plate (texture)", "source": "https://polyhaven.com/a/blue_metal_plate", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"]},
+  {"name": "rusty_metal_02 (texture)", "source": "https://polyhaven.com/a/rusty_metal_02", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"]},
+  {"name": "wood_planks_grey (texture)", "source": "https://polyhaven.com/a/wood_planks_grey", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"]},
+  {"name": "poly_wool_herringbone (texture)", "source": "https://polyhaven.com/a/poly_wool_herringbone", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"]},
+  {"name": "rock_face_03 (texture)", "source": "https://polyhaven.com/a/rock_face_03", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"]},
+  {"name": "snow_field_aerial (texture)", "source": "https://polyhaven.com/a/snow_field_aerial", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"]},
+  {"name": "qwantani_moonrise_puresky (sky)", "source": "https://polyhaven.com/a/qwantani_moonrise_puresky", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"]},
+  {"name": "kloppenheim_07_puresky (sky)", "source": "https://polyhaven.com/a/kloppenheim_07_puresky", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"]},
+  {"name": "qwantani_sunrise_puresky (sky)", "source": "https://polyhaven.com/a/qwantani_sunrise_puresky", "license": "CC0-1.0", "author": "Poly Haven", "paths": ["assets/"]},
+  {"name": "three.js", "source": "https://github.com/mrdoob/three.js", "license": "MIT", "author": "three.js authors", "paths": ["dist/main.js"]},
+  {"name": "Staatliches (font, loaded from Google Fonts)", "source": "https://fonts.google.com/specimen/Staatliches", "license": "OFL-1.1", "author": "Brian LaRossa, Erica Carras", "paths": ["index.html"]},
+  {"name": "Barlow Semi Condensed (font, loaded from Google Fonts)", "source": "https://fonts.google.com/specimen/Barlow+Semi+Condensed", "license": "OFL-1.1", "author": "Jeremy Tribby", "paths": ["index.html"]},
+  {"name": "Sculta (build tool only, not in the game)", "source": "npm sculta-3d", "license": "GPL-3.0", "author": "Sculta authors", "paths": ["tools/", "models/"]}
+]
