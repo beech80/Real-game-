@@ -6,6 +6,7 @@ import { SKILLS, SUBJECTS, STATES } from './edu.js';
 import { runActivity, showMeHow, speak } from './learnkit.js';
 import { lookup as lookupWord } from './glossary.js';
 import { wordCard, wordPractice, say as sayWord } from './readalong.js';
+import { checkoutLane, cashDrawer, canShelf, caseStack, splitCase, cartView, draggable, fly } from './taskplay.js';
 import { PASSAGES, passagesNear } from './curriculum8.js';
 
 // automated playtests only (navigator.webdriver): expose the expected keypad answer so a test bot can play like a person
@@ -324,19 +325,17 @@ export async function register(G) {
       const hp = helpBox(G, 'math.change');
       const tray = whole ? [10, 5, 1] : [20, 10, 5, 1, 0.25, 0.1, 0.05, 0.01];
       let given = 0;
-      const changeEl = h('b', { class: 'chg' }, money(0)); const givenList = h('div', { class: 'given' });
+      const changeEl = h('b', { class: 'chg' }, money(0));
+      const drawer = cashDrawer(tray, (v) => (v >= 1 ? `$${v}` : `${Math.round(v * 100)}¢`), (v) => { if (v > given) G.sfx('coin'); given = v; changeEl.textContent = money(v); }, () => G.sfx('click'));
       body.replaceChildren(h('div', { class: 'act' },
         h('div', { class: 'math-card' }, h('div', { class: 'mc-head' }, '🛒 MAKE CHANGE'),
           h('p', {}, `The total is ${money(total)}. ${customer[0].toUpperCase() + customer.slice(1)} pays with ${money(paid)}.`),
           h('p', { class: 'q' }, 'Count back the change from the cash drawer.')),
         hp.box,
-        h('div', { class: 'given-row' }, h('span', {}, 'Change: '), changeEl, givenList),
-        h('div', { class: 'tray' }, tray.map((v) => h('button', { class: 'cash ' + (v >= 1 ? 'bill' : 'coin'), onclick: () => {
-          G.sfx('coin'); given = Math.round((given + v) * 100) / 100; changeEl.textContent = money(given);
-          givenList.append(h('span', { class: 'chip' }, v >= 1 ? `$${v}` : `${Math.round(v * 100)}¢`));
-        } }, v >= 1 ? `$${v}` : `${Math.round(v * 100)}¢`))),
+        h('div', { class: 'given-row' }, h('span', {}, 'Change: '), changeEl), drawer.mat,
+        drawer.till,
         h('div', { class: 'row' }, hp.btn,
-          h('button', { class: 'ghost', onclick: () => { given = 0; changeEl.textContent = money(0); givenList.replaceChildren(); } }, 'Reset'),
+          h('button', { class: 'ghost', onclick: () => drawer.reset() }, 'Reset'),
           h('button', { class: 'primary', onclick: () => {
             const ok = Math.abs(given - change) < 0.001;
             G.edu.record('math.change', ok, { ctx: 'register', hinted: hp.hinted() });
@@ -344,7 +343,7 @@ export async function register(G) {
             else { G.sfx('bad'); G.state.stats.mistakes++; hp.box.hidden = false; hp.box.lastChild.textContent = G.edu.explain('math.change'); UI.toast(given > change ? `That's too much. The change should be less than ${money(given)}.` : `Not enough yet. Keep counting up to ${money(paid)}.`, 'warn', 3200); }
           } }, 'Give change'))));
     };
-    return h('div', { class: 'act' }, h('p', { class: 'lead' }, `Customer: ${customer}. Tap each item to scan it.`), belt, list);
+    return h('div', { class: 'act' }, h('p', { class: 'lead' }, `Customer: ${customer}. Tap each item to scan it.`), checkoutLane(belt, items.map((it) => it[2])), list);
   }, { icon: '🧾', cls: 'wide' });
 }
 
@@ -372,15 +371,15 @@ export async function inventory(G) {
   if (skill === 'math.count') {
     const rows = ri(2, 4), per = ri(3, 5); ans = rows * per;
     q = `Count the cans on the shelf.`;
-    viz = h('div', { class: 'cangrid', style: { gridTemplateColumns: `repeat(${per}, 34px)` } }, [...Array(ans)].map(() => h('span', {}, '🥫')));
+    viz = canShelf(ans, per, G.sfx.bind(G));
   } else if (skill === 'math.multiply') {
     const cases = ri(3, 8), per = pick([6, 10, 12, 24]), loose = ri(0, per - 1); ans = cases * per + loose;
     q = `Count the canned tomatoes: ${cases} cases with ${per} cans each, plus ${loose} loose cans.`;
-    viz = h('div', { class: 'cases' }, [...Array(cases)].map(() => h('div', { class: 'case' }, `${per}`)), loose ? h('div', { class: 'loose' }, `+${loose}`) : null);
+    viz = caseStack(cases, per, loose, G.sfx.bind(G));
   } else {
     const total = pick([12, 16, 20, 24, 32]), den = pick([2, 4]); const bad = total / den; ans = total - bad;
     q = `A case of ${total} cans arrived. 1/${den} of them are dented and go back. How many good cans go on the shelf?`;
-    viz = h('div', { class: 'cases' }, h('div', { class: 'case wide' }, `${total} cans`), h('div', { class: 'loose' }, `1/${den} dented`));
+    viz = splitCase(total, den, G.sfx.bind(G));
   }
   forBot('__keyAns', ans);
   return UI.sheet('Stockroom inventory', (close) => {
@@ -438,17 +437,19 @@ export async function shop(G) {
       const t = Object.entries(cart).reduce((s, [id, q]) => s + FOODS.find((f) => f.id === id).price * q, 0);
       const meals = Object.entries(cart).reduce((s, [id, q]) => s + FOODS.find((f) => f.id === id).meals * q, 0);
       totalEl.textContent = money(t); perMeal.textContent = meals ? `${meals} meals · ${money(t / meals)} per meal` : '';
-      return { t, meals };
+      view.draw(cart, FOODS); return { t, meals };
     };
+    const qtys = {}, setQty = (id, n) => { cart[id] = Math.max(0, n); qtys[id].textContent = cart[id]; recalc(); };
+    const view = cartView((id) => { G.sfx('click'); setQty(id, cart[id] - 1); });
     return h('div', { class: 'act' },
       h('p', { class: 'lead' }, `You have ${money(G.state.money)}. Compare the price per meal before you buy.`),
       h('div', { class: 'shelf' }, FOODS.map((f) => {
-        const q = h('span', { class: 'qty' }, '0');
-        return h('div', { class: 'food' }, h('span', { class: 'f-ic' }, f.icon), h('div', { class: 'f-txt' }, h('b', {}, f.name), h('small', {}, `${money(f.price)} · ${f.note}`), h('small', { class: 'unit' }, `${money(f.price / f.meals)} per meal`)),
-          h('div', { class: 'stepper' }, h('button', { 'aria-label': 'Remove one', onclick: () => { cart[f.id] = Math.max(0, (cart[f.id] || 0) - 1); q.textContent = cart[f.id]; recalc(); } }, '−'), q,
-            h('button', { 'aria-label': 'Add one', onclick: () => { cart[f.id] = (cart[f.id] || 0) + 1; q.textContent = cart[f.id]; G.sfx('click'); recalc(); } }, '+')));
+        const q = qtys[f.id] = h('span', { class: 'qty' }, '0'), add = () => { G.sfx('click'); setQty(f.id, (cart[f.id] || 0) + 1); };
+        return h('div', { class: 'food' }, draggable(h('span', { class: 'f-ic' }, f.icon), () => view.el, add), h('div', { class: 'f-txt' }, h('b', {}, f.name), h('small', {}, `${money(f.price)} · ${f.note}`), h('small', { class: 'unit' }, `${money(f.price / f.meals)} per meal`)),
+          h('div', { class: 'stepper' }, h('button', { 'aria-label': 'Remove one', onclick: () => setQty(f.id, (cart[f.id] || 0) - 1) }, '−'), q,
+            h('button', { 'aria-label': 'Add one', onclick: (e) => { fly(e.currentTarget.closest('.food').querySelector('.f-ic'), view.el); add(); } }, '+')));
       })),
-      h('div', { class: 'checkout' }, h('div', {}, 'Total ', totalEl, h('br'), perMeal),
+      h('div', { class: 'tp-pay' }, view.el, h('div', { class: 'checkout' }, h('div', {}, 'Total ', totalEl, h('br'), perMeal),
         h('button', { class: 'primary', onclick: () => {
           const { t, meals } = recalc();
           if (t === 0) return close(false);
@@ -457,7 +458,7 @@ export async function shop(G) {
           G.spend(t, 'Fresh Mart groceries');
           G.edu.record('fin.budget', t / meals < 1.2 && G.state.money > 0, { ctx: 'groceries' });
           G.sfx('cash'); close(true);
-        } }, 'Pay')));
+        } }, 'Pay'))));
   }, { icon: '🛒', cls: 'wide' });
 }
 
