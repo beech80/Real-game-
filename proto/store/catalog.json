@@ -1,5 +1,5 @@
 {
-  "name": "REAL Arcade",
+  "name": "Playmoth",
   "games": [
     { "id": "lowwater", "title": "LOW WATER", "kind": "Story puzzle", "line": "Turn the tide with your thumb to light the way home.", "story": "The lighthouse keeper is lost, and the sea has swallowed the road to him. Pim, a small girl in a yellow coat, carries the tide in a glass. Raise it and rafts float. Lower it and drowned streets come up for air.", "how": "Slide the glass to move the sea. Tap where Pim should walk. If you get stuck, the game shows the next step.", "length": "10 islands", "content": "Gentle. No fighting.", "color": "#0f5a5e", "icon": [610, 120, 270], "link": "https://claude.ai/artifact/QB1AFN1RJGgjQ8weaL4omy", "added": "2026-12-28" },
     { "id": "saltglass", "title": "SALTGLASS", "kind": "Story racing", "line": "The road only exists in the reflection.", "story": "A salt desert lies ankle deep in still water. The drowned city, its lamps and the safe road can be seen only in the mirror under your sled. Behind you comes a storm a mile high.", "how": "The sled follows the road. Steer to grab letters and dodge lightning, and hold to slide.", "length": "5 chapters", "content": "Storms, crashes and raiders. No blood.", "color": "#8c3041", "icon": [330, 0, 640], "link": "https://claude.ai/artifact/Fr5AUMK1EnswRfKKnJuP33", "added": "2026-12-28" },
