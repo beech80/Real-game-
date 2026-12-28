@@ -57,9 +57,19 @@ export class Game {
     this.busy = false;
   }
   sfx(n) { this.hooks.sfx(n); }
+  /** Save on this device. If the storage is full, make room (saved translations can be made again) and try once more; if it
+   *  still fails, tell the player, so progress is never lost in silence. */
   save() {
-    try { const j = JSON.stringify(this.state); localStorage.setItem(SAVE_KEY, j); this.state.savedAt = Date.now();
-      if (!this._bak || Date.now() - this._bak > 60000) { this._bak = Date.now(); localStorage.setItem(SAVE_KEY + '.bak', j); } } catch (e) {}
+    const j = JSON.stringify(this.state), put = (k) => { try { localStorage.setItem(k, j); return true; } catch (e) { return false; } };
+    let ok = put(SAVE_KEY);
+    if (!ok) { try { for (const k of Object.keys(localStorage)) if (k.startsWith('real.tq.')) localStorage.removeItem(k); } catch (e) {} ok = put(SAVE_KEY); }
+    if (ok) {
+      this.state.savedAt = Date.now(); this._saveWarn = 0;
+      if (!this._bak || Date.now() - this._bak > 60000) { this._bak = Date.now(); put(SAVE_KEY + '.bak'); }
+    } else if (!this._saveWarn || Date.now() - this._saveWarn > 300000) {
+      this._saveWarn = Date.now(); UI.toast(tr('This device could not save your game. It may be out of space. Open Settings and copy your save code to keep your progress.'), 'warn', 9000);
+    }
+    return ok;
   }
   life() { return lifeLevel(this.state, this.edu); }
   /** How hard the game's own words may be (1–6). It follows the player's reading: one level above the highest
