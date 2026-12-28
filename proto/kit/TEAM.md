@@ -31,3 +31,11 @@ Good looks and a working loop are not enough. Before you build, write `SURPRISES
 - **No wall of text.** Teach inside play, one short sentence at a time ("Drag your left thumb to fly"), and move on only when the player has done it. Nothing can hurt them during the lesson.
 - **Always show the next thing to do** on Easy: an arrow, a glow or a light. After about 25 seconds without progress, offer the next step by itself.
 - Prove it with a test like `proto/helioclast/tests/easy.mjs`: a new player using only the easy controls finishes the first chapter.
+
+## The production line (director's order: at least 5-7 games a day, sold through a store)
+
+- **Mix:** each day about 2 big story games and 3-5 small surprises. A small one is a single brilliant idea, 10-20 minutes long, same console look, same tests. Small means short, never basic.
+- **Never two alike in a row:** change genre, setting, camera, palette and mood from the last six games in `proto/store/catalog.json`.
+- **Order:** idea and BRIEF.md, build, own tests, a critic from another discipline, fixes, tests again, licence records, private artifact, store entry.
+- **A game goes in the store list only when** rules tests, an easy-mode test and touch playthroughs in both shapes pass, its stills meet the look bar, and `node proto/store/test.mjs` shows that it starts offline. A day with 3 good games beats a day with 7 weak ones: never lower the bar to hit the number, and report the real count.
+- **Store entry:** `node proto/store/capture.mjs <game> cover 1200 675 "<js>"`, three landscape stills as `store/art/<game>-shot1..3.jpg`, an entry at the top of `catalog.json`, `python3 proto/store/icons.py`, `node proto/store/build.mjs <dir>`, then the test.
