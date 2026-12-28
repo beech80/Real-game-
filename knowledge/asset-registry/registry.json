@@ -3050,6 +3050,204 @@
       "shippable": true,
       "date": "2026-12-28",
       "notes": "three.js (MIT) is bundled with its notice."
+    },
+    {
+      "id": "AST-0170",
+      "name": "BOLT THIEF: Poly Haven cliff_side",
+      "kind": "texture",
+      "paths": [
+        "proto/boltthief/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/cliff_side",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0171",
+      "name": "BOLT THIEF: Poly Haven rock_face_03",
+      "kind": "texture",
+      "paths": [
+        "proto/boltthief/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/rock_face_03",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0172",
+      "name": "BOLT THIEF: Poly Haven sandstone_cracks",
+      "kind": "texture",
+      "paths": [
+        "proto/boltthief/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/sandstone_cracks",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0173",
+      "name": "BOLT THIEF: Poly Haven asphalt_04",
+      "kind": "texture",
+      "paths": [
+        "proto/boltthief/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/asphalt_04",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0174",
+      "name": "BOLT THIEF: Poly Haven sandy_gravel_02",
+      "kind": "texture",
+      "paths": [
+        "proto/boltthief/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/sandy_gravel_02",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0175",
+      "name": "BOLT THIEF: Poly Haven rusty_metal_05",
+      "kind": "texture",
+      "paths": [
+        "proto/boltthief/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/rusty_metal_05",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0176",
+      "name": "BOLT THIEF: Poly Haven denim_fabric",
+      "kind": "texture",
+      "paths": [
+        "proto/boltthief/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/denim_fabric",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0177",
+      "name": "BOLT THIEF: Poly Haven weathered_planks",
+      "kind": "texture",
+      "paths": [
+        "proto/boltthief/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/weathered_planks",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0178",
+      "name": "BOLT THIEF: Poly Haven kloofendal_48d_partly_cloudy_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/boltthief/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0179",
+      "name": "BOLT THIEF: models",
+      "kind": "mesh",
+      "paths": [
+        "proto/boltthief/models"
+      ],
+      "source": "original",
+      "source_ref": "Sculta scripts in proto/boltthief/models",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "Sculta (pipeline tool only, not bundled)",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": ""
+    },
+    {
+      "id": "AST-0180",
+      "name": "BOLT THIEF: shaders, sound, story and code",
+      "kind": "shader",
+      "paths": [
+        "proto/boltthief/src"
+      ],
+      "source": "original",
+      "source_ref": "written for BOLT THIEF",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "hand-written GLSL, WebAudio and JavaScript",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-28",
+      "notes": "three.js (MIT) is bundled with its notice."
     }
   ]
 }
