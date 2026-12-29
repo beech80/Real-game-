@@ -2,6 +2,24 @@
  "name": "Playmoth",
  "games": [
   {
+   "id": "wildshot",
+   "title": "WILDSHOT",
+   "kind": "Western shooter",
+   "line": "Every bullet holds a lost place. Fire the sea into the desert.",
+   "story": "Juniper has one box to deliver and six bullets her mother left behind. Each one opens a place that is gone: a sea, a jungle, a winter, a city, a storm. The last one is home.",
+   "how": "Left thumb walks, right thumb looks. The big button fires a place. Pick another bullet above it.",
+   "length": "6 chapters, 2 endings",
+   "content": "Shooting without blood. Enemies remember who they were and walk away.",
+   "color": "#8a4a22",
+   "icon": [
+    380,
+    250,
+    420
+   ],
+   "link": "https://claude.ai/artifact/Xnb2r2BH9i4x6oJsan9xd9",
+   "added": "2026-12-29"
+  },
+  {
    "id": "knockwood",
    "title": "KNOCKWOOD",
    "kind": "Wilderness survival",
@@ -201,10 +219,6 @@
   }
  ],
  "soon": [
-  {
-   "title": "WILDSHOT",
-   "line": "A desert shooter where every bullet is a place."
-  },
   {
    "title": "NAMETAKER",
    "line": "Monsters wear their powers as words. Shoot a word off and it is yours."
