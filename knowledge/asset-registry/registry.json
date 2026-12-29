@@ -3248,6 +3248,222 @@
       "shippable": true,
       "date": "2026-12-28",
       "notes": "three.js (MIT) is bundled with its notice."
+    },
+    {
+      "id": "AST-0181",
+      "name": "TUMBLEDEEP: Poly Haven rock_face_03",
+      "kind": "texture",
+      "paths": [
+        "proto/tumbledeep/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/rock_face_03",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0182",
+      "name": "TUMBLEDEEP: Poly Haven mossy_rock",
+      "kind": "texture",
+      "paths": [
+        "proto/tumbledeep/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/mossy_rock",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0183",
+      "name": "TUMBLEDEEP: Poly Haven lichen_rock",
+      "kind": "texture",
+      "paths": [
+        "proto/tumbledeep/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/lichen_rock",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0184",
+      "name": "TUMBLEDEEP: Poly Haven damaged_plaster",
+      "kind": "texture",
+      "paths": [
+        "proto/tumbledeep/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/damaged_plaster",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0185",
+      "name": "TUMBLEDEEP: Poly Haven wooden_rough_planks",
+      "kind": "texture",
+      "paths": [
+        "proto/tumbledeep/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/wooden_rough_planks",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0186",
+      "name": "TUMBLEDEEP: Poly Haven tree_bark_03",
+      "kind": "texture",
+      "paths": [
+        "proto/tumbledeep/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/tree_bark_03",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0187",
+      "name": "TUMBLEDEEP: Poly Haven green_metal_rust",
+      "kind": "texture",
+      "paths": [
+        "proto/tumbledeep/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/green_metal_rust",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0188",
+      "name": "TUMBLEDEEP: Poly Haven cobblestone_floor_08",
+      "kind": "texture",
+      "paths": [
+        "proto/tumbledeep/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/cobblestone_floor_08",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0189",
+      "name": "TUMBLEDEEP: Poly Haven forest_cave",
+      "kind": "hdri",
+      "paths": [
+        "proto/tumbledeep/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/forest_cave",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0190",
+      "name": "TUMBLEDEEP: Poly Haven kloofendal_48d_partly_cloudy_puresky",
+      "kind": "hdri",
+      "paths": [
+        "proto/tumbledeep/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0191",
+      "name": "TUMBLEDEEP: models",
+      "kind": "mesh",
+      "paths": [
+        "proto/tumbledeep/models"
+      ],
+      "source": "original",
+      "source_ref": "Sculta scripts in proto/tumbledeep/models",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "Sculta (pipeline tool only, not bundled)",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": ""
+    },
+    {
+      "id": "AST-0192",
+      "name": "TUMBLEDEEP: shaders, sound, story and code",
+      "kind": "shader",
+      "paths": [
+        "proto/tumbledeep/src"
+      ],
+      "source": "original",
+      "source_ref": "written for TUMBLEDEEP",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "hand-written GLSL, WebAudio and JavaScript",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "three.js (MIT) is bundled with its notice."
     }
   ]
 }

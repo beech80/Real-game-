@@ -7,7 +7,11 @@ export const LIGHT = {
   drop: { a: [4.4, 4.1, 3.4], b: [4.9, 3.6, 2.1], sky: [.22, .31, .38], warm: [.18, .13, .07], base: [.30, .37, .41], fog: [.15, .22, .28], open: [1.0, .95, .78], d: .0125 }, // noon above, gold below
   river: { a: [4.8, 3.8, 2.4], b: [4.3, 3.9, 3.1], sky: [.18, .30, .42], warm: [.20, .14, .08], base: [.29, .36, .43], fog: [.12, .21, .29], open: [1.05, .92, .72], d: .014 }, // sun behind the water
   boat: { a: [5.2, 3.5, 1.9], b: [4.9, 3.5, 2.1], sky: [.17, .27, .44], warm: [.21, .13, .07], base: [.28, .34, .45], fog: [.13, .19, .30], open: [1.2, .86, .56], d: .0135 }, // late gold, blue shade
-  hold: { a: [4.9, 3.4, 2.3], b: [4.6, 3.3, 2.4], sky: [.20, .27, .42], warm: [.20, .13, .09], base: [.31, .34, .44], fog: [.17, .20, .30], open: [1.15, .84, .66], d: .013 } }; // the last hour, before the camp fire
+  hold: { a: [4.9, 3.4, 2.3], b: [4.6, 3.3, 2.4], sky: [.20, .27, .42], warm: [.20, .13, .09], base: [.31, .34, .44], fog: [.17, .20, .30], open: [1.15, .84, .66], d: .013 }, // the last hour, before the camp fire
+  // the copper city: low sun down a street of metal roofs, green shade
+  mat: { a: [5.4, 3.7, 2.1], b: [5.0, 3.9, 2.6], sky: [.16, .29, .31], warm: [.24, .14, .07], base: [.33, .31, .31], fog: [.115, .165, .185], open: [1.5, .92, .50], d: .0085 },
+  bells: { a: [5.0, 3.9, 2.6], b: [5.2, 3.5, 2.0], sky: [.18, .30, .33], warm: [.23, .14, .08], base: [.32, .32, .33], fog: [.12, .185, .20], open: [1.3, .95, .62], d: .0085 },
+  bell: { a: [5.6, 3.5, 1.8], b: [5.3, 3.4, 1.9], sky: [.17, .26, .32], warm: [.25, .13, .06], base: [.33, .30, .31], fog: [.15, .155, .20], open: [1.6, .84, .42], d: .0085 } }; // the last hour, before the camp fire
 export class Light { constructor(G, U) { this.G = G; this.U = U; this.dir = HOLE.clone(); this.k = 1; this.n = V(); this.c = null; this.o = V(); this.sh = Array.from({ length: 9 }, () => [0, 0, 0]); this.pool = V(); this.first = true; this.want = V(); }
   // up: the floor's own up. p: where the two of them are
   update(id, up, p, dt, SK) { this.want ||= V(); const G = this.G, L = LIGHT[id] || LIGHT.step, s = HOLE.dot(up) >= 0 ? 1 : -1, want = this.n.copy(HOLE).multiplyScalar(s); if (this.first) { this.first = false; this.dir.copy(want); this.k = 1; this.c = null; this.pool.copy(p); }
