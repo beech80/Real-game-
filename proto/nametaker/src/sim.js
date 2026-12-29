@@ -4,7 +4,7 @@ const { hypot, min, max, atan2, sin, cos, PI, abs, exp, floor } = Math, cl = (x,
 export const BEAST = { CRAB: { hp: 9, sp: 4.2, r: .55, h: .75, reach: 1.7, tell: .85, dmg: 1 }, CROW: { hp: 7, sp: 4.6, r: .45, h: .7, reach: 7.5, tell: .9, dmg: 1, fly: 2.1 }, TEAPOT: { hp: 9, sp: 1.7, r: .55, h: 1.1, reach: 11, tell: 1.0, dmg: 1 },
   GOSSIP: { hp: 10, sp: 3.0, r: .5, h: 1.95, reach: 9.5, near: 7, tell: 1.15, dmg: 1, atk: 'ring' },
   MOTH: { hp: 7, sp: 4.4, r: .5, h: .8, reach: 7.5, near: 6, tell: 1.05, dmg: .5, fly: 1.9, swoop: 1, atk: 'steal' },
-  UMBRELLA: { hp: 9, sp: 3.8, r: .45, h: 1.35, reach: 3.4, near: 3.0, tell: 1.1, dmg: 1, lunge: 13, shut: 1 } }; BEAST.CROW.swoop = 1; BEAST.CRAB.lunge = 5;
+  UMBRELLA: { hp: 12, sp: 4.4, r: .45, h: 1.35, reach: 3.4, near: 3.0, tell: .8, dmg: 1, lunge: 13, shut: 1 } }; BEAST.CROW.swoop = 1; BEAST.CRAB.lunge = 5;
 const VALUE = { ECHOING: 7, SLIPPERY: 6, HEAVY: 5, MAGNETIC: 6, INVISIBLE: 6, BACKWARDS: 4, TWIN: 9, GIANT: 8, FLYING: 7, LOUD: 6, BURNING: 6, HUNGRY: 5, FROZEN: 5, BOUNCING: 4, GLASS: 3, POLITE: 2, SLEEPY: 1, TINY: 1 };
 export class Sim {
   // land: { height(x,z) -> y or null, solids: [{x,z,r}], start:{x,z,yaw}, beats }

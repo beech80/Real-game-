@@ -9,3 +9,10 @@
 8. **For the lead:** look at and polish chapters 2-6: June riding (2), noon light (3), City tram and dome (4), mesa derrick (5), well and endings (6). City and Home air were thinned but not looked at since.
 9. **Budget:** busiest moment is five Dry plus the sea in chapter 1, beat 9. Keep it under 350k triangles and 90 calls.
 10. **Never tested:** a real phone; sound has only been written, not heard.
+
+## Log of the finishing pass
+- Chapter 2 done (look, both shapes): new house on wheels with a lit porch, wheel tracks, buttes and boulders passing, horse coat and tail; the moment: after the third jungle the house ends up in four trees. src/lod.js now draws only what is seen, with light copies far away: chapter 2 went from 671k to 290k triangles.
+- Chapter 3 done: black glass ground (uMx.z in look.js), glass shards make the canyon, the frozen wave can really be stood on (waveH in sim.js) with a wide shot, quiet lake framed with Biscuit and the remembered people. Most 290k/85.
+- Look tools: `node tests/look.mjs <chapter 0-5|end:keep|end:grow> portrait|land` (sheet of a whole chapter), `node tests/shots.mjs portrait name "js" ...` (h.at, h.put, h.view, h.lod.cost()).
+- Chapter 4 done: moonlit desert (less grey haze), warm lamps standing among the sunk roofs, a light on Juniper; the moment: when the Conductor yields, Lantern Street rises out of the sand with its windows lit (S.cityUp). The drawer now holds a budget (lod.js 'load'): small mirror pictures, small shadows and far detail go first in busy moments, so four places at once cost 318k/84 instead of 404k/108.
+- Chapter 5 done: the storm; the moment: the derrick kneels and the storm opens into the one good day (S.fair, uMood.y 1 to 2). A gap only counts as crossed on firm ground.
