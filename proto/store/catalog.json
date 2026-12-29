@@ -2,6 +2,24 @@
  "name": "Playmoth",
  "games": [
   {
+   "id": "knockwood",
+   "title": "KNOCKWOOD",
+   "kind": "Wilderness survival",
+   "line": "Whatever you build by day, the forest builds back at night.",
+   "story": "Wendeline has eleven days until the thaw, one fire and a raven called Nail. Every night something in the trees copies what she made, and learns what she is like.",
+   "how": "Drag a piece on to the light to build. Tap to walk. Tap the round marks to do things.",
+   "length": "11 days, 3 endings, free building",
+   "content": "Gentle but eerie. Animals can be caught in a snare. No blood.",
+   "color": "#22324f",
+   "icon": [
+    270,
+    190,
+    460
+   ],
+   "link": "https://claude.ai/artifact/PmiLQXmuGmbvCRgaZSCYTU",
+   "added": "2026-12-29"
+  },
+  {
    "id": "itanswers",
    "title": "IT ANSWERS",
    "kind": "Scary story",
@@ -186,10 +204,6 @@
   {
    "title": "WILDSHOT",
    "line": "A desert shooter where every bullet is a place."
-  },
-  {
-   "title": "KNOCKWOOD",
-   "line": "Survive the wilderness. Whatever you build by day, the forest builds back at night."
   },
   {
    "title": "NAMETAKER",
