@@ -103,7 +103,7 @@
   "rootDark": 0.6,
   "segs": 8,
   "tuck": -0.3,
-  "aside": 1.0,
+  "aside": 0.8,
   "face": 60,
   "sweep": 0.12,
   "stray": 0.2,

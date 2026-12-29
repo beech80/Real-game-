@@ -30,7 +30,7 @@
   "eyes/eye-eyefold": -0.3,
   "forehead/forehead-scale-vert": 0.15,
   "forehead/forehead-temple": -0.6,
-  "eyes/eye-scale": 0.1,
+  "eyes/eye-scale": 0.3,
   "mouth/mouth-angles": 0.4,
   "eyebrows/eyebrows-angle": 0.7,
   "neck/neck-scale-horiz": -0.3,
@@ -39,7 +39,7 @@
  "rest": {
   "brow": 0.12,
   "smile": 0.2,
-  "blink": 0.08
+  "blink": 0.0
  },
  "skin": {
   "tone": [

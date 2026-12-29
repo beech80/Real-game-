@@ -286,31 +286,7 @@
   "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
-  "name": "MakeHuman eyes/materials/brown_eye",
-  "source": "https://github.com/makehumancommunity/makehuman",
-  "version": "makehumancommunity/makehuman, local clone",
-  "license": "CC0-1.0",
-  "author": "MakeHuman Community (the project's own core assets)",
-  "paths": [
-   "proto/itanswers/assets/ppl_*.jpg",
-   "proto/itanswers/gen/people.json"
-  ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
- },
- {
   "name": "MakeHuman teeth/teeth_base",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
-  "license": "CC0-1.0",
-  "author": "MakeHuman Community (the project's own core assets)",
-  "paths": [
-   "proto/itanswers/assets/ppl_*.jpg",
-   "proto/itanswers/gen/people.json"
-  ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
- },
- {
-  "name": "MakeHuman hair/short04",
   "source": "MakeHuman 1.1.1 data package (makehuman-data)",
   "version": "1.1.1",
   "license": "CC0-1.0",
@@ -406,18 +382,6 @@
   "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
  },
  {
-  "name": "MakeHuman hair/long01",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
-  "license": "CC0-1.0",
-  "author": "MakeHuman Community (the project's own core assets)",
-  "paths": [
-   "proto/itanswers/assets/ppl_*.jpg",
-   "proto/itanswers/gen/people.json"
-  ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
- },
- {
   "name": "MakeHuman eyebrows/eyebrow001",
   "source": "MakeHuman 1.1.1 data package (makehuman-data)",
   "version": "1.1.1",
@@ -442,31 +406,7 @@
   "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
  },
  {
-  "name": "MakeHuman hair/short02",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
-  "license": "CC0-1.0",
-  "author": "MakeHuman Community (the project's own core assets)",
-  "paths": [
-   "proto/itanswers/assets/ppl_*.jpg",
-   "proto/itanswers/gen/people.json"
-  ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
- },
- {
   "name": "MakeHuman eyebrows/eyebrow012",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
-  "license": "CC0-1.0",
-  "author": "MakeHuman Community (the project's own core assets)",
-  "paths": [
-   "proto/itanswers/assets/ppl_*.jpg",
-   "proto/itanswers/gen/people.json"
-  ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
- },
- {
-  "name": "MakeHuman hair/ponytail01",
   "source": "MakeHuman 1.1.1 data package (makehuman-data)",
   "version": "1.1.1",
   "license": "CC0-1.0",
@@ -514,18 +454,6 @@
   "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
  },
  {
-  "name": "MakeHuman hair/short01",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
-  "license": "CC0-1.0",
-  "author": "MakeHuman Community (the project's own core assets)",
-  "paths": [
-   "proto/itanswers/assets/ppl_*.jpg",
-   "proto/itanswers/gen/people.json"
-  ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
- },
- {
   "name": "MakeHuman eyebrows/eyebrow008",
   "source": "MakeHuman 1.1.1 data package (makehuman-data)",
   "version": "1.1.1",
@@ -546,6 +474,25 @@
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
+  ]
+ },
+ {
+  "name": "People: hair, moustache, irises, clothes detail, spectacles, cap, hymn book, hat",
+  "source": "Grown, painted and built by our own scripts (proto/kit/people/tools/hair.py, wear.py, skin.py; proto/kit/people/glsl.js). No MakeHuman hair or eye picture is used any more.",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/itanswers/assets/ppl_*.jpg",
+   "proto/itanswers/gen/people.json"
+  ]
+ },
+ {
+  "name": "fflate (inflate, as shipped in three.js examples/jsm/libs)",
+  "source": "https://github.com/101arrowz/fflate",
+  "license": "MIT",
+  "author": "Arjun Barrett",
+  "paths": [
+   "proto/itanswers/dist/main.js"
   ]
  }
 ]

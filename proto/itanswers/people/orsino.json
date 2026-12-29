@@ -23,11 +23,11 @@
   "cheek/cheek-bones": 0.2,
   "chin/chin-width": 0.4,
   "chin/chin-height": -0.2,
-  "eyes/eye-bag": 0.8,
+  "eyes/eye-bag": 0.6,
   "eyes/eye-corner2": -0.4,
   "ears/ear-scale": 0.7,
   "ears/ear-lobe": 0.6,
-  "eyes/eye-scale": 0.15,
+  "eyes/eye-scale": 0.4,
   "mouth/mouth-angles": 0.6,
   "eyebrows/eyebrows-angle": 0.5,
   "neck/neck-scale-horiz": 0.5
@@ -35,7 +35,7 @@
  "rest": {
   "brow": 0.12,
   "smile": 0.35,
-  "blink": 0.02
+  "blink": -0.06
  },
  "skin": {
   "tone": [

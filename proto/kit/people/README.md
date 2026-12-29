@@ -1,37 +1,43 @@
 # People: how to put a believable person in your game
 
-A recipe (one JSON) becomes a dressed, skinned, animated person: 9-11k triangles near, about 2.6k far, three JPEGs. Proven in `proto/itanswers`.
+A recipe (one JSON) becomes a dressed, skinned, animated person who holds up in a talk close-up: 13-15.6k triangles near, about 3k far, three small JPEGs. Proven in `proto/itanswers`; look at `proto/itanswers/tests/out/photoreal_round2.jpg`.
 
-## In under an hour
-1. **Recipe.** Copy one from `proto/itanswers/people/` to `<game>/people/<id>.json`. Change `age`, `male`, `height`, `weight`, `ancestry`, `face`, `skin.tone`, `hair`, `wear`. Two people should differ in at least: age, hair, brows, head shape, clothes colour.
-2. **Bones.** Default rest pose is `rigs/accomplice.json` (17 bones, arms 38 degrees from the body). Another skeleton: write its rest joints in the same form and name it in the recipe (`"rig": "name"`).
-3. **Build.** `PEOPLE_WORK=/some/scratch proto/kit/people/tools/all.sh <game>` (about a minute a person, three at a time), or `tools/build.sh <game> <id>` for one. Maps go to `<game>/assets`, models to `<game>/gen/people.json`. Needs Python with numpy and Pillow, and the two MakeHuman data sets: `MH_CLONE` and `MH_111` (see `tools/mh.py`).
-4. **Show.**
+## Steps
+1. **Recipe.** Copy the nearest one from `proto/itanswers/people/` to `<game>/people/<id>.json` (`nora` young woman, long hair; `rourke` pinned-up hair, dress with apron; `tom` shirt and braces; `fell` narrow, spectacles, suit; `aske` old and thin; `orsino` old and heavy, hat, moustache).
+2. **Make the faces differ.** Small slider values make brothers. Use .5 to 1 on at least four of: `head/*`, `nose/*`, `chin/*`, `cheek/cheek-volume`, `ears/*`, and change `weight` and `age`. Then hairline (`front`, `recede`), brows, `skin.tone`, `skin.blood` (.4 calm, .8 drinker).
+3. **Hair** is grown by us (`tools/hair.py`). Keys of `hair`, metres: `comb` part | back | crown | bun; `side` 1/-1 and `at` = the parting; `top`, `frontLen`, `sides`, `back` = lengths; `close`, `high`, `quiffUp` = how far it stands off; `front`, `recede`, `sideburn`, `nape`, `peak` = the hairline over the eyes; `fall` = height under which long hair hangs; `wave`, `waveLen`, `curl`, `mess`, `stray`, `dense`, `width`, `segs`. `moustache` {long, wax}, `goatee` {long}. Its colour is set twice: `hair.color` in the recipe (scalp, sRGB) and `looks.<id>.hair` in the game (strands, linear rgb + gloss).
+4. **Costume.** `wear[0].paint` puts detail with relief on a garment (`tools/wear.py`): cardigan, collar, rib, placket, buttons, braces, pullover, pocket, square, armband, apron. Solid: `glasses`, `bow`, `cap`, `book`, `hat`; `gloves` = a colour. An empty `{}` is enough. Ask: does a stranger know the trade of this person at a glance?
+5. **Bones.** Default rest pose `rigs/accomplice.json` (17 bones). Another skeleton: same form, name it in the recipe (`"rig"`).
+6. **Build.** `PEOPLE_WORK=/some/scratch proto/kit/people/tools/all.sh <game>` (1 to 2 minutes a person, three at a time); one person: `tools/build.sh <game> <id>`. Needs Python with numpy and Pillow, and the two MakeHuman data sets (`MH_CLONE`, `MH_111`, see `tools/mh.py`).
+7. **Show.**
    ```js
    import { createPeople } from '../../kit/people/people.js'; import PEOPLE from '../gen/people.json';
-   const P = await createPeople(G, PEOPLE, { looks: { nora: { hair: [.085, .026, .011, 1] } }, lamps: LAMPS });
-   P.begin(); P.add('nora', M, { near: true, talk: 0, look: G.cam.position, t, seed: 2, curl: [.4, .3] });  // every frame
+   const P = await createPeople(G, PEOPLE, { looks: { nora: { hair: [.085, .026, .011, 1], eyeLight: 1 } }, lamps: LAMPS, small: quality === 'low' });
+   P.begin(); P.add('nora', M, { near: true, talk, look: G.cam.position, face: { brow: .2 }, t, seed: 2, curl: [.5, .5] });  // every frame
+   if (G.U.uLow.value) P.setSmall(true);   // slow phone: a quarter of the memory, may be switched at any time
    ```
-   `M[0..16]` = world matrix of the bone times the inverse of its rest matrix. Blinking, eye jumps and lips run by themselves from `t`; the body's breathing and weight shift come from your own pose code (`proto/itanswers/src/rig.js` `solve`).
-5. **Light.** The six lamps, sun, sky and shadow of the kit light people already. If your room has lamps of its own in the material shader, pass the same code as `lamps` (`proto/itanswers/src/cast.js`), or faces will be darker than the wall behind them.
-6. **Look.** `node proto/itanswers/tests/photoreal.mjs <tag> znora` puts a long lens on one face; copy it.
+   `M[0..16]` = world matrix of the bone times the inverse of its rest matrix. Blinks, eye jumps and lips run from `t`.
+8. **Talk.** `talk` must fall to 0 when the words are over, or the mouth hangs open: copy `speech()` from `proto/itanswers/src/main.js`. Give each one a face at rest (`MOOD` in `src/cast.js`), something for the hands (`ACTS` in `src/rig.js`) and weight on one leg (`solve`, `sw`).
+9. **Light.** The kit's six lamps, sun, sky and shadow light people already. Lamps of your room's own shader: pass the same code as `lamps`, or faces are darker than the wall behind them. The eyes have a small light of their own (`eyeLight`, 0 to 2).
+10. **Look, still and moving.** Copy `tests/photoreal.mjs` (long lens on one face), `tests/motion.mjs` (8 frames of talk, idle, walk) and `tests/compare.py`.
 
 ## What one person costs
 | | near | far |
 |---|---|---|
-| triangles | 9 200 - 10 800 (hair drawn once more, soft edge) | 2 550 - 2 950 |
+| triangles | 12 800 - 15 600, hair drawn once more for its soft edge (+ 3 700 - 6 300) | 2 700 - 3 500 |
 | draw calls | 2, plus 1 shadow | 1, plus 1 shadow |
-| download | about 390 KB model in the script, 180-290 KB pictures | |
-| texture memory | 8.4 MB with mipmaps, 2.1 MB with `small: true` | same |
+| download | about 350 KB in the script, 110 - 150 KB pictures | |
+| texture memory | 3.9 MB (`small`: 1.0 MB), plus 1.1 MB once for everybody | same |
 
 Draw only the one who talks near when more than three are in view.
 
 ## Traps
 - **Always dressed.** `make.py` cuts the body away under the clothes. Never take that out, never picture a body without clothes, not even in a test. Children get full everyday clothes, nothing else.
-- **Dirty smears on a face** are the screen-space shadowing reading half-float depth. Give `createGfx` `aoStep: 4, aoQuant: .0015`.
-- **Worried or angry faces.** `rest.brow` above .15 looks pained. Lift `mouth/mouth-angles` (.35 to .6) and `eyebrows/eyebrows-angle` (.3) first.
-- **Hair is the weak part.** `short01`, `short04` and `ponytail01` hold up close; `short02` reads as a helmet without a hat; `bob01` and `bob02` cover an eye.
-- **Women's blouse** needs `grow` .009, `hang` .8 and `shoulders` -.022, or it clings.
-- Skins `middleage_*` and `old_*`, and anything uploaded by users, are not cleared: do not use them. Age is painted by `skin.py` from `age`, `lines`, `tired`.
-- MakeHuman source code is AGPL. Read its data files with `tools/mh.py`; never copy its code. Write every used file into the game's LICENSES.json (`used.json` in the work folder lists them).
+- **Dirty smears on a face** are the screen-space shadowing: give `createGfx` `aoStep: 4, aoQuant: .0015`.
+- **Angry or pained faces:** `rest.brow` above .35, or `smile` below 0, turns to a sneer. Lift `mouth/mouth-angles` and `eyebrows/eyebrows-angle` first. Squint: raise `eyes/eye-scale`, lower `rest.blink`.
+- **Doll cheeks:** `skin.blood` above .8. **Sick skin:** more mottling than `skin.py` has now.
+- **Hair in the face:** raise `guard`; for long hair that should cover the ears lower `face` (60) and `sweep` (.12).
+- **Hands on the chest:** if the forearm vanishes in the body, bring the target forward and give the act a sixth number (elbow depth).
+- After changing `tools/hair.py`'s picture, delete `<game>/assets/ppl_strands.jpg` so that it is drawn again.
+- MakeHuman skins `middleage_*`, `old_*` and anything uploaded by users are not cleared: do not use them. Its source code is AGPL: read its data with `tools/mh.py`, never copy its code. Write every used file into LICENSES.json (`used.json` in the work folder lists them), plus fflate (MIT).
 - No recipe may aim at a real person.

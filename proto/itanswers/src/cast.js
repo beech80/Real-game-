@@ -12,4 +12,4 @@ export const LOOKS = {
   rourke: { hair: [.016, .012, .010, .5] },
 };
 // what each face holds while nothing is said: a little, and always
-export const MOOD = { nora: { brow: .22, smile: 0 }, orsino: { smile: .22, brow: .12 }, fell: { brow: .22 }, tom: { smile: .18 }, aske: { smile: .08, brow: -.05, blink: .06 } };
+export const MOOD = { nora: { brow: .22, smile: 0 }, orsino: { smile: .10, brow: .20 }, fell: { brow: .22 }, tom: { smile: .18 }, aske: { smile: .08, brow: -.05 } };
