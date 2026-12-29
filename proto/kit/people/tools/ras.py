@@ -19,7 +19,10 @@ def raster(uv, tri, val, size, pad=6):  # uv in 0..1, v down; returns map (size,
 def slope(pos, h):  # tangent-space normal (x along u, y up the map) of a height in metres over a position map
     du = np.zeros_like(pos); dv = np.zeros_like(pos); du[:, 1:-1] = pos[:, 2:] - pos[:, :-2]; dv[1:-1] = pos[:-2] - pos[2:]; hu = np.zeros_like(h); hv = np.zeros_like(h); hu[:, 1:-1] = h[:, 2:] - h[:, :-2]; hv[1:-1] = h[:-2] - h[2:]
     lu = np.maximum(np.linalg.norm(du, axis=2), 1e-4); lv = np.maximum(np.linalg.norm(dv, axis=2), 1e-4); return np.stack([np.clip(-hu / lu, -1.5, 1.5), np.clip(-hv / lv, -1.5, 1.5)], 2)
-def noise(p, f, seed=0):  # smooth value noise in space
+_R = [np.linalg.qr(np.random.default_rng(90 + k).normal(size=(3, 3)))[0] for k in range(3)]
+def noise(p, f, seed=0):  # smooth noise in space, 0..1: three turned lattices, so that spots are round and never square
+    o = sum(_one(p @ R.astype(np.float32), f * k, seed * 3 + i) - .5 for i, (R, k) in enumerate(zip(_R, (1, 1.13, .89)))); return np.clip(o * .60 + .5, 0, 1)
+def _one(p, f, seed):
     r = np.random.default_rng(seed); G = r.random((32, 32, 32)).astype(np.float32); q = p * f + 100; i = np.floor(q).astype(int); t = q - i; t = t * t * (3 - 2 * t); o = 0
     for dx in (0, 1):
         for dy in (0, 1):

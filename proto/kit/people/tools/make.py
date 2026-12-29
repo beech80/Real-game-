@@ -110,11 +110,13 @@ def pose(p, w, d=None):  # to the rig's rest pose; d: morph offsets turned the s
     return q if d is None else (q, np.einsum('vij,mvj->mvi', a, d))
 
 # ---------------- parts.  Every part: vertices, atlas uv, faces, weights, morphs, material
-AT = 1024; RECT = {'head': (4, 4, 440, 740), 'cloth': (452, 4, 568, 740), 'hand': (4, 752, 300, 136), 'neck': (4, 894, 300, 126), 'eye': (312, 752, 96, 96), 'teeth': (312, 856, 96, 64), 'mouth': (312, 928, 96, 92), 'shoe': (416, 752, 200, 268), 'skirt': (624, 752, 396, 268)}  # x, y, w, h from the top left
+from layout import A0, LA, LB, SA, SB
+AT = 1024; RECT = A0  # x, y, w, h from the top left
 parts, atlas = [], Image.new('RGB', (AT, AT), (90, 70, 60))
 def place(rect, uv, box):  # box: the used part of the source map, u0 v0 u1 v1 (v up)
     x, y, w, h = RECT[rect]; u = (uv - [box[0], box[1]]) / [box[2] - box[0], box[3] - box[1]]; u = np.clip(u, 0, 1); return np.stack([(x + 1 + u[:, 0] * (w - 2)) / AT, (y + 1 + (1 - u[:, 1]) * (h - 2)) / AT], 1)
 def paste(rect, im, box=(0, 0, 1, 1)): x, y, w, h = RECT[rect]; W_, H_ = im.size; atlas.paste(im.convert('RGB').crop((int(box[0] * W_), int((1 - box[3]) * H_), int(box[2] * W_), int((1 - box[1]) * H_))).resize((w, h), Image.LANCZOS), (x, y))
+SMOOTH = [None]
 def part(name, mat, p, f, fu, uv, w, m, near, far, extra=None, raw=None):  # splits vertices where the map has a seam
     tris, tuv = [], []
     for a, b in ((0, 1, 2), (0, 2, 3)), : pass
@@ -122,7 +124,7 @@ def part(name, mat, p, f, fu, uv, w, m, near, far, extra=None, raw=None):  # spl
     nv = np.zeros_like(p); fn = np.cross(p[tris[:, 1]] - p[tris[:, 0]], p[tris[:, 2]] - p[tris[:, 0]])
     key = np.unique(np.round(p, 6), axis=0, return_inverse=True)[1].reshape(-1); acc = np.zeros((key.max() + 1, 3))
     for c in range(3): np.add.at(acc, key[tris[:, c]], fn)
-    nv = norm(acc[key]); tg = np.zeros((len(p), 3))
+    nv = norm(acc[key]) if SMOOTH[0] is None or p is not Pp else SMOOTH[0]; tg = np.zeros((len(p), 3))
     uvd = uv[tuv]; e1, e2 = p[tris[:, 1]] - p[tris[:, 0]], p[tris[:, 2]] - p[tris[:, 0]]; a1, a2 = uvd[:, 1] - uvd[:, 0], uvd[:, 2] - uvd[:, 0]; dt = a1[:, 0] * a2[:, 1] - a2[:, 0] * a1[:, 1]; gg = (e2 * a1[:, :1] - e1 * a2[:, :1]) * np.sign(dt)[:, None]
     for c in range(3): np.add.at(tg, tris[:, c], gg)
     pair = np.stack([tris.reshape(-1), tuv.reshape(-1)], 1); un, inv = np.unique(pair, axis=0, return_inverse=True); i = un[:, 0]
@@ -150,7 +152,7 @@ covered = gone[F].all(1); neck_y = jg('neck01')[1]; Pm = P[F].mean(1); wr_ = {s:
 is_neck = (isl == 'body') & (Pm[:, 1] > neck_y - .075) & (np.abs(Pm[:, 0]) < .115); keep = ~covered & ((isl == 'head') | (isl == 'hand') | (isl == 'mouth') | (isl == 'socket') | is_neck)
 wrist = ~covered & (isl == 'body') & (np.abs(Pm[:, 0]) > abs(wr_['R'][0]) - .05) & (Pm[:, 1] > .5) & ((W[F][:, :, [bi['haR'], bi['haL']]].sum((1, 2)) / 4) > .3)
 legs = np.zeros(len(F), bool)
-if R.get('stockings'): legs = ~covered & (isl == 'body') & (Pm[:, 1] < R['skirt']['hem'] + .14)
+if R.get('stockings'): legs = ~covered & (isl == 'body') & (Pm[:, 1] < R['skirt']['hem'] + .05)
 left = ~covered & ~keep & ~wrist & ~legs & (isl != 'foot'); print('body faces cut', int(len(F) - keep.sum() - wrist.sum() - legs.sum()), 'of', len(F), '; not covered but dropped', int(left.sum()))
 Pp, Mp = pose(P, W, MG); Z0 = np.zeros((5, 1, 3))
 HB = (.641, .149, .994, .818)  # the face gets the pixels, the scalp (under the hair) is squeezed
@@ -166,9 +168,13 @@ two_hands(); hu = B.uv.copy(); m = hu[:, 0] > .562; hu[m, 0] = 1.1243 - hu[m, 0]
 nb = (.225, .800, .535, .966); paste('neck', skin, nb)
 lmE = {s: Pp[[i for i in np.unique(B.f[B.g == next(k for k, n in B.names.items() if n == f'helper-{q}-eye')])]] for s, q in (('R', 'r'), ('L', 'l'))}; eye = {s: (x.max(0) + x.min(0)) / 2 for s, x in lmE.items()}; er = {s: float((x.max(0) - x.min(0)).max() / 2) for s, x in lmE.items()}
 hf = keep & (isl == 'head'); vis = Pp[F].mean(1)
+fs_ = F[keep & ((isl == 'head') | is_neck)]; fn_ = np.cross(Pp[fs_[:, 1]] - Pp[fs_[:, 0]], Pp[fs_[:, 2]] - Pp[fs_[:, 0]]) + np.cross(Pp[fs_[:, 2]] - Pp[fs_[:, 0]], Pp[fs_[:, 3]] - Pp[fs_[:, 0]]); ac = np.zeros_like(Pp)
+for c in range(4): np.add.at(ac, fs_[:, c], fn_)
+SMOOTH[0] = norm(ac)  # one set of normals over head and neck: no line under the chin
 part('head', 'skin', Pp, F[hf], FU[hf], place_head(B.uv), W, Mp, R.get('headTris', 3400), 700)
 part('neck', 'skin', Pp, F[keep & is_neck], FU[keep & is_neck], place('neck', B.uv, nb), W, Mp, 230, 70)
-part('hands', 'skin', Pp, F[keep & (isl == 'hand')], FU[keep & (isl == 'hand')], place('hand', hu, hb), W, Mp, 1000, 300)
+SMOOTH[0] = None
+part('hands', 'cloth' if R.get('gloves') else 'skin', Pp, F[keep & (isl == 'hand')], FU[keep & (isl == 'hand')], place('hand', hu, hb), W, Mp, 1000, 300, np.full(N, .25))
 if wrist.any(): part('wrist', 'skin', Pp, F[wrist], np.zeros_like(FU[wrist]), np.array([[(RECT['hand'][0] + 60) / AT, (RECT['hand'][1] + 20) / AT]]), W, Mp, 60, 16)
 part('mouth', 'mouth', Pp, F[keep & (isl == 'mouth')], FU[keep & (isl == 'mouth')], place('mouth', B.uv, (.757, .011, .925, .137)), W, Mp, 130, 0)
 part('socket', 'skin', Pp, F[keep & (isl == 'socket')], np.zeros_like(FU[keep & (isl == 'socket')]), np.array([[(RECT['mouth'][0] + 40) / AT, (RECT['mouth'][1] + 40) / AT]]), W, Mp, 170, 0)
@@ -178,11 +184,7 @@ def carried(px): p = px.fit(V); return pose(G(p), px.carry(W), Gd(np.stack([px.c
 ey = mh.Proxy('eyes', 'low-poly'); ep, em = carried(ey); ew = np.zeros((len(ep), len(BN))); ew[:, bi['eyR']] = ep[:, 0] > 0; ew[:, bi['eyL']] = ep[:, 0] <= 0; ec = {}
 for s in 'RL': q = ep[ep[:, 0] > 0] if s == 'R' else ep[ep[:, 0] <= 0]; ec[s] = (q.max(0) + q.min(0)) / 2
 part('eyes', 'eye', ep, ey.f, ey.fu, place('eye', ey.uv, (0, 0, 1, 1)), ew, em * 0, 172, 60)
-im = np.asarray(Image.open(mh.CLONE + '/eyes/materials/brown_eye.png').convert('RGB'), float) / 255; mh.note('eyes/materials/brown_eye', 'clone'); np.save(OUT + '/eyeimg.npy', im)
-H_, W_ = im.shape[:2]; yy, xx = np.mgrid[0:H_, 0:W_]; iris = R.get('iris'); sat = im.max(2) - im.min(2); lum = im.mean(2)
-if iris:  # the scan's own fibres, another colour
-    mask = ss(.10, .22, sat) * (ss(.02, .10, lum)); mask = np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(3)), float)[..., None] / 255; c = rgb(iris); g = lum[..., None] / max(1e-3, lum[mask[..., 0] > .6].mean() if (mask[..., 0] > .6).any() else .2); im = im * (1 - mask) + np.clip(c * g, 0, 1) * mask
-paste('eye', Image.fromarray((np.clip(im, 0, 1) * 255).astype(np.uint8)))
+# the iris, pupil and white are drawn by the shader: colour from the recipe
 te = mh.Proxy('teeth', 'teeth_base'); tp, tm = carried(te); tp = tp + np.array([0, 0, R.get('teethBack', .0025)]); tw = np.zeros((len(tp), len(BN))); tw[:, bi['hea']] = 1; part('teeth', 'teeth', tp, te.f, te.fu, place('teeth', te.uv, (0, 0, 1, 1)), tw, tm, 340, 0)
 x, y, w, h = RECT['teeth']; td = te.dir + '/teeth.png'; atlas.paste((198, 186, 164), (x, y, x + w, y + h))
 json.dump({k: [float(a) for a in v] for k, v in {'eyeR': ec['R'], 'eyeL': ec['L']}.items()}, open(OUT + '/eyes.json', 'w'))
@@ -191,8 +193,12 @@ json.dump({k: [float(a) for a in v] for k, v in {'eyeR': ec['R'], 'eyeL': ec['L'
 from cloth import dress
 dress(globals())
 # ---- the face map: brows, years, shave, lips
+from hair import Skull
+skull = Skull(Pp, F[hf], (ec['R'] + ec['L']) / 2)
 from skin import paint
 paint(globals())
+from wear import solids
+solids(globals())
 # ---- hair
 from hair import comb
 comb(globals())
@@ -204,5 +210,5 @@ def put(a, t):
     a = np.ascontiguousarray(a, t); b = a.tobytes(); b += b'\0' * (-len(b) % 4); blob.append(b); r = [o, a.size]; o += len(b); return r
 for p in parts:
     top = np.argsort(-p['w'], 1)[:, :4]; ww = np.take_along_axis(p['w'], top, 1); ww /= ww.sum(1, keepdims=True); head.append(dict(name=p['name'], mat=p['mat'], near=p['near'], far=p['far'], two=p.get('two', 0), nv=len(p['p']), p=put(p['p'], 'f4'), n=put(p['n'], 'f4'), tg=put(p['tg'], 'f4'), uv=put(p['uv'], 'f4'), b=put(top, 'u1'), w=put(ww, 'f4'), m=put(np.moveaxis(p['m'], 0, 1), 'f4'), ex=put(p['ex'], 'f4'), t=put(p['t'], 'u4')))
-json.dump(dict(id=R['id'], bones=BN, morphs=list(MORPH), parts=head, eyes={k: ec[k].tolist() for k in ec}, fingers=RIG['fingers'], used=mh.used, rig=R.get('rig', 'accomplice'), rects=RECT, size=AT), open(OUT + '/parts.json', 'w')); open(OUT + '/parts.bin', 'wb').write(b''.join(blob))
+json.dump(dict(id=R['id'], bones=BN, morphs=list(MORPH), parts=head, eyes={k: ec[k].tolist() for k in ec}, fingers=RIG['fingers'], iris=R.get('iris', [.3, .3, .3]), used=mh.used, rig=R.get('rig', 'accomplice'), maps=dict(sa=SA, sb=SB, r=[[A0[k], LA[k], LB.get(k)] for k in A0])), open(OUT + '/parts.json', 'w')); open(OUT + '/parts.bin', 'wb').write(b''.join(blob))
 print('parts', {p['name']: len(p['t']) for p in parts}, 'height in the rig', round(max(p['p'][:, 1].max() for p in parts), 3))

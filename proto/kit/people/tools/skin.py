@@ -13,14 +13,12 @@ def paint(g):
     # per vertex: lips, distance to hair, eye rim
     def vmap(p, per):  # raster the values of one part
         return raster(p['uv'], p['t'], per, AT)
-    hair = g['hair_pts'] = None
-    if R.get('hair'):
-        hx = mh.Proxy('hair', R['hair']['style']); hair = g['carried'](hx)[0]; g['hx'] = hx
+    hair = R.get('hair'); sk = g['skull']
     def near(p, H):
         o = np.zeros(len(p))
         for i in range(0, len(p), 500): o[i:i + 500] = np.sqrt(((p[i:i + 500, None] - H[None]) ** 2).sum(2)).min(1)
         return o
-    hp = hd['p']; hds = near(hp, hair) if hair is not None else np.ones(len(hp)); rim = np.minimum(near(hp, g['lmE']['R']), near(hp, g['lmE']['L']))
+    hp = hd['p']; hds = sk.over(hp, hair) if hair else np.full(len(hp), -1.); rim = np.minimum(near(hp, g['lmE']['R']), near(hp, g['lmE']['L']))
     m_, mask, core = vmap(hd, np.concatenate([hp, hd['n'], lipw[hd['src']][:, None], hds[:, None], rim[:, None]], 1)); pos, nrm, lip, hds_, rim_ = m_[..., :3], m_[..., 3:6], m_[..., 6], m_[..., 7], m_[..., 8]; x, y, z = pos[..., 0], pos[..., 1], pos[..., 2]; ax = np.abs(x); front = np.clip(-nrm[..., 2] * 3 + .4, 0, 1) * mask; col = at
     bl = lambda X, Y, sx, sy: np.exp(-((ax - X) / sx) ** 2 - ((y - Y) / sy) ** 2) * front; mul = lambda k, c: col * (1 + (np.array(c, np.float32) - 1) * k[..., None]); n1, n2, n3 = noise(pos, 60, 4), noise(pos, 190, 5), noise(pos, 520, 6)
     all_skin = np.zeros((AT, AT), bool)
@@ -31,7 +29,7 @@ def paint(g):
     g['tone'] = mean; bloodk = S.get('blood', 1.); dark = mean.mean() < .4
     red = [1.10, .84, .82] if not dark else [1.08, .92, .90]
     nx, ny = abs(wing[0]), wing[1]; col = mul(bl(ex_ + .006, ny + .012, .021, .017) * .9 * bloodk, red); col = mul(bl(0, nose[1], .014, .013) * .9 * bloodk, red); col = mul(bl(nx + .002, ny, .006, .007) * .9 * bloodk, [1.05, .78, .76]); col = mul(bl(0, mc[1] - .030, .016, .009) * .5 * bloodk, red); ear = np.clip((ax - .066) / .012, 0, 1) * mask; col = mul(ear * .8 * bloodk, [1.10, .82, .80]); col = mul(bl(0, ey[1] + .05, .05, .02) * .5, [1.02, 1.01, .93])
-    col = mul((n1 - .5) * mask * .7, [1.10, .97, .96]); col = mul((n2 - .5) * mask * .45, [1.07, .94, .93]); col = mul((n3 - .5) * front * .4, [.93, .90, .90])
+    n0 = noise(pos, 26, 3); col = mul((n0 - .5) * mask * .9, [1.06, .97, .95]); col = mul((n1 - .5) * mask * .75, [1.09, .95, .93]); col = mul((n2 - .5) * mask * .5, [1.05, .93, .92]); col = mul(np.clip((noise(pos, 300, 8) - .74) * 6, 0, 1) * mask * (.12 + .25 * np.clip((age - 30) / 40, 0, 1)), [.90, .78, .74]); col = mul((n3 - .5) * front * .4, [.93, .90, .90])
     # the tired, thin skin round the eyes, darker towards the inner corner and in the socket
     col = mul(np.exp(-((ax - ex_ + .004) / .017) ** 2 - ((y - ey[1] + .011) / .0065) ** 2) * front * S.get('tired', .8) * .8, [.90, .82, .84]); col = mul(np.exp(-((ax - ex_ + .003) / .018) ** 2 - ((y - ey[1] - .012) / .006) ** 2) * front * .4, [.93, .84, .82]); col = mul(np.exp(-((ax - ex_ + .015) / .005) ** 2 - ((y - ey[1]) / .006) ** 2) * front * .7, [.95, .72, .70])
     rimk = np.clip(1 - (rim_ - .0006) / .0022, 0, 1) * mask; col = mul(rimk * S.get('rim', .85), S.get('rimCol', [.80, .58, .55]))
@@ -59,7 +57,7 @@ def paint(g):
             a, b = pts[i], pts[i + 1]; ab = b - a; t = np.clip(((x - a[0]) * ab[0] + (y - a[1]) * ab[1]) / (ab @ ab + 1e-12), 0, 1); e = np.hypot(x - a[0] - ab[0] * t, y - a[1] - ab[1] * t); k = e < d; d[k] = e[k]; T_[k] = ((i + t) / n)[k]
         d = d + (n2 - .5) * .0009; tp = np.sin(np.pi * np.clip(T_, .02, .98)) ** .6; f = np.exp(-(d / wd) ** 2) * tp * front; h -= f * dep; dk = np.maximum(dk, f * min(1, dep / .00030)); h += np.exp(-((d - wd * 1.9) / (wd * 1.2)) ** 2) * tp * front * dep * .30
     col = mul(dk * .42, [.76, .60, .56])
-    if yr > .3: spots = np.clip((noise(pos, 130, 11) - .74) * 9, 0, 1) * np.clip((noise(pos, 23, 12) - .45) * 5, 0, 1) * front; col = mul(spots * (yr - .2) * .55, [.78, .66, .56])
+    if yr > .3: spots = np.clip((noise(pos, 130, 11) - .68) * 8, 0, 1) * np.clip((noise(pos, 23, 12) - .45) * 5, 0, 1) * front; col = mul(spots * (yr - .2) * .6, [.78, .66, .56])
     if S.get('freckles'): sp = np.clip((noise(pos, 420, 13) - .66) * 12, 0, 1) * np.exp(-((ax - .026) / .024) ** 2 - ((y - ny - .016) / .016) ** 2) * front; col = mul(sp * S['freckles'], [.80, .62, .50])
     # brows: the project's strands, seen from the front, painted where they fall
     br = R.get('brows', {}); bx = mh.Proxy('eyebrows', br.get('style', 'eyebrow001')); bp = g['carried'](bx)[0]; bi_ = Image.open(next(os.path.join(bx.dir, f) for f in sorted(os.listdir(bx.dir)) if f.endswith('.png'))).convert('RGBA'); al = np.asarray(bi_, np.float32)[..., 3] / 255; BH, BW = al.shape
@@ -68,19 +66,20 @@ def paint(g):
     lum = col @ np.array([.3, .6, .1], np.float32); lm = float(np.median(lum[fsel])); reg = np.maximum(np.clip((y - Y - .034) / .008, 0, 1), np.clip((ax - .056) / .006, 0, 1) * np.clip((y - mc[1] + .012) / .01, 0, 1) * (1 - ear)) * mask; dk2 = reg * np.clip((.90 - lum / lm) / .2, 0, 1); dk2 = np.asarray(Image.fromarray((dk2 * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2)), np.float32) / 255
     # hair roots: the scalp takes the colour of the hair, softly at the edge
     if hair is not None:
-        hc = lin(R['hair']['color']); top = np.clip((y - (Y + .018)) / .02, 0, 1); back = np.clip((z + .035) / .03, 0, 1) * np.clip((y - (Y - .05)) / .03, 0, 1) * (1 - ear); k = np.clip(1 - (hds_ - .0045) / .0075, 0, 1) * np.maximum(top, back) * mask; col = col * (1 - dk2[..., None]) + (mean * (.93 + .14 * n3[..., None])) * dk2[..., None]; k = np.maximum(k, dk2 * np.clip((ax - .04) / .02, 0, 1) * .75); k = np.clip(k * (1.1 + .9 * (n3 - .5)), 0, 1) * R['hair'].get('roots', .8); col = col * (1 - k[..., None]) + hc * R['hair'].get('rootDark', .6) * (.7 + .6 * n3[..., None]) * k[..., None]; g['rootk'] = k
+        hc = lin(R['hair']['color']); q = pos - sk.C; qr = np.linalg.norm(q, axis=2); off = qr - sk.R(q / np.maximum(qr, 1e-6)[..., None]); onear = np.clip((off - .003) / .004, 0, 1) * np.clip((ax - .05) / .01, 0, 1); ov = sk.over(pos, hair); so = hair.get('soft', .016); k = np.clip((ov + (n3 - .5) * .004 + (n2 - .5) * .008 + .003) / so, 0, 1) ** 1.3 * (1 - onear) * mask; col = col * (1 - dk2[..., None]) + (mean * (.93 + .14 * n3[..., None])) * dk2[..., None]; k = np.clip(k * (1.1 + .9 * (n3 - .5)), 0, 1) * R['hair'].get('roots', .8); col = col * (1 - k[..., None]) + hc * R['hair'].get('rootDark', .6) * (.7 + .6 * n3[..., None]) * k[..., None]; g['rootk'] = k
     # hands: knuckles and nails keep the scan; warmer
     a, b, c, d = g['RECT']['hand']; hn = col[b:b + d, a:a + c]; hm = np.median(hn.reshape(-1, 3), 0); col[b:b + d, a:a + c] = np.clip(hn * (mean * np.array([1.0, .95, .93]) / hm) ** .7, 0, 1)
+    X0, Y0 = a + 60, b + 20; col[Y0 - 9:Y0 + 9, X0 - 9:X0 + 9] = np.median(col[b + 40:b + 90, a + 80:a + 160].reshape(-1, 3), 0)  # the wrist takes the tone of the back of the hand
+    if R.get('gloves'): hn = np.asarray(Image.fromarray((at[b:b + d, a:a + c] * 255).astype(np.uint8)).convert('L'), np.float32) / 255; col[b:b + d, a:a + c] = np.clip(np.array(R['gloves'], np.float32) * (hn / np.median(hn))[..., None] ** .5, 0, 1)
     col = np.where(all_skin[..., None], col, at); im = Image.fromarray((np.clip(col, 0, 1) * 255).astype(np.uint8)); g['atlas'].paste(im)
     if 'hatsw' in g: sw, c1, c2 = g['hatsw']; g['atlas'].paste(c1, sw); g['atlas'].paste(c2, (sw[2] - 24, sw[1], sw[2], sw[3]))
     if 'stock' in g: x0, y0, x1, y1, c = g['stock']; g['atlas'].paste(c, (x0, y0, x1, y1))
     # to the half-size relief map, with everything the clothes gave
-    pos2 = pos[::2, ::2]; hh = np.asarray(Image.fromarray(h).resize((half, half), Image.BILINEAR)); n = slope(pos2, hh); mm = mask[::2, ::2]; a, b, c, d = [q // 2 for q in g['RECT']['head']]; rm = np.zeros((half, half), bool); rm[b:b + d, a:a + c] = True; g['NRM'][rm & mm] = n[rm & mm]
-    from cloth import folds
-    for i, kind, amp in g['HGT']:
-        p = g['parts'][i]; q, mq, _ = raster(p['uv'], p['t'], p['p'], half); nn = slope(q, folds(q, amp).astype(np.float32)); core = mq; ed = np.abs(nn).max(2) > 1.2; nn[ed] = 0; g['NRM'][core] = nn[core]
+    n = slope(pos, h); mm = mask; a, b, c, d = g['RECT']['head']; rm = np.zeros((AT, AT), bool); rm[b:b + d, a:a + c] = True; g['NRM'][rm & mm] = n[rm & mm]
+    from wear import relief
+    relief(g)
     np.save(g['OUT'] + '/nrm.npy', g['NRM'].astype(np.float32))
     # oil: nose, forehead, chin, lips shine; cheeks and neck less. (per vertex)
     for p in (hd, nk):
         q, sr = p['p'], p['src']; X_, Y_ = np.abs(q[:, 0]), q[:, 1]; b_ = lambda cx, cy, sx, sy: np.exp(-((X_ - cx) / sx) ** 2 - ((Y_ - cy) / sy) ** 2); oil = .30 + .40 * b_(0, nose[1] + .012, .013, .024) + .25 * b_(0, Y + .055, .035, .022) + .18 * b_(0, mc[1] - .03, .015, .010) + .15 * b_(X + .012, Y - .022, .014, .010); p['ex'] = np.clip(np.maximum(oil, lipw[sr] * .85), 0, 1)
-    if hair is not None: k = np.clip(1 - (hds - .004) / .006, 0, 1); hd['ex'] = hd['ex'] * (1 - .8 * k * (hp[:, 1] > Y + .02))
+    if hair is not None: hd['ex'] = hd['ex'] * (1 - .8 * np.clip(hds / .006, 0, 1))

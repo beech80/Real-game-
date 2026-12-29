@@ -30,7 +30,7 @@
  "rest": {
   "brow": -0.1,
   "smile": 0.12,
-  "blink": -0.18
+  "blink": 0.0
  },
  "skin": {
   "tone": [
@@ -55,9 +55,9 @@
   ]
  },
  "iris": [
-  0.46,
-  0.52,
-  0.55
+  0.36,
+  0.41,
+  0.43
  ],
  "brows": {
   "style": "eyebrow002",
@@ -69,15 +69,32 @@
   "k": 0.75
  },
  "hair": {
-  "style": "ponytail01",
   "color": [
    0.1,
    0.085,
    0.08
   ],
-  "tris": 1900,
-  "roots": 1.0,
-  "rootDark": 0.9
+  "comb": "bun",
+  "at": 0.022,
+  "top": 0.13,
+  "sides": 0.1,
+  "back": 0.06,
+  "frontLen": 0.13,
+  "close": 0.006,
+  "high": 0.009,
+  "wave": 0.004,
+  "waveLen": 0.045,
+  "phase": 90,
+  "front": 0.056,
+  "recede": -0.004,
+  "sideburn": 0.015,
+  "nape": -0.05,
+  "mess": 0.06,
+  "roots": 0.9,
+  "rootDark": 0.7,
+  "segs": 7,
+  "fall": -0.3,
+  "aside": 1.1
  },
  "wear": [
   {
@@ -85,18 +102,36 @@
    "dye": {
     "blouse": {
      "color": [
-      0.27,
-      0.3,
-      0.34
+      0.33,
+      0.37,
+      0.42
      ],
      "cloth": "cotton",
      "keep": 0
     }
    },
    "tris": 2200,
-   "grow": 0.009,
-   "folds": 1.9,
-   "hang": 0.8
+   "grow": 0.007,
+   "folds": 1.0,
+   "hang": 0.8,
+   "paint": [
+    {
+     "t": "collar",
+     "color": [
+      0.84,
+      0.84,
+      0.82
+     ]
+    },
+    {
+     "t": "apron",
+     "color": [
+      0.82,
+      0.82,
+      0.8
+     ]
+    }
+   ]
   },
   {
    "item": "shoes03"
@@ -105,17 +140,24 @@
  "skirt": {
   "hem": 0.24,
   "color": [
-   0.165,
-   0.18,
-   0.21
+   0.3,
+   0.34,
+   0.39
   ],
   "cloth": "wool",
-  "flare": 0.05
+  "flare": 0.05,
+  "apron": [
+   0.8,
+   0.8,
+   0.78
+  ]
  },
  "stockings": [
   0.18,
   0.18,
   0.2
  ],
- "shoulders": -0.022
+ "shoulders": -0.022,
+ "cap": {},
+ "neck": -0.018
 }

@@ -2,50 +2,52 @@
  "id": "orsino",
  "seed": 11,
  "male": 1,
- "age": 68,
- "muscle": 0.42,
- "weight": 0.62,
+ "age": 70,
+ "muscle": 0.35,
+ "weight": 0.88,
  "height": 0.4,
  "ancestry": {
   "caucasian": 0.85,
   "asian": 0.15
  },
  "face": {
-  "head/head-rectangular": 0.35,
-  "head/head-fat": 0.25,
-  "nose/nose-hump": 0.55,
-  "nose/nose-scale-vert": 0.25,
-  "nose/nose-point-width": 0.3,
-  "nose/nose-point": -0.2,
-  "mouth/mouth-scale-horiz": 0.15,
-  "cheek/cheek-bones": 0.35,
-  "cheek/cheek-volume": -0.2,
-  "chin/chin-prominent": 0.3,
-  "chin/chin-width": 0.2,
-  "eyes/eye-bag": 0.45,
-  "eyes/eye-corner2": -0.3,
-  "eyebrows/eyebrows-trans": 0.2,
-  "ears/ear-scale": 0.3,
-  "eyes/eye-scale": 0.12,
+  "head/head-round": 0.8,
+  "head/head-fat": 0.8,
+  "nose/nose-volume": 0.8,
+  "nose/nose-point-width": 0.8,
+  "nose/nose-hump": 0.2,
+  "nose/nose-scale-horiz": 0.35,
+  "nose/nose-point": 0.1,
+  "mouth/mouth-scale-horiz": 0.25,
+  "cheek/cheek-volume": 0.6,
+  "cheek/cheek-bones": 0.2,
+  "chin/chin-width": 0.4,
+  "chin/chin-height": -0.2,
+  "eyes/eye-bag": 0.8,
+  "eyes/eye-corner2": -0.4,
+  "ears/ear-scale": 0.7,
+  "ears/ear-lobe": 0.6,
+  "eyes/eye-scale": 0.15,
   "mouth/mouth-angles": 0.6,
-  "eyebrows/eyebrows-angle": 0.3
+  "eyebrows/eyebrows-angle": 0.5,
+  "neck/neck-scale-horiz": 0.5
  },
  "rest": {
+  "brow": 0.12,
   "smile": 0.35,
-  "brow": 0.05,
-  "blink": -0.12
+  "blink": 0.02
  },
  "skin": {
   "tone": [
-   0.76,
-   0.57,
-   0.47
+   0.75,
+   0.585,
+   0.51
   ],
-  "blood": 0.55,
-  "lipK": 0.25,
-  "lines": 0.95,
-  "tired": 1.0,
-  "beard": 0.15,
+  "blood": 0.8,
+  "lipK": 0.3,
+  "lines": 0.8,
+  "tired": 0.9,
+  "beard": 0.1,
   "beardCol": [
    0.9,
    0.9,
@@ -67,19 +69,31 @@
   "k": 0.9
  },
  "hair": {
-  "style": "short02",
   "color": [
    0.62,
    0.6,
    0.57
   ],
-  "roots": 0.55,
-  "rootDark": 0.85
+  "comb": "back",
+  "top": 0.08,
+  "sides": 0.055,
+  "back": 0.06,
+  "frontLen": 0.09,
+  "close": 0.009,
+  "high": 0.012,
+  "front": 0.066,
+  "recede": 0.018,
+  "sideburn": -0.015,
+  "nape": -0.075,
+  "mess": 0.25,
+  "roots": 0.45,
+  "rootDark": 0.8,
+  "curl": 0.3,
+  "tuck": -0.2
  },
  "moustache": {
-  "wide": 1.15,
-  "long": 0.0125,
-  "droop": 0.008
+  "long": 0.013,
+  "wax": 1
  },
  "wear": [
   {
@@ -106,24 +120,34 @@
     "shirt": {
      "color": [
       0.84,
-      0.81,
-      0.75
+      0.82,
+      0.77
      ],
      "cloth": "cotton",
      "keep": 0.5
     },
     "tie": {
      "color": [
-      0.1,
-      0.09,
-      0.12
+      0.6,
+      0.44,
+      0.19
      ],
      "cloth": "silk",
-     "keep": 0.5
+     "keep": 0.35
     }
    },
    "tris": 2200,
-   "folds": 1.4
+   "folds": 1.4,
+   "paint": [
+    {
+     "t": "square",
+     "color": [
+      0.86,
+      0.84,
+      0.78
+     ]
+    }
+   ]
   },
   {
    "item": "shoes03"
@@ -141,5 +165,13 @@
    0.08
   ]
  },
- "shoulders": -0.012
+ "shoulders": -0.015,
+ "goatee": {
+  "long": 0.026
+ },
+ "gloves": [
+  0.84,
+  0.83,
+  0.79
+ ]
 }

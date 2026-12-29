@@ -1,4 +1,13 @@
 # Photoreal people, working notes (newest state on top)
+
+## Round two, close-ups (in progress)
+- Hair is ours now: `tools/hair.py` grows strands on the skull (class Skull, function comb), recipe key `hair` = cut (comb part|back|crown|bun, lengths, lift, wave, recede). MakeHuman hair is no longer used. One shared map `ppl_strands.jpg`.
+- Eyes are drawn by the shader (iris, pupil, white, catchlight), no picture. Colour: `iris` in the recipe.
+- Maps per person: a 1024x512 colour, b 512x640 relief (2 channels), o 384 shade; places in `tools/layout.py`. `P.setSmall(true)` switches to quarter memory.
+- Costume by paint: `wear[].paint` in the recipe (tools/wear.py: cardigan, collar, rib, pullover, braces, placket, armband, square, pocket, apron, buttons) with relief; solid things: `glasses`, `cap`, `book`, `bow`, `gloves`.
+- Talk: main.js `speech()` closes the lips when the words are over; `MOOD` in cast.js is each face at rest. tests/motion.mjs = 8 frames of talk, idle, walk, piano.
+- Open: full check, comparison sheets, README, preview.
+- Scratch helpers: scratchpad/people/bld.sh ids..., shot.sh names... (CROP=1 C=4 puts face crops on one sheet s.jpg).
 - Licence finding: 1.1.1 files carry an old AGPL header; the clone's LICENSE.md C says all bundled assets are CC0 (same holders, Sept 2020). Clone's plugins/8_asset_downloader/meshAssetSubdirs.py lists the core clothes, hair, brows, lashes, teeth, shoes. Skins named in the clone (apps/compat.py): only young_{african,asian,caucasian}_{female,male}. middleage_*/old_* skins are NOT named there: do not use them; age is painted by us.
 - makehuman-assets repo is not reachable from this session.
 
