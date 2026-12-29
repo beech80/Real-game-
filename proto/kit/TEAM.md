@@ -74,3 +74,7 @@ The director's order: "make sure the game controls work" and that games "work sm
 1. Finish the games already started, start to end: BOLT THIEF, TUMBLEDEEP, IT ANSWERS, NAMETAKER, KNOCKWOOD, WILDSHOT. No new games before that.
 2. Then a photoreal pass over every game, one at a time, before and after pictures from the same camera: people first (skin, eyes, hair, cloth, how they move), then light (baked bounce light, contact shadows, true exposure), then surfaces (scans everywhere, wear, dirt, no plain colours), then air and lens. Same limits for triangles, draw calls and size; the phone must stay smooth.
 3. Say plainly where a picture still looks like a game, and what it would take.
+
+## Releases
+
+Check and build a game for the site in a clean git worktree of the committed work (kit/node_modules and kit/cache linked, the game's ignored folders copied), never in the shared folder: another team's unfinished engine or game changes would go out with it. For the site, start from the files that are live and change only this game's.
