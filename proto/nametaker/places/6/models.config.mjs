@@ -1,0 +1,3 @@
+import base from '../../models.config.mjs';
+export default { mats: base.mats, emissive: base.emissive, files: { p6: { edge: 1.6, ao: 1.0, bevel: .025, edges: { hseAX: 9, hseBX: 9, plain: 400, line: 400, marg: 400 } }, m6: { edge: .6, ao: .5, bevel: 0 } }, organic: {}, lod: {}, pivots: {} };
+export const slim = { hseA: [.6, .6], hseB: [.6, .6], pencil: [.8, .3], eraser: [.8, .3], nib: [.7, .25], curl: [.8, .4], bench4: [.8, .3], well: [.7, .3], blankB: [.55, .2], edB: [.6, .2], edA: [.6, .25], edP: [.7, .3], bricks: [.7, .3], patch: [1, .5], umbB: [.5, .2], umbC: [.6, .2], umbH: [.6, .25], mothB: [.5, .2], mothR: [.6, .25], mothL: [.6, .25] };

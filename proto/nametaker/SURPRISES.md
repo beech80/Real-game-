@@ -8,8 +8,8 @@
 | 2 The Whispering Baths | sneak past guards | words are sound: LOUD wakes the steam, the boss is a rumour that changes one word each time you hear it | "I made the rumour about itself." |
 | 3 Lantern Heights | fly to the top | you wear words for gravity: throw FLYING at a staircase and ride it | "I got home on a staircase." |
 | 4 The Hall of Opposites | mirror enemies | every word picked up here means its opposite until you take UN off the sky | "My TINY gun was a cannon." |
-| 5 The Silent Quarter | timed escape | nobody has words: you are bare too, and must borrow them from people who can say no | "She would not lend me BRAVE. I had to earn it." |
-| 6 The Margin | big shooting finale | the Editor is a sentence with one gap. Your best words fill it, or you leave it empty | "I gave him my GIANT and he cried." |
+| 5 The Street That Was Written Wrong | duel of letters in the snow | words are misspelled, and letters are loot: S off SWORD is WORD, a G makes a BRIDE a BRIDGE | "I took the S off his sword and wore the WORD." |
+| 6 The Margin | last stand on a white page | nobody has words left to take: you can only give. The Editor is a sentence with a person inside it | "I gave him my GIANT and he stood up." |
 
 **The player causes it (district 1):** 1) loosen NOT and the boss can be hurt. 2) his next sentence is YOU ARE TINY: take YOU away and ARE TINY only has him left to mean. 3) NOBODY GETS OUT: shoot NO off and BODY gets out: the librarian inside.
 **People:** Ivo, Tamar's little brother, has one word left: "Nearly." It answers everything. Pell sells ____ SOUP and will live with whatever word you give him. A blank woman on the steps becomes who your word makes her. Aunt Sum buys and sells words and thinks you overpaid.

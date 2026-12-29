@@ -1,0 +1,19 @@
+// The Margin: where everything stands. A white page the size of a salt lake, a red line down its side, and a city with nothing written on it.
+import { rng } from '../../kit/src/vec.js'; const { sin, cos, PI, abs, atan2 } = Math, L = -PI / 2, Rr = PI / 2;
+const FLOORS = [[-15, 15, 30, -39, 0, 0, 2], [-15, 15, -47, -106, 0, 0, 2]], FC = ['pageA', 'pageB'], CHUNKS = ['pageA', 'pageB', 'far'];
+export const WELLS = [[-5.4, 5], [5.6, -7], [-6, -20], [6.2, -29.4], [-4.6, -36.6], [6.4, -52], [-7, -60], [9.4, -70], [-9.4, -76]], EDI = [0, -80];
+const PENS = [[-10.5, 19, .06, .05], [11.6, 8, -.09, .04], [-12, -10, .10, -.03], [12.2, -17, -.05, -.07], [-12.6, -51, .04, .08], [13, -57, -.10, .02], [-14, -84, .08, .05], [14.2, -90, -.06, .06]];
+const SOLID = [...WELLS.map(([x, z]) => [x, z, .75]), ...PENS.map(([x, z]) => [x, z, .6]), [-8.2, -33, 3.0], [8.2, -33, 3.0], [-13.4, -33, 3.2], [13.4, -33, 3.2], [9.6, 16.5, 2.0], [-13.6, -25, 1.4], [10.8, -64, 2.0], [-7.4, -92, .7], [7.4, -92, .7], [-10, 3, .4]].map(([x, z, r]) => ({ x, z, r }));
+function dress() { const C = Object.fromEntries(CHUNKS.map((k) => [k, []])), r = rng(66), put = (c, k, x, y, z, yaw = 0, s = 1, tint = 0, seed = Math.floor(r() * 14), low = 0, rx = 0, rz = 0) => C[c].push([k, x, y, z, yaw, s, tint, seed, low, rx, rz]);
+  put('far', 'plain', 0, -.03, 46, 0, 1, 0); put('far', 'plain', 0, -.03, -132, 0, 1, 0);
+  for (let i = 0; i < 34; i++) { const z = 34 - i * 6.2; if (z < -37 && z > -49) continue; put('far', 'line', 0, .012, z, 0, 1, 5); } put('far', 'marg', -8.6, .016, 36, 0, 1, 7); put('far', 'marg', -8.6, .016, -122, 0, 1, 7);
+  for (const [x, z, a, b] of PENS) put(z > -40 ? 'pageA' : 'pageB', 'pencil', x, -.05, z, r() * 6, 1, [7, 15, 7, 13, 7, 15, 13, 7][Math.floor(r() * 8)], undefined, 0, a, b);
+  put('pageA', 'eraser', 9.6, 0, 16.5, .5, 1.5, 2); put('pageA', 'eraser', -13.6, 0, -25, 2.1, 1.0, 2); put('pageB', 'eraser', 10.8, 0, -64, -.6, 1.5, 2); put('pageA', 'nib', -20, -.3, -6, .5, 1.6); put('pageA', 'nib', 21, -.3, -24, -.7, 1.9); put('pageB', 'nib', -21, -.3, -70, .3, 2.0);
+  for (const s of [-1, 1]) { put('pageA', 'curl', s * 9.6, 0, -33.2, s * -.08, 1.0, 4); put('pageA', 'curl', s * 18, 0, -34.5, s * -.3, 1.25, 4); }
+  put('pageA', 'board', -9.2, 0, -14.6, .62, 1, 0, 2); put('pageA', 'stool', -6.6, 0, -13.2, 0, 1); put('pageA', 'stool', -7.3, 0, -12.2, 1, 1); put('pageB', 'gate6', 0, 0, -92, 0, 1, 0, 2); put('pageB', 'bench4', 7.6, 0, -57.6, L, .95);
+  // the blank city: it stands in a ring, very still
+  for (let i = 0; i < 15; i++) { const s = i % 2 ? 1 : -1, z = 25 - i * 9.6; if (z < -31 && z > -51) continue; put(z > -40 ? 'pageA' : 'pageB', i % 3 ? 'hseA' : 'hseB', s * (25 + r() * 5), 0, z, s < 0 ? L : Rr, 1.15 + .3 * r(), [4, 3, 6, 5, 2, 9][Math.floor(r() * 6)], undefined, 0, 0, (r() - .5) * .05); }
+  for (let i = 0; i < 7; i++) { const a = PI * (.14 + .72 * i / 6), x = cos(a) * 31, z = -86 - sin(a) * 34; put('pageB', i % 2 ? 'hseB' : 'hseA', x, 0, z, atan2(x, z + 86), 1.35 + .3 * r(), [6, 3, 5, 2, 4, 9, 3][i]); }
+  for (let i = 0; i < 34; i++) { const a = i / 34 * 2 * PI + r() * .14, R = 78 + 60 * r(), x = sin(a) * R * .9, z = -40 - cos(a) * R * 1.35; if (abs(x) < 34 && z < 46 && z > -124) continue; put('far', ['hseA', 'vtower', 'hseB'][i % 3], x, 0, z, atan2(-x, 40 + z) + PI, 1.7 + 1.2 * r(), [4, 3, 6, 2, 5, 9][i % 6], undefined, 1); } return C; }
+const SIGNS = [['pageA', 'TAMAR', -11.25, 2.7, -13.0, .62, .62, 13], ['pageA', 'QUILL', -7.05, 2.7, -16.0, .62, .62, 13], ['pageB', 'TAMAR', -4.95, 5.2, -91.8, 0, .7, 13], ['pageB', 'QUILL', 4.95, 5.2, -91.8, 0, .7, 13]];
+export const SC6 = { FLOORS, FC, CHUNKS, dress, VINES: [], SIGNS, LANTERNS: [], SOLID, big: 'pageB', small: /bench4|stool|eraser/, SPANS: { whole: { x0: -15, x1: 15, z0: -39, z1: -47, y: 0, up: 0 } }, room: () => 14.6, water: () => false };

@@ -1,0 +1,3 @@
+import base from '../../models.config.mjs';
+export default { mats: base.mats, emissive: base.emissive, files: { p5: { edge: 1.6, ao: 1.0, bevel: .025, edges: { hseAX: 9, hseBX: 9, hseCX: 9 } }, m5: { edge: .6, ao: .5, bevel: 0 } }, organic: {}, lod: {}, pivots: {} };
+export const slim = { hseA: [.6, .6], hseB: [.6, .6], hseC: [.62, .62], gate5: [.55, .3], tower5: [.6, .3], shop5: [.7, .3], cart5: [.6, .2], lamp5: [.8, .3], bale: [.8, .3], bench4: [.8, .3], jaw: [.8, .3], bride: [.6, .2], laceB: [.28, .05], goat: [.65, .25], cowB: [.6, .25], preB: [.6, .2], preP: [.7, .3], preW: [.6, .3], swordB: [.6, .25], trainB: [.6, .25], oatM: [.5, .2], umbB: [.5, .2], umbC: [.6, .2], umbH: [.6, .25] };

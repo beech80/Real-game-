@@ -110,7 +110,17 @@
    "proto/nametaker/tools/people.mjs",
    "proto/nametaker/tools/beasts.mjs",
    "proto/nametaker/tools/town.mjs",
-   "proto/nametaker/tools/kit.mjs"
+   "proto/nametaker/tools/kit.mjs",
+   "proto/nametaker/places/2/models",
+   "proto/nametaker/places/2/gen",
+   "proto/nametaker/places/3/models",
+   "proto/nametaker/places/3/gen",
+   "proto/nametaker/places/4/models",
+   "proto/nametaker/places/4/gen",
+   "proto/nametaker/places/5/models",
+   "proto/nametaker/places/5/gen",
+   "proto/nametaker/places/6/models",
+   "proto/nametaker/places/6/gen"
   ]
  },
  {
@@ -121,7 +131,14 @@
   "paths": [
    "proto/nametaker/tools/body.mjs",
    "proto/nametaker/tools/costume.mjs",
-   "proto/nametaker/tools/shape.mjs"
+   "proto/nametaker/tools/shape.mjs",
+   "proto/nametaker/tools/houses.mjs",
+   "proto/nametaker/tools/p2.mjs",
+   "proto/nametaker/tools/p3.mjs",
+   "proto/nametaker/tools/p4.mjs",
+   "proto/nametaker/tools/p5.mjs",
+   "proto/nametaker/tools/p6.mjs",
+   "proto/nametaker/tools/umbrella.mjs"
   ]
  },
  {
@@ -310,6 +327,76 @@
   "author": "Poly Haven contributors",
   "paths": [
    "proto/nametaker/places/4/assets/sky_storm.jpg"
+  ]
+ },
+ {
+  "name": "white_plaster_rough_02",
+  "source": "https://polyhaven.com/a/white_plaster_rough_02",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/5/assets/l0_a.jpg",
+   "proto/nametaker/places/5/assets/l0_b.jpg",
+   "proto/nametaker/places/6/assets/l0_a.jpg",
+   "proto/nametaker/places/6/assets/l0_b.jpg"
+  ]
+ },
+ {
+  "name": "red_brick_03",
+  "source": "https://polyhaven.com/a/red_brick_03",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/5/assets/l1_a.jpg",
+   "proto/nametaker/places/5/assets/l1_b.jpg"
+  ]
+ },
+ {
+  "name": "cobblestone_floor_04",
+  "source": "https://polyhaven.com/a/cobblestone_floor_04",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/5/assets/l2_a.jpg",
+   "proto/nametaker/places/5/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "dark_wooden_planks",
+  "source": "https://polyhaven.com/a/dark_wooden_planks",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/5/assets/l3_a.jpg",
+   "proto/nametaker/places/5/assets/l3_b.jpg"
+  ]
+ },
+ {
+  "name": "snow_field_puresky",
+  "source": "https://polyhaven.com/a/snow_field_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/5/assets/sky_snow.jpg"
+  ]
+ },
+ {
+  "name": "mud_cracked_dry_03",
+  "source": "https://polyhaven.com/a/mud_cracked_dry_03",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/6/assets/l1_a.jpg",
+   "proto/nametaker/places/6/assets/l1_b.jpg"
+  ]
+ },
+ {
+  "name": "kloofendal_28d_misty_puresky",
+  "source": "https://polyhaven.com/a/kloofendal_28d_misty_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/6/assets/sky_soft.jpg"
   ]
  }
 ]
