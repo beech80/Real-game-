@@ -2,6 +2,24 @@
  "name": "Playmoth",
  "games": [
   {
+   "id": "boltthief",
+   "title": "BOLT THIEF",
+   "kind": "Combat racing",
+   "line": "Every power is a part on somebody's car. Shoot it off and it bolts itself to yours.",
+   "story": "Baron Kettle stripped Dess's workshop to the last bolt. She starts the Long Haul with four wheels and a seat, and steals the rest on the way: jet, wings, giant legs, a drill.",
+   "how": "The car drives forward by itself. Slide a thumb to steer. The gun aims and fires by itself; tap a part to pick it. One big button uses your power.",
+   "length": "6 races, 2 endings, free race",
+   "content": "Cars shot to pieces. No blood; everybody bounces.",
+   "color": "#a4552b",
+   "icon": [
+    420,
+    90,
+    480
+   ],
+   "link": "https://claude.ai/artifact/Rh9a2xmMvZ8g9K76D8wSts",
+   "added": "2026-12-29"
+  },
+  {
    "id": "tumbledeep",
    "title": "TUMBLEDEEP",
    "kind": "Puzzle adventure",
@@ -162,10 +180,6 @@
   {
    "title": "IT ANSWERS",
    "line": "Something in the hotel goes to whatever is ringing. You run the telephones."
-  },
-  {
-   "title": "BOLT THIEF",
-   "line": "Combat racing where every power is a part on somebody's car. Shoot it off and it bolts itself to yours."
   }
  ]
 }
