@@ -2,6 +2,24 @@
  "name": "Playmoth",
  "games": [
   {
+   "id": "itanswers",
+   "title": "IT ANSWERS",
+   "kind": "Scary story",
+   "line": "Something in the hotel goes to whatever is ringing. You run the telephones.",
+   "story": "Snowed in, 1957. It is Maren's first night on the switchboard of the Hotel Belvoir, and six guests are alone in the dark. One of them has not been a guest since the first call.",
+   "how": "Tap a lamp to answer. Tap a room to ring it and lead it away. Hold to walk, let go to stand still.",
+   "length": "13 hours of one night, 2 endings",
+   "content": "Teen and up. Scary, with two shocks. No blood. A 'less scary' switch is in the settings.",
+   "color": "#2f3f2c",
+   "icon": [
+    810,
+    95,
+    250
+   ],
+   "link": "https://claude.ai/artifact/VXfNNm2oac7EK9LU4A1Q4w",
+   "added": "2026-12-29"
+  },
+  {
    "id": "boltthief",
    "title": "BOLT THIEF",
    "kind": "Combat racing",
@@ -176,10 +194,6 @@
   {
    "title": "NAMETAKER",
    "line": "Monsters wear their powers as words. Shoot a word off and it is yours."
-  },
-  {
-   "title": "IT ANSWERS",
-   "line": "Something in the hotel goes to whatever is ringing. You run the telephones."
   }
  ]
 }
