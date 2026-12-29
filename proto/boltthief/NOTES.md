@@ -13,3 +13,13 @@
 12. Race 2, the Storm Sea: src/look2.js, src/w2.js, races/2 (own models and textures, 1.95 MB, loaded when it starts). AFTER every kit build run `node tools/pack.mjs` (add --preview to refresh preview/): the kit does not copy the later races' files. Four hidden roads (lighthouse swing, ship's keel, the hole, inside the wave). tests/races.test.mjs plays each race at three skills; tests/smoke.mjs plays the later roads by thumb. Busiest sampled frame 213k triangles, 70 draw calls (sideways).
 
 13. Race 3, the Frozen City: src/look3.js, src/w3.js, races/3 (2.66 MB). The land, the fall and the trees are worked out when the race loads, so they cost no download. New part HEADLIGHT (in models/parts.sculta) with a melted gate that stays open 40 s for followers. Three hidden roads (melted street, ice wall, off the top). After changing models/ run tools/models.sh, never build-models alone: that drops the canyon's land. Busiest sampled frame 245k triangles, 77 draw calls (sideways). Race one's two leftovers (plain dunes, LEGS slab) are still open.
+
+14. Race 4, the Jungle Railway: src/look4.js, src/w4.js, src/land.js (shared ground), races/4 (2.75 MB). Rain, a train to ride on, waterfalls, a viaduct. Three or more hidden roads.
+
+15. Race 5, the Volcano: src/look5.js, src/w5.js, races/5 (0.64 MB). Lava lake and river, everything drawn in shaders on one scanned rock. Parts get hot here and boil over to the nearest car (RACE.heat); new parts DRILL and BALLOON. The last lap erupts.
+
+16. Race 6, the Backs of Clouds: src/look6.js, src/w6.js, races/6 (0.25 MB). The clouds are our own bake (tools/clouds.py: five directions of light in two pictures) drawn as sprite kind 8, which src/level.js adds to the engine's sprite shader. The sun rises with the laps; a whale comes up beside the road on laps 2 and 3 (m 1560). Friends (save.friends) ride for you (RACE.friends).
+
+17. The last bend, both endings, the free race: choose() and atBend() in src/sim.js (rivals wait at the last bend until she has decided), lastBend/decide/ending in src/main.js, words in src/story.js END. The free race opens after either ending: any won road, any starting part, no story.
+
+18. tests/smoke.mjs <shape> [part]: one part per road, each under two minutes; without a part it runs them all. Evenness: RACE.ease and the Easy/Hard lines in step() of src/sim.js.

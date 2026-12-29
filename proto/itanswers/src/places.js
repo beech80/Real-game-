@@ -1,0 +1,22 @@
+// The three other walks: the laundry in the cellar, the winter garden, and the third floor as it was. Placed once, drawn from the same batches as the rest.
+import { M, BAY, SND } from './world.js';
+const { PI, sin, cos, min, max, abs } = Math;
+export const HW = { laundry: 1.5, garden: 2.7, old: 1.2, walk: 1.2 }, HIDE = { laundry: .60, garden: 1.25, old: .9, walk: .9 }, SCENE = { walk: 1, laundry: 2, garden: 3, old: 4 };
+const IRON = [.30, .42, .95], DARK = [.16, .24, .55];
+export function laundry(w) { const S = w.set.bind(w), hw = 1.5, L = 1.2; w.hall = { root: M(0, 0, 0), rooms: 1, len: 11 };
+  for (let i = -3; i < 32; i++) { const z = -L * (i + .5); S('vaul', M(0, 0, z, PI / 2)); S('slab', M(0, 0, z, PI / 2, [1, 1, 3.06]), [1, 1, 1], 1, 7); for (const s of [1, -1]) { S('twal', M(s * hw, 0, z, s > 0 ? -PI / 2 : PI / 2)); S('pipe', M(s * 1.27, 2.20, z, PI / 2), s > 0 ? [.62, .55, .55] : [.40, .50, .95]); } }
+  for (let i = 0; i < 11; i++) { S('rib', M(0, 0, -BAY * (i + 1) + .62, PI / 2)); S('bulk', M(0, 2.58, -BAY * (i + .5)), IRON); }
+  for (let r = 1; r <= 10; r++) { const s = SND(r), z = -r * BAY; S('wphn', M(s * (hw - .02), 1.46, z + .22, s > 0 ? -PI / 2 : PI / 2)); w.b.plate.add(M(s * (hw - .02), 1.80, z + .22, s > 0 ? -PI / 2 : PI / 2, [.12, .12, .05]).elements, 1, 1, 1, 1, 1, .12, 0, r);
+    S('lin', M(0, 2.02, z - .42)); S('shet', M(s * .99, 2.02, z - .42, 0, [.50, 1, 1]), [.62, .62, .60], 1, 9); if (r % 3) { S('lin', M(0, 2.02, z - 1.9)); S('shet', M(-s * .98, 2.02, z - 1.9, PI, [.56, .92, 1]), [.62, .62, .60], 1, 9); } if (r % 4 === 1) S('shet', M(s * 1.05, 2.02, z + .75, 0, [.5, .8, 1]), [.62, .62, .60], 1, 9); }
+  const put = (k, s, z, c, o = 0) => S(k, M(s * (hw - o), 0, z, s > 0 ? -PI / 2 : PI / 2), c); // what stands along the walls
+  put('sink', 1, -1.7); put('mang', -1, -2.1, DARK); put('copr', -1, -5.2); put('copr', -1, -6.4); put('shlf', 1, -8.9); put('sink', -1, -12.2); put('sink', -1, -13.3); put('mang', 1, -15.9, DARK); put('shlf', -1, -19.6); put('copr', 1, -23.1); put('shlf', 1, -26.8); put('mang', -1, -27.2, DARK); put('sink', 1, -30.4); put('copr', -1, -34.3); put('shlf', 1, -37.0);
+  for (const [x, z, r] of [[1.0, -3.1, 1], [-1.0, -9.6, 2], [1.02, -17.4, 3], [-1.0, -21.4, 4], [1.0, -28.6, 5], [-1.04, -36.6, 6]]) S('bask', M(x, 0, z, r), [1.5, 1.5, 1.6]);
+  w.valves = [[1.27, -4.6], [-1.27, -10.0], [1.27, -13.6], [-1.27, -17.2], [1.27, -20.8], [-1.27, -24.5], [1.27, -28.1], [-1.27, -31.6]]; for (const [x, z] of w.valves) S('valv', M(x * .97, 2.20, z, x > 0 ? -PI / 2 : PI / 2), [.7, .5, .45]);
+  S('cdor', M(0, 0, -38.45)); S('cdor', M(0, 0, 3.3, PI)); S('bulk', M(0, 2.58, -37.7), IRON); w.keyM = M(0, 1.40, -38.33); }
+export function garden(w) { const S = w.set.bind(w), hw = 2.7, L = 2.4; w.hall = { root: M(0, 0, 0), rooms: 1, len: 0 };
+  for (let i = -1; i < 16; i++) { const z = -L * (i + .5) - .6; S('grof', M(0, 0, z, PI / 2), DARK); S('grpa', M(0, 0, z, PI / 2), [1, 1, 1], 1, 6); for (const q of [-.6, .6]) S('slab', M(0, 0, z + q, PI / 2, [1, 1, 5.5]), [1, 1, 1], 1, 8); for (const s of [1, -1]) { const m = M(s * hw, 0, z, s > 0 ? -PI / 2 : PI / 2); S('gwal', m, [.55, .55, .55]); S('giro', m, DARK); S('gpan', m, [1, 1, 1], 1, 5); } }
+  for (const [z, r] of [[-38.9, 0], [2.5, PI]]) { for (const x of [-1.8, .6]) { const m = M(r ? -x : x, 0, z, r); S('gwal', m, [.55, .55, .55]); S('giro', m, DARK); S('gpan', m, [1, 1, 1], 1, 5); } }
+  for (let r = 1; r <= 10; r++) { const s = SND(r), z = -r * BAY; S('ctab', M(s * 2.05, 0, z + .30), [.55, .62, .78]); S('dphn', M(s * 2.05, .722, z + .30, -s * 1.2)); if (r % 2) S('wchr', M(s * 2.0, 0, z + 1.05, PI + s * .5)); w.b.plate.add(M(s * 1.80, .775, z + .36, -s * .9, [.11, .11, .05], -.25).elements, 1, 1, 1, 1, 1, .11, 0, r);
+    if (r !== 9 && r !== 4) S('palm', M(s * (r % 3 ? 1.95 : 2.05), 0, z - 1.25, r * 2.1, 1.0 + .10 * sin(r * 3))); if (r % 2 === 0) S('fern', M(-s * 2.25, .56, z - 1.7, r)); S('fern', M(s * 2.32, .56, z - 1.5, r * 3, .9)); }
+  S('pian', M(-1.72, 0, -31.0, PI - .35), [1, 1, 1], 1, 9); S('fbox', M(.50, 1.02, -38.62), [.40, .43, .40]); w.capM = M(.50, 1.02, -38.62); }
+export function old(w) { w.corridor(M(0, 0, 0), { rooms: 1, stair: 1, fbox: 0, len: 11, near: 1, base: 20 }); const S = w.set.bind(w); for (let i = 0; i < 11; i++) { S('garl', M(0, 2.60, -BAY * i - .9), i % 2 ? [1, 1, 1] : [1.6, 1.2, .5]); if (i % 1 === 0) S('garl', M(0, 2.62, -BAY * i - 2.7, 0, [-1, .8, 1]), [1.3, .8, .55]); } }

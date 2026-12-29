@@ -1,6 +1,11 @@
-// The easy bar: a new player who only does what the screen asks gets through the first two hours and the corridor, and one who stops is shown what to do. Then every control, by thumb.  node tests/easy.mjs [portrait|land]
-import { drive } from './drive.mjs';
-const T = await drive(process.argv[2] === 'land' ? 'land' : 'portrait', 'easy'), { p, w, h, ev, ok, run, wait, state, look, snap, hold, release, tap, mid, press, room, talk } = T;
+// The easy bar: a new player who only does what the screen asks gets through every hour to both endings, and one who stops is shown what to do. Then every control, by thumb.
+//   node tests/easy.mjs [portrait|land]          everything, part after part;   node tests/easy.mjs [portrait|land] <1-4>   one part, under two minutes
+import { spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { drive } from './drive.mjs';
+const shape = process.argv[2] === 'land' ? 'land' : 'portrait', part = +process.argv[3] || 0;
+if (!part) { let bad = 0; for (let i = 1; i <= 4; i++) { const r = spawnSync('node', [fileURLToPath(import.meta.url), shape, String(i)], { stdio: 'inherit' }); if (r.status) { bad++; console.log(`FAIL part ${i}`); } } console.log(bad ? bad + ' parts FAILED' : 'easy: all parts passed'); process.exit(bad ? 1 : 0); }
+const far = { 2: [5, 7], 3: [7, 10], 4: [10, 12] }[part]; // hours, counted from 0
+const T = await drive(shape, part === 1 ? 'easy' : 'easy' + part, far ? { itanswers1: JSON.stringify({ at: far[0], reach: far[0], kind: true }) } : {}), { p, w, h, ev, ok, run, wait, state, look, snap, hold, release, tap, mid, press, room, talk } = T;
+if (far) await more(); else {
 ok(await ev('__h.save.easy') === true, 'Easy is the default'); await run(3); await press('#go'); ok((await state()).mode === 'play', 'one tap starts');
 let v, idled = false, shot = new Set(); const once = async (k) => { if (shot.has(k)) return; shot.add(k); await look(k); await snap(k); };
 for (let i = 0; i < 2500 && T.secs() < 400; i++) {
@@ -48,4 +53,34 @@ await ev("window.dispatchEvent(new PointerEvent('pointercancel',{pointerId:__h.u
 for (const r of [1, 10, 31, 40]) { await wait(345); await p.touch('touchStart', [[...await at(r), 1]]); await run(1); ok((await bub()) === String(r), `the thumb finds corner room ${r}`); await p.touch('touchCancel', []); await run(1); }
 // the corridor buttons
 await to(3); await ev("__h.setW(__h.Z.walk({}))"); await run(30); await look('corridor'); await snap('8_corridor'); await press('#r2'); ok((await state()).W?.bell, 'the button ahead rings'); ok(await press('#pz') && (await state()).pause, 'Pause works in the corridor'); await press('#res'); ok((await state()).mode === 'walk', 'and goes on');
-await T.done('easy');
+await T.done('easy part 1');
+}
+
+// the later hours: reads the words and the gold marks, holds or lets go when told, and looks at how near it is only with its own eyes
+async function more() {
+  let scares = 0; await run(3); await press('#go'); ok((await state()).at === far[0], 'the save goes on', `hour ${far[0] + 1}`); let v, talked = 0, rang = 0, answered = 0, idled = 0, lost = 0, looked = 0, ends = 0; const shot = new Set(), once = async (k) => { if (shot.has(k)) return; shot.add(k); await look(k); await snap(k); };
+  for (let i = 0; i < 7000 && T.secs() < 300; i++) {
+    v = await state(); if (part !== 4 && v.at >= far[1]) break; await run(3); if (i % 3 === 0) scares = Math.max(scares, await ev('__h.sc.scares'));
+    if (v.mode === 'end') { if (++ends === 2) break; await run(3); await press('#other'); continue; }
+    if (v.mode === 'choice') { await press(ends ? '#cC' : '#cL'); await run(3); continue; }
+    if (v.talk) { await talk(); continue; }
+    if (v.mode === 'lost') { lost++; await press('#again'); continue; }
+    if (v.mode === 'walk') { const W = v.W; if (/^Hold|Hold, to leave/.test(v.ask) || !W || W.over) { if (W && !W.over || /leave/.test(v.ask)) { await hold(); if (/leave/.test(v.ask)) { await run(24); await release(); } } else await release(); continue; }
+      const d = Math.abs(W.it - W.x);
+      if (W.mine) { await release(); if (await press('#r2', false)) answered++; continue; }
+      if (/Quiet|Let go, and stand/.test(v.ask)) { await release(); continue; }
+      if (W.kind === 'old' && d < 2.4) { await release(); continue; } // she comes near
+      if (v.glow) { await release(); if (!W.bell && await press('#r1', false)) rang++; continue; }
+      if (W.bell && /Stand still/.test(v.ask) || W.cover > .9 && W.bell && (W.it - W.x) * W.dir > -.5 && W.kind !== 'laundry') { await release(); continue; } // it is coming past
+      await hold(); continue; }
+    await release(); if (/Look behind/.test(v.ask)) { looked++; await press('#bk'); await run(25); continue; } if (v.turn) { if (!v.ask && v.mark) await press('#bk'); continue; }
+    if (v.mark && v.mark.t === 'Talk' && !shot.has('talk')) await once('talk');
+    if (v.mark && !idled && part === 2 && /true/.test(v.ask)) { idled = 1; await run(15 * 12); const q = await state(); ok(q.mark?.t === 'Talk' && q.mode === 'play', 'idle in the lesson: the mark waits, nothing goes wrong', JSON.stringify(q.mark)); continue; }
+    if (v.mark && i % 5 === 0) { if (v.mark.t === 'Talk') talked++; await room(v.mark.r); }
+  }
+  await release(); v = await state(); const where = `at ${v.at}, ${v.mode}, "${v.ask}" mark ${JSON.stringify(v.mark)} W ${JSON.stringify(v.W)} talked ${talked}, rang ${rang}, answered ${answered}, lost ${lost}, ${T.secs() | 0} s`;
+  ok(await ev('__h.save.kind') === true && scares === 0, 'with "less scary" on, no shock is played', `${scares}`);
+  if (part === 4) ok(ends === 2, 'doing only what the screen asks reaches both endings', where); else ok(v.at >= far[1], `doing only what the screen asks finishes hours ${far[0] + 1} to ${far[1]}`, where);
+  if (part === 2) ok(talked >= 1 && idled, 'and it was taught to hold the line'); if (part === 3) ok(looked >= 1, 'and to look behind for the lamp that lies');
+  await T.done('easy part ' + part);
+}

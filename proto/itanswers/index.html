@@ -36,7 +36,9 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 .note{font-size:17px;line-height:1.35}
 /* a phone on its side: every choice on the glass at once, no scrolling */
 .land .sheet h2{font-size:27px;padding:2px 0}.land #set>.in{display:grid;grid-template-columns:repeat(3,1fr);max-width:760px;gap:10px}.land .sheet h2{margin-right:124px}.land #set h2{grid-column:1/-1}.land #sl{grid-column:1/-1;order:1;display:grid;grid-template-columns:1fr 1fr;column-gap:28px!important}.land #res,.land #rst,.land #quit{order:2;font-size:18px;line-height:1.1;padding:0 8px}
-.land #hours>.in{max-width:760px}.land #hl{display:grid;grid-template-columns:1fr 1fr}
+#hl{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}#hours .h{min-height:80px;padding:6px 10px 6px 8px;gap:8px;font-size:17px;line-height:1.12}#hours .h em{font-size:20px;width:23px}#hours .h small{font-size:15px;margin-top:2px}#hours>.in{gap:8px}
+.land #end .mid{max-width:760px;width:88vw}.land #end h1{font-size:34px;margin:0 0 4px}.land #end p{font-size:18px;line-height:1.25;margin:0 0 6px}.land #end #es{font-size:17px}.land #end #ecr{font-size:16px;margin:6px 0 0}.land #end .b{width:47%;align-self:center;min-height:48px;font-size:19px;margin:2px 1%}.land #end .b[hidden]{display:none}
+.land #hours>.in{max-width:none;width:100%}.land #hours{padding-top:calc(8px + var(--st));padding-bottom:calc(8px + var(--sb))}.land #hl{grid-template-columns:repeat(5,1fr)}.land #hours .h{min-height:88px;font-size:16px;gap:5px;padding:4px 6px}
 </style>
 </head>
 <body>
@@ -53,7 +55,8 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 <div class="menu sheet" id="hours"><div class="in"><h2>The night so far</h2><div id="hl" class="in" style="margin:0;width:100%"></div><button class="b" data-back>Back</button></div></div>
 <div class="menu sheet" id="set"><div class="in"><h2 id="sh">Settings</h2><button class="b m" id="res" hidden>Carry on</button><div id="sl" class="in" style="gap:0;margin:0;width:100%"></div><button class="b" id="rst" hidden>Start this hour again</button><button class="b" id="quit" hidden>Leave the desk</button><button class="b" id="sbk" data-back>Back</button></div></div>
 <div class="menu" id="lost"><div class="col"><p id="lt"></p><button class="b m" id="again">Try that hour again</button><button class="b" id="soft">Try again, with Easy on</button></div></div>
-<div class="menu" id="end"><div class="mid"><h1>The night goes on</h1><p>Five lamps are still lit upstairs, and one of them has been lying to you since the first call.</p><p class="sm">This is the first third of It Answers. Thank you for minding the desk.</p><button class="b m" id="ehome">Back to the title</button></div></div>
+<div class="menu" id="choice"><div class="col"><button class="b" id="cL">Pick up, and listen</button><button class="b" id="cC">Pull out the cords</button></div></div>
+<div class="menu" id="end"><div class="mid"><h1 id="eh">It answered</h1><p id="ep"></p><p class="sm" id="es"></p><button class="b m" id="ehome">Back to the title</button><button class="b" id="other">Make the other choice</button><p class="sm" id="ecr">It Answers, by REAL Studio. Scanned materials and skies by Poly Haven (CC0).</p></div></div>
 <div id="load"><b>It Answers</b><i><span id="ldb"></span></i></div>
 <script src="main.js"></script>
 </body></html>

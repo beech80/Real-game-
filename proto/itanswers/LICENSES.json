@@ -60,6 +60,36 @@
   ]
  },
  {
+  "name": "long_white_tiles",
+  "source": "https://polyhaven.com/a/long_white_tiles",
+  "license": "CC0-1.0",
+  "author": "Jenelle van Heerden, Sergej Majboroda (Poly Haven)",
+  "paths": [
+   "proto/itanswers/assets/l6_a.jpg",
+   "proto/itanswers/assets/l6_b.jpg"
+  ]
+ },
+ {
+  "name": "worn_tile_floor",
+  "source": "https://polyhaven.com/a/worn_tile_floor",
+  "license": "CC0-1.0",
+  "author": "Dimitrios Savva (Poly Haven)",
+  "paths": [
+   "proto/itanswers/assets/l7_a.jpg",
+   "proto/itanswers/assets/l7_b.jpg"
+  ]
+ },
+ {
+  "name": "checkered_pavement_tiles",
+  "source": "https://polyhaven.com/a/checkered_pavement_tiles",
+  "license": "CC0-1.0",
+  "author": "Amal Kumar (Poly Haven)",
+  "paths": [
+   "proto/itanswers/assets/l8_a.jpg",
+   "proto/itanswers/assets/l8_b.jpg"
+  ]
+ },
+ {
   "name": "warm_restaurant_night (captured light)",
   "source": "https://polyhaven.com/a/warm_restaurant_night",
   "license": "CC0-1.0",

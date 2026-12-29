@@ -20,9 +20,12 @@ Touch a room on the board. A dark room rings. A lit lamp is somebody calling you
 | 2 The bell trick | more monsters | a bell it has answered once does not fool it again: rooms are your ammunition | running out of rooms on the third floor |
 | 3 The walk | a chase | you must ring a bell *behind* yourself, so that it walks past you | standing in a doorway, light off, having called it |
 | 4 The lamp | a face at the glass | a lamp shines through a blanked-off hole: 27 has had no telephone since 1931. You plug in, and an operator asks *you* for a number | "Number, please" |
-| 5 Party line (next) | two monsters | it lifts the receiver and stays while you talk: your own voice is the bait | keeping it on the line with your own secrets |
-| 6 Wrong voice (next) | a mimic you shoot | it rings *you*, in the voice of a guest you already saved | asking your friend a question only she could answer |
-| 7 Number, please (next) | cut the power | cut the lines, or pick up and listen | she was the one helping you |
+| 5 Hold the line | two monsters | it lifts the receiver and stays while you talk: a true thing about yourself is the bait | keeping it on the line with your own secrets, and Rourke knowing one you never told her |
+| 6 The wet floor | a chase in a cellar | a laundry under water where only the pump hides your steps | the sheet in front of you |
+| 7 Whose voice | a mimic you shoot | a lamp lights and speaks as a guest who is sitting behind you | turning round to count them |
+| 8 The winter garden | a jump scare at the piano | your own telephone rings in your hand; then it is only sitting there, and you may stay | nothing happened, and that was the worst part |
+| 9 to 11 | a villain unmasked | you send Sister Rourke down the stairs and the cold place walks with every word; then her party, with the lights on | working it out a minute before the game says it |
+| 12 It answers | cut the power and win | pull out the cords, or pick up 27 and put her through | she was the one helping you |
 
 ## People, not lore
 Nora Penhallow (32) whispers because she thinks that is what brave people do. Her husband Tom (19) tells the same joke twice. The Great Orsino (39) bows to an empty corridor. Mr Fell (17) lies about a door he locked. Mr Aske (31) is not afraid, and that is only because he is lonely. Sister Rourke (16) calls you "dear".

@@ -18,9 +18,9 @@ const LOOK = `(()=>{const h=__h,o=[],W=innerWidth,H=innerHeight,$=(i)=>document.
  if(h.state==='play'&&!menu&&!talk&&!h.V8.turn&&!h.V8.turnTo)for(let r=1;r<=40;r++){const [x,y]=h.jackPx(r),t=document.elementFromPoint(x,y);if(!t||t.id!=='c')o.push('room '+r+' covered by '+(t?t.id||t.tagName:'the edge'))}
  return o})()`;
 const STATE = `(()=>{const h=__h,W=h.W,S=h.S,$=(i)=>document.getElementById(i);return{mode:h.state,talk:h.talking||$('talkw').classList.contains('on'),turn:!!h.V8.turnTo,ask:h.ui.ask,mark:h.ui.mark,hour:$('cn').textContent,card:$('card').classList.contains('on'),menu:(document.querySelector('.menu.on')||{}).id||'',pause:$('set').classList.contains('on')&&!$('res').hidden,glow:$('r1').classList.contains('glow'),at:h.save.at,hurt:S?S.G.reduce((a,g)=>a+g.hits,0):0,
- W:W?{x:W.x,it:W.it.x,dir:W.dir,cover:W.cover,bell:!!W.bell,over:W.over,behind:h.Z.bells(W).behind}:null}})()`;
-export async function drive(shape, tag) {
-  const land = shape === 'land', [w, h] = land ? [844, 390] : [390, 844], p = await open(D, { w, h }), ev = (s) => p.pg.evaluate(s); let bad = 0; const T0 = Date.now(), found = new Set();
+ W:W?{x:W.x,it:W.it.x,dir:W.dir,cover:W.cover,bell:!!W.bell,over:W.over,behind:h.Z.bells(W).behind,ahead:h.Z.bells(W).ahead,kind:W.kind||'',loud:W.loud,mine:!!W.mine,st:W.it.st,to:W.it.to}:null}})()`;
+export async function drive(shape, tag, storage = {}) {
+  const land = shape === 'land', [w, h] = land ? [844, 390] : [390, 844], p = await open(D, { w, h, storage }), ev = (s) => p.pg.evaluate(s); let bad = 0; const T0 = Date.now(), found = new Set();
   const ok = (c, n, x = '') => { console.log((c ? 'ok   ' : 'FAIL ') + n, x); if (!c) bad++; return c; }, note = (s) => found.add(s);
   const run = (n) => ev(`__h.run(${n},1/15)`), wait = (ms) => p.pg.waitForTimeout(ms), state = () => ev(STATE), look = async (where) => { let r = await ev(LOOK); if (r.some((s) => s.startsWith('room '))) { await run(15); r = await ev(LOOK); } /* the camera may still be coming back from behind: give it a second, then it counts */ r.forEach((s) => note(where + ': ' + s)); };
   const peak = { tris: 0, calls: 0 }; const snap = async (n) => { await ev('__h.snap()'); await wait(560); await ev('__h.snap()'); const q = await ev('({...__h.G.stats})'); peak.tris = Math.max(peak.tris, q.tris); peak.calls = Math.max(peak.calls, q.calls); await p.shot(join(D, `tests/out/${tag}_${land ? 'land' : 'portrait'}_${n}.png`)); };

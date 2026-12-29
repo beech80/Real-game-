@@ -1,315 +1,363 @@
 [
- {
-  "name": "cliff_side",
-  "source": "https://polyhaven.com/a/cliff_side",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/assets/l0_a.jpg",
-   "proto/boltthief/assets/l0_b.jpg"
-  ]
- },
- {
-  "name": "rock_face_03",
-  "source": "https://polyhaven.com/a/rock_face_03",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/assets/l1_a.jpg",
-   "proto/boltthief/assets/l1_b.jpg"
-  ]
- },
- {
-  "name": "sandstone_cracks",
-  "source": "https://polyhaven.com/a/sandstone_cracks",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/assets/l2_a.jpg",
-   "proto/boltthief/assets/l2_b.jpg"
-  ]
- },
- {
-  "name": "asphalt_04",
-  "source": "https://polyhaven.com/a/asphalt_04",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/assets/l3_a.jpg",
-   "proto/boltthief/assets/l3_b.jpg"
-  ]
- },
- {
-  "name": "sandy_gravel_02",
-  "source": "https://polyhaven.com/a/sandy_gravel_02",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/assets/l4_a.jpg",
-   "proto/boltthief/assets/l4_b.jpg"
-  ]
- },
- {
-  "name": "rusty_metal_05",
-  "source": "https://polyhaven.com/a/rusty_metal_05",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/assets/l5_a.jpg",
-   "proto/boltthief/assets/l5_b.jpg"
-  ]
- },
- {
-  "name": "denim_fabric",
-  "source": "https://polyhaven.com/a/denim_fabric",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/assets/l6_a.jpg",
-   "proto/boltthief/assets/l6_b.jpg"
-  ]
- },
- {
-  "name": "weathered_planks",
-  "source": "https://polyhaven.com/a/weathered_planks",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/assets/l7_a.jpg",
-   "proto/boltthief/assets/l7_b.jpg"
-  ]
- },
- {
-  "name": "kloofendal_48d_partly_cloudy_puresky",
-  "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/assets/sky_noon.jpg",
-   "proto/boltthief/assets/skies.json"
-  ]
- },
- {
-  "name": "Cars, parts, drivers, props, rocks and the canyon land",
-  "source": "Modelled in-house with Sculta from the tools here; the land is built and lit by tools/world.mjs. No generated or bought meshes.",
-  "license": "studio-original",
-  "author": "REAL Studio",
-  "paths": [
-   "proto/boltthief/models",
-   "proto/boltthief/gen",
-   "proto/boltthief/tools"
-  ]
- },
- {
-  "name": "Story, words, code, shaders, music and sound (synthesised at run time)",
-  "source": "Written in-house",
-  "license": "studio-original",
-  "author": "REAL Studio",
-  "paths": [
-   "proto/boltthief/src",
-   "proto/boltthief/index.html",
-   "proto/boltthief/tests"
-  ]
- },
- {
-  "name": "seaside_rock",
-  "source": "https://polyhaven.com/a/seaside_rock",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/2/assets/l0_a.jpg",
-   "proto/boltthief/races/2/assets/l0_b.jpg"
-  ]
- },
- {
-  "name": "metal_plate_02",
-  "source": "https://polyhaven.com/a/metal_plate_02",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/2/assets/l1_a.jpg",
-   "proto/boltthief/races/2/assets/l1_b.jpg"
-  ]
- },
- {
-  "name": "overcast_soil_puresky",
-  "source": "https://polyhaven.com/a/overcast_soil_puresky",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/2/assets/sky_storm.jpg"
-  ]
- },
- {
-  "name": "snow_02",
-  "source": "https://polyhaven.com/a/snow_02",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/3/assets/l0_a.jpg",
-   "proto/boltthief/races/3/assets/l0_b.jpg"
-  ]
- },
- {
-  "name": "medieval_wall_02",
-  "source": "https://polyhaven.com/a/medieval_wall_02",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/3/assets/l1_a.jpg",
-   "proto/boltthief/races/3/assets/l1_b.jpg"
-  ]
- },
- {
-  "name": "roof_slates_02",
-  "source": "https://polyhaven.com/a/roof_slates_02",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/3/assets/l2_a.jpg",
-   "proto/boltthief/races/3/assets/l2_b.jpg"
-  ]
- },
- {
-  "name": "qwantani_dusk_2_puresky",
-  "source": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/3/assets/sky_dusk.jpg"
-  ]
- },
- {
-  "name": "Studio game kit (renderer, DOM and phone helpers)",
-  "source": "Written in-house",
-  "license": "studio-original",
-  "author": "REAL Studio",
-  "paths": [
-   "proto/kit/src"
-  ]
- },
- {
-  "name": "Big Shoulders Display font (loaded from Google Fonts at run time; not in the game files)",
-  "source": "https://github.com/xotypeco/big_shoulders",
-  "license": "OFL-1.1",
-  "author": "The Big Shoulders Project Authors",
-  "paths": [
-   "proto/boltthief/index.html"
-  ]
- },
- {
-  "name": "Barlow Semi Condensed font (loaded from Google Fonts at run time; not in the game files)",
-  "source": "https://github.com/jpt/barlow",
-  "license": "OFL-1.1",
-  "author": "The Barlow Project Authors",
-  "paths": [
-   "proto/boltthief/index.html"
-  ]
- },
- {
-  "name": "three.js",
-  "source": "https://github.com/mrdoob/three.js",
-  "license": "MIT",
-  "author": "three.js authors",
-  "paths": [
-   "proto/boltthief/dist/main.js"
-  ]
- },
- {
-  "name": "Sculta (modelling tool only; not in the game download)",
-  "source": "Pipeline tool",
-  "license": "GPL-3.0",
-  "author": "Sculta authors",
-  "paths": []
- },
- {
-  "name": "mossy_rock",
-  "source": "https://polyhaven.com/a/mossy_rock",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/4/assets/l0_a.jpg",
-   "proto/boltthief/races/4/assets/l0_b.jpg"
-  ]
- },
- {
-  "name": "brown_mud_leaves_01",
-  "source": "https://polyhaven.com/a/brown_mud_leaves_01",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/4/assets/l1_a.jpg",
-   "proto/boltthief/races/4/assets/l1_b.jpg"
-  ]
- },
- {
-  "name": "kloofendal_misty_morning_puresky",
-  "source": "https://polyhaven.com/a/kloofendal_misty_morning_puresky",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/4/assets/sky_rain.jpg",
-   "proto/boltthief/races/4/assets/skies.json"
-  ]
- },
- {
-  "name": "fern_02",
-  "source": "https://polyhaven.com/a/fern_02",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/4/assets/l2_a.jpg",
-   "proto/boltthief/races/4/assets/l2_b.jpg"
-  ]
- },
- {
-  "name": "anthurium_botany_01",
-  "source": "https://polyhaven.com/a/anthurium_botany_01",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/4/assets/l2_a.jpg",
-   "proto/boltthief/races/4/assets/l2_b.jpg"
-  ]
- },
- {
-  "name": "pachira_aquatica_01",
-  "source": "https://polyhaven.com/a/pachira_aquatica_01",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/4/assets/l2_a.jpg",
-   "proto/boltthief/races/4/assets/l2_b.jpg"
-  ]
- },
- {
-  "name": "island_tree_02",
-  "source": "https://polyhaven.com/a/island_tree_02",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/4/assets/l2_a.jpg",
-   "proto/boltthief/races/4/assets/l2_b.jpg"
-  ]
- },
- {
-  "name": "calathea_orbifolia_01",
-  "source": "https://polyhaven.com/a/calathea_orbifolia_01",
-  "license": "CC0-1.0",
-  "author": "Poly Haven contributors",
-  "paths": [
-   "proto/boltthief/races/4/assets/l2_a.jpg",
-   "proto/boltthief/races/4/assets/l2_b.jpg"
-  ]
- },
- {
-  "name": "Jungle Railway models",
-  "source": "Modelled in-house with Sculta",
-  "license": "studio-original",
-  "author": "REAL Studio",
-  "paths": [
-   "proto/boltthief/races/4/models",
-   "proto/boltthief/races/4/gen"
-  ]
- }
+  {
+    "name": "cliff_side",
+    "source": "https://polyhaven.com/a/cliff_side",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/assets/l0_a.jpg",
+      "proto/boltthief/assets/l0_b.jpg"
+    ]
+  },
+  {
+    "name": "rock_face_03",
+    "source": "https://polyhaven.com/a/rock_face_03",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/assets/l1_a.jpg",
+      "proto/boltthief/assets/l1_b.jpg"
+    ]
+  },
+  {
+    "name": "sandstone_cracks",
+    "source": "https://polyhaven.com/a/sandstone_cracks",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/assets/l2_a.jpg",
+      "proto/boltthief/assets/l2_b.jpg"
+    ]
+  },
+  {
+    "name": "asphalt_04",
+    "source": "https://polyhaven.com/a/asphalt_04",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/assets/l3_a.jpg",
+      "proto/boltthief/assets/l3_b.jpg"
+    ]
+  },
+  {
+    "name": "sandy_gravel_02",
+    "source": "https://polyhaven.com/a/sandy_gravel_02",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/assets/l4_a.jpg",
+      "proto/boltthief/assets/l4_b.jpg"
+    ]
+  },
+  {
+    "name": "rusty_metal_05",
+    "source": "https://polyhaven.com/a/rusty_metal_05",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/assets/l5_a.jpg",
+      "proto/boltthief/assets/l5_b.jpg"
+    ]
+  },
+  {
+    "name": "denim_fabric",
+    "source": "https://polyhaven.com/a/denim_fabric",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/assets/l6_a.jpg",
+      "proto/boltthief/assets/l6_b.jpg"
+    ]
+  },
+  {
+    "name": "weathered_planks",
+    "source": "https://polyhaven.com/a/weathered_planks",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/assets/l7_a.jpg",
+      "proto/boltthief/assets/l7_b.jpg"
+    ]
+  },
+  {
+    "name": "kloofendal_48d_partly_cloudy_puresky",
+    "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/assets/sky_noon.jpg",
+      "proto/boltthief/assets/skies.json"
+    ]
+  },
+  {
+    "name": "Cars, parts, drivers, props, rocks and the canyon land",
+    "source": "Modelled in-house with Sculta from the tools here; the land is built and lit by tools/world.mjs. No generated or bought meshes.",
+    "license": "studio-original",
+    "author": "REAL Studio",
+    "paths": [
+      "proto/boltthief/models",
+      "proto/boltthief/gen",
+      "proto/boltthief/tools"
+    ]
+  },
+  {
+    "name": "Story, words, code, shaders, music and sound (synthesised at run time)",
+    "source": "Written in-house",
+    "license": "studio-original",
+    "author": "REAL Studio",
+    "paths": [
+      "proto/boltthief/src",
+      "proto/boltthief/index.html",
+      "proto/boltthief/tests"
+    ]
+  },
+  {
+    "name": "seaside_rock",
+    "source": "https://polyhaven.com/a/seaside_rock",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/2/assets/l0_a.jpg",
+      "proto/boltthief/races/2/assets/l0_b.jpg"
+    ]
+  },
+  {
+    "name": "metal_plate_02",
+    "source": "https://polyhaven.com/a/metal_plate_02",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/2/assets/l1_a.jpg",
+      "proto/boltthief/races/2/assets/l1_b.jpg"
+    ]
+  },
+  {
+    "name": "overcast_soil_puresky",
+    "source": "https://polyhaven.com/a/overcast_soil_puresky",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/2/assets/sky_storm.jpg"
+    ]
+  },
+  {
+    "name": "snow_02",
+    "source": "https://polyhaven.com/a/snow_02",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/3/assets/l0_a.jpg",
+      "proto/boltthief/races/3/assets/l0_b.jpg"
+    ]
+  },
+  {
+    "name": "medieval_wall_02",
+    "source": "https://polyhaven.com/a/medieval_wall_02",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/3/assets/l1_a.jpg",
+      "proto/boltthief/races/3/assets/l1_b.jpg"
+    ]
+  },
+  {
+    "name": "roof_slates_02",
+    "source": "https://polyhaven.com/a/roof_slates_02",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/3/assets/l2_a.jpg",
+      "proto/boltthief/races/3/assets/l2_b.jpg"
+    ]
+  },
+  {
+    "name": "qwantani_dusk_2_puresky",
+    "source": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/3/assets/sky_dusk.jpg"
+    ]
+  },
+  {
+    "name": "Studio game kit (renderer, DOM and phone helpers)",
+    "source": "Written in-house",
+    "license": "studio-original",
+    "author": "REAL Studio",
+    "paths": [
+      "proto/kit/src"
+    ]
+  },
+  {
+    "name": "Big Shoulders Display font (loaded from Google Fonts at run time; not in the game files)",
+    "source": "https://github.com/xotypeco/big_shoulders",
+    "license": "OFL-1.1",
+    "author": "The Big Shoulders Project Authors",
+    "paths": [
+      "proto/boltthief/index.html"
+    ]
+  },
+  {
+    "name": "Barlow Semi Condensed font (loaded from Google Fonts at run time; not in the game files)",
+    "source": "https://github.com/jpt/barlow",
+    "license": "OFL-1.1",
+    "author": "The Barlow Project Authors",
+    "paths": [
+      "proto/boltthief/index.html"
+    ]
+  },
+  {
+    "name": "three.js",
+    "source": "https://github.com/mrdoob/three.js",
+    "license": "MIT",
+    "author": "three.js authors",
+    "paths": [
+      "proto/boltthief/dist/main.js"
+    ]
+  },
+  {
+    "name": "Sculta (modelling tool only; not in the game download)",
+    "source": "Pipeline tool",
+    "license": "GPL-3.0",
+    "author": "Sculta authors",
+    "paths": []
+  },
+  {
+    "name": "mossy_rock",
+    "source": "https://polyhaven.com/a/mossy_rock",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/4/assets/l0_a.jpg",
+      "proto/boltthief/races/4/assets/l0_b.jpg"
+    ]
+  },
+  {
+    "name": "brown_mud_leaves_01",
+    "source": "https://polyhaven.com/a/brown_mud_leaves_01",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/4/assets/l1_a.jpg",
+      "proto/boltthief/races/4/assets/l1_b.jpg"
+    ]
+  },
+  {
+    "name": "kloofendal_misty_morning_puresky",
+    "source": "https://polyhaven.com/a/kloofendal_misty_morning_puresky",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/4/assets/sky_rain.jpg",
+      "proto/boltthief/races/4/assets/skies.json"
+    ]
+  },
+  {
+    "name": "fern_02",
+    "source": "https://polyhaven.com/a/fern_02",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/4/assets/l2_a.jpg",
+      "proto/boltthief/races/4/assets/l2_b.jpg"
+    ]
+  },
+  {
+    "name": "anthurium_botany_01",
+    "source": "https://polyhaven.com/a/anthurium_botany_01",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/4/assets/l2_a.jpg",
+      "proto/boltthief/races/4/assets/l2_b.jpg"
+    ]
+  },
+  {
+    "name": "pachira_aquatica_01",
+    "source": "https://polyhaven.com/a/pachira_aquatica_01",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/4/assets/l2_a.jpg",
+      "proto/boltthief/races/4/assets/l2_b.jpg"
+    ]
+  },
+  {
+    "name": "island_tree_02",
+    "source": "https://polyhaven.com/a/island_tree_02",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/4/assets/l2_a.jpg",
+      "proto/boltthief/races/4/assets/l2_b.jpg"
+    ]
+  },
+  {
+    "name": "calathea_orbifolia_01",
+    "source": "https://polyhaven.com/a/calathea_orbifolia_01",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/4/assets/l2_a.jpg",
+      "proto/boltthief/races/4/assets/l2_b.jpg"
+    ]
+  },
+  {
+    "name": "Jungle Railway models",
+    "source": "Modelled in-house with Sculta",
+    "license": "studio-original",
+    "author": "REAL Studio",
+    "paths": [
+      "proto/boltthief/races/4/models",
+      "proto/boltthief/races/4/gen"
+    ]
+  },
+  {
+    "name": "dark_rock",
+    "source": "https://polyhaven.com/a/dark_rock",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/5/assets/l0_a.jpg",
+      "proto/boltthief/races/5/assets/l0_b.jpg"
+    ]
+  },
+  {
+    "name": "qwantani_dusk_2_puresky",
+    "source": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/5/assets/sky_dusk.jpg"
+    ]
+  },
+  {
+    "name": "qwantani_sunrise_puresky",
+    "source": "https://polyhaven.com/a/qwantani_sunrise_puresky",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/6/assets/sky_dawn.jpg"
+    ]
+  },
+  {
+    "name": "Baked clouds",
+    "source": "Computed in-house with tools/clouds.py",
+    "license": "studio-original",
+    "author": "REAL Studio",
+    "paths": [
+      "proto/boltthief/races/6/assets/l0_a.jpg",
+      "proto/boltthief/races/6/assets/l0_b.jpg"
+    ]
+  },
+  {
+    "name": "fir_sapling_medium",
+    "source": "https://polyhaven.com/a/fir_sapling_medium",
+    "license": "CC0-1.0",
+    "author": "Poly Haven contributors",
+    "paths": [
+      "proto/boltthief/races/3/assets/l3_a.jpg",
+      "proto/boltthief/races/3/assets/l3_b.jpg"
+    ]
+  }
 ]
