@@ -1,0 +1,122 @@
+{
+ "id": "fell",
+ "seed": 21,
+ "male": 1,
+ "age": 42,
+ "muscle": 0.35,
+ "weight": 0.5,
+ "height": 0.36,
+ "ancestry": {
+  "caucasian": 1
+ },
+ "face": {
+  "head/head-triangular": 0.35,
+  "nose/nose-scale-vert": 0.3,
+  "nose/nose-point": -0.3,
+  "nose/nose-scale-horiz": -0.25,
+  "mouth/mouth-scale-horiz": -0.2,
+  "mouth/mouth-upperlip-volume": -0.35,
+  "chin/chin-prominent": -0.35,
+  "chin/chin-height": -0.15,
+  "eyes/eye-trans": -0.15,
+  "eyes/eye-scale": 0.01999999999999999,
+  "forehead/forehead-scale-vert": 0.4,
+  "ears/ear-scale": 0.25,
+  "cheek/cheek-volume": -0.3,
+  "mouth/mouth-angles": 0.45,
+  "eyebrows/eyebrows-angle": 0.25
+ },
+ "rest": {
+  "brow": 0.12,
+  "smile": 0.04,
+  "blink": -0.12
+ },
+ "skin": {
+  "tone": [
+   0.77,
+   0.6,
+   0.51
+  ],
+  "blood": 0.4,
+  "lipK": 0.2,
+  "lines": 0.5,
+  "tired": 1.0,
+  "beard": 0.55
+ },
+ "iris": [
+  0.34,
+  0.24,
+  0.14
+ ],
+ "brows": {
+  "style": "eyebrow004",
+  "color": [
+   0.17,
+   0.115,
+   0.08
+  ],
+  "k": 0.8
+ },
+ "hair": {
+  "style": "short04",
+  "color": [
+   0.15,
+   0.1,
+   0.07
+  ]
+ },
+ "wear": [
+  {
+   "item": "male_elegantsuit01",
+   "dye": {
+    "jacket": {
+     "color": [
+      0.33,
+      0.27,
+      0.18
+     ],
+     "cloth": "wool",
+     "keep": 0.5
+    },
+    "trousers": {
+     "color": [
+      0.21,
+      0.19,
+      0.17
+     ],
+     "cloth": "wool",
+     "keep": 0.4
+    },
+    "shirt": {
+     "color": [
+      0.8,
+      0.76,
+      0.66
+     ],
+     "cloth": "cotton",
+     "keep": 0.5
+    },
+    "tie": {
+     "color": [
+      0.3,
+      0.13,
+      0.08
+     ],
+     "cloth": "knit",
+     "keep": 0.4
+    }
+   },
+   "tris": 2200,
+   "folds": 1.4
+  },
+  {
+   "item": "shoes01",
+   "color": [
+    0.22,
+    0.12,
+    0.07
+   ]
+  }
+ ],
+ "shoulders": -0.012
+}

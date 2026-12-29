@@ -1,0 +1,145 @@
+{
+ "id": "orsino",
+ "seed": 11,
+ "male": 1,
+ "age": 68,
+ "muscle": 0.42,
+ "weight": 0.62,
+ "height": 0.4,
+ "ancestry": {
+  "caucasian": 0.85,
+  "asian": 0.15
+ },
+ "face": {
+  "head/head-rectangular": 0.35,
+  "head/head-fat": 0.25,
+  "nose/nose-hump": 0.55,
+  "nose/nose-scale-vert": 0.25,
+  "nose/nose-point-width": 0.3,
+  "nose/nose-point": -0.2,
+  "mouth/mouth-scale-horiz": 0.15,
+  "cheek/cheek-bones": 0.35,
+  "cheek/cheek-volume": -0.2,
+  "chin/chin-prominent": 0.3,
+  "chin/chin-width": 0.2,
+  "eyes/eye-bag": 0.45,
+  "eyes/eye-corner2": -0.3,
+  "eyebrows/eyebrows-trans": 0.2,
+  "ears/ear-scale": 0.3,
+  "eyes/eye-scale": 0.12,
+  "mouth/mouth-angles": 0.6,
+  "eyebrows/eyebrows-angle": 0.3
+ },
+ "rest": {
+  "smile": 0.35,
+  "brow": 0.05,
+  "blink": -0.12
+ },
+ "skin": {
+  "tone": [
+   0.76,
+   0.57,
+   0.47
+  ],
+  "blood": 0.55,
+  "lipK": 0.25,
+  "lines": 0.95,
+  "tired": 1.0,
+  "beard": 0.15,
+  "beardCol": [
+   0.9,
+   0.9,
+   0.9
+  ]
+ },
+ "iris": [
+  0.3,
+  0.36,
+  0.4
+ ],
+ "brows": {
+  "style": "eyebrow012",
+  "color": [
+   0.46,
+   0.43,
+   0.4
+  ],
+  "k": 0.9
+ },
+ "hair": {
+  "style": "short02",
+  "color": [
+   0.62,
+   0.6,
+   0.57
+  ],
+  "roots": 0.55,
+  "rootDark": 0.85
+ },
+ "moustache": {
+  "wide": 1.15,
+  "long": 0.0125,
+  "droop": 0.008
+ },
+ "wear": [
+  {
+   "item": "male_elegantsuit01",
+   "dye": {
+    "jacket": {
+     "color": [
+      0.3,
+      0.075,
+      0.115
+     ],
+     "cloth": "velvet",
+     "keep": 0.45
+    },
+    "trousers": {
+     "color": [
+      0.1,
+      0.095,
+      0.105
+     ],
+     "cloth": "wool",
+     "keep": 0.4
+    },
+    "shirt": {
+     "color": [
+      0.84,
+      0.81,
+      0.75
+     ],
+     "cloth": "cotton",
+     "keep": 0.5
+    },
+    "tie": {
+     "color": [
+      0.1,
+      0.09,
+      0.12
+     ],
+     "cloth": "silk",
+     "keep": 0.5
+    }
+   },
+   "tris": 2200,
+   "folds": 1.4
+  },
+  {
+   "item": "shoes03"
+  }
+ ],
+ "hat": {
+  "color": [
+   0.075,
+   0.07,
+   0.08
+  ],
+  "band": [
+   0.3,
+   0.05,
+   0.08
+  ]
+ },
+ "shoulders": -0.012
+}

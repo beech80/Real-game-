@@ -1,0 +1,121 @@
+{
+ "id": "rourke",
+ "seed": 55,
+ "male": 0,
+ "age": 46,
+ "muscle": 0.22,
+ "weight": 0.3,
+ "height": 0.74,
+ "ancestry": {
+  "caucasian": 1
+ },
+ "face": {
+  "head/head-oval": 0.5,
+  "nose/nose-hump": 0.2,
+  "nose/nose-scale-horiz": -0.2,
+  "nose/nose-scale-vert": 0.1,
+  "mouth/mouth-lowerlip-volume": -0.1,
+  "cheek/cheek-bones": 0.45,
+  "cheek/cheek-volume": -0.45,
+  "chin/chin-width": -0.35,
+  "eyes/eye-scale": 0.2,
+  "eyes/eye-push1": -0.15,
+  "eyes/eye-corner2": -0.15,
+  "forehead/forehead-temple": -0.2,
+  "neck/neck-scale-horiz": -0.35,
+  "nose/nose-volume": -0.2,
+  "mouth/mouth-angles": 0.45,
+  "eyebrows/eyebrows-angle": 0.3
+ },
+ "rest": {
+  "brow": -0.1,
+  "smile": 0.12,
+  "blink": -0.18
+ },
+ "skin": {
+  "tone": [
+   0.7,
+   0.66,
+   0.64
+  ],
+  "toneK": 0.95,
+  "blood": 0.15,
+  "lips": [
+   0.46,
+   0.36,
+   0.37
+  ],
+  "lipK": 0.55,
+  "lines": 0.42,
+  "tired": 1.5,
+  "rimCol": [
+   0.62,
+   0.48,
+   0.5
+  ]
+ },
+ "iris": [
+  0.46,
+  0.52,
+  0.55
+ ],
+ "brows": {
+  "style": "eyebrow002",
+  "color": [
+   0.18,
+   0.15,
+   0.14
+  ],
+  "k": 0.75
+ },
+ "hair": {
+  "style": "ponytail01",
+  "color": [
+   0.1,
+   0.085,
+   0.08
+  ],
+  "tris": 1900,
+  "roots": 1.0,
+  "rootDark": 0.9
+ },
+ "wear": [
+  {
+   "item": "female_elegantsuit01",
+   "dye": {
+    "blouse": {
+     "color": [
+      0.27,
+      0.3,
+      0.34
+     ],
+     "cloth": "cotton",
+     "keep": 0
+    }
+   },
+   "tris": 2200,
+   "grow": 0.009,
+   "folds": 1.9,
+   "hang": 0.8
+  },
+  {
+   "item": "shoes03"
+  }
+ ],
+ "skirt": {
+  "hem": 0.24,
+  "color": [
+   0.165,
+   0.18,
+   0.21
+  ],
+  "cloth": "wool",
+  "flare": 0.05
+ },
+ "stockings": [
+  0.18,
+  0.18,
+  0.2
+ ],
+ "shoulders": -0.022
+}

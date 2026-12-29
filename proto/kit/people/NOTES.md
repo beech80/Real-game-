@@ -1,0 +1,14 @@
+# Photoreal people, working notes (newest state on top)
+- Licence finding: 1.1.1 files carry an old AGPL header; the clone's LICENSE.md C says all bundled assets are CC0 (same holders, Sept 2020). Clone's plugins/8_asset_downloader/meshAssetSubdirs.py lists the core clothes, hair, brows, lashes, teeth, shoes. Skins named in the clone (apps/compat.py): only young_{african,asian,caucasian}_{female,male}. middleage_*/old_* skins are NOT named there: do not use them; age is painted by us.
+- makehuman-assets repo is not reachable from this session.
+
+## State (update as it goes)
+- Pipeline, shaders and runtime work; six people built and standing in IT ANSWERS (src/cast.js, src/rig.js `who`). `tools/all.sh <game dir>` builds everyone.
+- Dirty smears on faces were the screen AO reading half-float depth: createGfx now takes `aoStep`/`aoQuant` (off by default); set `aoStep: 4, aoQuant: .0015` in any game with close faces.
+- Old dolls removed from models.bin and rig.js. LICENSES.json, README, sheet, preview done; check and controls pass. Open: registry entries (licence question first), hair up close, `small` maps for slow phones, commit.
+
+## Licence evidence (producer, 2026-12-29)
+- Community LICENSE.md section C: base mesh, targets, textures, clothes (any MHCLO asset), poses and expressions are released under CC0 1.0. Its packaging ships data/hair, data/skins and data/clothes with it.
+- The 1.1.1 Ubuntu package's copyright file: data is AGPL-3, with exported characters under CC0 ("MH-output-exception").
+- NOT proven: that the 1.1.1 files are byte for byte those of the community asset repository (makehumancommunity/makehuman-assets could not be reached from the cloud).
+- Source again: http://archive.ubuntu.com/ubuntu/pool/universe/m/makehuman/makehuman-data_1.1.1-1_all.deb, sha256 881a79c3a6640e2ecc579093f6895d161fd902856504b123ef750e843f4304a7

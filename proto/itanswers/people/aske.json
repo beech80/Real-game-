@@ -1,0 +1,125 @@
+{
+ "id": "aske",
+ "seed": 44,
+ "male": 1,
+ "age": 60,
+ "muscle": 0.35,
+ "weight": 0.36,
+ "height": 0.46,
+ "ancestry": {
+  "caucasian": 1
+ },
+ "face": {
+  "head/head-oval": 0.4,
+  "head/head-scale-vert": 0.15,
+  "nose/nose-scale-vert": 0.15,
+  "nose/nose-hump": 0.25,
+  "nose/nose-scale-horiz": -0.3,
+  "mouth/mouth-upperlip-volume": -0.2,
+  "cheek/cheek-bones": 0.5,
+  "cheek/cheek-volume": -0.45,
+  "cheek/cheek-inner": -0.2,
+  "chin/chin-height": 0.2,
+  "eyes/eye-push1": -0.2,
+  "eyes/eye-eyefold": -0.2,
+  "forehead/forehead-scale-vert": 0.25,
+  "forehead/forehead-temple": -0.3,
+  "eyes/eye-scale": 0.12,
+  "mouth/mouth-angles": 0.6,
+  "eyebrows/eyebrows-angle": 0.3
+ },
+ "rest": {
+  "brow": 0.0,
+  "smile": 0.22,
+  "blink": -0.1
+ },
+ "skin": {
+  "tone": [
+   0.78,
+   0.63,
+   0.55
+  ],
+  "blood": 0.3,
+  "lipK": 0.2,
+  "lines": 0.75,
+  "tired": 0.8,
+  "beard": 0.2,
+  "beardCol": [
+   0.88,
+   0.88,
+   0.9
+  ]
+ },
+ "iris": [
+  0.38,
+  0.47,
+  0.52
+ ],
+ "brows": {
+  "style": "eyebrow005",
+  "color": [
+   0.42,
+   0.39,
+   0.36
+  ],
+  "k": 0.8
+ },
+ "hair": {
+  "style": "short04",
+  "color": [
+   0.66,
+   0.65,
+   0.63
+  ],
+  "roots": 0.25,
+  "rootDark": 0.85
+ },
+ "wear": [
+  {
+   "item": "male_elegantsuit01",
+   "dye": {
+    "jacket": {
+     "color": [
+      0.165,
+      0.17,
+      0.19
+     ],
+     "cloth": "wool",
+     "keep": 0.5
+    },
+    "trousers": {
+     "color": [
+      0.155,
+      0.16,
+      0.18
+     ],
+     "cloth": "wool",
+     "keep": 0.4
+    },
+    "shirt": {
+     "color": [
+      0.84,
+      0.84,
+      0.82
+     ],
+     "cloth": "cotton",
+     "keep": 0.5
+    },
+    "tie": {
+     "color": [
+      0.16,
+      0.22,
+      0.26
+     ],
+     "cloth": "silk",
+     "keep": 0.8
+    }
+   },
+   "tris": 2200,
+   "folds": 1.4
+  },
+  {
+   "item": "shoes03"
+  }
+ ]
+}
