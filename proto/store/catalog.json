@@ -2,6 +2,24 @@
  "name": "Playmoth",
  "games": [
   {
+   "id": "nametaker",
+   "title": "NAMETAKER",
+   "kind": "Role-playing shooter",
+   "line": "Monsters wear their powers as words. Shoot a word off and it is yours.",
+   "story": "Something called the Editor is deleting the city, word by word. Tamar Quill, apprentice sign painter, has a gun that takes words, and a brother with only one left.",
+   "how": "One thumb walks. The gun aims and fires by itself. Tap a word to wear it or throw it.",
+   "length": "6 districts, 2 endings",
+   "content": "Cartoon shooting. No blood.",
+   "color": "#c99412",
+   "icon": [
+    485,
+    175,
+    260
+   ],
+   "link": "https://claude.ai/artifact/G1qGMufMEmWqkeM1Y2ia4Z",
+   "added": "2026-12-29"
+  },
+  {
    "id": "wildshot",
    "title": "WILDSHOT",
    "kind": "Western shooter",
@@ -218,10 +236,5 @@
    "added": "2026-12-28"
   }
  ],
- "soon": [
-  {
-   "title": "NAMETAKER",
-   "line": "Monsters wear their powers as words. Shoot a word off and it is yours."
-  }
- ]
+ "soon": []
 }
