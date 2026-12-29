@@ -1,6 +1,8 @@
 // Shared by the browser tests: real thumbs on the real page. Game state is only READ to decide where to touch (tests that set a scene up say so). Frames are run by hand.
 import { open } from '../../kit/tests/page.mjs'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
-import { BEATS, WAY } from '../src/district.js';
+import { DIST } from '../src/all.js'; import { BEATS, WAY } from '../src/district.js'; import { pack } from '../tools/places.mjs'; import { spawn } from 'node:child_process';
+// a long test is played in parts, each its own browser and under two minutes: with no part named, all are run one after the other
+export async function parts(file, list) { const [shape = 'portrait', one] = process.argv.slice(2); if (one) return one; let bad = 0; for (const q of list) { const c = await new Promise((ok) => spawn('node', [file, shape, q], { stdio: 'inherit' }).on('close', ok)); if (c) { bad++; console.log('FAILED part ' + q); if (/smoke/.test(file)) break; } } process.exit(bad ? 1 : 0); }
 export const D = join(dirname(fileURLToPath(import.meta.url)), '..');
 // everything on the screen, read in one go: what does not fit, and the word signs (worked out here from the camera, not taken from the game)
 const LOOK = `(()=>{const h=__h,S=h.S,o=[],W=innerWidth,H=innerHeight;
@@ -22,10 +24,11 @@ const LOOK = `(()=>{const h=__h,S=h.S,o=[],W=innerWidth,H=innerHeight;
  const words={};for(const e of (S?S.E:[]))if(!e.gone&&!e.boss&&e.words.length>3)o.push('more than three words over one enemy');
  return{fit:o,hit,signs:L.length}})()`;
 const STATE = `(()=>{const h=__h,S=h.S,P=S.P;return{mode:h.state,beat:S.beat,id:h.BEATS?'':'',P:{x:P.x,z:P.z,sc:P.sc,bag:[...P.bag],slots:P.slots,cap:P.cap},yaw:h.cam.yaw,fight:!!S.fight,E:S.E.filter((e)=>!e.gone&&e.st!=='wait').map((e)=>[e.x,e.z]),
- H:[...(S.H||[]).filter((q)=>!q.did&&q.t>.35).map((q)=>[q.x,q.z,q.r]),...(S.spit||[]).filter((q)=>q.t>.3&&!q.gone).map((q)=>[q.tx,q.tz,q.r])],tg:!!S.tg,boss:!!S.boss,soup:S.vars.soup||'',who:S.vars.who||'',won:!!S.vars.won,say:h.say.active,
+ R:(S.R||[]).filter((q)=>!q.did).map((q)=>[q.x,q.z,q.r]),n:h.N,lead:(S.L.lead&&S.L.lead(S))||null,H:[...(S.H||[]).filter((q)=>!q.did&&q.t>.35).map((q)=>[q.x,q.z,q.r]),...(S.spit||[]).filter((q)=>q.t>.3&&!q.gone).map((q)=>[q.tx,q.tz,q.r])],tg:!!S.tg,boss:!!S.boss,soup:S.vars.soup||'',who:S.vars.who||'',won:!!S.vars.won,say:h.say.active,
  hint:(document.querySelector('#hint.on')||{}).textContent||'',mk:(()=>{const m=document.querySelector('#mk.on');if(!m)return null;const t=new DOMMatrix(getComputedStyle(m).transform);return[t.m41,t.m42]})()}})()`;
-export async function drive(shape, tag) {
+export async function drive(shape, tag, n = 1, storage = {}) { await pack(true); const DD = () => DIST[n];
   const land = shape === 'land', [w, h] = land ? [844, 390] : [390, 844], p = await open(D, { w, h }), ev = (s) => p.pg.evaluate(s); let bad = 0; const T0 = Date.now(), found = new Set(), streak = new Map();
+  if (Object.keys(storage).length) { await ev(`Object.entries(${JSON.stringify(storage)}).forEach(([k,v])=>localStorage.setItem(k,v))`); await p.pg.reload(); await p.pg.waitForFunction('window.__h && __h.ready', null, { timeout: 55000 }); }
   const ok = (c, n, x = '') => { console.log((c ? 'ok   ' : 'FAIL ') + n, x); if (!c) bad++; }, note = (s) => found.add(s);
   const run = (n) => ev(`__h.spin(${n},1/15)`), wait = (ms) => p.pg.waitForTimeout(ms), state = () => ev(STATE);
   const snap = async (n) => { await ev('__h.snap()'); await wait(120); await p.shot(join(D, `tests/out/${tag}_${land ? 'land' : 'portrait'}_${n}.png`)); };
@@ -47,10 +50,13 @@ export async function drive(shape, tag) {
   const look = async (where) => { const r = await ev(LOOK); r.fit.forEach((s) => note(where + ': ' + s)); const now = new Set(r.hit); for (const k of [...streak.keys()]) if (!now.has(k)) streak.delete(k); for (const k of now) { const n = (streak.get(k) || 0) + 1; streak.set(k, n); if (n === 4) note(where + ': ' + k); } return r; };
   const word = (v) => { const best = v.P.bag.find(Boolean); return best; };
   // the way a player would take: to the next goal, out of red circles, away from whatever is on top of her
+  const later = (v) => { const P = v.P, danger = v.H.find((q) => Math.hypot(P.x - q[0], P.z - q[1]) < q[2] + .4), near = v.E.find((e) => Math.hypot(e[0] - P.x, e[1] - P.z) < 3), f = v.E[0], W = DD(); if (danger) return [P.x - danger[0] || .1, P.z - danger[1] || .1]; if (v.lead) return [v.lead[0] - P.x, v.lead[1] - P.z]; if (v.fight && f) { if (!v.tg) { const q = W.way(P, f); return [q[0] - P.x, q[1] - P.z]; } if (near) return [P.x - near[0], P.z - near[1]]; return [0, 0]; } const g = W.BEATS[v.beat]?.goal; if (!g) return [0, 0]; const q = W.way(P, g); return [q[0] - P.x, q[1] - P.z]; };
+  // a ring of sound about to pass under her: hop
+  const ring = (v) => v.R.some((q) => { const d = Math.hypot(v.P.x - q[0], v.P.z - q[1]) - q[2]; return d > 0 && d < 1.5; });
   const steer = (v) => { let x = 0, z = 0; const P = v.P, danger = v.H.find((q) => Math.hypot(P.x - q[0], P.z - q[1]) < q[2] + .4); const near = v.E.find((e) => Math.hypot(e[0] - P.x, e[1] - P.z) < 3);
-    if (danger) { x = P.x - danger[0] || .1; z = P.z - danger[1] || .1; } else if (v.fight) { const f = v.E[0]; if (near) { x = P.x - near[0]; z = P.z - near[1]; } if (f && !v.tg) { x = f[0] - P.x; z = f[1] - P.z; } if (f && f[1] < 3 && P.z > -5) { x = -P.x; z = Math.abs(P.x) > 2 ? 6.5 - P.z : -6; } if (v.boss && P.z < -101) z = 1; }
+    if (n > 1) [x, z] = later(v); else if (danger) { x = P.x - danger[0] || .1; z = P.z - danger[1] || .1; } else if (v.fight) { const f = v.E[0]; if (near) { x = P.x - near[0]; z = P.z - near[1]; } if (f && !v.tg) { x = f[0] - P.x; z = f[1] - P.z; } if (f && f[1] < 3 && P.z > -5) { x = -P.x; z = Math.abs(P.x) > 2 ? 6.5 - P.z : -6; } if (v.boss && P.z < -101) z = 1; }
     else { const g = BEATS[v.beat]?.goal; if (g) { const i = WAY.findIndex((q, i) => i === WAY.length - 1 || q[1] < P.z - 1.2), q = P.z > 4.2 && Math.abs(P.x) > 2.4 && P.z < 6 ? [0, 7] : Math.abs(P.x) > 11 ? [0, P.z > -8 ? -10 : P.z + 2] : WAY[i]; x = q[0] - P.x; z = q[1] - P.z; } }
     const l = Math.hypot(x, z); if (l < .3) return null; x /= l; z /= l; const c = Math.cos(v.yaw), s = Math.sin(v.yaw); return [c * x - s * z, s * x + c * z]; };
   const done = async (name) => { await release(); for (const f of found) ok(false, f); ok(!found.size, 'texts and buttons fit, signs never lie on each other or under the HUD'); const E = [...new Set(p.errs)]; ok(!E.length, 'no console errors', E.join('|').slice(0, 400)); console.log(bad ? bad + ' FAILED' : name + ': all passed', ((Date.now() - T0) / 1000 | 0) + ' s'); await p.close(); process.exit(bad ? 1 : 0); };
-  return { p, w, h, land, ax, ay, ev, ok, note, run, wait, state, snap, walk, release, tap, drag, mid, button, press, best, bagWord, talk, look, steer, done, secs: () => (Date.now() - T0) / 1000 };
+  return { p, w, h, land, ax, ay, ev, ok, note, run, wait, state, snap, walk, release, tap, drag, mid, button, press, best, bagWord, talk, look, steer, ring, done, to: (k) => { n = k; streak.clear(); }, storage: () => ev('Object.fromEntries(Object.entries(localStorage))'), secs: () => (Date.now() - T0) / 1000 };
 }

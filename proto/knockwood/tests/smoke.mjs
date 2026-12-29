@@ -1,10 +1,11 @@
-// Days and nights 1 to 3 from the title to the last card, real touches only.  node tests/smoke.mjs [portrait|land]   (portrait sets out soup, land sets the snare)
-import { drive } from './drive.mjs'; const T = await drive(process.argv[2] === 'land' ? 'land' : 'portrait', 'smoke'), { ev, ok, run, snap, tap, press, state, fits, act, note, land, p } = T, choice = land ? 'snare' : 'soup';
-await run(3); await snap('00_title'); await fits('title'); ok(await press('Play'), 'Play is pressed'); ok((await state()).mode === 'play', 'the game starts');
-const seen = new Set(); let n = 0, reloaded = false, paused = false, lined = false, dragged = false, hung = false;
-const scene = async (name, wait = 0) => { if (seen.has(name)) return; seen.add(name); if (wait) await run(wait); await snap(String(++n).padStart(2, '0') + '_' + name); await fits(name); };
+// All eleven days and nights from the title to the ending and the free days after it, real touches only.  node tests/smoke.mjs [portrait|land] [part]   (no part: all parts, one after the other)
+// Portrait sets out soup, lets the cub in and lets the bell hang (ending B); land sets the snare, rings the cub away and rings for home (ending C).
+import { drive, partsOf } from './drive.mjs'; const shape = process.argv[2] === 'land' ? 'land' : 'portrait', PARTS = [[1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 11]], part = await partsOf('tests/smoke.mjs', shape, PARTS.length), [from, to] = PARTS[part - 1], T = await drive(shape, 'smoke', part), { ev, ok, run, snap, tap, press, state, fits, act, note, land, p } = T, choice = land ? 'snare' : 'soup';
+await run(3); await snap(`${part}00_title`); await fits('title'); ok(await press(part === 1 ? 'Play' : 'Continue, day ' + from), (part === 1 ? 'Play' : 'Continue, day ' + from) + ' is pressed'); const s0 = await state(); ok(s0.mode === 'play' && s0.day === from, 'the game starts at day ' + from);
+const peak = [0, 0], seen = new Set(); let n = 0, reloaded = false, paused = false, lined = false, dragged = false, hung = false;
+const scene = async (name, wait = 0) => { if (seen.has(name)) return; seen.add(name); if (wait) await run(wait); await snap(part + String(++n).padStart(2, '0') + '_' + name); await fits(name); const [tr, dc] = await ev('[__h.G.stats.tris,__h.G.stats.calls]'); if (tr > 330e3 || dc > 85) note(`${name}: ${tr} triangles, ${dc} draw calls (allowed 330000 and 85)`); peak[0] = Math.max(peak[0], tr); peak[1] = Math.max(peak[1], dc); };
 let s, stuck = 0, last = '';
-for (let i = 0; i < 700 && T.secs() < 190; i++) { s = await state(); if (s.end) break;
+for (let i = 0; i < 900 && T.secs() < 112; i++) { s = await state(); if (s.end || s.day > to) break;
   const key = `day${s.day}${s.ph}`; if (!seen.has(key)) { seen.add(key); if (s.ph === 'day') { await run(2); await scene(`card${s.day}`); } else if (s.ph === 'night') await scene(`night${s.day}`, 20); else if (s.ph === 'dusk') await scene(`dusk${s.day}`, 105); continue; }
   if (s.ph === 'day' && /b_|choose/.test(s.id)) await scene(`build${s.day}${s.id === 'choose' ? '_choose' : ''}`);
   if (s.ph === 'night' && /Light it|Sit down|Cut it|Eat|Feed|Hold out|Ring/.test(await ev("[...document.querySelectorAll('.mk.on span')].map(e=>e.textContent).join()"))) await scene('n' + s.day + '_' + (s.marks[0]?.id || '') , 0);
@@ -14,7 +15,9 @@ for (let i = 0; i < 700 && T.secs() < 190; i++) { s = await state(); if (s.end) 
   if (!lined) { const c = await T.mid('#cap.on'); if (c) { lined = true; const u = await T.under(...c), k0 = await ev('__h.S.b.P.length+"/"+__h.mode'); await tap(...c); ok(u === '' && await ev('__h.S.b.P.length+"/"+__h.mode') === k0, 'a tap on a line of talk presses no button', u); } }
   const did = await act(s, { choice, drag: !dragged && s.id === 'b_wall' }); if (did.startsWith('build') && s.id === 'b_wall') dragged = true;
   const now = `${s.day}${s.ph}${s.id}${s.n}`; if (now === last && did !== 'busy') stuck++; else stuck = 0; last = now; if (stuck > 60) { note(`stuck at day ${s.day} ${s.ph} ${s.id}: ${did}`); break; } }
-s = await state(); ok(s.end, 'the game reaches "More days coming"', `day ${s.day} ${s.ph} ${s.id}`); if (s.end) { await p.pg.waitForTimeout(600); await run(45); await scene('end'); }
-ok(await ev('__h.save.days[4]') === 1, 'the finished game is saved'); if (land) ok(hung, 'the snare catches its setter');
-if (s.end) { await press('Title'); ok((await state()).mode === 'title', 'Title goes home'); await press('Choose a day'); await scene('days'); }
-await T.done('smoke');
+s = await state();
+if (to < 11) { ok(s.day === to + 1, `day ${from} to ${to} are played through`, `day ${s.day} ${s.ph} ${s.id}`); ok(await ev(`!!(__h.save.days[${to + 1}]&&__h.save.days[${to + 1}].b)`), `the morning of day ${to + 1} is saved`); await T.handOver(); }
+if (part === 1 && land) ok(hung, 'the snare catches its setter');
+if (to === 11) { ok(s.end, 'the game reaches its ending', `day ${s.day} ${s.ph} ${s.id}`); if (s.end) { await p.pg.waitForTimeout(600); await run(45); await scene('end'); ok(await ev('__h.S.fin') === (land ? 'C' : 'B'), 'it is the ending her choices lead to', await ev('__h.S.fin')); ok(await ev(`!!(__h.save.ends&&__h.save.ends['${land ? 'C' : 'B'}'])`), 'the finished game is saved');
+  await press('Title'); ok((await state()).mode === 'title', 'Title goes home'); await press('Choose a day'); await scene('days'); await press('Back'); ok(await press('Keep building'), 'Keep building is pressed'); await run(40); const q = await state(); ok(q.mode === 'play' && q.day === 12, 'the free days open', 'day ' + q.day); await scene('free'); const k = await ev('__h.S.b.P.length'); let a = await T.mid('.pc[data-k=wall]'); await tap(...a); await run(2); for (const [x, y] of [[.5, .5], [.35, .45], [.65, .5], [.5, .62], [.3, .6]]) { if (await ev('__h.S.b.P.length') > k) break; await tap(T.w * x, T.h * y); await run(12); if (!await ev("document.querySelector('.pc.arm')") && await ev('__h.S.b.P.length') === k) { a = await T.mid('.pc[data-k=wall]'); await tap(...a); } } ok(await ev('__h.S.b.P.length') > k, 'and a wall can be built there'); } }
+console.log('peak', peak.join(' triangles, '), 'draw calls'); await T.done('smoke part ' + part);

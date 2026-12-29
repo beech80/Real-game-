@@ -188,5 +188,14 @@
   "license": "GPL-3.0",
   "author": "Sculta authors",
   "paths": []
+ },
+ {
+  "name": "Bears, cub, root bear, fish and the Neighbour's mantle of roots (made in code)",
+  "source": "Written in-house",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/knockwood/src/beast.js"
+  ]
  }
 ]

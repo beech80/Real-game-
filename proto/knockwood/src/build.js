@@ -7,8 +7,8 @@ export const U = 2.4, H = 2.1;
 export const KINDS = {
   wall: { slot: 'edge', wood: 2, note: 0, solid: 1 }, door: { slot: 'edge', wood: 2, note: 3, solid: 1, pass: 1 }, wind: { slot: 'edge', wood: 2, note: 2, solid: .85 }, post: { slot: 'node', wood: 1, note: 4 }, beam: { slot: 'edge', wood: 1, note: 5, high: 1 },
   roof: { slot: 'over', wood: 2, note: 1 }, hearth: { slot: 'cell', stone: 2, note: -2 }, bed: { slot: 'cell', wood: 1, note: 2 }, lamp: { slot: 'hang', note: 7, tin: 1 }, bell: { slot: 'hang', note: 9, bronze: 1 }, snare: { slot: 'free', rope: 1, note: 6 }, soup: { slot: 'free', note: 4, food: 1 },
-  deck: { slot: 'span', wood: 1, note: 3 }, pile: { slot: 'pile', wood: 1, note: 0 } };
-export const NAMES = { wall: 'Wall', door: 'Door', wind: 'Window', post: 'Post', beam: 'Beam', roof: 'Roof', hearth: 'Hearth', bed: 'Bed', lamp: 'Lamp', bell: 'Bell', snare: 'Snare', soup: 'Soup', deck: 'Deck', pile: 'Pile' };
+  deck: { slot: 'span', wood: 1, note: 3 }, pile: { slot: 'pile', wood: 1, note: 0 }, mast: { slot: 'free', wood: 1, note: 5 }, table: { slot: 'spot', wood: 2, note: 1 }, stool: { slot: 'spot', wood: 1, note: 4 } };
+export const NAMES = { wall: 'Wall', door: 'Door', wind: 'Window', post: 'Post', beam: 'Beam', roof: 'Roof', hearth: 'Hearth', bed: 'Bed', lamp: 'Lamp', bell: 'Bell', snare: 'Snare', soup: 'Soup', deck: 'Deck', pile: 'Pile', mast: 'Lantern', table: 'Table', stool: 'Stool' };
 export const fresh = () => ({ frames: [], P: [], id: 1, ver: 1 });
 export const toW = (f, u, v) => { const c = cos(f.yaw), s = sin(f.yaw); return [f.x + u * c + v * s, f.z - u * s + v * c]; };
 export const toL = (f, x, z) => { const c = cos(f.yaw), s = sin(f.yaw), a = x - f.x, b = z - f.z; return [a * c - b * s, a * s + b * c]; };
@@ -20,7 +20,7 @@ const CE = (b, f, i, j, l, over) => b.P.find((p) => p.f === f && p.i === i && p.
 export const sides = (i, j) => [[i, j, 0], [i, j + 1, 0], [i, j, 1], [i + 1, j, 1]];
 // where a slot is in the world
 export function place(b, p) { const s = KINDS[p.k].slot;
-  if (s === 'span') return { x: BR.x + (p.i + .5) * BR.u, z: BR.z, y: 0, yaw: 0 }; if (s === 'pile') return { x: BR.x + p.i * BR.u, z: BR.z, y: 0, yaw: 0 }; if (s === 'free') return { x: p.x, z: p.z, y: 0, yaw: p.yaw || 0 };
+  if (s === 'span') return { x: BR.x + (p.i + .5) * BR.u, z: BR.z, y: 0, yaw: 0 }; if (s === 'pile') return { x: BR.x + p.i * BR.u, z: BR.z, y: 0, yaw: 0 }; if (s === 'free' || s === 'spot') return { x: p.x, z: p.z, y: 0, yaw: p.yaw || 0 };
   const f = b.frames[p.f]; let u, v, a = 0; if (s === 'edge') { u = (p.i + (p.d ? 0 : .5)) * U; v = (p.j + (p.d ? .5 : 0)) * U; a = p.d ? PI / 2 : 0; } else if (s === 'node') { u = p.i * U; v = p.j * U; } else if (s === 'hang') { u = p.u; v = p.v; a = p.d; } else { u = (p.i + .5) * U; v = (p.j + .5) * U; a = (p.d || 0) * PI / 2; }
   const [x, z] = toW(f, u, v); return { x, z, y: p.l * H, yaw: f.yaw + a }; }
 // how well the sides of a square at a level hold something up: 1 wall or beam, .6 two posts, .25 one post
@@ -32,6 +32,7 @@ function pitch(b, f, i, j, l) { const nb = [CE(b, f, i, j - 1, l, 1), CE(b, f, i
 // ---- the forgiving hand: the best slot near a point, or a new building there.  o: { yaw, limit(x,z), deep(i), free: ids to ignore }
 export function snap(b, k, x, z, o = {}) { const K = KINDS[k], s = K.slot, C = []; const add = (p, d) => { const w = place(b, p), D = d ?? hypot(w.x - x, w.z - z); C.push({ ...p, ...w, D }); };
   if (s === 'span' || s === 'pile') { const t = (x - BR.x) / BR.u, near = abs(z - BR.z) < 4.5; if (!near) return null; const has = (q, i) => b.P.some((p) => p.k === q && p.i === i); if (s === 'span') { for (let i = 0; i < BR.n; i++) if (!has('deck', i) && (i === 0 || has('deck', i - 1))) add({ k, i }, abs(t - i - .5) * .8); } else for (let i = 1; i < BR.n; i++) if (!has('pile', i)) add({ k, i, bad: i > 3 ? 'deep' : 0 }, abs(t - i) * .8 + (i > 3 ? .5 : 0)); }
+  else if (s === 'spot') { const q = (o.spots || {})[k]; if (!q || hypot(q.x - x, q.z - z) > 4 || b.P.some((p) => p.k === k)) return null; return { k, ...q, y: 0, D: 0 }; }
   else if (s === 'free') { const c = { k, x, z, y: 0, yaw: o.yaw || 0, D: 0 }; if (b.P.some((p) => { const w = place(b, p); return hypot(w.x - x, w.z - z) < .9 && KINDS[p.k].slot !== 'over'; })) c.bad = 'full'; return lim(c, o); }
   else b.frames.forEach((f, fi) => { const [u, v] = toL(f, x, z), I = round(u / U), J = round(v / U), ci = floor(u / U), cj = floor(v / U); const mine = b.P.filter((p) => p.f === fi); if (!mine.length) return;
     const touch = (i, j) => mine.some((p) => { const q = KINDS[p.k].slot; return q === 'edge' ? (p.d ? p.i === i && (p.j === j || p.j + 1 === j) : p.j === j && (p.i === i || p.i + 1 === i)) : q === 'node' ? p.i === i && p.j === j : (p.i === i || p.i + 1 === i) && (p.j === j || p.j + 1 === j); });
@@ -46,7 +47,7 @@ export function snap(b, k, x, z, o = {}) { const K = KINDS[k], s = K.slot, C = [
   if (!c && (k === 'wall' || k === 'door' || k === 'wind' || k === 'post' || k === 'hearth' || k === 'bed')) { const yaw = o.yaw || 0, f = { x: 0, z: 0, yaw }, m = s === 'edge' ? [.5 * U, 0] : s === 'node' ? [0, 0] : [.5 * U, .5 * U], [wx, wz] = toW(f, ...m); c = { k, f: -1, i: 0, j: 0, d: 0, l: 0, x, z, y: 0, yaw, nf: { x: x - wx, z: z - wz, yaw }, D: 0 }; }
   if (!c && (s === 'over' || s === 'hang' || K.high)) return { k, x, z, y: s === 'over' ? H : 1.2, yaw: o.yaw || 0, bad: s === 'over' ? 'air' : 'hang' }; return c && lim(c, o); }
 const lim = (c, o) => { if (!c.bad && o.limit && c.k !== 'deck' && c.k !== 'pile') { const r = o.limit(c.x, c.z); if (r) c.bad = r; } return c; };
-export function put(b, c) { const p = { id: b.id++, k: c.k, f: c.f, i: c.i, j: c.j, d: c.d, l: c.l }; if (c.swap) b.P = b.P.filter((q) => q.id !== c.swap); if (c.on) Object.assign(p, { on: c.on, u: c.u, v: c.v }); if (KINDS[c.k].slot === 'free') Object.assign(p, { x: c.x, z: c.z, yaw: c.yaw }); if (c.f === -1) { b.frames.push(c.nf); p.f = b.frames.length - 1; } b.P.push(p); b.ver++; if (p.k === 'roof') repitch(b, p); return p; }
+export function put(b, c) { const p = { id: b.id++, k: c.k, f: c.f, i: c.i, j: c.j, d: c.d, l: c.l }; if (c.swap) b.P = b.P.filter((q) => q.id !== c.swap); if (c.on) Object.assign(p, { on: c.on, u: c.u, v: c.v }); if (/free|spot/.test(KINDS[c.k].slot)) Object.assign(p, { x: c.x, z: c.z, yaw: c.yaw }); if (c.f === -1) { b.frames.push(c.nf); p.f = b.frames.length - 1; } b.P.push(p); b.ver++; if (p.k === 'roof') repitch(b, p); return p; }
 const repitch = (b, p) => { for (const q of b.P) if (q !== p && q.k === 'roof' && q.f === p.f && q.l === p.l && abs(q.i - p.i) + abs(q.j - p.j) === 1) q.d = pitch(b, q.f, q.i, q.j, q.l); };
 export function drop(b, id) { b.P = b.P.filter((p) => p.id !== id && p.on !== id); b.ver++; }
 export const clone = (b) => JSON.parse(JSON.stringify(b));
@@ -58,7 +59,7 @@ export function load(b, snow = 0) { const R = new Map(), carry = new Map(); cons
   span(b, R); for (const r of R.values()) r.sag = r.s < .5 ? r.s * .03 : .015 + (min(r.s, 1.7) - .5) * .30; return R; }
 const end = (b, p, e) => { const i = p.i + (p.d ? 0 : e), j = p.j + (p.d ? e : 0); return b.P.some((q) => q !== p && q.f === p.f && q.l === p.l && KINDS[q.k].slot === 'edge' && !KINDS[q.k].high && (q.d ? q.i === i && (q.j === j || q.j + 1 === j) : q.j === j && (q.i === i || q.i + 1 === i))); };
 // the bridge: how far is it from this deck to the nearest thing that holds it, on both sides
-function span(b, R) { const D = b.P.filter((p) => p.k === 'deck'); if (!D.length) return; const has = new Set(D.map((p) => p.i)), pl = new Set(b.P.filter((p) => p.k === 'pile').map((p) => p.i)), far = b.far || 99; for (const p of D) { let a = p.i, c = p.i + 1; const held = (n) => n === 0 || pl.has(n) || n >= far; while (!held(a) && has.has(a - 1)) a--; while (!held(c) && has.has(c)) c++; const L = c - a, both = held(a) && held(c), s = both ? [0, .16, .62, 1.05, 1.5][min(L, 4)] : held(a) ? [0, .55, 1.12, 2, 2][min(L, 4)] : 2; R.set(p.id, { s, falls: s > 1.7, end: both ? 0 : 1, a, c, L }); } }
+function span(b, R) { const D = b.P.filter((p) => p.k === 'deck'); if (!D.length) return; const has = new Set(D.map((p) => p.i)), pl = new Set(b.P.filter((p) => p.k === 'pile').map((p) => p.i)), far = b.far || 99; for (const p of D) { let a = p.i, c = p.i + 1; const held = (n) => n === 0 || pl.has(n) || n >= far; while (!held(a) && has.has(a - 1)) a--; while (!held(c) && has.has(c)) c++; const L = c - a, both = held(a) && held(c), s = both ? [0, .16, .62, 1.05, 1.5][min(L, 4)] : held(a) || held(c) ? [0, .55, 1.12, 2, 2][min(L, 4)] : 2; R.set(p.id, { s, falls: s > 1.7, end: both ? 0 : 1, a, c, L }); } }
 // how far the walking surface of the bridge has dropped at a place along it
 export function sagAt(b, x) { const t = (x - BR.x) / BR.u, R = load(b); for (const p of b.P) if (p.k === 'deck' && t >= p.i && t <= p.i + 1) { const r = R.get(p.id), u = (t - r.a) / r.L; return r.end ? -.42 * r.s * u * u : -.34 * r.s * (r.L > 1 ? 1 : .2) * 4 * u * (1 - u); } return 0; }
 // ---- shelter. Lines that stop wind and feet: [x0, z0, x1, z1, solid, pass]
@@ -72,7 +73,7 @@ export function home(b) { let best = null; const seen = new Set(); for (const p 
 const openSide = (w) => { for (const s of [1, 0, 3, 2]) if (!w[s] && w[s ^ 1]) return s; const o = w.findIndex((q) => !q); return max(o, 0); };
 // ---- a good next piece (the ghost outline on Easy)
 export function suggest(b, k, o = {}) { const h = home(b), hm = o.home || { x: -6.2, z: -1.5, yaw: .35 }; const mk = (c) => { const w = place(b, c); return { ...c, ...w }; };
-  if (k === 'pile' || k === 'deck') { const D = b.P.filter((p) => p.k === 'deck').length, has = (i) => b.P.some((p) => p.k === 'pile' && p.i === i); if (k === 'deck') return D < 4 && (D < 2 || has(D - 1)) ? mk({ k, i: D }) : null; for (let i = 1; i <= min(3, D); i++) if (!has(i)) return mk({ k, i }); return null; }
+  if (k === 'pile' || k === 'deck') { const D = b.P.filter((p) => p.k === 'deck' && !p.root).length, has = (i) => b.P.some((p) => p.k === 'pile' && p.i === i); if (k === 'deck') return D < 4 && (D < 2 || has(D - 1)) ? mk({ k, i: D }) : null; for (let i = 1; i <= min(3, D); i++) if (!has(i)) return mk({ k, i }); return null; }
   if (k === 'soup' || k === 'snare') { if (b.P.some((p) => p.k === k)) return null; if (!h) return null; const [x, z] = toW(b.frames[h.f], (h.i + .5 + h.open[0] * 2.05 + (k === 'soup' ? .8 : -.8) * abs(h.open[1])) * U, (h.j + .5 + h.open[1] * 2.05 + (k === 'soup' ? .8 : -.8) * abs(h.open[0])) * U); return { k, x, z, y: 0, yaw: h.yaw }; }
   if (!h) { if (k !== 'wall' && k !== 'post') return null; return { ...snap(b, k, hm.x, hm.z, { yaw: hm.yaw }) }; }
   const f = h.f, S = sides(h.i, h.j);
@@ -84,7 +85,7 @@ export function suggest(b, k, o = {}) { const h = home(b), hm = o.home || { x: -
   if (k === 'lamp' || k === 'bell') { if (b.P.some((p) => p.k === k)) return null; const n = h.w.findIndex(Boolean); if (n < 0) return null; const w = place(b, h.w[n]), t = 1.2; return snap(b, k, w.x + (w.x - h.x) * t, w.z + (w.z - h.z) * t); }
   return null; }
 // ---- the forest's answer: the same pieces across the stones, in mirror image
-export function answer(b) { return b.P.filter((p) => !/deck|pile/.test(p.k)).map((p) => { const w = place(b, p); return { k: p.k, x: -w.x, z: w.z, y: w.y, yaw: -w.yaw, n: p.id }; }); }
+export function answer(b) { return b.P.filter((p) => !/deck|pile|mast|table|stool/.test(p.k)).map((p) => { const w = place(b, p); return { k: p.k, x: -w.x, z: w.z, y: w.y, yaw: -w.yaw, n: p.id }; }); }
 // the same floor plan, three times the size, wrapped round the house: wall for wall, gap for gap
 export function maze(b, scale = 3) { const h = home(b), o = []; if (!h) return o; const n = b.P.filter((p) => KINDS[p.k].solid).length, S = n >= 5 ? [scale, scale + 2] : [scale]; S.forEach((sc, r) => { h.w.forEach((w, s) => { if (!w) return; const side = r ? s ^ 1 : s, [i, j, d] = sides(0, 0)[side]; for (let q = 0; q < sc; q++) { const u = (i * sc - sc / 2 + (d ? 0 : q + .5)) * U, v = (j * sc - sc / 2 + (d ? q + .5 : 0)) * U; const c = cos(h.yaw), t = sin(h.yaw); if (w.k !== 'wall' && q === (sc >> 1)) continue; const ox = h.open[0] * 1.1, oz = h.open[1] * 1.1; const uu = u + ox * U * .55, vv = v + oz * U * .55; o.push({ k: 'wall', x: h.x + uu * c + vv * t, z: h.z - uu * t + vv * c, y: 0, yaw: h.yaw + (d ? PI / 2 : 0), n: o.length }); } }); }); return o; }
 export const segs = (A) => A.filter((p) => KINDS[p.k].solid && !p.y).map((p) => { const a = U / 2 * cos(p.yaw), c = -U / 2 * sin(p.yaw); return [p.x - a, p.z - c, p.x + a, p.z + c, KINDS[p.k].solid, KINDS[p.k].pass || 0]; });

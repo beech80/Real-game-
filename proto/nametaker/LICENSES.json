@@ -192,5 +192,124 @@
   "license": "GPL-3.0",
   "author": "Sculta authors",
   "paths": []
+ },
+ {
+  "name": "blue_plaster_weathered",
+  "source": "https://polyhaven.com/a/blue_plaster_weathered",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/2/assets/l0_a.jpg",
+   "proto/nametaker/places/2/assets/l0_b.jpg"
+  ]
+ },
+ {
+  "name": "rounded_square_tiled_wall",
+  "source": "https://polyhaven.com/a/rounded_square_tiled_wall",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/2/assets/l1_a.jpg",
+   "proto/nametaker/places/2/assets/l1_b.jpg"
+  ]
+ },
+ {
+  "name": "marble_01",
+  "source": "https://polyhaven.com/a/marble_01",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/2/assets/l2_a.jpg",
+   "proto/nametaker/places/2/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "qwantani_late_afternoon_puresky",
+  "source": "https://polyhaven.com/a/qwantani_late_afternoon_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/2/assets/sky_gold.jpg"
+  ]
+ },
+ {
+  "name": "red_plaster_weathered",
+  "source": "https://polyhaven.com/a/red_plaster_weathered",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/3/assets/l0_a.jpg",
+   "proto/nametaker/places/3/assets/l0_b.jpg"
+  ]
+ },
+ {
+  "name": "wood_shutter",
+  "source": "https://polyhaven.com/a/wood_shutter",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/3/assets/l1_a.jpg",
+   "proto/nametaker/places/3/assets/l1_b.jpg"
+  ]
+ },
+ {
+  "name": "roof_slates_03",
+  "source": "https://polyhaven.com/a/roof_slates_03",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/3/assets/l2_a.jpg",
+   "proto/nametaker/places/3/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "stone_tile_wall",
+  "source": "https://polyhaven.com/a/stone_tile_wall",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/3/assets/l3_a.jpg",
+   "proto/nametaker/places/3/assets/l3_b.jpg",
+   "proto/nametaker/places/4/assets/l2_a.jpg",
+   "proto/nametaker/places/4/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "qwantani_dusk_1_puresky",
+  "source": "https://polyhaven.com/a/qwantani_dusk_1_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/3/assets/sky_dusk.jpg"
+  ]
+ },
+ {
+  "name": "painted_plaster_wall",
+  "source": "https://polyhaven.com/a/painted_plaster_wall",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/4/assets/l0_a.jpg",
+   "proto/nametaker/places/4/assets/l0_b.jpg"
+  ]
+ },
+ {
+  "name": "floor_tiles_06",
+  "source": "https://polyhaven.com/a/floor_tiles_06",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/4/assets/l1_a.jpg",
+   "proto/nametaker/places/4/assets/l1_b.jpg"
+  ]
+ },
+ {
+  "name": "kloofendal_overcast_puresky",
+  "source": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/nametaker/places/4/assets/sky_storm.jpg"
+  ]
  }
 ]

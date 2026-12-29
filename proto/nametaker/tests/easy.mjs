@@ -1,6 +1,8 @@
-// The easy bar: a new player who only does what the screen asks gets through the opening and the first quest, and one who stops is told what to do. Then every control, by thumb.  node tests/easy.mjs [portrait|land]
-import { drive } from './drive.mjs';
-const T = await drive(process.argv[2] === 'land' ? 'land' : 'portrait', 'easy'), { p, w, h, ev, ok, note, run, state, snap, walk, release, tap, drag, mid, press, best, bagWord, talk, look, wait, ax, ay } = T;
+// The easy bar: a new player who only does what the screen asks gets through the opening and the first quest, and one who stops is told what to do. Then every control, by thumb.  node tests/easy.mjs [portrait|land] [part]
+// Part 1 is district 1 and every control. Parts 2 and up: somebody who arrives in that district and only follows the gold mark and the short lines gets past its new idea.
+import { drive, parts } from './drive.mjs'; import { DIST } from '../src/all.js';
+const part = +await parts('tests/easy.mjs', Object.keys(DIST)), T = await drive(process.argv[2] === 'land' ? 'land' : 'portrait', 'easy', part), { p, w, h, ev, ok, note, run, state, snap, walk, release, tap, drag, mid, press, best, bagWord, talk, look, wait, ax, ay } = T;
+if (part > 1) await arrive(part);
 ok(await ev('__h.save.easy') === true, 'Easy is the default'); await run(3); await press('Begin'); ok((await state()).mode === 'play', 'one tap starts');
 let v, idled = false, seen = new Set(), threw = false;
 for (let i = 0; i < 1200 && T.secs() < 60; i++) { v = await state(); if (v.soup) break;
@@ -46,3 +48,9 @@ for (const [where, px, pz, list] of [['in a knot', 0, -10, [[0, -17], [.3, -17.5
 // pause, settings, my words, while walking
 await clean(); await walk(0, -1); await tap(...await mid('#pause')); await release(); ok((await ev('__h.state')) === 'pause', 'pause opens while walking'); await look('pause'); await press('Settings'); await look('settings'); await snap('4_settings'); await press('Back'); await press('My words'); await look('words'); await press('Back'); await press('Go on'); ok((await ev('__h.state')) === 'play', 'and Go on goes on');
 await T.done('easy');
+
+async function arrive(n) { const D = DIST[n], B = D.BEATS, stop = B.findIndex((b) => b.id === D.easyTo), seen = new Set(); await run(3); await ev(`__h.begin({slots:{gun:['GIANT'],coat:['FROZEN'],boots:['BOUNCING']},cap:{gun:2,coat:1,boots:1},bag:[],lvl:3,taken:${5 + 8 * n},picks:0,little:[],vars:{},max:6,beat:0},${n})`); for (let i = 0; i < 300 && await ev('__h.state') === 'load'; i++) await wait(100); let v, hop = 0;
+  for (let i = 0; i < 1500 && T.secs() < 100; i++) { v = await state(); if (v.beat >= stop) break; if (v.say) { await run(10); await talk(); continue; } if (v.mode === 'tray') { await release(); await best(); await run(2); continue; } if (v.mode === 'grow') { await release(); await best(); await run(2); continue; } if (v.mode !== 'play') { await run(10); continue; } if (v.hint && !seen.has(v.hint)) { seen.add(v.hint); ok(v.hint.length < 52, 'a short line: ' + v.hint); await look('hint'); }
+    if (v.mk) { const dx = (v.mk[0] - w / 2) / (w / 2), x = Math.max(-1, Math.min(1, dx)), y = -Math.sqrt(1 - x * x * .8), l = Math.hypot(x, y); await walk(x / l, y / l); } else await release();
+    if (/Hop/i.test(v.hint) && T.ring(v)) { await tap(...await mid('#hop')); hop++; } await run(6); if (i % 4 === 0) await look('arrive'); }
+  await release(); await snap('d' + n); ok(v.beat >= stop, `doing only what the screen asks gets past what is new in ${D.name} (scene ${D.easyTo})`, `scene ${B[v.beat]?.id} at ${v.P.x.toFixed(1)},${v.P.z.toFixed(1)}, "${v.hint}" mk=${v.mk}`); await T.done('easy ' + n); }
