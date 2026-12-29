@@ -6,7 +6,8 @@
   "author": "Poly Haven contributors",
   "paths": [
    "assets/",
-   "assets.json"
+   "assets.json",
+   "dist/tex/"
   ]
  },
  {
@@ -15,7 +16,10 @@
   "license": "Original work, REAL Studio",
   "author": "Claude (Sol) for REAL Studio",
   "paths": [
-   "tools/"
+   "tools/",
+   "models/",
+   "gen/",
+   "dist/models.json"
   ]
  },
  {
@@ -24,7 +28,8 @@
   "license": "Original work, REAL Studio",
   "author": "Claude (Sol) for REAL Studio",
   "paths": [
-   "src/"
+   "src/",
+   "index.html"
   ]
  },
  {
