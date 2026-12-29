@@ -1,0 +1,18 @@
+// One light idea for every place. Day comes into the cave from both ends of one long shaft: whichever way is down, one end shines on your floor.
+import { T } from '../../kit/src/gfx.js'; import { HOLE } from './world.js';
+const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), { exp, min, max } = Math;
+// a: the end above, b: the end below (sun colour). sky: cool fill from the open end. warm: light thrown back by lit rock. base: light from everywhere. fog, open: the air far off and towards the opening. d: how thick the air is
+export const LIGHT = {
+  step: { a: [4.6, 3.9, 2.7], b: [4.4, 3.7, 2.7], sky: [.20, .30, .40], warm: [.17, .13, .08], base: [.30, .36, .42], fog: [.13, .20, .27], open: [.95, .92, .80], d: .0135 }, // early sun on the last safe step
+  drop: { a: [4.4, 4.1, 3.4], b: [4.9, 3.6, 2.1], sky: [.22, .31, .38], warm: [.18, .13, .07], base: [.30, .37, .41], fog: [.15, .22, .28], open: [1.0, .95, .78], d: .0125 }, // noon above, gold below
+  river: { a: [4.8, 3.8, 2.4], b: [4.3, 3.9, 3.1], sky: [.18, .30, .42], warm: [.20, .14, .08], base: [.29, .36, .43], fog: [.12, .21, .29], open: [1.05, .92, .72], d: .014 }, // sun behind the water
+  boat: { a: [5.2, 3.5, 1.9], b: [4.9, 3.5, 2.1], sky: [.17, .27, .44], warm: [.21, .13, .07], base: [.28, .34, .45], fog: [.13, .19, .30], open: [1.2, .86, .56], d: .0135 }, // late gold, blue shade
+  hold: { a: [4.9, 3.4, 2.3], b: [4.6, 3.3, 2.4], sky: [.20, .27, .42], warm: [.20, .13, .09], base: [.31, .34, .44], fog: [.17, .20, .30], open: [1.15, .84, .66], d: .013 } }; // the last hour, before the camp fire
+export class Light { constructor(G, U) { this.G = G; this.U = U; this.dir = HOLE.clone(); this.k = 1; this.n = V(); this.c = null; this.o = V(); this.sh = Array.from({ length: 9 }, () => [0, 0, 0]); this.pool = V(); this.first = true; this.want = V(); }
+  // up: the floor's own up. p: where the two of them are
+  update(id, up, p, dt, SK) { this.want ||= V(); const G = this.G, L = LIGHT[id] || LIGHT.step, s = HOLE.dot(up) >= 0 ? 1 : -1, want = this.n.copy(HOLE).multiplyScalar(s); if (this.first) { this.first = false; this.dir.copy(want); this.k = 1; this.c = null; this.pool.copy(p); }
+    if (this.dir.dot(want) < 0) { this.k -= dt * 2.6; if (this.k <= 0) { this.k = 0; this.dir.copy(want); } } else this.k = min(1, this.k + dt * 1.5); this.want.copy(want); this.s = this.dir.dot(HOLE) > 0 ? 1 : -1;
+    const w = 1 - exp(-dt * 3), t = { sun: this.s > 0 ? L.a : L.b, sky: L.sky, warm: L.warm, base: L.base, fog: L.fog, open: L.open }; if (!this.c) { this.c = {}; for (const k in t) this.c[k] = [...t[k]]; this.c.d = L.d; } for (const k in t) for (let i = 0; i < 3; i++) this.c[k][i] += (t[k][i] - this.c[k][i]) * (k === 'sun' && this.k < .05 ? 1 : w); this.c.d += (L.d - this.c.d) * w; const c = this.c; this.pool.lerp(p, 1 - exp(-dt * 9));
+    SK.skies.cave.sh = this.sh; const d = this.dir; for (let i = 0; i < 3; i++) { const a = c.base[i] + (c.sky[i] + c.warm[i]) * .5, b = (c.sky[i] - c.warm[i]) * .5; this.sh[0][i] = a * .72 / .282095; this.sh[1][i] = b * d.y / .488603; this.sh[2][i] = b * d.z / .488603; this.sh[3][i] = b * d.x / .488603; }
+    const e = this.k * this.k * (3 - 2 * this.k) * .80; G.setSky('cave', { sun: [d.x, d.y, d.z], sunCol: c.sun.map((x) => x * e), tint: [1, 1, 1, 1] }, 'day', {}, 0); const U = this.U; for (let i = 0; i < 9; i++) G.U.uSH.value[i].set(...this.sh[i]); G.U.uSkyTint.value.set(.82, .95, 1.1, .9); U.uHole.value.copy(HOLE); U.uFog.value.set(...c.fog, c.d); U.uFog2.value.set(...c.open, this.s); U.uPool.value.set(this.pool.x + up.x * .8, this.pool.y + up.y * .8, this.pool.z + up.z * .8, 2.9); }
+}

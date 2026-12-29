@@ -1,0 +1,1 @@
+import base from '../../models.config.mjs'; export default { mats: base.mats, emissive: base.emissive, files: { frost: { edge: 5, ao: 3, bevel: .04, edges: { lantern: 2, icicle: 2 } } }, organic: {}, lod: { houseA: .13, houseB: .15, houseC: .14, spire: .2, lantern: .2, icicle: .2 } };

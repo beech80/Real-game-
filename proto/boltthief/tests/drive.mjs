@@ -1,6 +1,6 @@
 // Shared by the browser tests: real thumbs on the real page. Game state is only READ to decide where to touch (tests that set a scene up say so). Frames are run by hand.
 // FONTS=<dir with node_modules/@fontsource/...> loads the two real fonts (the harness blocks Google Fonts, so without it a wider fallback is measured).
-import { open } from '../../kit/tests/page.mjs'; import { dirname, join } from 'node:path'; import { readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
+import { open } from '../../kit/tests/page.mjs'; import { dirname, join } from 'node:path'; import { existsSync, readFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
 export const D = join(dirname(fileURLToPath(import.meta.url)), '..');
 // what does not fit, what is covered, what lies on what: worked out from the letters themselves
 const LOOK = `(()=>{const o=[],W=innerWidth,H=innerHeight,q=(s)=>document.querySelector(s);
@@ -20,6 +20,8 @@ const LOOK = `(()=>{const o=[],W=innerWidth,H=innerHeight,q=(s)=>document.queryS
  T.forEach((a,i)=>{for(const b of T.slice(i+1))if(a.own!==b.own&&cross(a,b))o.push('text on text: '+a.t+' / '+b.t);
   for(const s of ['#pow','#pause','#map','#slots span.on','#skip']){for(const el of document.querySelectorAll(s)){if(!live(el)||el.contains(a.e))continue;const r=el.getBoundingClientRect();if(cross(a,{x0:r.left,x1:r.right,y0:r.top,y1:r.bottom}))o.push('text on '+s+': '+a.t)}}});
  return[...new Set(o)]})()`;
+// the kit's own build knows nothing of the later races: put their files next to it when they are missing
+if (!existsSync(join(D, 'dist/models_2.json'))) await (await import('../tools/pack.mjs')).pack(true);
 export async function drive(shape, tag) {
   const land = shape === 'land', [w, h] = land ? [844, 390] : [390, 844], p = await open(D, { w, h }), ev = (s) => p.pg.evaluate(s); let bad = 0; const T0 = Date.now(), found = new Set();
   const fonts = async () => { if (!process.env.FONTS) return; const f = (fam, pkg, n) => `@font-face{font-family:"${fam}";font-weight:${n};src:url(data:font/woff2;base64,${readFileSync(join(process.env.FONTS, 'node_modules/@fontsource', pkg, `files/${pkg}-latin-${n}-normal.woff2`)).toString('base64')})}`; await p.pg.addStyleTag({ content: [600, 800, 900].map((n) => f('Big Shoulders Display', 'big-shoulders-display', n)).join('') + [500, 600, 700].map((n) => f('Barlow Semi Condensed', 'barlow-semi-condensed', n)).join('') }); await ev('Promise.all([...document.fonts].map(f=>f.load())).then(()=>__h.fitTitle())'); };

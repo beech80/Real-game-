@@ -1,7 +1,7 @@
 // Thumbs only, from the title to "More races coming", with reloads. A picture of every scene.  node tests/smoke.mjs [portrait|land]
 // The long middle of the race is driven by the page's own helper (__h.run with a driver); everything before and after is real touches.
-import { drive } from './drive.mjs';
-const T = await drive(process.argv[2] === 'land' ? 'land' : 'portrait', 'smoke'), { p, w, h, ev, ok, run, wait, state, snap, look, steer, release, tap, mid, press, talk, until, reload, done } = T;
+import { join } from 'node:path'; import { drive, D } from './drive.mjs';
+const T = await drive(process.argv[2] === 'land' ? 'land' : 'portrait', 'smoke'), { p, w, h, land, ev, ok, run, wait, state, snap, look, steer, release, tap, mid, press, talk, until, reload, done } = T;
 await run(30); await wait(900); await snap('00_title'); await look('title');
 await press('#set'); await look('settings'); await snap('01_settings'); await press('#sback'); ok((await state()) === 'title', 'Settings and Back');
 await press('#go'); ok(await until('story'), 'one tap on Race starts'); await run(40); ok(await talk('02_story') >= 5, 'the story is tapped through'); ok(await until('run'), 'and the race begins');
@@ -28,4 +28,13 @@ ok((await state()) === 'give', '"Give one back?" is asked', `place ${place}, par
 if ((await state()) === 'give') { await run(60); await look('give'); await snap('10_give'); await press('#gl button'); await run(30); ok(await talk('11_thanks') >= 1, 'the one who got it answers'); }
 ok(await until('more'), '"More races coming" is up'); await run(60); await look('more'); await snap('12_more');
 const kept = await ev('JSON.stringify([__h.save.races,__h.save.friends,__h.save.taught])'); await reload(); ok(await ev('JSON.stringify([__h.save.races,__h.save.friends,__h.save.taught])') === kept, 'the save survives a reload', kept); await wait(900); ok(await ev(`document.getElementById('go').textContent`) === 'Race again', 'the title offers Race again'); await look('title again');
+// every later road: from the title by thumb, its story, its start, each of its short cuts (SET UP: placed on it, wearing the part), its end, and on to the next one
+const LAST = await ev('__h.LAST');
+for (let n = 2; n <= LAST; n++) {
+  await press(n === 2 ? '#on' : '#onward'); for (let i = 0; i < 40 && await state() !== 'story'; i++) { await wait(150); await run(3); } ok(await ev('__h.RACE.n') === n && await state() === 'story', `road ${n} loads and starts with its story`); await run(40); ok(await talk(`2${n}_story`) >= 3, 'its story is tapped through'); ok(await until('run'), 'and it begins'); await run(150); await wait(500); await look(`road ${n}`); await snap(`3${n}a_start`);
+  const most = [0, 0], cuts = await ev('__h.cuts.map((r)=>[r.id,r.part])'); ok(cuts.length >= 3, `road ${n} has three or more hidden roads`, cuts.map((c) => c.join(':')).join(' '));
+  for (const [i, [id, part]] of cuts.entries()) { await ev(`(()=>{const h=__h,r=h.cuts[${i}];h.at(r.s0-70,{wear:[${JSON.stringify(part)}],teach:0});h.S.cars.forEach((c,j)=>{if(j)c.d+=300});h.S.me.x=(r.side||1)*3.5})()`); await run(20); await wait(300); await look(`before ${id}`); let on = false; for (let k = 0; k < 30 && !(on = await ev('!!__h.S.me.r')); k++) await ev('(__h.run(10,2),0)'); ok(on, `road ${n}: ${part} opens ${id}`); await ev('(__h.run(75,2),0)'); await look(id); await snap(`3${n}b_${id}`); const s = await ev('[__h.G.stats.tris,__h.G.stats.calls]'); s.forEach((v, j) => { most[j] = Math.max(most[j], v); }); let k = 0; while (await ev('!!__h.S.me.r') && k++ < 60) await ev('(__h.run(20,2),0)'); ok(k < 60 && await ev('!__h.S.me.lostT'), `and it comes back to the road`); }
+  await ev(`__h.at(40,{wear:['JET','PLOUGH']})`); for (let k = 0; k < 12; k++) { await ev(`(__h.run(170,2),__h.snap())`); const s = await ev('[__h.G.stats.tris,__h.G.stats.calls]'); s.forEach((v, j) => { most[j] = Math.max(most[j], v); }); if (k % 4 === 2) { await wait(100); await p.shot(join(D, `tests/out/smoke_${land ? 'land' : 'portrait'}_3${n}c_${k}.png`)); await look(`road ${n} at ${k}`); } } ok(most[0] < 330000 && most[1] < 85, 'under 330k triangles and 85 calls', most.join(' '));
+  let q = 0; while (await state() === 'run' && q++ < 60) await ev('(__h.run(600,2),__h.run(0),0)'); ok(await until('res'), 'its results come up', `place ${await ev('__h.S.place')}`); await wait(500); await run(60); await look(`results ${n}`); await snap(`3${n}d_results`); await press('#next'); if (await state() === 'give') { await run(40); await look(`give ${n}`); await press('#gl .q'); await run(30); await talk(`4${n}_keep`); } ok(await until('more'), 'and All roads is up'); await run(40); await look(`more ${n}`); if (n === LAST) await snap(`3${n}e_more`);
+}
 await done('smoke');

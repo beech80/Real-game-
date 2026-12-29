@@ -1,0 +1,1 @@
+import base from '../../models.config.mjs'; export default { mats: base.mats, emissive: base.emissive, files: { sea: { edge: 3, ao: 2, bevel: .05 } }, lod: { light: .4, buoy: .3, pylon: .35, barge: .4 } };

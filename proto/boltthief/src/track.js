@@ -1,34 +1,34 @@
 // The road: pure geometry, no three.js, shared by the rules, the tests, the scenery builder and the picture. Game axes: x east, y up, z south (north is -z).
-import { clamp, lerp } from '../../kit/src/vec.js';
+import { clamp, lerp } from '../../kit/src/vec.js'; import { RACES } from './races.js';
 export const DS = 2, sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-// [east, north, height, half width]
-const LOOP = [[0, 0, 0, 9.5], [0, 90, 0, 9.5], [2, 190, 1, 9], [26, 300, 4, 8.5], [98, 385, 9, 8], [205, 412, 11, 7.5], [306, 396, 6, 6.6], [396, 418, 2, 6.6], [470, 446, 8, 7.4], [540, 446, 17, 9], [598, 474, 18, 8.6], [624, 545, 14, 8.4], [652, 612, 10, 8.4], [716, 634, 9, 8.4], [772, 602, 11, 8.4], [796, 530, 15, 8.4], [824, 464, 17, 8.6], [886, 436, 15, 9], [966, 430, 14, 9], [1046, 392, 16, 8.4], [1088, 312, 20, 8.2], [1084, 222, 21, 8.2], [1036, 150, 18, 8.4], [956, 116, 14, 8.4], [872, 106, 10, 8], [780, 112, 7, 8], [690, 106, 6, 8.4], [618, 72, 7, 8.6], [576, 2, 9, 8.6], [512, -52, 9, 8.6], [432, -46, 8, 8.6], [366, 0, 6, 8.8], [290, 34, 4, 9], [212, 16, 3, 9.2], [150, -40, 2, 9.4], [84, -92, 1, 9.6], [20, -82, 0, 9.6]];
 const cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
 function bake(P, closed) { const n = P.length, raw = [], g = (i) => closed ? P[(i + n) % n] : P[clamp(i, 0, n - 1)]; for (let i = 0; i < (closed ? n : n - 1); i++) for (let k = 0; k < 40; k++) { const t = k / 40; raw.push([0, 1, 2, 3].map((c) => cr(g(i - 1)[c], g(i)[c], g(i + 1)[c], g(i + 2)[c], t))); } raw.push(closed ? raw[0] : P[n - 1]);
   const L = [0]; for (let i = 1; i < raw.length; i++) L.push(L[i - 1] + Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1], raw[i][2] - raw[i - 1][2])); const len = L[L.length - 1], N = Math.round(len / DS), st = len / N, X = [], Y = [], Z = [], W = []; let j = 0; for (let i = 0; i <= N; i++) { const s = Math.min(len, i * st); while (j < L.length - 2 && L[j + 1] < s) j++; const t = (s - L[j]) / (L[j + 1] - L[j] || 1), q = (c) => lerp(raw[j][c], raw[j + 1][c], t); X.push(q(0)); Z.push(-q(1)); Y.push(q(2)); W.push(q(3)); }
   if (closed) { X.pop(); Y.pop(); Z.pop(); W.pop(); } const M = X.length, at = (i) => closed ? (i + M) % M : clamp(i, 0, M - 1), H = [], K = []; for (let i = 0; i < M; i++) { const a = at(i - 1), b = at(i + 1); H.push(Math.atan2(X[b] - X[a], -(Z[b] - Z[a]))); } // heading: 0 north, + to the right
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)); for (let i = 0; i < M; i++) K.push(wrap(H[at(i + 2)] - H[at(i - 2)]) / (4 * st)); const blur = (A, r) => A.map((_, i) => { let s = 0, w = 0; for (let k = -r; k <= r; k++) { const q = r + 1 - Math.abs(k); s += A[at(i + k)] * q; w += q; } return s / w; }); return { X, Y: blur(Y, 5), Z, W, H, K: blur(K, 5), n: M, st, len, closed }; }
-export const ROAD = bake(LOOP, true); export const LEN = ROAD.len;
+// Everything about the road you are on. setRace(n) fills these in; every file that imports them sees the new road at once.
+export let RACE = null, ROAD = null, LEN = 1, CUTS = [], TUNNEL = null, FORD = null, ARCH = -1, START = 0;
 // Short cuts. from/to: metres along the lap; side: where the gate is (-1 left, 1 right). up: road | air | wall | ceil
 export const near = (x, n) => { let b = 0, d = 1e9; for (let i = 0; i < ROAD.n; i++) { const q = (ROAD.X[i] - x) ** 2 + (ROAD.Z[i] + n) ** 2; if (q < d) { d = q; b = i; } } return b * ROAD.st; };
-const cut = (id, part, side, up, A, mid, B, w, fast) => { const s0 = near(...A), s1 = near(...B), P = (s, x, dy = 0) => { const f = frame(null, s, x); return [f.p[0], -f.p[2], f.p[1] + dy, w]; }, sd = side * 5; const pts = [P(s0 - 24, sd * .8), P(s0, sd), ...mid.map((m) => [...m, w]), P(s1, sd * .4), P(s1 + 24, 0)]; return { id, part, side, up, w, fast, s0, s1, P: bake(pts, false) }; };
+const cut = (id, part, side, up, A, mid, B, w, fast, o = {}) => { const s0 = near(...A), s1 = near(...B), P = (s, x, dy = 0) => { const f = frame(null, s, x); return [f.p[0], -f.p[2], f.p[1] + dy, w]; }, sd = side * 5; const pts = [P(s0 - 24, sd * .8), P(s0, sd), ...mid.map((m) => Array.isArray(m) ? [...m, w] : P(s0 + ((s1 - s0 + LEN) % LEN) * m.s, m.x, m.y)), P(s1, sd * .4), P(s1 + 24, 0)]; return { id, part, side, up, w, fast, s0, s1, ...o, P: bake(pts, false) }; };
 const I3 = (R, s) => { if (R.closed) { s = ((s % R.len) + R.len) % R.len; } const u = clamp(s / R.st, 0, R.closed ? R.n - 1e-6 : R.n - 1.0001), i = Math.floor(u), j = R.closed ? (i + 1) % R.n : i + 1; return [i, j, u - i]; };
 const lerpA = (a, b, t) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * t;
 export const curv = (r, s) => { const R = r ? r.P : ROAD, [i, j, t] = I3(R, s); return lerp(R.K[i], R.K[j], t); }, width = (r, s) => { const R = r ? r.P : ROAD, [i, j, t] = I3(R, s); return lerp(R.W[i], R.W[j], t); }, heading = (r, s) => { const R = r ? r.P : ROAD, [i, j, t] = I3(R, s); return lerpA(R.H[i], R.H[j], t); };
+// long waves that carry the road itself: [direction x, direction z, 2 pi / length, speed, height]. The same numbers move the water in the shader (WAVE in look2.js)
+export let WAVE = null, clock = 0; export const setClock = (t) => { clock = t; };
+export const calm = (f) => { const w = WAVE; WAVE = null; try { return f(); } finally { WAVE = w; } }; // build something as if the sea were flat
+export function swell(x, z) { let h = 0, gx = 0, gz = 0; for (const [dx, dz, k, w, a] of WAVE) { const p = k * (dx * x + dz * z) - w * clock, c = Math.cos(p) * a * k; h += Math.sin(p) * a; gx += c * dx; gz += c * dz; } return [h, gx, gz]; }
 // place on the road: p position, f forward, r right, u up (unit vectors), h heading, k curvature. x metres to the right, y metres above
-export function frame(r, s, x = 0, y = 0, o = {}) { const R = r ? r.P : ROAD, [i, j, t] = I3(R, s), h = lerpA(R.H[i], R.H[j], t), k = lerp(R.K[i], R.K[j], t), a = (R.closed ? (i + R.n - 2) % R.n : Math.max(0, i - 2)), b = (R.closed ? (j + 2) % R.n : Math.min(R.n - 1, j + 2)), ry = lerp(R.Y[i], R.Y[j], t), sl = (R.Y[b] - R.Y[a]) / (R.st * (R.closed ? 5 : Math.max(1, b - a))); let bank = clamp(k * 9, -.15, .15);
-  if (r) { const q = sm(0, 46, s) * sm(0, 46, R.len - s); if (r.up === 'wall') bank = r.side * -1 * .62 * q; if (r.up === 'ceil') bank = Math.PI * sm(10, 58, s) * sm(10, 58, R.len - s); if (r.up === 'air') bank *= .6; }
+export function frame(r, s, x = 0, y = 0, o = {}) { const R = r ? r.P : ROAD, [i, j, t] = I3(R, s), h = lerpA(R.H[i], R.H[j], t), k = lerp(R.K[i], R.K[j], t), a = (R.closed ? (i + R.n - 2) % R.n : Math.max(0, i - 2)), b = (R.closed ? (j + 2) % R.n : Math.min(R.n - 1, j + 2)), sl0 = (R.Y[b] - R.Y[a]) / (R.st * (R.closed ? 5 : Math.max(1, b - a))); let ry = lerp(R.Y[i], R.Y[j], t), sl = RACE.steep ? sl0 / Math.sqrt(1 - Math.min(.97, sl0 * sl0)) : sl0; let bank = clamp(k * 9, -.15, .15);
+  if (r) { const q = sm(0, 46, s) * sm(0, 46, R.len - s); if (r.up === 'wall') bank = r.side * -1 * (r.tilt || .62) * q; if (r.up === 'ceil') bank = Math.PI * sm(10, 58, s) * sm(10, 58, R.len - s); if (r.up === 'air') bank *= .6; }
+  if (WAVE) { const x0 = lerp(R.X[i], R.X[j], t), z0 = lerp(R.Z[i], R.Z[j], t), q = !r || r.up === 'road' ? 1 : 1 - (r.up === 'air' ? 1 : .4) * sm(10, 60, s) * sm(10, 60, R.len - s), g = swell(x0, z0); ry += g[0] * q; sl += (g[1] * Math.sin(h) - g[2] * Math.cos(h)) * q; bank -= (g[1] * Math.cos(h) + g[2] * Math.sin(h)) * q; }
   const L = Math.hypot(1, sl), f = [Math.sin(h) / L, sl / L, -Math.cos(h) / L], r0 = [Math.cos(h), 0, Math.sin(h)], u0 = [r0[1] * f[2] - r0[2] * f[1], r0[2] * f[0] - r0[0] * f[2], r0[0] * f[1] - r0[1] * f[0]], c = Math.cos(bank), q = Math.sin(bank); // bank > 0 leans to the right (into a right-hand bend)
   o.f = f; o.r = [0, 1, 2].map((n) => r0[n] * c - u0[n] * q); o.u = [0, 1, 2].map((n) => u0[n] * c + r0[n] * q); let ox = lerp(R.X[i], R.X[j], t), oy = ry, oz = lerp(R.Z[i], R.Z[j], t); if (r && r.up === 'ceil') { const C = 3.6; ox += 0; const cx = -Math.sin(bank) * C, cy = (1 - Math.cos(bank)) * C; oy += cy; ox += r0[0] * cx; oz += r0[2] * cx; } if (r && r.up === 'wall') oy += 0;
   o.p = [ox + o.r[0] * x + o.u[0] * y, oy + o.r[1] * x + o.u[1] * y, oz + o.r[2] * x + o.u[2] * y]; o.h = h; o.k = k; o.bank = bank; o.w = lerp(R.W[i], R.W[j], t); return o; }
-export const CUTS = [
-  cut('drop', 'WINGS', 1, 'air', [548, 447], [[620, 440, 27], [700, 434, 31], [780, 436, 26], [846, 440, 19]], [892, 436], 8, 1.06),
-  cut('butte', 'LEGS', 1, 'wall', [950, 432], [[1000, 400, 24], [1022, 340, 44], [1024, 268, 50], [1002, 196, 40], [975, 146, 24]], [930, 112], 5, .98),
-  cut('mine', 'MAGNET', 1, 'ceil', [884, 106], [[860, 107, 9.2], [830, 108.5, 8.4], [780, 112, 7], [740, 110.5, 6.5]], [700, 108], 3.6, 1.22),
-  cut('scrap', 'PLOUGH', 1, 'road', [640, 86], [[596, 78, 7.5], [530, 74, 9], [450, 66, 8], [390, 48, 6]], [330, 24], 5.4, 1),
-  cut('crane', 'HARPOON', 1, 'air', [222, 20], [[180, 8, 9], [130, -12, 14], [78, -22, 14], [34, 0, 8]], [2, 60], 5, 1.12),
-];
 // where a point of a cut lies along the lap, for places and the little map
 export const lapS = (r, s) => r ? (r.s0 - 24 + (s / r.P.len) * (r.s1 + 24 - (r.s0 - 24) + (r.s1 < r.s0 ? LEN : 0))) : s;
-export const TUNNEL = [near(872, 106), near(712, 107)], FORD = [near(330, 400), near(420, 425)], ARCH = near(240, 409), START = 0;
-export const inTunnel = (s) => { const q = ((s % LEN) + LEN) % LEN; return q > TUNNEL[0] && q < TUNNEL[1]; };
+export const inTunnel = (s) => { if (!TUNNEL) return false; const q = ((s % LEN) + LEN) % LEN; return q > TUNNEL[0] && q < TUNNEL[1]; };
+
+export function setRace(n) { const R = RACE = RACES[n]; WAVE = R.wave || null; ROAD = bake(R.loop, true); LEN = ROAD.len; CUTS = []; CUTS = R.cuts.map((c) => cut(...c)); const m = R.marks || {}; TUNNEL = m.tunnel ? m.tunnel.map((p) => near(...p)) : null; FORD = m.ford ? m.ford.map((p) => near(...p)) : null; ARCH = m.arch ? near(...m.arch) : -1; return R; }
+setRace(1);
+export const lenOf = (n) => bake(RACES[n].loop, true).len;
