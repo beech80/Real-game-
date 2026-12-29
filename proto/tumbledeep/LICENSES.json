@@ -60,6 +60,33 @@
   ]
  },
  {
+  "name": "dark_rock_02",
+  "source": "https://polyhaven.com/a/dark_rock_02",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/tumbledeep/assets/x0.jpg"
+  ]
+ },
+ {
+  "name": "marble_cliff_01",
+  "source": "https://polyhaven.com/a/marble_cliff_01",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/tumbledeep/assets/x1.jpg"
+  ]
+ },
+ {
+  "name": "marble_rock_01",
+  "source": "https://polyhaven.com/a/marble_rock_01",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/tumbledeep/assets/x2.jpg"
+  ]
+ },
+ {
   "name": "green_metal_rust",
   "source": "https://polyhaven.com/a/green_metal_rust",
   "license": "CC0-1.0",
@@ -170,7 +197,7 @@
   ]
  },
  {
-  "name": "People, props, houses, bells and the cave",
+  "name": "People, props, houses, bells, whale, lilies, tea things and the cave",
   "source": "Modelled in-house with Sculta from the tools here; the rock is built at run time by src/world.js. No generated or bought meshes.",
   "license": "studio-original",
   "author": "REAL Studio",

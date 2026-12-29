@@ -1,0 +1,1 @@
+import base from '../../models.config.mjs'; export default { mats: base.mats, emissive: base.emissive, files: { rail: { edge: 5, ao: 2.4, bevel: .03, edges: { rwheel: 1, signal: 2, bogie: 2 } } }, organic: {}, lod: { loco: .28, boxcar: .3, flatcar: .35, pier: .4, halt: .4, signal: .3, tower: .35, rwheel: .4 } };

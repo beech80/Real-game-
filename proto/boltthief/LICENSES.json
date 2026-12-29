@@ -221,5 +221,95 @@
   "license": "GPL-3.0",
   "author": "Sculta authors",
   "paths": []
+ },
+ {
+  "name": "mossy_rock",
+  "source": "https://polyhaven.com/a/mossy_rock",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/boltthief/races/4/assets/l0_a.jpg",
+   "proto/boltthief/races/4/assets/l0_b.jpg"
+  ]
+ },
+ {
+  "name": "brown_mud_leaves_01",
+  "source": "https://polyhaven.com/a/brown_mud_leaves_01",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/boltthief/races/4/assets/l1_a.jpg",
+   "proto/boltthief/races/4/assets/l1_b.jpg"
+  ]
+ },
+ {
+  "name": "kloofendal_misty_morning_puresky",
+  "source": "https://polyhaven.com/a/kloofendal_misty_morning_puresky",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/boltthief/races/4/assets/sky_rain.jpg",
+   "proto/boltthief/races/4/assets/skies.json"
+  ]
+ },
+ {
+  "name": "fern_02",
+  "source": "https://polyhaven.com/a/fern_02",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/boltthief/races/4/assets/l2_a.jpg",
+   "proto/boltthief/races/4/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "anthurium_botany_01",
+  "source": "https://polyhaven.com/a/anthurium_botany_01",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/boltthief/races/4/assets/l2_a.jpg",
+   "proto/boltthief/races/4/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "pachira_aquatica_01",
+  "source": "https://polyhaven.com/a/pachira_aquatica_01",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/boltthief/races/4/assets/l2_a.jpg",
+   "proto/boltthief/races/4/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "island_tree_02",
+  "source": "https://polyhaven.com/a/island_tree_02",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/boltthief/races/4/assets/l2_a.jpg",
+   "proto/boltthief/races/4/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "calathea_orbifolia_01",
+  "source": "https://polyhaven.com/a/calathea_orbifolia_01",
+  "license": "CC0-1.0",
+  "author": "Poly Haven contributors",
+  "paths": [
+   "proto/boltthief/races/4/assets/l2_a.jpg",
+   "proto/boltthief/races/4/assets/l2_b.jpg"
+  ]
+ },
+ {
+  "name": "Jungle Railway models",
+  "source": "Modelled in-house with Sculta",
+  "license": "studio-original",
+  "author": "REAL Studio",
+  "paths": [
+   "proto/boltthief/races/4/models",
+   "proto/boltthief/races/4/gen"
+  ]
  }
 ]

@@ -73,3 +73,18 @@ hlamp_grille = dark(union([box(0.022,0.03,0.90,at=(x,0.47,0.60)) for x in [-0.22
 hlamp_fork = steel(union([bb(0.07,0.14,0.62,0.02) | move(s*0.53,0.02,0.38) for s in [-1,1]] + [bb(1.13,0.18,0.08,0.02) | move(0,0.02,0.07), cyl(0.13,0.12,segs=14,at=(0,0.02,0.02))] + [cyl(0.075,0.08,axis="x",segs=12,at=(s*0.59,0.02,0.60)) for s in [-1,1]]))
 hlamp_vent = dark(union([bb(0.16,0.34,0.16,0.03) | move(0,-0.02,1.08), cone(0.15,0.05,0.10,segs=12) | move(0,-0.02,1.21)]))
 hlamp_cab = leather(union([tube([(0.30,-0.20,0.40),(0.50,-0.36,0.22),(0.40,-0.30,0.04)],r=0.024,segs=6)]))
+# ---- the drill (front): a turning bit in a geared collar. The bit is its own group and turns about its own +Y axis
+bit_core = steel(revolve([(0,0),(0.46,0),(0.44,0.14),(0.33,0.52),(0.19,0.94),(0.07,1.28),(0,1.40)],segs=20) | rot(-90,0,0))
+bit_edge = brass(union([tube([((0.485-0.031*i)*cd(150*k*0+30*i+180*k),0.06+0.092*i,(0.485-0.031*i)*sd(30*i+180*k)) for i in range(14)],r=0.052,segs=6) for k in range(2)]))
+bit_teeth = dark(union([bb(0.10,0.12,0.10,0.02) | move(0.47,0.03,0) | rot(0,45*i,0) for i in range(8)]))
+drill_collar = paint(union([cyl(0.56,0.26,axis="y",segs=24,at=(0,-0.18,0.42)) | bevel(all,0.03), bb(0.86,0.34,0.42,0.05) | move(0,-0.30,0.16)]))
+drill_ring = brass(union([torus(0.56,0.035,segs=24,rings=6) | rot(90,0,0) | move(0,y,0.42) for y in [-0.05,-0.31]] + [cyl(0.05,0.07,axis="y",segs=8) | move(0.49,-0.04,0) | rot(0,45*i,0) | move(0,0,0.42) for i in range(8)]))
+drill_arm = steel(union([tube([(s*0.52,-0.20,0.52),(s*0.70,-0.05,0.26),(s*0.46,0.05,0.02)],r=0.045,segs=7) for s in [-1,1]]))
+drill_glow = glow(union([box(0.05,0.05,0.22) | move(s*0.585,-0.18,0.42) for s in [-1,1]] + [box(0.30,0.05,0.05) | move(0,-0.18,0.99)]))
+# ---- the balloon (back): a patched bag in a net over a burner
+balloon_bag = paint(revolve([(0,1.05),(0.30,1.08),(0.62,1.34),(0.90,1.74),(1.00,2.16),(0.90,2.56),(0.60,2.86),(0.25,2.98),(0,3.0)],segs=24))
+balloon_rib = cream(union([tube([(0.33*cd(45*i),0.33*sd(45*i),1.09),(0.65*cd(45*i),0.65*sd(45*i),1.35),(0.925*cd(45*i),0.925*sd(45*i),1.74),(1.025*cd(45*i),1.025*sd(45*i),2.16),(0.925*cd(45*i),0.925*sd(45*i),2.57),(0.62*cd(45*i),0.62*sd(45*i),2.875),(0,0,3.03)],r=0.022,segs=5) for i in range(8)]))
+balloon_rope = leather(union([tube([(0.33*cd(45*i),0.33*sd(45*i),1.09),(0.22*cd(45*i),0.22*sd(45*i),0.40)],r=0.016,segs=4) for i in range(8)]))
+balloon_belt = brass(union([torus(1.01,0.035,segs=28,rings=6) | move(0,0,2.16), torus(0.33,0.03,segs=18,rings=6) | move(0,0,1.09), cyl(0.24,0.30,segs=16,at=(0,0,0.26)) | bevel(all,0.03)]))
+balloon_fire = glow(cone(0.15,0.03,0.34,segs=12) | move(0,0,0.60))
+balloon_box = dark(union([bb(0.56,0.42,0.16,0.03) | move(0,0,0.06), cyl(0.09,0.62,axis="x",segs=10,at=(0,-0.22,0.20))]))

@@ -1,0 +1,19 @@
+// One thumb from the title to the true ending, through every place, with a reload in the middle and one before the end. A picture of every place.  node tests/smoke.mjs [portrait|land]
+import { drive } from './drive.mjs'; const T = await drive(process.argv[2] === 'land' ? 'land' : 'portrait', 'smoke'), { p, ev, ok, run, state, snap, tap, press, look, rest, next, wait, boot, w, h, secs } = T;
+await run(20); await look('title'); await snap('00_title'); await press('Begin'); await wait(320); ok((await state()).s === 'play', 'one tap on Begin starts');
+const N = await ev('__h.ROOMS.length'); let last = '', n = 0, taps = 0, blind = 0, letters = 0, reloaded = 0, v, calm = 0;
+const again = async (go) => { await p.pg.reload(); await p.pg.waitForFunction('window.__h && __h.ready', null, { timeout: 55000 }); await boot(); await run(10); await press(go); await wait(340); };
+for (let i = 0; i < 700 && secs() < 112; i++) { const s = await rest(); v = await state();
+  if (s === 'edge') break;
+  if (s === 'letter') { letters++; if (letters < 3) await look('letter'); await press('Keep it'); continue; }
+  if (s === 'camp') { if (await ev("document.getElementById('campb').classList.contains('on')")) { await look('camp'); await press('Go on'); } else await run(60); continue; }
+  if (s !== 'play') { await wait(50); await run(20); if (++calm > 80) break; continue; } calm = 0;
+  if (v.id !== last) { last = v.id; await look(v.id); await snap(String(++n).padStart(2, '0') + '_' + v.id); }
+  if (!reloaded && v.id === 'bells') { reloaded = 1; const a = await ev('JSON.stringify([__h.save.at,__h.save.letters])'); await again('Carry on'); ok(await ev('JSON.stringify([__h.save.at,__h.save.letters])') === a && (await state()).id === 'bells', 'the save survives a reload in the middle'); continue; }
+  const q = await next(); if (!q) { await run(10); continue; } if (q.none) { if (++blind > 3) break; await run(60); continue; } taps++; if (q.b) { const c = await T.at(q.b); if (Array.isArray(c)) await tap(...c); } else await tap(q.x, q.y); await run(3); }
+v = await state(); ok(n === N && v.s === 'edge', `a thumb plays all ${N} places (${taps} taps, ${letters} letters)`, `${n} places, at ${v.s}:${v.id}, ${secs() | 0} s`); ok(!blind, 'every next step was on the glass', String(blind)); console.log('     letters not on the shortest way:', await ev('__h.ROOMS.map(r=>r.id).filter(i=>!__h.save.letters.includes(i)).join()'));
+await again('Carry on'); await wait(200); await run(120); ok((await state()).s === 'edge', 'a reload right before the end comes back to the edge', (await state()).s);
+const hear = async (stop, max = 200) => { for (let i = 0; i < max && !(await ev(stop)); i++) await run(12); return ev(stop); };
+await hear('!__h.talk'); await run(30); await look('edge'); await tap(w / 2, h * .35); await hear('__h.state==="away"', 60); await wait(250); await hear('__h.ph===1.5', 400); await run(20); await look('away'); await snap('20_away');
+await tap(w / 2, h * .5); await run(5); ok(await ev('__h.ph') === 2, 'one tap takes her hand'); await hear('__h.state==="choice"', 400); await run(5); await look('choice'); await snap('21_choice'); const land = process.argv[2] === 'land'; await press(land ? 'Leave it' : 'Throw it'); await run(60); await hear('__h.state!=="bye2"', 200); await wait(300); await run(20); v = await state(); ok(v.s === 'end' && await ev('__h.save.done'), 'the story reaches its true ending: ' + await ev("document.getElementById('e-h').textContent"), v.s); await look('end'); await snap('22_end');
+await press('Back to the title'); await run(10); ok((await state()).s === 'title', 'and back to the title'); await press('Places'); await look('places'); await press(await ev('__h.ROOMS[8].name')); await wait(320); await rest(); ok((await state()).id === 'spill', 'any place can be played again'); await T.done('smoke');
