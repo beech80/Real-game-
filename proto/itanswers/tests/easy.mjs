@@ -60,7 +60,7 @@ await T.done('easy part 1');
 async function more() {
   let scares = 0; await run(3); await press('#go'); ok((await state()).at === far[0], 'the save goes on', `hour ${far[0] + 1}`); let v, talked = 0, rang = 0, answered = 0, idled = 0, lost = 0, looked = 0, ends = 0; const shot = new Set(), once = async (k) => { if (shot.has(k)) return; shot.add(k); await look(k); await snap(k); };
   for (let i = 0; i < 7000 && T.secs() < 300; i++) {
-    v = await state(); if (part !== 4 && v.at >= far[1]) break; await run(3); if (i % 3 === 0) scares = Math.max(scares, await ev('__h.sc.scares'));
+    v = await state(); if (part !== 4 && v.at >= far[1]) break; await run(3); if (i % 3 === 0) scares = Math.max(scares, await ev('__h.sc.shocks'));
     if (v.mode === 'end') { if (++ends === 2) break; await run(3); await press('#other'); continue; }
     if (v.mode === 'choice') { await press(ends ? '#cC' : '#cL'); await run(3); continue; }
     if (v.talk) { await talk(); continue; }

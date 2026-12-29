@@ -3464,6 +3464,60 @@
       "shippable": true,
       "date": "2026-12-29",
       "notes": "three.js (MIT) is bundled with its notice."
+    },
+    {
+      "id": "AST-0193",
+      "name": "IT ANSWERS: Poly Haven long_white_tiles",
+      "kind": "texture",
+      "paths": [
+        "proto/itanswers/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/long_white_tiles",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0194",
+      "name": "IT ANSWERS: Poly Haven worn_tile_floor",
+      "kind": "texture",
+      "paths": [
+        "proto/itanswers/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/worn_tile_floor",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0195",
+      "name": "IT ANSWERS: Poly Haven checkered_pavement_tiles",
+      "kind": "texture",
+      "paths": [
+        "proto/itanswers/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/checkered_pavement_tiles",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2026-12-29",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
     }
   ]
 }

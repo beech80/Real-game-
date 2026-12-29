@@ -41,5 +41,6 @@ for (; i < 6000 && T.secs() < 400; i++) {
 await release(); v = await state(); const where = `${v.mode}, at ${v.at}, "${v.ask}" mark ${JSON.stringify(v.mark)}, W ${JSON.stringify(v.W)}, ${lines} taps on lines, ${talks} true things, lost ${lost}, ${i} steps, ${T.secs() | 0} s`;
 if (last) { ok(ends.length === 2, 'both endings', where); await press('#ehome'); ok((await state()).mode === 'title', 'and leads back to the title'); await press('#tch'); await run(2); await look('hours, all open'); await snap('99_hours'); ok((await ev("[...document.querySelectorAll('#hl button')].filter((b)=>!b.disabled).length")) === CH.length, 'every hour can be played again'); await ev("document.querySelector('#hl button:nth-child(8)').scrollIntoView({block:'center'})"); await press('#hl button:nth-child(8)'); ok((await state()).at === 7, 'and one is'); }
 else { ok(v.at >= to, `thumbs finish hours ${from + 1} to ${to}`, where); await ev('__h.title();0'); writeFileSync(KEEP, await ev("localStorage.getItem('itanswers1')")); }
+const shocks = await ev('__h.sc.shocks'); ok(shocks === (part === 4 || part === 5 ? 1 : 0), 'two shocks in the whole night: one with the sheet, one with the forty lamps', `${shocks} here`);
 if (part === 2) ok(reloaded, 'the reload was tried');
 await T.done(`smoke part ${part}`);
