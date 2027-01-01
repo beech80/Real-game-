@@ -55,7 +55,7 @@ export function tick(X, dt, t) { const { S, C, cam, fx, G, add, add3, M1, euler,
   if (dt && (K.hoot = (K.hoot ?? 6) - dt) < 0) { K.hoot = 14 + R() * 10; if (X.st === 'run') snd.play('hoot', clamp(1.1 - dE / 160, .1, .9)); }
   // the rope from the harpoon to the old crane
   for (const c of S.cars) { const v = C.view[c.i]; if (c.r && c.r.id === 'swing' && v?.p) fx.beam(add3(add3(v.p, v.f.f, 2.6), v.f.u, 1), K.crane, .06, .06, .4, .36, .28, 1, 5); }
-  let n = 0; for (const l of K.lamps) { const d = Math.hypot(l[0] - cx, l[2] - cz); if (d > 200) continue; fx.sprite(l[0], l[1], l[2], 1.0 + d * .010, 1.6, .85, .28, .8, 0); if (d < 60 && n++ < 3) G.lights.push({ p: [l[0], l[1], l[2]], r: 13, c: [16, 8, 2.4], pr: 2 - d / 40 }); }
+  let n = 0; for (const l of K.lamps) { const d = Math.hypot(l[0] - cx, l[2] - cz); if (d > 200) continue; fx.sprite(l[0], l[1], l[2], .6 + d * .008, 1.5, .85, .30, .7, 0); if (d < 60 && n++ < 3) G.lights.push({ p: [l[0], l[1], l[2]], r: 13, c: [16, 8, 2.4], pr: 2 - d / 40 }); }
   if (!dt) return;
   for (let i = 0; i < 80; i++) { const q = (k, b, o) => { const x = hs(i, k) * b - o; return ((x % b) + b) % b - b / 2; }, x = q(1, 24, cx - t * 1.5), y = q(2, 13, cy + t * 22), z = q(3, 24, cz + t * 1), a = [cx + x, cy + y, cz + z]; fx.beam(a, [a[0] + .03, a[1] - .50, a[2] - .02], .003, .008, .66, .72, .70, .30, 4); }
   // spray off the falls, steam between the trees

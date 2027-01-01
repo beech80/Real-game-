@@ -6,8 +6,8 @@ Order of work: done = released on Playmoth after my own clean build, check.mjs, 
 2. WILDSHOT: done 2027-01-01
 3. NAMETAKER: done 2027-01-01, on the site (weak: faces of Dot, Wren, Nadira)
 4. TUMBLEDEEP: second round (heroine's face, colour, trees from above)
-5. BOLT THIEF: first round
-6. KNOCKWOOD (jagged near firs, grainy bear fur, repeating grass)
+5. BOLT THIEF: look accepted 2027-01-01, final test running (weak: bent windows and smooth snow in the ice town, basalt blocks)
+6. KNOCKWOOD: first round
 7. ACCOMPLICE
 8. BIG MERCY
 9. NIGHT FREIGHT

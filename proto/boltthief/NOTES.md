@@ -39,3 +39,14 @@ Cameras: `node tests/photoreal.mjs <tag> [names]` -> tests/out/pr_<name>_<tag>.j
 10. Lens: confetti dots, sun as a hard white rod, lamp haloes as large as cars.
 
 Plan and progress: recipes in tools/recipes.py, own hair (cloud of curls, beard, handlebars) in tools/make.py on top of the kit's make.py, built by tools/people.sh (PEOPLE_WORK=<scratch>). Seated poses and hats in src/folk.js.
+Done (2027-01-01), file by file:
+- People: `src/folk.js` seats kit bodies in the cars (hips on the seat, hands on the rim, feet at the pedals, worked out in the car's space every frame). Hats: `models/hats.sculta`, bound to the head bone, fitted per person in `SEAT`. Near body only for the one in a talk or title picture, far body up to `folk.reach` (10 m), beyond that one lump for all. Small pictures for everybody, full ones only for the one in front of the lens. `folk.hooks(fog)` must run on every new road. New faces: `tools/recipes.py`, then `PEOPLE_WORK=<scratch> tools/people.sh <id>` (about a minute each; `locks` = hair that falls, in tools/make.py).
+- Crowd: `tools/crowd.py` draws 16 figures of our own bodies in other clothes -> `assets/crowd.png`; two triangles each, turned to the lens in the shader. Run it again after changing people. The stands used to stand with their backs to the road: turned round in `src/w1.js`.
+- Cars: rounder lofts (`ysec`), real tread, dished rims, crowned mudguards. `surf` in `src/look.js`: bleach, chips, rust runs, dust from above, mud from below. vE.y: -9 = hat, -3 = wheel, 20 = spectator.
+- Light: `bounce` per race (sun thrown back by the ground), softer grade, thin lens faults (src/main.js, src/w1..6.js). Jet: two thin flames instead of a white pillar. Less speed blur.
+- Ice wave, icicles, lamps, spray, sparks: smaller and quieter.
+- Download: tools/pack.mjs deflates models.json, src/main.js unpacks it. ALWAYS run tools/pack.mjs after the kit's build.
+- Pictures: `node tests/photoreal.mjs a c_dess c_pim` (c_ face, p_ whole body), `node tests/store.mjs`.
+- Still a game: see the hand-in at the end of this section.
+Numbers, before -> after (k triangles/calls): title_l 323/82 -> 329/81, play 287/82 -> 310/81, fight 274/77 -> 287/74, mine 283/77 -> 293/77, sea 206/69 -> 223/67, ice 234/66 -> 259/67, jungle 255/82 -> 273/81, fire 183/68 -> 194/68, cloud 155/62 -> 169/60, crowd 256/65 -> 180/62, twins 244/66 -> 232/65. Limit 330/85: title_l has about 1k left, add nothing there. People pictures 7.3 MB racing and on low quality, 11.2 in a talk, 15.0 with the twins. First download 14.47 -> 14.51 MB (limit 15).
+Hand-in: basalt columns of race 5 and the islands of race 2 are stacked blocks; the jungle has one kind of round tree; snow in race 3 is too smooth near the lens and the town's windows are bent; clothes come from two cuts only; the twins share one face; other drivers are far bodies even when they pull level with you.

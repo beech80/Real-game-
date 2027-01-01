@@ -90,7 +90,7 @@
     ]
   },
   {
-    "name": "Cars, parts, drivers, props, rocks and the canyon land",
+    "name": "Cars, parts, hats, props, rocks and the canyon land",
     "source": "Modelled in-house with Sculta from the tools here; the land is built and lit by tools/world.mjs. No generated or bought meshes.",
     "license": "studio-original",
     "author": "REAL Studio",
@@ -358,6 +358,56 @@
     "paths": [
       "proto/boltthief/races/3/assets/l3_a.jpg",
       "proto/boltthief/races/3/assets/l3_b.jpg"
+    ]
+  },
+  {
+    "name": "People: bodies, faces, skin, clothes, and the crowd in the stands (six invented persons, one of them twice; our recipes in people/, painted by our scripts)",
+    "source": "MakeHuman official pack makehuman_system_assets (static.makehumancommunity.org): clothes/male_casualsuit05, clothes/male_elegantsuit01, clothes/shoes01, eyebrows/eyebrow001, eyebrows/eyebrow008, eyebrows/eyebrow012, eyelashes/eyelashes01, skins/young_african_female, skins/young_african_male, skins/young_asian_male, skins/young_caucasian_female, skins/young_caucasian_male, teeth/teeth_base. MakeHuman community base data: base mesh (3dobjs/base.obj), eyes/low-poly, rigs/default (skeleton and weights), targets/expression/units, targets/macrodetails + targets/{head,face parts}. Built with proto/kit/people; no MakeHuman program code is used or bundled",
+    "license": "CC0-1.0",
+    "author": "MakeHuman community (Data Collection AB, Joel Palmius, Jonas Hauquier and contributors); recipes, hair, beards: Claude for REAL Studio",
+    "paths": [
+      "proto/boltthief/people",
+      "proto/boltthief/gen/people.json",
+      "proto/boltthief/assets/ppl_dess_a.jpg",
+      "proto/boltthief/assets/ppl_dess_b.jpg",
+      "proto/boltthief/assets/ppl_dess_o.jpg",
+      "proto/boltthief/assets/ppl_pim_a.jpg",
+      "proto/boltthief/assets/ppl_pim_b.jpg",
+      "proto/boltthief/assets/ppl_pim_o.jpg",
+      "proto/boltthief/assets/ppl_fitch_a.jpg",
+      "proto/boltthief/assets/ppl_fitch_b.jpg",
+      "proto/boltthief/assets/ppl_fitch_o.jpg",
+      "proto/boltthief/assets/ppl_ollo_a.jpg",
+      "proto/boltthief/assets/ppl_ollo_b.jpg",
+      "proto/boltthief/assets/ppl_ollo_o.jpg",
+      "proto/boltthief/assets/ppl_odd_a.jpg",
+      "proto/boltthief/assets/ppl_odd_b.jpg",
+      "proto/boltthief/assets/ppl_odd_o.jpg",
+      "proto/boltthief/assets/ppl_quay_a.jpg",
+      "proto/boltthief/assets/ppl_quay_b.jpg",
+      "proto/boltthief/assets/ppl_quay_o.jpg",
+      "proto/boltthief/assets/ppl_kettle_a.jpg",
+      "proto/boltthief/assets/ppl_kettle_b.jpg",
+      "proto/boltthief/assets/ppl_kettle_o.jpg",
+      "proto/boltthief/assets/crowd.png"
+    ]
+  },
+  {
+    "name": "Hair strands",
+    "source": "Drawn by proto/kit/people/tools/hair.py",
+    "license": "studio-original",
+    "author": "REAL Studio",
+    "paths": [
+      "proto/boltthief/assets/ppl_strands.jpg"
+    ]
+  },
+  {
+    "name": "fflate",
+    "source": "npm fflate, as shipped with three.js; unpacks the people and the models",
+    "license": "MIT",
+    "author": "Arjun Barrett",
+    "paths": [
+      "proto/boltthief/src/main.js"
     ]
   }
 ]

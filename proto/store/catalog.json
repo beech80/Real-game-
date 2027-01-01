@@ -76,6 +76,7 @@
   },
   {
    "id": "boltthief",
+   "packs": true,
    "title": "BOLT THIEF",
    "kind": "Combat racing",
    "line": "Every power is a part on somebody's car. Shoot it off and it bolts itself to yours.",
