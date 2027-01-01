@@ -4,9 +4,9 @@ Order of work: done = released on Playmoth after my own clean build, check.mjs, 
 
 1. IT ANSWERS: done 2027-01-01
 2. WILDSHOT: done 2027-01-01
-3. NAMETAKER: second round
+3. NAMETAKER: final check running
 4. TUMBLEDEEP: first round
-5. BOLT THIEF
+5. BOLT THIEF: first round
 6. KNOCKWOOD (jagged near firs, grainy bear fur, repeating grass)
 7. ACCOMPLICE
 8. BIG MERCY
