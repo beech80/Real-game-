@@ -93,18 +93,18 @@
    "dye": {
     "jacket": {
      "color": [
-      0.6,
-      0.07,
-      0.19
+      0.2,
+      0.026,
+      0.062
      ],
-     "cloth": "silk",
-     "keep": 0.45
+     "cloth": "cotton",
+     "keep": 0.5
     },
     "trousers": {
      "color": [
-      0.6,
-      0.07,
-      0.19
+      0.18,
+      0.024,
+      0.055
      ],
      "cloth": "cotton",
      "keep": 0.35

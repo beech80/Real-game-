@@ -20,7 +20,7 @@ export const HOOKS = {
     land: ` vec3 g = normalize(vN), V2 = normalize(uK - vW); met = 0.; ro = 1.; gSun = .55; if(vE.y > 61.5){ vec2 q = vAx.xy; float big = nz2(q * vec2(2., 6.)), sm = nz2(q * vec2(9., 22.)); float bel = smoothstep(.60, .74, q.x); float gr = bel * smoothstep(.62, .45, q.y) * (.5 + .5 * sin(q.x * 120.)); alb = mix(vec3(.17, .22, .36), vec3(.80, .80, .86), max(bel, smoothstep(.62, .8, big) * .25)) * (.88 + .2 * sm) * (1. - .35 * gr); N = normalize(g + vec3(0., (gr - .5) * .35, 0.) + (big - .5) * .2); ao = 1.; float nv = max(dot(N, V2), 0.), wr = max(dot(N, uS) * .5 + .5, 0.); em = alb * uSun * (.22 * wr * wr + .5 * pow(1. - nv, 2.)) * vec3(1., .76, .58); ro = .7; }
       else { cloud(vW, g, V2, dist, 1., alb, N, ao, em); float rim = smoothstep(-.02, .30, dot(g, V2) + (bil(vW.xz + vW.y, 0.) - .35) * .22); if(dist > 26. && rim < ign(gl_FragCoord.xy) * .8) discard; } `,
     land2: ` vec3 g = normalize(vN); met = 0.; ao = 1.; ro = 1.; alb = vec3(.9); N = g; `,
-    dust: 'vec3(.16, .15, .18)', grime: 'vec3(.05, .045, .05)', more: `if(vE.y > 20.5 && vE.y < 21.5 && mat > 2.5 && mat < 4.5) em += alb * uSun * .35;` }),
+    dust: 'vec3(.16, .15, .18)', grime: 'vec3(.05, .045, .05)', bounce: 'vec3(.24, .22, .25)', more: `if(vE.y > 20.5 && vE.y < 21.5 && mat > 2.5 && mat < 4.5) em += alb * uSun * .35;` }),
   vert: U + H1.vert.replace('if(ie.y < 19.5 && mat < 14.5) return;', 'if(ie.y < 19.5 && mat < 14.5) return; if(ie.y > 59.) return;'),
   plane: H3.plane,
 };

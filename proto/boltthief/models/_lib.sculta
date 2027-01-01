@@ -18,5 +18,5 @@ def bb(x, y, z, b) = box(x,y,z) | bevel(all,b)
 def sd(a) = sin(a*0.01745329)
 def cd(a) = cos(a*0.01745329)
 # a loft along +Y: sections are (y, half width, half height, corner, centre z)
-def ysec(w, h, c, z) = [(-w+c,-h-z),(w-c,-h-z),(w,-h+c-z),(w,h-c-z),(w-c,h-z),(-w+c,h-z),(-w,h-c-z),(-w,-h+c-z)]
+def ysec(w, h, c, z) = [((w-c+c*0),-(h-c+c*1)-z),((w-c+c*0.5),-(h-c+c*0.866)-z),((w-c+c*0.866),-(h-c+c*0.5)-z),((w-c+c*1),-(h-c+c*0)-z),((w-c+c*1),(h-c+c*0)-z),((w-c+c*0.866),(h-c+c*0.5)-z),((w-c+c*0.5),(h-c+c*0.866)-z),((w-c+c*0),(h-c+c*1)-z),(-(w-c+c*0),(h-c+c*1)-z),(-(w-c+c*0.5),(h-c+c*0.866)-z),(-(w-c+c*0.866),(h-c+c*0.5)-z),(-(w-c+c*1),(h-c+c*0)-z),(-(w-c+c*1),-(h-c+c*0)-z),(-(w-c+c*0.866),-(h-c+c*0.5)-z),(-(w-c+c*0.5),-(h-c+c*0.866)-z),(-(w-c+c*0),-(h-c+c*1)-z)]
 def yloft(L) = loft([(y,ysec(w,h,c,z)) for (y,w,h,c,z) in L], exact=true) | rot(-90,0,0)

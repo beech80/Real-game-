@@ -14,17 +14,17 @@
   "nose/nose-scale-vert": -0.3,
   "nose/nose-hump": -0.3,
   "nose/nose-point": 0.45,
-  "nose/nose-volume": 0.1,
+  "nose/nose-volume": -0.25,
   "nose/nose-scale-horiz": -0.1,
   "mouth/mouth-scale-horiz": 0.3,
   "mouth/mouth-upperlip-volume": -0.2,
   "cheek/cheek-volume": 0.5,
   "cheek/cheek-bones": 0.6,
   "chin/chin-height": -0.4,
-  "chin/chin-width": -0.45,
-  "chin/chin-bones": -0.4,
+  "chin/chin-width": -0.6,
+  "chin/chin-bones": -0.6,
   "chin/chin-prominent": 0.1,
-  "eyes/eye-scale": 0.35,
+  "eyes/eye-scale": 0.5,
   "eyes/eye-bag": 0.2,
   "eyes/eye-corner2": 0.0,
   "eyebrows/eyebrows-angle": 0.45,
@@ -40,18 +40,18 @@
  },
  "skin": {
   "tone": [
-   0.79,
-   0.625,
-   0.54
+   0.74,
+   0.565,
+   0.47
   ],
-  "blood": 0.6,
+  "blood": 0.9,
   "freckles": 0.2,
   "lips": [
-   0.62,
-   0.35,
-   0.32
+   0.66,
+   0.24,
+   0.24
   ],
-  "lipK": 0.4,
+  "lipK": 0.75,
   "lines": 0.85,
   "tired": 0.35
  },
@@ -63,9 +63,9 @@
  "brows": {
   "style": "eyebrow001",
   "color": [
-   0.55,
-   0.51,
-   0.47
+   0.52,
+   0.47,
+   0.42
   ],
   "k": 0.5,
   "fine": 1,
@@ -82,37 +82,38 @@
    0.78,
    0.74
   ],
-  "comb": "bun",
-  "at": 0,
-  "top": 0.13,
-  "sides": 0.12,
-  "back": 0.07,
-  "frontLen": 0.14,
-  "bun": [
-   0,
-   -0.045,
-   0.088
-  ],
-  "bunR": 0.03,
-  "close": 0.009,
-  "high": 0.008,
-  "wave": 0.007,
-  "waveLen": 0.04,
-  "phase": 30,
+  "comb": "crown",
+  "top": 0.03,
+  "sides": 0.022,
+  "back": 0.022,
+  "close": 0.004,
+  "high": 0.006,
   "front": 0.055,
   "recede": -0.002,
-  "sideburn": -0.006,
-  "nape": -0.058,
-  "mess": 0.1,
-  "stray": 0.45,
-  "edgeLen": 0.11,
-  "strayUp": 0.003,
+  "sideburn": -0.012,
+  "nape": -0.062,
+  "mess": 0.5,
+  "curl": 1.4,
   "roots": 0.5,
   "rootDark": 0.85,
-  "segs": 7,
-  "fall": -0.3,
-  "aside": 0.8,
-  "curl": 0.9
+  "dense": 0.5,
+  "edge": 0.3,
+  "edgeLen": 0.03,
+  "stray": 0.2,
+  "segs": 4
+ },
+ "locks": {
+  "len": 0.05,
+  "vol": 0.026,
+  "n": 430,
+  "seg": 9,
+  "wave": 0.0045,
+  "waveLen": 0.04,
+  "pin": [
+   0.058,
+   9
+  ],
+  "open": 60
  },
  "wear": [
   {
