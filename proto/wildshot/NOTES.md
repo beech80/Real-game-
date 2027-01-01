@@ -43,3 +43,5 @@ Photoreal pass, state at the end (2027-01-01)
 - dist is 14.98 MB of 15: anything new must replace something.
 - Gale: her shirt pokes through her jacket (kit fit); coloured away in folk.js POKE. Real cure is in the kit's cloth step.
 - Still a game: hair up close (short solid clumps), the big glass prisms look like stone more than glass, the edge lines and arrows of the play field (kept on purpose), leaves of the jungle (few, large), clean town walls, the horse's simple head.
+- Final checks on this build: check.mjs all passed (926 s), controls portrait and land passed, preview = dist. Two earlier runs failed on triangles (up to 345k / 86 draws): mesas now go light beyond 125 m, lod.js aims lower (268k / 53), people out of the picture are skipped under load. Tightest scenes seen after that: 323k / 77 (chapter 4 fight, landscape), 320k / 82 (chapter 6). COST=1 with smoke.mjs or easy.mjs prints what each picture costs.
+- tests/out/photoreal_before_after.jpg: 22 pairs. The talk camera chooses its own side, so some talk pairs are not the exact same angle.
