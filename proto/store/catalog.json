@@ -3,6 +3,7 @@
  "games": [
   {
    "id": "nametaker",
+   "packs": true,
    "title": "NAMETAKER",
    "kind": "Role-playing shooter",
    "line": "Monsters wear their powers as words. Shoot a word off and it is yours.",
