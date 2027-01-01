@@ -3,7 +3,7 @@
 import os, json, warnings, numpy as np
 warnings.filterwarnings('ignore', message='loadtxt')
 CLONE = os.environ.get('MH_CLONE', '/home/user/makehumancommunity/makehuman/makehuman/data')
-D111 = os.environ.get('MH_111', '/tmp/claude-0/s/822713017708/scratchpad/mh/x/usr/share/makehuman/data')
+D111 = os.environ.get('MH_111', '/tmp/claude-0/s/822713017708/scratchpad/mhc/data')
 used = {}  # asset -> 'clone' | '1.1.1'
 def note(name, src): used[name] = src
 class Mesh:  # v: positions, uv, f: faces as rows of 4 vertex ids (a triangle repeats its first), fu: the same for uv

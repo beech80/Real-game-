@@ -23,3 +23,6 @@
 - The 1.1.1 Ubuntu package's copyright file: data is AGPL-3, with exported characters under CC0 ("MH-output-exception").
 - NOT proven: that the 1.1.1 files are byte for byte those of the community asset repository (makehumancommunity/makehuman-assets could not be reached from the cloud).
 - Source again: http://archive.ubuntu.com/ubuntu/pool/universe/m/makehuman/makehuman-data_1.1.1-1_all.deb, sha256 881a79c3a6640e2ecc579093f6895d161fd902856504b123ef750e843f4304a7
+
+## Licence settled (producer, 2027-01-01)
+The official pack "makehuman_system_assets" (static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html) lists its assets as CC0, and its files say "explicitly released as CC0 in september 2020". Compared with the 1.1.1 files used so far: of the seven folders sampled, the clothes, shoes and eyebrow textures are pixel identical; the .mhclo text differs (not studied further). Skins were not compared. The kit now reads this pack (MH_111, tools/fetch.sh); people must be rebuilt from it before release, and LICENSES.json must name it as the source.
