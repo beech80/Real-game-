@@ -1,0 +1,3 @@
+#!/bin/sh
+# build, photograph some fixed cameras, one sheet: tools/go.sh <sheet height> names...
+cd "$(dirname "$0")/.."; h=$1; shift; node ../kit/tools/build.mjs . || exit 1; timeout 112 node tests/photoreal.mjs a "$@" | cut -c1-600 | head -40; python3 tests/pics.py s $h a "$@"

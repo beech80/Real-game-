@@ -1,0 +1,195 @@
+{
+ "id": "odile",
+ "seed": 6,
+ "male": 0,
+ "age": 35,
+ "muscle": 0.3,
+ "weight": 0.36,
+ "height": 0.72,
+ "ancestry": {
+  "caucasian": 1
+ },
+ "face": {
+  "head/head-oval": 0.35,
+  "head/head-invertedtriangular": 0.45,
+  "head/head-scale-horiz": -0.15,
+  "head/head-age": -0.35,
+  "head/head-fat": -0.25,
+  "forehead/forehead-scale-vert": 0.05,
+  "forehead/forehead-temple": 0.1,
+  "nose/nose-hump": 0.05,
+  "nose/nose-point": 0.22,
+  "nose/nose-point-width": -0.15,
+  "nose/nose-scale-horiz": -0.45,
+  "nose/nose-volume": -0.45,
+  "nose/nose-nostrils-width": -0.3,
+  "nose/nose-scale-vert": -0.18,
+  "nose/nose-scale-depth": -0.12,
+  "mouth/mouth-scale-horiz": -0.08,
+  "mouth/mouth-upperlip-volume": 0.35,
+  "mouth/mouth-lowerlip-volume": 0.35,
+  "mouth/mouth-cupidsbow": 0.4,
+  "mouth/mouth-angles": 0.45,
+  "cheek/cheek-bones": 0.35,
+  "cheek/cheek-volume": -0.35,
+  "cheek/cheek-inner": -0.1,
+  "chin/chin-height": -0.25,
+  "chin/chin-width": -0.6,
+  "chin/chin-bones": -0.75,
+  "chin/chin-jaw-drop": -0.45,
+  "chin/chin-prominent": 0.0,
+  "eyes/eye-scale": 0.45,
+  "eyes/eye-corner2": 0.3,
+  "eyes/eye-eyefold-angle": 0.15,
+  "eyes/eye-height2": 0.25,
+  "eyebrows/eyebrows-angle": 0.3,
+  "eyebrows/eyebrows-trans": 0.5,
+  "neck/neck-scale-horiz": -0.45,
+  "neck/neck-scale-depth": -0.3,
+  "ears/ear-scale": -0.3
+ },
+ "rest": {
+  "smile": 0.1,
+  "brow": 0.1,
+  "blink": 0.12
+ },
+ "skin": {
+  "tone": [
+   0.8,
+   0.655,
+   0.585
+  ],
+  "blood": 0.35,
+  "lips": [
+   0.5,
+   0.14,
+   0.135
+  ],
+  "lipK": 0.85,
+  "lines": 0.16,
+  "tired": 0.28
+ },
+ "iris": [
+  0.3,
+  0.4,
+  0.44
+ ],
+ "brows": {
+  "style": "eyebrow001",
+  "color": [
+   0.13,
+   0.095,
+   0.08
+  ],
+  "k": 0.85,
+  "fine": 1,
+  "tall": 0.2,
+  "light": 0.5,
+  "cards": 0
+ },
+ "lashes": {
+  "style": "eyelashes01"
+ },
+ "hair": {
+  "color": [
+   0.06,
+   0.045,
+   0.04
+  ],
+  "comb": "crown",
+  "top": 0.03,
+  "sides": 0.03,
+  "back": 0.03,
+  "close": 0.003,
+  "high": 0.004,
+  "front": 0.054,
+  "recede": -0.002,
+  "sideburn": -0.01,
+  "nape": -0.06,
+  "mess": 0.05,
+  "curl": 0.6,
+  "roots": 0.9,
+  "rootDark": 0.6,
+  "dense": 0.8,
+  "edge": 0.4,
+  "edgeLen": 0.05,
+  "stray": 0.1,
+  "strayUp": 0.003,
+  "segs": 4
+ },
+ "locks": {
+  "len": 0.08,
+  "vol": 0.018,
+  "n": 420,
+  "seg": 13,
+  "wave": 0.005,
+  "waveLen": 0.06,
+  "set": 1,
+  "part": -0.02,
+  "open": 60,
+  "pin": [
+   0.055,
+   0.13
+  ]
+ },
+ "wear": [
+  {
+   "item": "female_elegantsuit01",
+   "dye": {
+    "blouse": {
+     "color": [
+      0.1,
+      0.09,
+      0.1
+     ],
+     "cloth": "silk",
+     "keep": 0
+    }
+   },
+   "tris": 1500,
+   "grow": 0.004,
+   "folds": 1.0,
+   "hang": 0.8,
+   "paint": [
+    {
+     "t": "collar",
+     "color": [
+      0.8,
+      0.76,
+      0.68
+     ]
+    }
+   ]
+  },
+  {
+   "item": "shoes03",
+   "color": [
+    0.055,
+    0.045,
+    0.045
+   ]
+  }
+ ],
+ "gloves": [
+  0.085,
+  0.07,
+  0.068
+ ],
+ "skirt": {
+  "hem": 0.4,
+  "color": [
+   0.085,
+   0.08,
+   0.095
+  ],
+  "cloth": "wool",
+  "flare": 0.02
+ },
+ "stockings": [
+  0.2,
+  0.155,
+  0.13
+ ],
+ "shoulders": -0.03,
+ "neck": -0.004
+}
