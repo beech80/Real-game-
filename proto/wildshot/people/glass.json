@@ -1,0 +1,160 @@
+{
+ "id": "glass",
+ "seed": 31,
+ "male": 0,
+ "age": 64,
+ "muscle": 0.3,
+ "weight": 0.3,
+ "height": 0.78,
+ "ancestry": {
+  "african": 1
+ },
+ "face": {
+  "head/head-oval": 0.8,
+  "head/head-scale-vert": 0.15,
+  "nose/nose-width2": 0.2,
+  "nose/nose-hump": 0.1,
+  "nose/nose-scale-vert": 0.1,
+  "mouth/mouth-scale-horiz": 0.1,
+  "mouth/mouth-lowerlip-volume": 0.15,
+  "cheek/cheek-bones": 0.9,
+  "cheek/cheek-volume": -0.5,
+  "chin/chin-height": 0.1,
+  "chin/chin-width": -0.4,
+  "chin/chin-prominent": 0.3,
+  "eyes/eye-scale": 0.25,
+  "eyes/eye-corner2": 0.3,
+  "eyes/eye-bag": 0.3,
+  "eyebrows/eyebrows-angle": 0.2,
+  "mouth/mouth-angles": 0.2,
+  "neck/neck-scale-horiz": -0.35
+ },
+ "rest": {
+  "smile": 0.08,
+  "brow": 0.05,
+  "blink": 0.05
+ },
+ "skin": {
+  "tone": [
+   0.37,
+   0.235,
+   0.17
+  ],
+  "blood": 0.4,
+  "lips": [
+   0.36,
+   0.19,
+   0.17
+  ],
+  "lipK": 0.35,
+  "lines": 0.7,
+  "tired": 0.4
+ },
+ "iris": [
+  0.16,
+  0.09,
+  0.05
+ ],
+ "brows": {
+  "style": "eyebrow001",
+  "color": [
+   0.3,
+   0.28,
+   0.27
+  ],
+  "k": 0.6
+ },
+ "hair": {
+  "color": [
+   0.62,
+   0.61,
+   0.6
+  ],
+  "comb": "back",
+  "top": 0.035,
+  "sides": 0.025,
+  "back": 0.03,
+  "frontLen": 0.035,
+  "close": 0.008,
+  "high": 0.01,
+  "front": 0.062,
+  "recede": 0.006,
+  "sideburn": 0.0,
+  "nape": -0.055,
+  "mess": 0.7,
+  "curl": 1.6,
+  "roots": 0.6,
+  "rootDark": 0.6
+ },
+ "wear": [
+  {
+   "item": "female_elegantsuit01",
+   "dye": {
+    "blouse": {
+     "color": [
+      0.8,
+      0.78,
+      0.72
+     ],
+     "cloth": "cotton",
+     "keep": 0
+    }
+   },
+   "tris": 2300,
+   "grow": 0.007,
+   "folds": 1.1,
+   "hang": 0.8,
+   "paint": [
+    {
+     "t": "collar",
+     "color": [
+      0.16,
+      0.36,
+      0.42
+     ]
+    },
+    {
+     "t": "placket",
+     "button": [
+      0.3,
+      0.5,
+      0.55
+     ]
+    }
+   ]
+  },
+  {
+   "item": "shoes03",
+   "color": [
+    0.3,
+    0.22,
+    0.15
+   ]
+  }
+ ],
+ "skirt": {
+  "hem": 0.16,
+  "color": [
+   0.74,
+   0.72,
+   0.66
+  ],
+  "cloth": "cotton",
+  "flare": 0.04
+ },
+ "stockings": [
+  0.3,
+  0.2,
+  0.15
+ ],
+ "shoulders": -0.022,
+ "neck": -0.006,
+ "glasses": {
+  "color": [
+   0.62,
+   0.55,
+   0.38
+  ],
+  "r": 0.0195
+ }
+}

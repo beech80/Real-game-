@@ -1,0 +1,177 @@
+{
+ "id": "ada",
+ "seed": 21,
+ "male": 0,
+ "age": 70,
+ "muscle": 0.25,
+ "weight": 0.58,
+ "height": 0.35,
+ "ancestry": {
+  "asian": 0.55,
+  "african": 0.2,
+  "caucasian": 0.25
+ },
+ "face": {
+  "head/head-round": 0.8,
+  "nose/nose-scale-vert": -0.4,
+  "nose/nose-width2": 0.5,
+  "nose/nose-hump": -0.3,
+  "nose/nose-volume": 0.3,
+  "mouth/mouth-scale-horiz": 0.35,
+  "mouth/mouth-upperlip-volume": -0.35,
+  "cheek/cheek-volume": 0.5,
+  "cheek/cheek-bones": 0.5,
+  "chin/chin-height": -0.5,
+  "chin/chin-prominent": 0.3,
+  "eyes/eye-bag": 0.5,
+  "eyes/eye-scale": 0.1,
+  "eyes/eye-corner2": -0.1,
+  "mouth/mouth-angles": 0.8,
+  "eyebrows/eyebrows-angle": 0.5,
+  "ears/ear-scale": 0.4
+ },
+ "rest": {
+  "smile": 0.45,
+  "brow": 0.18,
+  "blink": 0.05
+ },
+ "skin": {
+  "tone": [
+   0.6,
+   0.43,
+   0.325
+  ],
+  "blood": 0.55,
+  "lips": [
+   0.48,
+   0.28,
+   0.25
+  ],
+  "lipK": 0.3,
+  "lines": 1.0,
+  "tired": 0.7
+ },
+ "iris": [
+  0.22,
+  0.13,
+  0.07
+ ],
+ "brows": {
+  "style": "eyebrow002",
+  "color": [
+   0.34,
+   0.31,
+   0.29
+  ],
+  "k": 0.6
+ },
+ "hair": {
+  "color": [
+   0.5,
+   0.48,
+   0.46
+  ],
+  "comb": "bun",
+  "at": 0,
+  "top": 0.12,
+  "sides": 0.1,
+  "back": 0.06,
+  "frontLen": 0.13,
+  "close": 0.006,
+  "high": 0.009,
+  "wave": 0.003,
+  "waveLen": 0.05,
+  "front": 0.06,
+  "recede": 0.004,
+  "sideburn": 0.01,
+  "nape": -0.05,
+  "mess": 0.08,
+  "stray": 0.3,
+  "roots": 0.6,
+  "rootDark": 0.7,
+  "segs": 7,
+  "fall": -0.3,
+  "aside": 0.8
+ },
+ "wear": [
+  {
+   "item": "female_elegantsuit01",
+   "dye": {
+    "blouse": {
+     "color": [
+      0.42,
+      0.1,
+      0.12
+     ],
+     "cloth": "knit",
+     "keep": 0
+    }
+   },
+   "tris": 2300,
+   "grow": 0.007,
+   "folds": 1.1,
+   "hang": 0.8,
+   "paint": [
+    {
+     "t": "collar",
+     "color": [
+      0.8,
+      0.75,
+      0.66
+     ]
+    },
+    {
+     "t": "cardigan",
+     "color": [
+      0.8,
+      0.75,
+      0.66
+     ],
+     "edge": [
+      0.33,
+      0.07,
+      0.09
+     ],
+     "button": [
+      0.7,
+      0.6,
+      0.42
+     ]
+    },
+    {
+     "t": "rib"
+    }
+   ]
+  },
+  {
+   "item": "shoes03",
+   "color": [
+    0.16,
+    0.09,
+    0.06
+   ]
+  }
+ ],
+ "skirt": {
+  "hem": 0.2,
+  "color": [
+   0.2,
+   0.23,
+   0.19
+  ],
+  "cloth": "wool",
+  "flare": 0.05,
+  "apron": [
+   0.72,
+   0.66,
+   0.54
+  ]
+ },
+ "stockings": [
+  0.25,
+  0.2,
+  0.17
+ ],
+ "shoulders": -0.026,
+ "neck": -0.02
+}

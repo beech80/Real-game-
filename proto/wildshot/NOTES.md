@@ -18,3 +18,28 @@
 - Chapter 5 done: the storm; the moment: the derrick kneels and the storm opens into the one good day (S.fair, uMood.y 1 to 2). A gap only counts as crossed on firm ground.
 - Chapter 6 and the endings done: when the Collector sits down the home stays for good (S.home), the kitchen door stands in the garden at dusk; Keep: the camera circles a dry town where one place after another is fired; Grow: all six places cover the land under a clear sky. A place fired into a gap now lies level with the rim (she used to sink 30 m).
 - Tests done: tests/smoke.mjs and tests/easy.mjs (13 parts each, `node tests/smoke.mjs portrait|land [part]`; shared hands and eyes in tests/drive.mjs) play title to both endings; easy only obeys what is on the screen. check.mjs and controls.mjs all pass in both shapes; busiest 312k triangles, 81 calls; build 10 MB. preview/ is the full build. They found and fixed: speech bubbles over the bullet buttons, place names over menus, talk and letters, the camera inside a wreck.
+
+## PHOTOREAL PASS (2027-01-01). Newest state here
+Before pictures: `node tests/photoreal.mjs <tag> [names]` -> tests/out/pr_<name>_<tag>.jpg at 2x, 22 fixed cameras (GAME=<folder> pictures another build). tests/sheet.py makes contact sheets.
+### The ten things that most say "game", ranked (looked at 2x, before any change)
+1. People are one doll in nine paint jobs: same body, same painted face, shop-window hands, satin cloth without a fold.
+2. Mesas are straight pillars with the same cliff scan stacked six times: pancakes, and no scree at the foot.
+3. The Dry and the remembered wear one flat poster colour each, and rags cut with scissors.
+4. Biscuit is turned wood: round tubes with visible joints, one colour, no mane or coat.
+5. Ground scans are blown up to three times life size: cracks as wide as a boot, sand that is a blurred smear under the feet.
+6. Glass dunes: every shard is the same clean six-sided prism.
+7. Plants: leaf cards with a knife edge, one even green; the home lawn shows its tile.
+8. Light has no bounce or contact: feet float, shaded sides are one flat tint, mist is a grey veil at all distances.
+9. Lens: dot pattern of the dithering in every soft background, edges split into red and blue, blooming sun without a disc.
+10. Buildings, boats, crates and hats have new, unworn edges; stars are big round dots.
+
+Progress (kept current): people are in (src/folk.js: nine named from ../kit/people, the Dry = drya/dryb drawn many at a time; recipes in tools/recipes.py, built by tools/people.sh, needs PEOPLE_WORK, MH_CLONE, MH_111). The old doll geometry is no longer built (june/dry/coll.sculta unused), the rig and all poses are. Biggest single cause of the "game look" was ours: the blur radius was set to the whole picture (G.dof.set(..., 1)), which laid a grey veil and dot pattern over everything; it is .0065 now. Mesas are made at load time by src/mesa.js. Ground scans at true size, light bounced from the ground (bounce() in look.js), real sun disc, small stars, calmer lens. Next: horse (tools/horse.mjs), cloth and colours of the Dry, leaves, glass, licences, final checks.
+Progress 2: horse grown by tools/horse.mjs (body, legs, mane, tail, bags, bedroll; runs from models.sh after pack.mjs), obsidian prisms and apple tree done, felt hats, duster tails start inside the jacket. Next: pose check, low tier, memory, busiest budget, licences, final checks.
+
+Photoreal pass, state at the end (2027-01-01)
+- People: 9 named + 2 bodies for the Dry. Rebuild after a change in the kit's hair or skin: `MH_CLONE=.. MH_111=.. PEOPLE_WORK=<scratch> tools/people.sh [ids]`, then `node ../kit/tools/build.mjs .`. Overlay cloth (duster tails, braid, scarves, rags of the Dry) is made in src/folk.js from the body's own girth.
+- Textures of all people in memory: 23.6 MB at most (three full sets, chapter 2), 15.9 MB in most play, 13.4 MB or less on low quality (small sets only).
+- Fixed cameras: tests/photoreal.mjs (26 pictures with poses and places; `low` is the low quality). Before pictures: tests/out/pr_*_before.jpg.
+- dist is 14.98 MB of 15: anything new must replace something.
+- Gale: her shirt pokes through her jacket (kit fit); coloured away in folk.js POKE. Real cure is in the kit's cloth step.
+- Still a game: hair up close (short solid clumps), the big glass prisms look like stone more than glass, the edge lines and arrows of the play field (kept on purpose), leaves of the jungle (few, large), clean town walls, the horse's simple head.

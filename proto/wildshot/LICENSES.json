@@ -11,8 +11,8 @@
   ]
  },
  {
-  "name": "All models: people, horse, Dry, ships, harbour, city, props",
-  "source": "Made for this game with Sculta (tool only, not bundled)",
+  "name": "Models: horse, saddle, masks, hats, weapons, ships, harbour, city, props",
+  "source": "Made for this game with Sculta (tool only, not bundled) and our own scripts (tools/horse.mjs, src/mesa.js)",
   "license": "Original work, REAL Studio",
   "author": "Claude (Sol) for REAL Studio",
   "paths": [
@@ -20,6 +20,18 @@
    "models/",
    "gen/",
    "dist/models.json"
+  ]
+ },
+ {
+  "name": "People: bodies, faces, skin, hair cards, clothes (eleven invented persons, changed by our recipes in people/ and painted by our scripts)",
+  "source": "MakeHuman official pack makehuman_system_assets (static.makehumancommunity.org): clothes/female_elegantsuit01, clothes/male_casualsuit01, clothes/male_casualsuit05, clothes/male_elegantsuit01, clothes/shoes01, clothes/shoes03, eyebrows/eyebrow001, eyebrows/eyebrow002, eyebrows/eyebrow005, eyebrows/eyebrow008, eyebrows/eyebrow012, eyelashes/eyelashes01, skins/young_african_female, skins/young_african_male, skins/young_asian_female, skins/young_asian_male, skins/young_caucasian_female, skins/young_caucasian_male, teeth/teeth_base. MakeHuman community base data: base mesh (3dobjs/base.obj), eyes/low-poly, rigs/default (skeleton and weights), targets/expression/units, targets/macrodetails + targets/{head,face parts}. Built with proto/kit/people; no MakeHuman program code is used or bundled",
+  "license": "CC0-1.0",
+  "author": "MakeHuman community (Data Collection AB, Joel Palmius, Jonas Hauquier and contributors); recipes, hair, coats and rags: Claude (Sol) for REAL Studio",
+  "paths": [
+   "people/",
+   "assets/ppl_*.jpg",
+   "gen/people.json",
+   "dist/tex/ppl_*.jpg"
   ]
  },
  {
@@ -57,6 +69,15 @@
   "author": "three.js authors",
   "paths": [
    "dist/main.js"
+  ]
+ },
+ {
+  "name": "fflate",
+  "source": "npm fflate, bundled through proto/kit",
+  "license": "MIT",
+  "author": "Arjun Barrett",
+  "paths": [
+   "dist/"
   ]
  }
 ]

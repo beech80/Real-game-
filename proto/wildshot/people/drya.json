@@ -1,0 +1,126 @@
+{
+ "id": "drya",
+ "seed": 71,
+ "male": 1,
+ "age": 38,
+ "muscle": 0.5,
+ "weight": 0.35,
+ "height": 0.5,
+ "ancestry": {
+  "caucasian": 0.4,
+  "african": 0.3,
+  "asian": 0.3
+ },
+ "face": {
+  "head/head-oval": 0.4,
+  "nose/nose-width2": 0.3,
+  "nose/nose-hump": 0.2,
+  "cheek/cheek-bones": 0.7,
+  "cheek/cheek-volume": -0.5,
+  "chin/chin-width": 0.2,
+  "chin/chin-prominent": 0.3,
+  "eyes/eye-scale": 0.3,
+  "mouth/mouth-angles": 0.5,
+  "eyebrows/eyebrows-angle": 0.4,
+  "mouth/mouth-scale-horiz": 0.2
+ },
+ "rest": {
+  "smile": 0.15,
+  "brow": 0.15
+ },
+ "skin": {
+  "tone": [
+   0.6,
+   0.43,
+   0.33
+  ],
+  "blood": 0.5,
+  "lipK": 0.2,
+  "lines": 0.4,
+  "tired": 0.9,
+  "beard": 0.5
+ },
+ "iris": [
+  0.24,
+  0.15,
+  0.08
+ ],
+ "brows": {
+  "style": "eyebrow008",
+  "color": [
+   0.13,
+   0.1,
+   0.08
+  ],
+  "k": 0.9
+ },
+ "hair": {
+  "color": [
+   0.14,
+   0.11,
+   0.09
+  ],
+  "comb": "back",
+  "top": 0.06,
+  "sides": 0.035,
+  "back": 0.04,
+  "frontLen": 0.07,
+  "close": 0.007,
+  "high": 0.012,
+  "front": 0.06,
+  "recede": 0.01,
+  "sideburn": -0.014,
+  "nape": -0.06,
+  "mess": 0.5,
+  "roots": 0.8,
+  "rootDark": 0.6
+ },
+ "moustache": {
+  "long": 0.008,
+  "wax": 0
+ },
+ "goatee": {
+  "long": 0.016
+ },
+ "wear": [
+  {
+   "item": "male_casualsuit01",
+   "dye": {
+    "shirt": {
+     "color": [
+      0.62,
+      0.6,
+      0.56
+     ],
+     "cloth": "cotton",
+     "keep": 0.25
+    },
+    "trousers": {
+     "color": [
+      0.46,
+      0.44,
+      0.41
+     ],
+     "cloth": "wool",
+     "keep": 0.2
+    }
+   },
+   "tris": 2200,
+   "folds": 1.25,
+   "paint": [
+    {
+     "t": "placket"
+    }
+   ],
+   "far": 1150
+  },
+  {
+   "item": "shoes01",
+   "color": [
+    0.26,
+    0.19,
+    0.13
+   ]
+  }
+ ]
+}
