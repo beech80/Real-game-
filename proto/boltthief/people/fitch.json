@@ -1,0 +1,149 @@
+{
+ "id": "fitch",
+ "seed": 33,
+ "male": 1,
+ "age": 50,
+ "muscle": 0.62,
+ "weight": 0.78,
+ "height": 0.36,
+ "ancestry": {
+  "caucasian": 1
+ },
+ "face": {
+  "head/head-square": 0.6,
+  "head/head-fat": 0.3,
+  "nose/nose-volume": 0.9,
+  "nose/nose-point-width": 0.6,
+  "nose/nose-scale-horiz": 0.5,
+  "nose/nose-hump": 0.1,
+  "mouth/mouth-scale-horiz": 0.1,
+  "cheek/cheek-volume": 0.5,
+  "cheek/cheek-bones": 0.5,
+  "chin/chin-width": 0.4,
+  "eyes/eye-scale": 0.15,
+  "eyes/eye-bag": 0.4,
+  "ears/ear-scale": 0.6,
+  "eyebrows/eyebrows-angle": 0.35,
+  "mouth/mouth-angles": 0.3,
+  "neck/neck-scale-horiz": 0.4
+ },
+ "rest": {
+  "smile": 0.16,
+  "brow": 0.12,
+  "blink": 0.05
+ },
+ "skin": {
+  "tone": [
+   0.74,
+   0.555,
+   0.465
+  ],
+  "blood": 0.8,
+  "freckles": 0.7,
+  "lipK": 0.3,
+  "lines": 0.7,
+  "tired": 0.6
+ },
+ "iris": [
+  0.3,
+  0.3,
+  0.2
+ ],
+ "brows": {
+  "style": "eyebrow012",
+  "color": [
+   0.34,
+   0.15,
+   0.07
+  ],
+  "k": 0.9
+ },
+ "hair": {
+  "color": [
+   0.36,
+   0.155,
+   0.07
+  ],
+  "comb": "back",
+  "top": 0.05,
+  "sides": 0.05,
+  "back": 0.05,
+  "close": 0.008,
+  "high": 0.006,
+  "front": 0.06,
+  "recede": 0.01,
+  "sideburn": -0.03,
+  "nape": -0.07,
+  "mess": 0.4,
+  "curl": 0.8,
+  "roots": 0.7,
+  "rootDark": 0.7
+ },
+ "moustache": {
+  "long": 0.022,
+  "wax": 0
+ },
+ "beard": {
+  "long": 0.04,
+  "chin": 0.155,
+  "dense": 1.25
+ },
+ "wear": [
+  {
+   "item": "male_casualsuit05",
+   "dye": {
+    "jacket": {
+     "color": [
+      0.215,
+      0.15,
+      0.085
+     ],
+     "cloth": "cotton",
+     "keep": 0.65
+    },
+    "trousers": {
+     "color": [
+      0.17,
+      0.15,
+      0.13
+     ],
+     "cloth": "cotton",
+     "keep": 0.35
+    },
+    "shirt": {
+     "color": [
+      0.66,
+      0.44,
+      0.11
+     ],
+     "cloth": "cotton",
+     "keep": 0.25
+    }
+   },
+   "tris": 2500,
+   "folds": 1.3,
+   "paint": [
+    {
+     "t": "pocket"
+    }
+   ]
+  },
+  {
+   "item": "shoes01",
+   "color": [
+    0.12,
+    0.08,
+    0.05
+   ]
+  }
+ ],
+ "shoulders": 0.0,
+ "glasses": {
+  "color": [
+   0.1,
+   0.09,
+   0.09
+  ],
+  "r": 0.0185
+ }
+}

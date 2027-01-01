@@ -27,6 +27,15 @@ Cameras: `node tests/photoreal.mjs <tag> [names]` -> tests/out/pr_<name>_<tag>.j
 9. The moo is a rubber toy with a tube for a tail; its coat is a noise on a ball.
 10. Lens: veil of blur over everything behind and in front, halo round lamps, strong vignette, dark cut-away rock as flat black paper.
 ### State of the work
-- People: recipes tools/recipes.py, build tools/people.sh (MH_CLONE, MH_111, PEOPLE_WORK), runtime src/folk.js; src/people.js keeps every pose and hands the 17 bones over. Doll models are gone (models/ibbe, finch). Turnarounds: `node tests/people.mjs <tag> [who] [pose=walk,sit]`.
-- World: look.js (far walls, soil, foliage, crystal, mushrooms, moo coat, cloak), light.js (every colour of light goes part of the way to its grey), water.js, soft.js (cloak picture 29x25 with folds over the 9x9 cloth), scene.js (grass in company, moo locks).
-- To do when stopped: tests, LICENSES.json, low quality people, before/after sheet, store pictures, preview.
+- People: recipes tools/recipes.py, build tools/people.sh (MH_CLONE, MH_111, PEOPLE_WORK), runtime src/folk.js; src/people.js keeps every pose and hands the 17 bones over. Doll models are gone (models/ibbe, finch). Turnarounds: `node tests/people.mjs <tag> [who] [pose=walk,sit]` (that tool draws the cloak on everybody; the game does not).
+- World: look.js (far walls, soil, foliage, crystal, mushrooms, seed, moo coat, cloak), light.js (every colour of light goes part of the way to its grey), water.js, soft.js (cloak picture 29x25 with folds over the 9x9 cloth), scene.js (grass in company, moo locks), rope drawn on a smooth curve with turns.
+- Low quality: main.js watches G.U.uLow and calls G.folk.slow(): people textures 5.4 MB instead of 20.4. G.tier is an object in the kit, never compare it with a number.
+### Lessons
+- Rewritten skin weights must add up to exactly 255: rounding to 256 wraps round to a spike across the face (sitSkirt in folk.js gives the rest to the largest weight).
+- A skirt made for standing opens at the waist when its owner sits: sitSkirt keeps the band on the pelvis, the lap on the thighs, the hem on the shins. Only for somebody who never stands (Constance).
+- The jacket of the field suit is cut for a flat chest: below male=.35 the shirt shows through as little holes.
+- Far rock against the sun glitters when a bump turns a wall that faces away towards the light: fade the bump by dot(on, sun), lean it to the eye at a flat angle, but never on faces seen from behind (they light up).
+- Leaf cards seen edge on look like asterisks: fade by the angle between the card and the eye.
+- Rock seen from inside (cut away) must stay in shadow, .34 of its colour.
+### Still looks like a game
+- Falling past a cut wall shows slivers of grass cards; far trees from above are round green heads; the whale and the lily light are fantasy; cloth of coats has little weight when sitting; faces hold one expression.

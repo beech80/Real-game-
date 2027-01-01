@@ -23,3 +23,19 @@
 17. The last bend, both endings, the free race: choose() and atBend() in src/sim.js (rivals wait at the last bend until she has decided), lastBend/decide/ending in src/main.js, words in src/story.js END. The free race opens after either ending: any won road, any starting part, no story.
 
 18. tests/smoke.mjs <shape> [part]: one part per road, each under two minutes; without a part it runs them all. Evenness: RACE.ease and the Easy/Hard lines in step() of src/sim.js.
+
+## PHOTOREAL PASS (2027-01-01). Newest state here
+Cameras: `node tests/photoreal.mjs <tag> [names]` -> tests/out/pr_<name>_<tag>.jpg at 2x (GAME=<folder with dist/> pictures another build); contact sheets with tests/sheet.py. Before pictures: pr_*_before.jpg (25).
+### The ten things that most say "game", ranked (looked at 2x, before any change)
+1. Drivers are carved dolls: block faces, ball hair, button eyes, tube arms.
+2. The jet, on screen all race: a flat glowing column and a big orange disc that veil the player's own car.
+3. Cars: eight-sided bonnets and mudguards with hard facets, one flat colour of paint, tyres made of forty boxes.
+4. Speed blur and round glow balls lie over everything; the picture is smeared instead of fast.
+5. The crowd is coloured pegs hanging in the air over the stand.
+6. Grade: black shade, hard vignette, postcard blue sky, no light bounced from the ground.
+7. Frozen city: the wave is drawn in straw, icicles are flat blue triangles.
+8. Jungle: one round tree repeated on pole trunks; pale smears in the undergrowth.
+9. Sea: dark water with a noise on it, stacks like boxes; volcano: rows of black cubes.
+10. Lens: confetti dots, sun as a hard white rod, lamp haloes as large as cars.
+
+Plan and progress: recipes in tools/recipes.py, own hair (cloud of curls, beard, handlebars) in tools/make.py on top of the kit's make.py, built by tools/people.sh (PEOPLE_WORK=<scratch>). Seated poses and hats in src/folk.js.
