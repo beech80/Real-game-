@@ -1,0 +1,208 @@
+{
+ "id": "odo",
+ "seed": 61,
+ "male": 1,
+ "age": 77,
+ "muscle": 0.4,
+ "weight": 0.4,
+ "height": 0.5,
+ "ancestry": {
+  "african": 0.75,
+  "caucasian": 0.25
+ },
+ "face": {
+  "head/head-invertedtriangular": 0.5,
+  "nose/nose-width2": 0.7,
+  "nose/nose-volume": 0.5,
+  "nose/nose-hump": 0.1,
+  "mouth/mouth-scale-horiz": 0.4,
+  "mouth/mouth-lowerlip-volume": 0.3,
+  "cheek/cheek-volume": -0.5,
+  "cheek/cheek-bones": 0.9,
+  "chin/chin-height": -0.1,
+  "chin/chin-prominent": 0.4,
+  "chin/chin-width": 0.2,
+  "ears/ear-scale": 1.0,
+  "ears/ear-lobe": 0.8,
+  "eyes/eye-bag": 0.7,
+  "eyes/eye-corner2": -0.3,
+  "eyes/eye-scale": 0.5,
+  "mouth/mouth-angles": 0.6,
+  "eyebrows/eyebrows-angle": 0.6
+ },
+ "rest": {
+  "smile": 0.24,
+  "brow": 0.18,
+  "blink": 0.03
+ },
+ "skin": {
+  "tone": [
+   0.52,
+   0.36,
+   0.275
+  ],
+  "blood": 0.45,
+  "lips": [
+   0.44,
+   0.27,
+   0.24
+  ],
+  "lipK": 0.15,
+  "lines": 1.0,
+  "tired": 0.9,
+  "beard": 0.4,
+  "beardCol": [
+   0.85,
+   0.85,
+   0.85
+  ]
+ },
+ "iris": [
+  0.18,
+  0.11,
+  0.07
+ ],
+ "brows": {
+  "style": "eyebrow012",
+  "color": [
+   0.66,
+   0.65,
+   0.63
+  ],
+  "k": 0.95
+ },
+ "hair": {
+  "color": [
+   0.7,
+   0.69,
+   0.68
+  ],
+  "comb": "back",
+  "top": 0.03,
+  "sides": 0.028,
+  "back": 0.03,
+  "frontLen": 0.03,
+  "close": 0.008,
+  "high": 0.009,
+  "front": 0.068,
+  "recede": 0.03,
+  "sideburn": -0.035,
+  "nape": -0.06,
+  "mess": 0.8,
+  "curl": 2.0,
+  "roots": 0.4,
+  "rootDark": 0.7
+ },
+ "moustache": {
+  "long": 0.011,
+  "wax": 0
+ },
+ "goatee": {
+  "long": 0.032
+ },
+ "wear": [
+  {
+   "item": "male_elegantsuit01",
+   "dye": {
+    "jacket": {
+     "color": [
+      0.1,
+      0.13,
+      0.21
+     ],
+     "cloth": "wool",
+     "keep": 0.45
+    },
+    "trousers": {
+     "color": [
+      0.24,
+      0.22,
+      0.2
+     ],
+     "cloth": "wool",
+     "keep": 0.4
+    },
+    "shirt": {
+     "color": [
+      0.8,
+      0.74,
+      0.6
+     ],
+     "cloth": "cotton",
+     "keep": 0.5
+    },
+    "tie": {
+     "color": [
+      0.7,
+      0.4,
+      0.08
+     ],
+     "cloth": "silk",
+     "keep": 0.35
+    }
+   },
+   "tris": 2200,
+   "folds": 1.5,
+   "paint": [
+    {
+     "t": "buttons",
+     "x": 0.05,
+     "y": [
+      1.06,
+      1.12,
+      1.18
+     ],
+     "color": [
+      0.78,
+      0.58,
+      0.22
+     ]
+    },
+    {
+     "t": "buttons",
+     "x": -0.05,
+     "y": [
+      1.06,
+      1.12,
+      1.18
+     ],
+     "color": [
+      0.78,
+      0.58,
+      0.22
+     ]
+    },
+    {
+     "t": "armband",
+     "color": [
+      0.78,
+      0.48,
+      0.1
+     ]
+    }
+   ]
+  },
+  {
+   "item": "shoes01",
+   "color": [
+    0.12,
+    0.08,
+    0.06
+   ]
+  }
+ ],
+ "shoulders": -0.02,
+ "hat": {
+  "color": [
+   0.085,
+   0.1,
+   0.16
+  ],
+  "band": [
+   0.62,
+   0.36,
+   0.08
+  ],
+  "tall": 0.085
+ }
+}

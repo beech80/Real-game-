@@ -3,7 +3,7 @@
 2. Rules, no screen: `src/words.js` (12 words, pairs), `src/sim.js` (fight, wear, throw), `src/district.js` (beats, talk, boss sentences).
 3. Look: `src/look.js` (surfaces, water), `src/stage.js` (where things stand), `src/build.js` (bakes city; near and far copies), `src/words3d.js`, `src/cast.js`, `src/foliage.js`.
 4. `src/main.js` draws and runs everything; `src/audio.js` makes all sound; `index.html` holds HUD and menus.
-5. Models: `tools/town.mjs`, `beasts.mjs`, `people.mjs`; rebuild with `tools/models.sh`. Scans: `assets.json` through the kit.
+5. Models: `tools/town.mjs`, `goods.mjs`, `beasts.mjs`; people: see PHOTOREAL PASS; rebuild with `tools/models.sh`. Scans: `assets.json` through the kit.
 6. Build and copy: `tools/preview.sh`. Stills: `tools/b.sh` or `tools/s.sh name w h "js"`; `h.go(beat,x,z)` jumps anywhere.
 7. Tests: `node --test tests/*.test.mjs` (words, and bots at three skills through the whole district).
 8. Done: touch tests (`tests/smoke.mjs`, `tests/easy.mjs`, shared `tests/drive.mjs`; use `node ../kit/tools/check.mjs .`), sign spreading (`layout` in main.js), `LICENSES.json`. Next: a run on a real phone.
@@ -18,3 +18,23 @@
 18. District 6, the Margin, the twist, the last choice and both endings are done: rules `src/d6.js`, layout `src/s6.js`, look `src/v6.js`, models `tools/p6.mjs`. The white city is a shader switch (`uWat.w`: 1 = plaster, 1 to 2 = the colour runs out from Edi). The BLANK is an enemy with `wants`: only a gift ends it; inkwells (`k: 'well'`) always grow a word you do not own. After the end: `save.kit` (free play in every district with your words), `save.other` (the last question again), `save.ends`. Dead ends found by the player who only obeys (`obey()` in later.test.mjs) and by odd kits, all repaired in the game: gold marks that stopped short in district 1, LOUD guns aiming further than they reach, foes waiting out of reach, sticking head-on to round things (`walk()` in sim.js).
 18. Plan for district 6, the Margin: a white salt flat, you cannot take from the blank, only give; the Editor's sentence is THE EDI TOR; last choice delete him or give him your best words; then free play.
 19. Last full check: `check.mjs` all passed (95 rules tests, touch tests to both endings in both shapes), controls passed in both shapes, busiest 318k triangles and 82 calls, first download 7.90 MB, whole game 22.75 MB. preview/ is this build. Weak: see the look of faces, the Editor's plain face, no real phone tried yet.
+
+## PHOTOREAL PASS (2027-01-01). Newest state here
+Cameras: `node tests/photoreal.mjs <tag> [names]` -> tests/out/pr_<name>_<tag>.jpg at 2x (GAME=<folder> pictures another build); contact sheets with tests/sheet.py. Before pictures: pr_*_before.jpg.
+### The ten things that most say "game", ranked (looked at 2x, before any change)
+1. People are one doll in fourteen paint jobs: same egg face, puffed shoulders, mitten hands, cloth like painted foam. Wren wears a beard.
+2. The Editor and the other bosses are toys: an egg with a hat, a cone for a body.
+3. Colour: everything shouts. Saturation and contrast are pushed in the sky shader and again in the grade; yellow, turquoise and sky blue clip.
+4. The stalls sell grey boxes and footballs: untextured cubes, faceted balls, in front of every close-up.
+5. Light: no warmth bounced from the ground, white haloes round every bright edge, shade is one flat blue.
+6. Walls: the same large plaster damage on every house, at one scale; windows are flat black signs without frame, glass or depth.
+7. Water: the shallow court is covered in a glittering noise (caustics and foam), not a clear sheet of water over stone.
+8. Plants: fat plastic leaves, one green, knife edges.
+9. Things: crates, crabs, guns and lanterns have new, even, shiny surfaces and no wear on the edges.
+10. Lens and air: pink confetti dots, dot pattern in soft backgrounds, red and blue edges, glow round every lamp.
+
+Plan and progress: people are in `src/folk.js` (kit bodies fed from the bone table tBn, a crowd is one body drawn many times), recipes in `tools/recipes.py`, built by `tools/people.sh` (PEOPLE_WORK, MH_111); `tools/places.mjs` writes people_<id>.json into dist.
+Done: 14 kit people with talk, walk, aim, eyes, fingers; the Editor is a person (slot 15) and the Blank too; the dolls and their tools are gone. Only Tamar and the nearest named person carry full pictures (`near1`), 15.7 MB at most, 7.3 MB on low. Our own cloth (`dress()` in folk.js) needs bone weights that add up to exactly 255 or hems tear. Colour, sky, walls, windows, leaves, water, market goods, grime redone in look.js; `key` in a district's view is the strength of the face light in talk.
+Hint line: upright, a boss's word under the hint hides the hint (landscape had this rule already); without it the sign test failed now and then.
+Before -> after at 2x: see tests/photoreal.mjs output. First download 7.90 -> 11.10 MB, whole game 22.75 -> 29.64 MB. Sheet: tests/out/photoreal_before_after.jpg.
+Still says "game": hair is solid clumps close up; cloth is smooth and tight on the body, coat tails stiff; eyes a little wide and bright; houses are simple boxes far off; crabs and the clown king are toys by design but too clean; snow edge shows the pattern of the stones; the backs of small things on stalls are plain.

@@ -1,0 +1,155 @@
+{
+ "id": "ivo",
+ "seed": 7,
+ "male": 1,
+ "age": 15,
+ "muscle": 0.3,
+ "weight": 0.34,
+ "height": 0.5,
+ "ancestry": {
+  "african": 0.8,
+  "caucasian": 0.2
+ },
+ "face": {
+  "nose/nose-width2": 0.35,
+  "nose/nose-hump": -0.25,
+  "mouth/mouth-lowerlip-volume": 0.45,
+  "mouth/mouth-upperlip-volume": 0.35,
+  "mouth/mouth-scale-horiz": 0.25,
+  "head/head-round": 0.7,
+  "head/head-age": -0.9,
+  "nose/nose-scale-vert": -0.35,
+  "nose/nose-point": 0.2,
+  "nose/nose-volume": 0.1,
+  "cheek/cheek-bones": 0.3,
+  "cheek/cheek-volume": 0.5,
+  "chin/chin-height": -0.35,
+  "chin/chin-width": -0.5,
+  "chin/chin-bones": -0.5,
+  "eyes/eye-scale": 0.9,
+  "eyes/eye-corner2": 0.1,
+  "ears/ear-scale": 0.35,
+  "ears/ear-wing": 0.5,
+  "eyebrows/eyebrows-angle": 0.45,
+  "mouth/mouth-angles": 0.6,
+  "neck/neck-scale-horiz": -0.5,
+  "neck/neck-scale-depth": -0.4
+ },
+ "rest": {
+  "smile": 0.3,
+  "brow": 0.18,
+  "blink": 0
+ },
+ "skin": {
+  "tone": [
+   0.6,
+   0.42,
+   0.315
+  ],
+  "blood": 0.5,
+  "freckles": 0.35,
+  "lips": [
+   0.5,
+   0.28,
+   0.25
+  ],
+  "lipK": 0.3,
+  "lines": 0.0,
+  "tired": 0.15
+ },
+ "iris": [
+  0.26,
+  0.15,
+  0.08
+ ],
+ "brows": {
+  "style": "eyebrow001",
+  "color": [
+   0.07,
+   0.05,
+   0.045
+  ],
+  "k": 0.85,
+  "fine": 1
+ },
+ "lashes": {
+  "style": "eyelashes01"
+ },
+ "hair": {
+  "color": [
+   0.07,
+   0.053,
+   0.047
+  ],
+  "comb": "back",
+  "top": 0.045,
+  "sides": 0.022,
+  "back": 0.026,
+  "frontLen": 0.045,
+  "close": 0.01,
+  "high": 0.02,
+  "front": 0.058,
+  "recede": 0.0,
+  "sideburn": 0.0,
+  "nape": -0.055,
+  "mess": 0.9,
+  "curl": 2.0,
+  "roots": 0.9,
+  "rootDark": 0.6
+ },
+ "wear": [
+  {
+   "item": "male_casualsuit01",
+   "dye": {
+    "shirt": {
+     "color": [
+      0.1,
+      0.4,
+      0.4
+     ],
+     "cloth": "cotton",
+     "keep": 0.25
+    },
+    "trousers": {
+     "color": [
+      0.37,
+      0.27,
+      0.18
+     ],
+     "cloth": "wool",
+     "keep": 0.2
+    }
+   },
+   "tris": 2200,
+   "folds": 1.25,
+   "paint": [
+    {
+     "t": "braces",
+     "color": [
+      0.72,
+      0.43,
+      0.08
+     ]
+    },
+    {
+     "t": "placket",
+     "button": [
+      0.82,
+      0.74,
+      0.55
+     ]
+    }
+   ]
+  },
+  {
+   "item": "shoes01",
+   "color": [
+    0.3,
+    0.17,
+    0.09
+   ]
+  }
+ ],
+ "shoulders": -0.04,
+ "neck": -0.01
+}

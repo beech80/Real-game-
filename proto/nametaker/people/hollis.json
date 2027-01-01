@@ -1,0 +1,180 @@
+{
+ "id": "hollis",
+ "seed": 23,
+ "male": 1,
+ "age": 73,
+ "muscle": 0.28,
+ "weight": 0.24,
+ "height": 0.62,
+ "ancestry": {
+  "caucasian": 1
+ },
+ "face": {
+  "head/head-rectangular": 0.7,
+  "head/head-scale-vert": 0.25,
+  "nose/nose-scale-vert": 0.55,
+  "nose/nose-hump": 0.55,
+  "nose/nose-point": -0.4,
+  "nose/nose-scale-horiz": -0.2,
+  "mouth/mouth-upperlip-volume": -0.5,
+  "cheek/cheek-volume": -0.6,
+  "cheek/cheek-bones": 0.6,
+  "chin/chin-height": 0.2,
+  "chin/chin-width": -0.3,
+  "ears/ear-scale": 0.8,
+  "ears/ear-lobe": 0.6,
+  "eyes/eye-bag": 0.6,
+  "eyes/eye-corner2": -0.5,
+  "eyes/eye-scale": 0.5,
+  "mouth/mouth-angles": 0.6,
+  "eyebrows/eyebrows-angle": 0.7
+ },
+ "rest": {
+  "smile": 0.25,
+  "brow": 0.2,
+  "blink": 0
+ },
+ "skin": {
+  "tone": [
+   0.77,
+   0.615,
+   0.535
+  ],
+  "blood": 0.5,
+  "lipK": 0.15,
+  "lines": 1.0,
+  "tired": 0.9,
+  "beard": 0.15,
+  "beardCol": [
+   0.9,
+   0.9,
+   0.9
+  ]
+ },
+ "iris": [
+  0.3,
+  0.38,
+  0.44
+ ],
+ "brows": {
+  "style": "eyebrow012",
+  "color": [
+   0.66,
+   0.64,
+   0.61
+  ],
+  "k": 0.95
+ },
+ "hair": {
+  "color": [
+   0.72,
+   0.71,
+   0.69
+  ],
+  "comb": "part",
+  "side": 1,
+  "at": 0.035,
+  "top": 0.09,
+  "sides": 0.045,
+  "back": 0.045,
+  "frontLen": 0.1,
+  "close": 0.005,
+  "high": 0.01,
+  "front": 0.068,
+  "recede": 0.034,
+  "sideburn": -0.012,
+  "nape": -0.065,
+  "mess": 0.3,
+  "roots": 0.3,
+  "rootDark": 0.9,
+  "sweep": 0.7
+ },
+ "moustache": {
+  "long": 0.012,
+  "wax": 0.2
+ },
+ "wear": [
+  {
+   "item": "male_elegantsuit01",
+   "dye": {
+    "jacket": {
+     "color": [
+      0.13,
+      0.17,
+      0.25
+     ],
+     "cloth": "wool",
+     "keep": 0.45
+    },
+    "trousers": {
+     "color": [
+      0.3,
+      0.27,
+      0.24
+     ],
+     "cloth": "wool",
+     "keep": 0.4
+    },
+    "shirt": {
+     "color": [
+      0.84,
+      0.82,
+      0.76
+     ],
+     "cloth": "cotton",
+     "keep": 0.5
+    },
+    "tie": {
+     "color": [
+      0.45,
+      0.12,
+      0.13
+     ],
+     "cloth": "silk",
+     "keep": 0.35
+    }
+   },
+   "tris": 2200,
+   "folds": 1.5,
+   "paint": [
+    {
+     "t": "pullover",
+     "color": [
+      0.5,
+      0.2,
+      0.14
+     ],
+     "y": 1.335
+    },
+    {
+     "t": "square",
+     "color": [
+      0.84,
+      0.8,
+      0.7
+     ]
+    },
+    {
+     "t": "pocket"
+    }
+   ]
+  },
+  {
+   "item": "shoes03",
+   "color": [
+    0.2,
+    0.11,
+    0.07
+   ]
+  }
+ ],
+ "shoulders": -0.03,
+ "glasses": {
+  "color": [
+   0.62,
+   0.48,
+   0.22
+  ],
+  "r": 0.0205
+ }
+}

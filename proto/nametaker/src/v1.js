@@ -1,7 +1,7 @@
 // How district 1 looks when it moves: the Overdue, Pell's sign, the two bridges, the fountain. (The rest of it stands in stage.js.)
 import { T } from '../../kit/src/gfx.js'; import { Actor, PO } from './cast.js'; import { BONE } from './rig.js'; import { SC1 } from './stage.js';
 const { sin, cos, PI, hypot, min, max, abs, exp, atan2, floor, random } = Math, cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-export const V1 = { sc: SC1, block: [{ x: -7.4, z: -21.6, r: 1.3 }], sky: { sun: [-.62, .60, .50], sunCol: [4.9, 4.2, 3.1] }, grade: { exposure: 1.0, contrast: 1.10, sat: 1.10, bloom: .12, ray: .16, vig: .42, shadow: [.95, 1.0, 1.06], high: [1.04, 1.01, .95] },
+export const V1 = { sc: SC1, block: [{ x: -7.4, z: -21.6, r: 1.3 }], sky: { sun: [-.62, .60, .50], sunCol: [4.9, 4.2, 3.1] }, grade: { ca: .18, grain: .030, exposure: .92, contrast: 1.05, sat: 0.95, bloom: 0.054, ray: 0.09, vig: .42, shadow: [0.978, 1.000, 1.027], high: [1.018, 1.004, 0.978] },
   words: ['I CAN', 'NOT', 'BE HURT', 'YOU', 'ARE TINY', 'NO', 'BODY', 'GETS OUT', 'SECRET', 'SOUP'], flat: ['OVERDUE', 'LATE', 'RETURN'], nouns: ['CRAB', 'CROW', 'TEAPOT'],
   batches: [['boatP', 1, { see: 'main', shadow: false, double: true }], ['bell', 1, { shadow: false }], ['signF', 1, { shadow: false }], ['span', 2], ['bossB', 1], ['bossR', 1, { see: 'main' }], ['bossL', 1, { see: 'main' }], ['bossA', 4], ['bossF', 2, { shadow: false }], ['bossN', 1, { see: 'main', shadow: false }], ['bossH', 1, { shadow: false }]],
   // [camera x y z, looks at x y z, lens, focus] upright, sideways

@@ -45,3 +45,12 @@ Photoreal pass, state at the end (2027-01-01)
 - Still a game: hair up close (short solid clumps), the big glass prisms look like stone more than glass, the edge lines and arrows of the play field (kept on purpose), leaves of the jungle (few, large), clean town walls, the horse's simple head.
 - Final checks on this build: check.mjs all passed (926 s), controls portrait and land passed, preview = dist. Two earlier runs failed on triangles (up to 345k / 86 draws): mesas now go light beyond 125 m, lod.js aims lower (268k / 53), people out of the picture are skipped under load. Tightest scenes seen after that: 323k / 77 (chapter 4 fight, landscape), 320k / 82 (chapter 6). COST=1 with smoke.mjs or easy.mjs prints what each picture costs.
 - tests/out/photoreal_before_after.jpg: 22 pairs. The talk camera chooses its own side, so some talk pairs are not the exact same angle.
+
+### Round 2 (2027-01-01): Juniper, skin in coloured light, rags
+- **The duster is one coat** (June, her mother, Gale: `duster: 1` in LOOK, src/folk.js). `fitCoat` takes the kit's jacket in at the waist and slims the sleeves at load time, `DUSTER` gives the jacket the coat's colour and cuts it off under the belt (`CUT` 1.06), `tails` draws the rest: two halves from belt to hem, closed to the seat, then the riding split; belt with two buttons on top.
+- **Weights**: the kit's skinning shader skips weights under .002 without rescaling. Far from the world's origin that throws a vertex off by centimetres (spikes and dark blotches on every cloth). `Cloth.v` now drops weights under .006 before normalising. Keep it so.
+- Riding (src/rig.js, `this.mount`): knees go outward, the coat's chains are kept outside the horse's barrel, so nothing goes through the saddle flap. The braid's chain is stiffer (it curled up while running).
+- **Skin** (`SKINL`): light on skin and eyes is mixed toward its own brightness (34 % skin, 70 % eyes), very red skin is limited, for everybody and every scene. Eye veins are fainter.
+- Rags: narrow ridges with dark valleys (`fold`, `dark`), hems with a seam and a light edge, two skirt layers that no longer cross.
+- The flash of a hit on named people is a third of what it was (she turned solid white).
+- New tools: `tests/june.mjs <tag> [turn face run aim roll hit ride zoom]` (8 pictures each), `tools/pack.py` (people.sh may now rebuild one person; the others stay).
