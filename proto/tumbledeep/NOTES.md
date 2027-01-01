@@ -26,3 +26,7 @@ Cameras: `node tests/photoreal.mjs <tag> [names]` -> tests/out/pr_<name>_<tag>.j
 8. Water is a bundle of white threads with straight edges; no mist where it breaks.
 9. The moo is a rubber toy with a tube for a tail; its coat is a noise on a ball.
 10. Lens: veil of blur over everything behind and in front, halo round lamps, strong vignette, dark cut-away rock as flat black paper.
+### State of the work
+- People: recipes tools/recipes.py, build tools/people.sh (MH_CLONE, MH_111, PEOPLE_WORK), runtime src/folk.js; src/people.js keeps every pose and hands the 17 bones over. Doll models are gone (models/ibbe, finch). Turnarounds: `node tests/people.mjs <tag> [who] [pose=walk,sit]`.
+- World: look.js (far walls, soil, foliage, crystal, mushrooms, moo coat, cloak), light.js (every colour of light goes part of the way to its grey), water.js, soft.js (cloak picture 29x25 with folds over the 9x9 cloth), scene.js (grass in company, moo locks).
+- To do when stopped: tests, LICENSES.json, low quality people, before/after sheet, store pictures, preview.

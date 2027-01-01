@@ -9,7 +9,7 @@ export function waterMat(G, U) { return new T.ShaderMaterial({ uniforms: G.U, tr
   fragmentShader: `varying vec3 vW; varying vec3 vN; varying vec3 vA; ${COMMON} ${FOG}
 void main(){ vec3 V = uK - vW; float dist = length(V); V /= dist; vec3 N = normalize(vN); if(dot(N, V) < .0) discard; float l = vA.x, r = vA.y + (nz2(vec2(vA.y * 3., l * .22)) - .5) * .16 + (nz2(vec2(vA.y * 9., l * .7 + 3.)) - .5) * .05, veil = step(.5, vA.z), nr = smoothstep(60., 12., dist);
   float s1 = nz2(vec2(r * 2., l * .030 + vA.z * .37)), s2 = nz2(vec2(r * 6. + .3, l * .11 + .2)), s3 = nz2(vec2(r * 19., l * .42)), s4 = nz2(vec2(r * 4., l * .85)), s5 = nz2(vec2(r * 11., l * 1.9 + s1)); // long threads, and knots that ride down them
-  float th = s1 * .26 + s2 * .26 + mix(.5, s3, nr) * .22 + s4 * .16 + s5 * .10, foam = smoothstep(.34, .60, th + (s4 - .5) * .22), nv = dot(N, V), edge = smoothstep(.0, .80, nv + (s2 - .5) * .7 + (s5 - .5) * .7);
+  float th = s1 * .26 + s2 * .26 + mix(.5, s3, nr) * .22 + s4 * .16 + s5 * .10, foam = smoothstep(.30, .55, th + (s4 - .5) * .22), nv = dot(N, V), edge = smoothstep(.0, .80, nv + (s2 - .5) * .7 + (s5 - .5) * .7);
   float hx = nz2(vec2(r * 6. + .33, l * .11 + .2)) - s2; N = normalize(N + cross(N, vec3(uG0.xyz)) * hx * 5.);
   float a = mix(mix(.34, .95, foam), foam * .85 * smoothstep(.40, .58, s4 * .5 + s1 * .5), veil) * edge; if(a < .02) discard;
   float back = pow(max(dot(-V, uS), 0.), 3.), wrap = .45 + .55 * max(dot(N, uS), 0.); vec3 irr = shIrr(N) * .75 + shIrr(-N) * .25;

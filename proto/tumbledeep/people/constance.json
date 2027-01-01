@@ -38,18 +38,18 @@
  },
  "skin": {
   "tone": [
-   0.785,
-   0.62,
-   0.53
+   0.74,
+   0.565,
+   0.475
   ],
   "blood": 0.65,
   "freckles": 0.6,
   "lips": [
-   0.62,
-   0.3,
-   0.29
+   0.6,
+   0.24,
+   0.24
   ],
-  "lipK": 0.55,
+  "lipK": 0.75,
   "lines": 0.65,
   "tired": 0.35
  },
@@ -61,11 +61,11 @@
  "brows": {
   "style": "eyebrow002",
   "color": [
-   0.55,
-   0.52,
-   0.48
+   0.4,
+   0.36,
+   0.32
   ],
-  "k": 0.6
+  "k": 0.8
  },
  "lashes": {
   "style": "eyelashes01"
@@ -76,86 +76,120 @@
    0.715,
    0.69
   ],
-  "comb": "bun",
-  "at": -0.02,
-  "top": 0.15,
-  "sides": 0.13,
-  "back": 0.08,
-  "frontLen": 0.16,
-  "bun": [
-   0,
-   0.05,
-   0.084
-  ],
-  "bunR": 0.046,
-  "close": 0.016,
-  "high": 0.034,
-  "wave": 0.01,
+  "comb": "part",
+  "side": -1,
+  "at": 0.024,
+  "top": 0.23,
+  "sides": 0.19,
+  "back": 0.16,
+  "frontLen": 0.24,
+  "close": 0.015,
+  "high": 0.024,
+  "quiffUp": 0.006,
+  "quiff": 0.45,
+  "wave": 0.011,
   "waveLen": 0.07,
-  "phase": 10,
-  "front": 0.054,
+  "phase": 50,
+  "curl": 1.3,
+  "fall": 0.005,
+  "front": 0.05,
   "recede": 0.002,
   "sideburn": 0.01,
-  "nape": -0.05,
-  "mess": 0.16,
-  "stray": 0.5,
-  "strayUp": 0.01,
-  "roots": 0.5,
-  "rootDark": 0.85,
-  "segs": 7,
-  "fall": -0.3,
-  "aside": 0.8,
-  "curl": 0.7
+  "nape": -0.055,
+  "width": 0.95,
+  "mess": 0.14,
+  "roots": 0.6,
+  "rootDark": 0.8,
+  "segs": 8,
+  "tuck": -0.3,
+  "aside": 1.3,
+  "face": 46,
+  "sweep": 0.12,
+  "stray": 0.3,
+  "strayUp": 0.005,
+  "temple": [
+   0.35,
+   -1.0,
+   0.4
+  ],
+  "guard": 0.018,
+  "partline": 0.3,
+  "edgeLen": 0.2,
+  "edge": 0.7,
+  "dense": 1.1,
+  "arch": 0.021
  },
  "wear": [
   {
-   "item": "male_casualsuit05",
+   "item": "female_elegantsuit01",
    "dye": {
-    "jacket": {
+    "blouse": {
      "color": [
-      0.12,
-      0.215,
-      0.36
+      0.13,
+      0.22,
+      0.37
      ],
      "cloth": "wool",
-     "keep": 0.5
-    },
-    "trousers": {
+     "keep": 0
+    }
+   },
+   "tris": 2300,
+   "grow": 0.007,
+   "folds": 1.1,
+   "hang": 0.8,
+   "paint": [
+    {
+     "t": "collar",
      "color": [
-      0.44,
-      0.37,
-      0.27
-     ],
-     "cloth": "cotton",
-     "keep": 0.35
+      0.82,
+      0.78,
+      0.68
+     ]
     },
-    "shirt": {
+    {
+     "t": "cardigan",
      "color": [
       0.82,
       0.78,
       0.68
      ],
-     "cloth": "cotton",
-     "keep": 0.25
-    }
-   },
-   "tris": 2500,
-   "folds": 1.3,
-   "paint": [
-    {
-     "t": "pocket"
+     "edge": [
+      0.11,
+      0.19,
+      0.33
+     ],
+     "button": [
+      0.72,
+      0.55,
+      0.25
+     ]
     }
    ]
   },
   {
-   "item": "shoes01",
+   "item": "shoes03",
    "color": [
-    0.24,
-    0.13,
+    0.2,
+    0.11,
     0.07
    ]
   }
  ],
- "shoulders": -0.03,
+ "skirt": {
+  "hem": 0.2,
+  "color": [
+   0.2,
+   0.165,
+   0.18
+  ],
+  "cloth": "wool",
+  "flare": 0.045
+ },
+ "stockings": [
+  0.3,
+  0.24,
+  0.2
+ ],
+ "shoulders": -0.04,
  "neck": -0.014
 }

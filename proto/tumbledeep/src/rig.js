@@ -2,7 +2,6 @@
 // The same weight function skins the mesh on the GPU and moves holds, routes and Ottoline on the CPU, so nothing ever slides off the animal.
 import { Matrix4, Vector3, Quaternion } from 'three';
 const V = (x = 0, y = 0, z = 0) => new Vector3(x, y, z), { max, min, hypot } = Math, cl = (x, a, b) => x < a ? a : x > b ? b : x;
-export const ROWW = 256, ROWS = 16, PAR = 200;
 export class Skel {
   // def.bones: [name, parent, [ax,ay,az], [bx,by,bz], r0, r1, noSkin]
   constructor(def) {
@@ -40,20 +39,4 @@ export class Skel {
     const c = (l1 * l1 + L * L - l2 * l2) / (2 * l1 * L), s = Math.sqrt(max(0, 1 - c * c)), pp = pole.clone().addScaledVector(d, -pole.dot(d)).normalize(), k = a.clone().addScaledVector(d, l1 * c).addScaledVector(pp, l1 * s), e = a.clone().addScaledVector(d, L);
     this.aim(n1, k.clone().sub(a)); this.place(i); this.aim(n2, e.clone().sub(k)); this.place(this.id[n2]); return e;
   }
-  write(data, slot) { let o = slot * ROWW * 4; for (let i = 0; i < this.n; i++) { const e = this.skin[i].elements; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) data[o++] = e[r + c * 4]; } }
 }
-// merge model groups into one skinned geometry (full + light index). rules: group -> fixed bone name or null (by distance)
-export function skinGeo(T, G, sk, rules) {
-  let nv = 0; const IF = [], IL = [], P = [], N = [], X = [], SI = [], SW = [], w = [];
-  for (const k in rules) {
-    const g = G.geo(k), p = g.attributes.position.array, n = g.attributes.normal.data.array, x = g.attributes.aux.array, c = p.length / 3, r = rules[k];
-    for (let i = 0; i < c; i++) {
-      const q = [p[i * 3], p[i * 3 + 1], p[i * 3 + 2]]; P.push(...q); N.push(n[i * 4], n[i * 4 + 1], n[i * 4 + 2], 0); X.push(x[i * 4], x[i * 4 + 1], x[i * 4 + 2], x[i * 4 + 3]);
-      if (typeof r === 'string') { SI.push(sk.id[r], 0, 0, 0); SW.push(255, 0, 0, 0); } else { sk.weights(q, w, r); const W = w.map((a) => Math.round(a[1] * 255)); W[0] += 255 - W[0] - W[1] - W[2] - W[3]; SI.push(w[0][0], w[1][0], w[2][0], w[3][0]); SW.push(...W); }
-    }
-    for (const v of g.index.array) IF.push(v + nv); const l = G.META[k + 'F'] ? G.geo(k + 'F').index.array : g.index.array; for (const v of l) IL.push(v + nv); nv += c;
-  }
-  const A = new T.BufferGeometry(), B = new T.BufferGeometry(), at = (n, a, s, nm) => A.setAttribute(n, new T.BufferAttribute(a, s, nm)); at('position', Float32Array.from(P), 3); at('normal', Int8Array.from(N), 4, true); at('aux', Uint8Array.from(X), 4, true); at('sI', Uint8Array.from(SI), 4); at('sW', Uint8Array.from(SW), 4, true);
-  for (const k in A.attributes) B.setAttribute(k, A.attributes[k]); A.setIndex(new T.BufferAttribute(Uint32Array.from(IF), 1)); B.setIndex(new T.BufferAttribute(Uint32Array.from(IL), 1)); return { full: A, low: B };
-}
-export const boneTex = (T) => { const t = new T.DataTexture(new Float32Array(ROWW * ROWS * 4), ROWW, ROWS, T.RGBAFormat, T.FloatType); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; };

@@ -1,4 +1,4 @@
 export default { mats: ['pants', 'crystal', 'bark', 'glass', 'leath', 'boot', 'coat', 'skin', 'hair', 'brass', 'cloth', 'rock', 'leaf', 'wood', 'strap', 'glow'], emissive: ['glow', 'glass'],
-  files: { ibbe: { edge: .5, ao: .16, bevel: 0, together: true }, finch: { edge: .5, ao: .16, bevel: 0, together: true }, props: { edge: 1.2, ao: .8, bevel: .03 }, green: { edge: 3, ao: 1.4, bevel: 0 }, deep: { edge: 1.2, ao: .8, bevel: 0 }, city: { edge: 2.5, ao: .5, bevel: .008 }, big: { edge: 4, ao: 5, bevel: 0 } },
+  files: { props: { edge: 1.2, ao: .8, bevel: .03 }, green: { edge: 3, ao: 1.4, bevel: 0 }, deep: { edge: 1.2, ao: .8, bevel: 0 }, city: { edge: 2.5, ao: .5, bevel: .008 }, big: { edge: 4, ao: 5, bevel: 0 } },
   organic: { crown: { amp: .42, freq: 1.5, edge: .62, oct: 3 } },
-  lod: { house: .6, frontA: .6, frontB: .6,  crown: .07, shroom: .22, moo: .55, fern: .55, tuft: .4, vine: .34, bat: .4, iHead: .2, iTorso: .25, iSlR: .3, iSlL: .3, iLgR: .4, iLgL: .4, iHaR: .15, iHaL: .15, iFtR: .25, iFtL: .25, iHarn: .3, iSkirt: .5, fHead: .2, fTorso: .25, fSlR: .3, fSlL: .3, fLgR: .4, fLgL: .4, fHaR: .15, fHaL: .15, fFtR: .25, fFtL: .25, fBag: .4, fSkirt: .5 } };
+  lod: { house: .6, frontA: .6, frontB: .6,  crown: .07, shroom: .22, moo: .55, fern: .55, tuft: .4, vine: .34, bat: .4 } };

@@ -197,7 +197,7 @@
   ]
  },
  {
-  "name": "People, props, houses, bells, whale, lilies, tea things and the cave",
+  "name": "Props, houses, bells, whale, lilies, tea things and the cave",
   "source": "Modelled in-house with Sculta from the tools here; the rock is built at run time by src/world.js. No generated or bought meshes.",
   "license": "studio-original",
   "author": "REAL Studio",
@@ -230,7 +230,7 @@
   "license": "MIT",
   "author": "three.js authors",
   "paths": [
-   "proto/boltthief/dist/main.js"
+   "proto/tumbledeep/dist/main.js"
   ]
  },
  {
@@ -265,6 +265,27 @@
   "author": "Juan Pablo del Peral, Huerta Tipografica",
   "paths": [
    "proto/tumbledeep/src/fonts.js"
+  ]
+ },
+ {
+  "name": "People: bodies, faces, skin, hair cards, clothes (five invented persons, changed by our recipes in people/ and painted by our scripts)",
+  "source": "MakeHuman official pack makehuman_system_assets (static.makehumancommunity.org): clothes/female_elegantsuit01, clothes/male_casualsuit05, clothes/male_elegantsuit01, clothes/shoes01, clothes/shoes03, eyebrows/eyebrow001, eyebrows/eyebrow002, eyebrows/eyebrow012, eyelashes/eyelashes01, skins/young_african_female, skins/young_african_male, skins/young_asian_female, skins/young_asian_male, skins/young_caucasian_female, skins/young_caucasian_male, teeth/teeth_base. MakeHuman community base data: base mesh (3dobjs/base.obj), eyes/low-poly, rigs/default (skeleton and weights), targets/expression/units, targets/macrodetails + targets/{head,face parts}. Built with proto/kit/people; no MakeHuman program code is used or bundled",
+  "license": "CC0-1.0",
+  "author": "MakeHuman community (Data Collection AB, Joel Palmius, Jonas Hauquier and contributors); recipes, hair, coats, cloaks and luggage: Claude (Sol) for REAL Studio",
+  "paths": [
+   "proto/tumbledeep/people/",
+   "proto/tumbledeep/assets/ppl_*.jpg",
+   "proto/tumbledeep/gen/people.json",
+   "proto/tumbledeep/dist/tex/ppl_*.jpg"
+  ]
+ },
+ {
+  "name": "fflate",
+  "source": "npm fflate, bundled through proto/kit",
+  "license": "MIT",
+  "author": "Arjun Barrett",
+  "paths": [
+   "proto/tumbledeep/dist/"
   ]
  }
 ]
