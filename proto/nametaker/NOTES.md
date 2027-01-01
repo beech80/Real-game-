@@ -33,8 +33,9 @@ Cameras: `node tests/photoreal.mjs <tag> [names]` -> tests/out/pr_<name>_<tag>.j
 9. Things: crates, crabs, guns and lanterns have new, even, shiny surfaces and no wear on the edges.
 10. Lens and air: pink confetti dots, dot pattern in soft backgrounds, red and blue edges, glow round every lamp.
 
-Plan and progress: people are in `src/folk.js` (kit bodies fed from the bone table tBn, a crowd is one body drawn many times), recipes in `tools/recipes.py`, built by `tools/people.sh` (PEOPLE_WORK, MH_111); `tools/places.mjs` writes people_<id>.json into dist.
+Plan and progress: people are in `src/folk.js` (kit bodies fed from the bone table tBn, a crowd is one body drawn many times), recipes in `tools/recipes.py`, built by `tools/people.sh` (PEOPLE_WORK, MH_111; scratch is cleaned, so a rebuild starts from nothing); `tools/places.mjs` writes people_<id>.json into dist.
 Done: 14 kit people with talk, walk, aim, eyes, fingers; the Editor is a person (slot 15) and the Blank too; the dolls and their tools are gone. Only Tamar and the nearest named person carry full pictures (`near1`), 15.7 MB at most, 7.3 MB on low. Our own cloth (`dress()` in folk.js) needs bone weights that add up to exactly 255 or hems tear. Colour, sky, walls, windows, leaves, water, market goods, grime redone in look.js; `key` in a district's view is the strength of the face light in talk.
+Checks 2027-01-01: check.mjs all passed (787 s), busiest moment 326k triangles, 82 calls; controls.mjs portrait and land all passed.
 Hint line: upright, a boss's word under the hint hides the hint (landscape had this rule already); without it the sign test failed now and then.
 Before -> after at 2x: see tests/photoreal.mjs output. First download 7.90 -> 11.10 MB, whole game 22.75 -> 29.64 MB. Sheet: tests/out/photoreal_before_after.jpg.
 Still says "game": hair is solid clumps close up; cloth is smooth and tight on the body, coat tails stiff; eyes a little wide and bright; houses are simple boxes far off; crabs and the clown king are toys by design but too clean; snow edge shows the pattern of the stones; the backs of small things on stalls are plain.
