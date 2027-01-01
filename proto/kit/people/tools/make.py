@@ -136,7 +136,7 @@ def tint(im, col, k=1., keep=.0):  # cloth: our own colour (sRGB 0..1), the scan
 # ---- skin map: one of the project's own six young skins (named in its sources); years are painted on by us
 SK = {('caucasian', 1): 'young_caucasian_male', ('caucasian', 0): 'young_caucasian_female', ('african', 1): 'young_african_male', ('african', 0): 'young_african_female', ('asian', 1): 'young_asian_male', ('asian', 0): 'young_asian_female'}
 def skinfile(a):
-    n = SK[(a, int(sex > .5))]; d = f'{mh.D111}/skins/{n}'; mh.note('skins/' + n, '1.1.1')
+    n = SK[(a, int(sex > .5))]; d = f'{mh.D111}/skins/{n}'; mh.note('skins/' + n, 'pack')
     return Image.open(os.path.join(d, next(l.split()[1] for l in open(f'{d}/{n}.mhmat') if l.startswith('diffuseTexture')))).convert('RGB')
 sim = None
 for a, k in anc.items():
@@ -148,13 +148,19 @@ isl = np.where((uvc[:, 0] > .635) & (uvc[:, 1] > .145), 'head', np.where((uvc[:,
 gone = np.zeros(N, bool); items = []
 for it in R['wear']:
     px = mh.Proxy('clothes', it['item'], it.get('file')); gone[[i for i in px.dele if i < N]] = True; items.append((it, px))
-covered = gone[F].all(1); neck_y = jg('neck01')[1]; Pm = P[F].mean(1); wr_ = {s: jg('wrist.' + s) for s in 'RL'}
+covered = gone[F].all(1); neck_y = jg('neck01')[1]; Pm = P[F].mean(1); isl[(isl == 'hand') & (Pm[:, 1] < .5)] = 'body';  # a strip of the ankle shares the map of the hand
+wr_ = {s: jg('wrist.' + s) for s in 'RL'}
 is_neck = (isl == 'body') & (Pm[:, 1] > neck_y - .075) & (np.abs(Pm[:, 0]) < .115); keep = ~covered & ((isl == 'head') | (isl == 'hand') | (isl == 'mouth') | (isl == 'socket') | is_neck)
 wrist = ~covered & (isl == 'body') & (np.abs(Pm[:, 0]) > abs(wr_['R'][0]) - .05) & (Pm[:, 1] > .5) & ((W[F][:, :, [bi['haR'], bi['haL']]].sum((1, 2)) / 4) > .3)
 legs = np.zeros(len(F), bool)
-if R.get('stockings'): legs = ~covered & (isl == 'body') & (Pm[:, 1] < R['skirt']['hem'] + .05)
+if R.get('stockings'): legs = ~covered & (isl == 'body') & (Pm[:, 1] < R['skirt']['hem'] + .11)
 left = ~covered & ~keep & ~wrist & ~legs & (isl != 'foot'); print('body faces cut', int(len(F) - keep.sum() - wrist.sum() - legs.sum()), 'of', len(F), '; not covered but dropped', int(left.sum()))
-Pp, Mp = pose(P, W, MG); Z0 = np.zeros((5, 1, 3))
+Pp, Mp = pose(P, W, MG)
+for s, sg in (('R', 1), ('L', -1)):  # a resting thumb lies along the hand, it does not reach for the fingers
+    tw = np.zeros(N)
+    for b in ('finger1-1.', 'finger1-2.', 'finger1-3.'): a = np.array(wt[b + s]); tw[a[:, 0].astype(int)] += a[:, 1]
+    A3, t3, _ = T_['ha' + s]; o_, e_ = (A3 @ jg(k + s) + t3 for k in ('finger1-1.', 'finger1-3.')); hd_ = norm(A3 @ (jg('finger3-1.' + s) - jg('wrist.' + s))); d_ = norm(e_ - o_); ax_ = np.cross(d_, hd_); an = np.arcsin(np.clip(np.linalg.norm(ax_), 0, 1)); K_ = norm(ax_); K_ = np.array([[0, -K_[2], K_[1]], [K_[2], 0, -K_[0]], [-K_[1], K_[0], 0]]); q_ = an * R.get('thumb', .55); Rt = np.eye(3) + np.sin(q_) * K_ + (1 - np.cos(q_)) * K_ @ K_; print('thumb stood off', round(float(np.degrees(an))), 'deg'); tw = np.clip(tw, 0, 1)[:, None]; Pp = Pp + tw * ((Pp - o_) @ Rt.T + o_ - Pp)
+Z0 = np.zeros((5, 1, 3))
 HB = (.641, .149, .994, .818)  # the face gets the pixels, the scalp (under the hair) is squeezed
 KU, TU, KV, TV = [.641, .772, .962, .994], [0, .15, .975, 1], [.149, .285, .675, .818], [0, .15, .85, 1]
 def place_head(uv): x, y, w, h = RECT['head']; a, b = np.interp(uv[:, 0], KU, TU), np.interp(uv[:, 1], KV, TV); return np.stack([(x + 1 + a * (w - 2)) / AT, (y + 1 + (1 - b) * (h - 2)) / AT], 1)

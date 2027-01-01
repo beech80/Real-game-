@@ -1,5 +1,14 @@
 # Photoreal people, working notes (newest state on top)
 
+## Round three, hairline, brows, hands (done)
+- Source is now the official CC0 pack (fetch.sh). Rebuilt all six: colour maps of Nora, Fell and Orsino differ from the old build by at most 3 of 255 in single pixels, so faces did not change. `used` in parts.json says 'clone' or 'pack'.
+- Hairline: rounder temples (`Skull.line`), hair at the front combed back instead of along the edge (`comb_at`, `guard`, `temple`), three rows of thin short cards at the edge, and strands painted on the skin along the combing direction (skin.py, `feather`). `arch` + `partline` = a real side parting.
+- Brows: `brows()` in hair.py, 44 to 54 cards each, carried by the face morphs.
+- Clothes: the hem strip of the suit's own skirt was the 'broken crease' (dropped in cloth.py); `front` closes the open collar; an ankle strip that shares the hand's map was the 'ragged shoe top' (make.py).
+- Thumb turned along the hand in make.py; looser curl in itanswers rig.js (`CURL.rest`, `CURL.walk`). Piano: act `keys` in rig.js, keys and turned-back sheet in tools/rooms.mjs.
+- Checks: check.mjs all passed (586 s), controls portrait and land passed; build 13.45 MB; textures 24.2 MB (small 6.3).
+- New defaults change the look of any recipe that is rebuilt; function names, file formats and people.js are unchanged.
+
 ## Round two, close-ups (done; checks at the end of this block)
 - Hair is ours now: `tools/hair.py` grows strands on the skull (class Skull, function comb), recipe key `hair` = cut (comb part|back|crown|bun, lengths, lift, wave, recede). MakeHuman hair is no longer used. One shared map `ppl_strands.jpg`.
 - Eyes are drawn by the shader (iris, pupil, white, catchlight), no picture. Colour: `iris` in the recipe.

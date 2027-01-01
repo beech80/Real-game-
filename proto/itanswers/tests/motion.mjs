@@ -4,7 +4,7 @@ const D = join(dirname(fileURLToPath(import.meta.url)), '..'), [tag = 'x', ...on
 for (const i in NAMES) { L['talk_' + i] = [.13, 9, i, 1]; L['idle_' + i] = [1.1, 24, i, 0]; L['walk_' + i] = [.12, 33, i, 2]; } L.piano = [.7, 0, 'rourke', 3]; L.talk_rourke = [.13, 9, 'rourke', 4]; L.walk_rourke = [.12, 33, 'rourke', 5];
 const p = await open(D, { w: 520, h: 520, dpr: 1 });
 for (const n of only.length ? only : ['talk_nora', 'idle_orsino', 'walk_fell', 'piano']) { const [step, fov, id, k] = L[n], F = [];
-  const set = k === 3 ? `h.play(0); await z(); h.outing('garden'); h.run(2); await z(); h.run(2); h.sc.she = { id: 'rourke', x: -1.36, z: -31.93, y: .03, yaw: Math.PI - .35, sit: 1, act: 'seat', back: 1 }; h.W.gone = 1; h.run(1);`
+  const set = k === 3 ? `h.play(0); await z(); h.outing('garden'); h.run(2); await z(); h.run(2); h.sc.she = { id: 'rourke', x: -1.36, z: -31.93, y: .03, yaw: Math.PI - .35, sit: 1, act: 'keys', back: 1 }; h.W.gone = 1; h.run(1);`
     : k >= 4 ? `h.play(0); await z(); h.run(4); h.sc.people = []; h.sc.she = { id: 'rourke', x: .02, y: 0, z: ${k === 5 ? 5 : 3.35}, yaw: 0, act: ${k === 5 ? null : "'back'"}, lid: 1, walk: ${k === 5 ? 1 : 0}, ph: 0 }; h.look(true); h.V8.turn = 1; h.run(20, .1);`
     : `h.play(0); await z(); h.run(4); h.sc.people = []; const p = h.arrive('${id}'); ${k === 2 ? 'p.z = p.tz + 2.2;' : 'p.z = p.tz; p.walk = 0; p.x = 0;'} h.look(true); h.V8.turn = 1; h.run(${k === 2 ? 3 : 20}, .1);`;
   await p.pg.evaluate(`(async()=>{const h=window.__h, z=()=>new Promise(r=>setTimeout(r,20)); if(!window.__sty){window.__sty=1;document.head.append(Object.assign(document.createElement("style"),{textContent:"body>*:not(canvas){visibility:hidden!important}"}));} ${set}

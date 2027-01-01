@@ -78,8 +78,8 @@
   "frontLen": 0.11,
   "close": 0.0025,
   "high": 0.006,
-  "front": 0.064,
-  "recede": 0.022,
+  "front": 0.058,
+  "recede": 0.016,
   "sideburn": -0.004,
   "nape": -0.055,
   "mess": 0.05,
@@ -87,7 +87,8 @@
   "stray": 0.3,
   "roots": 0.8,
   "rootDark": 0.6,
-  "sweep": 0.7
+  "sweep": 0.7,
+  "partline": 0
  },
  "wear": [
   {

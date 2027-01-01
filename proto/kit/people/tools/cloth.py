@@ -10,6 +10,7 @@ SLOTS = {'male_elegantsuit01': [('shirt', [.33, 0, .50, .11]), ('shirt', [.32, .
 MAIN = {'male_elegantsuit01': 'jacket', 'female_elegantsuit01': 'blouse', 'male_casualsuit05': 'jacket', 'male_casualsuit01': 'shirt'}
 def dress(g):
     R, mh, V, W, M, bi, BN, AT = (g[k] for k in ('R', 'mh', 'V', 'W', 'M', 'bi', 'BN', 'AT')); g['NRM'] = np.zeros((AT, AT, 2), np.float32); g['HGT'] = []; arr = lambda im: np.asarray(im.convert('RGB'), float) / 255
+    sk_ = bool(R.get('skirt'))  # shoes and ankles are seen under a skirt
     for it, px in g['items']:
         n = it['item']; shoe = n.startswith('shoes'); rect = 'shoe' if shoe else 'cloth'; d = px.dir; f = lambda s: f'{d}/{n}_{s}.png'; size = 1024; im = arr(Image.open(f('diffuse')).convert('RGB').resize((size, size), Image.LANCZOS)); lum = im @ [.3, .6, .1]
         p, m = g['carried'](px); w = np.asarray(px.carry(W)); w /= np.maximum(w.sum(1, keepdims=True), 1e-9)
@@ -30,7 +31,7 @@ def dress(g):
             if n == 'male_elegantsuit01':
                 k = slotmap == names.index('shirt'); tie = k & (lum < .56); yy, xx = np.mgrid[0:size, 0:size] / size; tie &= (xx > .355) & (xx < .425) & (yy > .075) & (yy < .19); names.append('tie'); slotmap[tie] = names.index('tie'); slotmap[k & ~tie & (lum < .35)] = 0
             uvc = px.uv[px.fu].mean(1); sx = np.clip((uvc[:, 0] * size).astype(int), 0, size - 1); sy = np.clip(((1 - uvc[:, 1]) * size).astype(int), 0, size - 1); fs = slotmap[sy, sx]
-            if 'drop' in names: faces &= fs != names.index('drop')
+            if 'drop' in names: faces &= (fs != names.index('drop')) & (p[px.f].mean(1)[:, 1] > .75)  # the hem of the suit's own skirt goes too
             for nm in it.get('without', []): faces &= fs != names.index(nm)
             for i, nm in enumerate(names):
                 c = it['dye'].get(nm, it['dye'].get(names[0])); k = slotmap == i
@@ -48,8 +49,16 @@ def dress(g):
             tv = np.unique(px.f[fs == names.index('trousers')]); fn = np.cross(p[px.f[:, 1]] - p[px.f[:, 0]], p[px.f[:, 2]] - p[px.f[:, 0]]); nn = np.zeros_like(p)
             for k in range(4): np.add.at(nn, px.f[:, k], fn)
             u = np.clip((p[tv, 1] - .83) / .06, 0, 1); p[tv] -= g['norm'](nn)[tv] * (.020 * u)[:, None]
-        P_ = g['part'](n, 'leather' if shoe else 'cloth', p, px.f[faces], px.fu[faces], g['place'](rect, px.uv, (0, 0, 1, 1)), w, m * 0, it.get('tris', 360 if shoe else 2500), it.get('far', 90 if shoe else 900), ex); P_['two'] = 0 if shoe else 1
-        if not shoe: g['HGT'].append((len(g['parts']) - 1, it, it.get('folds', 1.) * (.7 if os.path.exists(f('normal')) else 1), 1.))
+        P_ = g['part'](n, 'leather' if shoe else 'cloth', p, px.f[faces], px.fu[faces], g['place'](rect, px.uv, (0, 0, 1, 1)), w, m * 0, it.get('tris', (900 if sk_ else 360) if shoe else 2500), it.get('far', 90 if shoe else 900), ex); P_['two'] = 0 if shoe else 1
+        if it.get('front'):  # a shirt front behind an open collar
+            o = it['front']; nv = np.zeros_like(p); fn = np.cross(p[px.f[:, 1]] - p[px.f[:, 0]], p[px.f[:, 2]] - p[px.f[:, 0]])
+            for k in range(4): np.add.at(nv, px.f[:, k], fn)
+            fr = np.unique(px.f[faces]); fr = fr[(np.abs(p[fr, 0]) < .075) & (p[fr, 2] < -.05) & (nv[fr, 2] < 0) & (p[fr, 1] > 1.2)]; nk = np.unique(g['F'][g['keep'] & g['is_neck']]); nk = nk[g['Pp'][nk, 2] < -.03]; vs, ws, n_, m_ = [], [], 11, 9; top = o.get('top', 1.405)
+            for i in range(m_):
+                for j in range(n_):
+                    u = j / (n_ - 1) * 2 - 1; x = u * o.get('w', .056); y1 = top + .25 * abs(x); y = o.get('low', 1.27) + (y1 - o.get('low', 1.27)) * i / (m_ - 1); dd = np.hypot(np.abs(p[fr, 0]) - max(abs(x), .012), p[fr, 1] - y); ne = np.argsort(dd)[:4]; wg = 1 / (dd[ne] + .004); z = (p[fr[ne], 2] * wg).sum() / wg.sum() + .005; q_ = g['Pp'][nk]; e = np.hypot(q_[:, 0] - x, q_[:, 1] - y); z = min(z, q_[e.argmin(), 2] - .0025) if e.min() < .012 else z; vs.append((x, y, z)); ws.append(w[fr[ne[0]]])
+            x_, y_, w_, h_ = g['RECT']['neck']; sw = (x_ + w_ - 60, y_ + 4, x_ + w_ - 4, y_ + 34); g.setdefault('swatch', []).append((*sw, tuple(int(c * 255) for c in o['color']))); f_ = np.array([(i * n_ + j, i * n_ + j + 1, (i + 1) * n_ + j + 1, (i + 1) * n_ + j) for i in range(m_ - 1) for j in range(n_ - 1)]); q = g['part']('front', 'cloth', np.array(vs), f_, f_ * 0, np.array([[(sw[0] + 20) / AT, (sw[1] + 15) / AT]]), np.array(ws), np.zeros((5, len(vs), 3)), 200, 60, np.full(len(vs), KIND['cotton'])); q['two'] = 1; q['n'] = np.where((q['n'][:, 2] > 0)[:, None], -q['n'], q['n'])
+        if not shoe: g['HGT'].append((next(i for i, q in enumerate(g['parts']) if q is P_), it, it.get('folds', 1.) * (.7 if os.path.exists(f('normal')) else 1), 1.))
     sk = R.get('skirt')
     if sk:  # a proper long skirt out of the base mesh's own skirt guide, with folds that grow towards the hem
         b = g['B']; k = b.g == next(i for i, q in b.names.items() if q == 'helper-skirt'); F = b.f[k]; P = g['Pp'].copy(); ids = np.unique(F); hem, top = sk['hem'], P[ids, 1].max()
@@ -68,4 +77,4 @@ def dress(g):
             for i in range(n): a = i / n * 2 * np.pi; curl = .010 * np.sin(a) ** 2 * max(0, r - 1.1) / .33; vs.append((np.sin(a) * rx * r, y0 + y + curl, cz - np.cos(a) * rz * r)); band = 7.5 < j < 9.5; uv.append(((sw[0] + (48 if band else 14)) / AT, (sw[1] + 15) / AT))
         vs = np.array(vs); vs[:, 1] += (vs[:, 2] - cz) * ht.get('tilt', -.12); f = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(len(prof) - 1) for i in range(n)]; f = np.array(f); w = np.zeros((len(vs), len(BN))); w[:, bi['hea']] = 1; P_ = g['part']('hat', 'cloth', vs, f, f, np.array(uv), w, np.zeros((5, len(vs), 3)), 420, 120, np.full(len(vs), KIND['velvet'] if ht.get('cloth') == 'velvet' else KIND['silk'])); P_['two'] = 1
     if g['legs'].any():  # knitted stockings, closed
-        x, y0, w_, h_ = g['RECT']['neck']; F = g['F'][g['legs']]; u = np.zeros((1, 2)); q = (x + w_ - 14) / AT, (y0 + h_ - 10) / AT; Image; g['stock'] = (x + w_ - 24, y0 + h_ - 20, x + w_, y0 + h_, tuple(int(c * 255) for c in R['stockings'])); q_ = g['Pp'].copy(); c_ = np.sign(q_[:, 0]) * .105; kk = np.clip((.20 - q_[:, 1]) / .05, 0, 1) * .10; q_[:, 0] += (c_ - q_[:, 0]) * kk; q_[:, 2] += (.02 - q_[:, 2]) * kk * .6; g['part']('stockings', 'cloth', q_, F, np.zeros_like(F), np.array([q]), W, g['Mp'] * 0, 260, 110, np.full(len(V), KIND['cotton']))
+        x, y0, w_, h_ = g['RECT']['neck']; F = g['F'][g['legs']]; u = np.zeros((1, 2)); q = (x + w_ - 14) / AT, (y0 + h_ - 10) / AT; Image; g['stock'] = (x + w_ - 24, y0 + h_ - 20, x + w_, y0 + h_, tuple(int(c * 235) for c in R['stockings'])); q_ = g['Pp'].copy(); c_ = np.sign(q_[:, 0]) * .105; kk = np.clip((.25 - q_[:, 1]) / .05, 0, 1) * R.get('ankle', .20); q_[:, 0] += (c_ - q_[:, 0]) * kk; q_[:, 2] += (.02 - q_[:, 2]) * kk * .6; g['part']('stockings', 'cloth', q_, F, np.zeros_like(F), np.array([q]), W, g['Mp'] * 0, 420, 110, np.full(len(V), KIND['cotton']))

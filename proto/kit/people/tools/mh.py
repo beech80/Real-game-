@@ -4,7 +4,7 @@ import os, json, warnings, numpy as np
 warnings.filterwarnings('ignore', message='loadtxt')
 CLONE = os.environ.get('MH_CLONE', '/home/user/makehumancommunity/makehuman/makehuman/data')
 D111 = os.environ.get('MH_111', '/tmp/claude-0/s/822713017708/scratchpad/mhc/data')
-used = {}  # asset -> 'clone' | '1.1.1'
+used = {}  # asset -> 'clone' (github, makehuman) | 'pack' (MakeHuman system assets pack, CC0)
 def note(name, src): used[name] = src
 class Mesh:  # v: positions, uv, f: faces as rows of 4 vertex ids (a triangle repeats its first), fu: the same for uv
     def __init__(s, v, uv, f, fu, g=None): s.v, s.uv, s.f, s.fu, s.g = v, uv, f, fu, g
@@ -32,7 +32,7 @@ def has(rel): return os.path.exists(CLONE + '/targets/' + rel + '.target')
 class Proxy:  # clothes, hair, lashes, teeth, eyes: every vertex hangs on three vertices of the base mesh
     def __init__(s, kind, name, file=None):
         file = file or name; p = f'{CLONE}/{kind}/{name}/{file}.mhclo'; s.src = 'clone'
-        if not os.path.exists(p): p = f'{D111}/{kind}/{name}/{file}.mhclo'; s.src = '1.1.1'
+        if not os.path.exists(p): p = f'{D111}/{kind}/{name}/{file}.mhclo'; s.src = 'pack'
         s.dir = os.path.dirname(p); note(f'{kind}/{name}', s.src); s.scale, s.dele, R, mode = {}, [], [], ''
         num = lambda x: x.lstrip('-').replace('.', '', 1).replace('e-', '', 1).isdigit()
         for l in open(p, encoding='utf8'):

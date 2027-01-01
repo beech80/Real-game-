@@ -239,39 +239,39 @@
  },
  {
   "name": "MakeHuman skins/young_caucasian_male",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman clothes/male_elegantsuit01",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman clothes/shoes03",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman eyes/low-poly",
@@ -287,183 +287,183 @@
  },
  {
   "name": "MakeHuman teeth/teeth_base",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman eyebrows/eyebrow005",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman eyelashes/eyelashes01",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman clothes/shoes01",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman eyebrows/eyebrow004",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman skins/young_caucasian_female",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman skins/young_african_female",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman clothes/female_elegantsuit01",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman eyebrows/eyebrow001",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman skins/young_asian_male",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman eyebrows/eyebrow012",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman eyebrows/eyebrow002",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman skins/young_african_male",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman clothes/male_casualsuit01",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "MakeHuman eyebrows/eyebrow008",
-  "source": "MakeHuman 1.1.1 data package (makehuman-data)",
-  "version": "1.1.1",
+  "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "version": "MakeHuman system assets pack (makehuman_system_assets_cc0.zip), sha256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
   "license": "CC0-1.0",
   "author": "MakeHuman Community (the project's own core assets)",
   "paths": [
    "proto/itanswers/assets/ppl_*.jpg",
    "proto/itanswers/gen/people.json"
   ],
-  "notes": "Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools. The file header of 1.1.1 still says AGPLv3; the project's LICENSE.md section C declares all bundled core assets CC0 (September 2020) and its core asset list / compat table names this one. Read that way, not confirmed with the project."
+  "notes": "From the official \"MakeHuman system assets pack\", CC0-1.0, fetched with proto/kit/people/tools/fetch.sh. Data only, no code. Dyed, fitted, decimated and baked by proto/kit/people/tools."
  },
  {
   "name": "People: hat, moustache, skirt cut, folds, wrinkles, freckles, pores, recipes",

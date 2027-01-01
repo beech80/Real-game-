@@ -14,3 +14,4 @@
 13. `tests/photoreal.mjs <tag> [names]` takes the same people pictures every time; `znora` and so on is one face with a long lens. `tests/motion.mjs <tag> [talk_nora idle_tom walk_fell piano]` = 8 frames of a movement; `tests/compare.py` makes the left/right sheets. Textures of the six people: 24.2 MB (6.3 MB on the low picture setting, `setSmall`).
 Peak in the touch tests: 287,403 triangles, 74 draw calls; build 12.86 MB.
 14. Lips move only while the words come (`speech` in main.js); faces at rest: `MOOD` in cast.js; hands: `ACTS` in rig.js.
+15. Winter garden: she plays the piano without a sound (act `keys`, `tools/rooms.mjs` group pian has real keys now). When the player holds to leave, or after 14 s, her hands sink into her lap (`she.lap`), so the line 'its hands in its lap' stays true.

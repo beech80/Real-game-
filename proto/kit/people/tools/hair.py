@@ -18,9 +18,9 @@ class Skull:  # the head as a distance from its middle, ears taken off: what hai
         a = (np.arctan2(d[..., 0], -d[..., 2]) + np.pi) / (2 * np.pi) * s.NA - .5; e = np.clip((np.arcsin(np.clip(d[..., 1], -1, 1)) + np.pi / 2) / np.pi * s.NE - .5, 0, s.NE - 1.001); i, j = np.floor(a).astype(int), np.floor(e).astype(int); f, g = a - i, e - j; G = lambda y, x: s.r[y, x % s.NA]; return (G(j, i) * (1 - f) + G(j, i + 1) * f) * (1 - g) + (G(j + 1, i) * (1 - f) + G(j + 1, i + 1) * f) * g
     def azel(s, p): q = p - s.C; return np.degrees(np.arctan2(q[..., 0], -q[..., 2])), np.degrees(np.arcsin(q[..., 1] / np.maximum(np.linalg.norm(q, axis=-1), 1e-9)))
     def line(s, H):  # the hairline: azimuth -> height over the eyes. High at the temples, a sideburn, over the ear, down to the nape
-        E = s.ear; f = H.get('front', .062); rc = H.get('recede', .012); sb = H.get('sideburn', -.010); np_ = H.get('nape', -.060); top = s.eary - s.eye[1] + .006; return np.array([0, 22, 40, 52, E - 26, E - 19, E - 12, E - 7, E + 6, E + 20, E + 30, 150, 180]), np.array([f, f + .002, f + rc, f - .012 + rc, .030, sb, sb, top - .010, top + .002, top - .020, -.030, np_, np_])
+        E = s.ear; f = H.get('front', .062); rc = H.get('recede', .012); sb = H.get('sideburn', -.010); np_ = H.get('nape', -.060); top = s.eary - s.eye[1] + .006; return np.array([0, 20, 34, 46, 58, E - 27, E - 19, E - 12, E - 7, E + 6, E + 20, E + 30, 150, 180]), np.array([f + .003, f + .003, f + rc * .75, f * .80 + rc * .6, f * .48 + rc * .3, .008, sb, sb, top - .010, top + .002, top - .020, -.030, np_, np_])
     def over(s, p, H):  # metres inside the hairline (negative: skin)
-        a, _ = s.azel(p); x, y = s.line(H); pk = H.get('peak', 0.) * np.exp(-(a / 9) ** 2); wob = .0030 * np.sin(a * .21 + 1.3) + .0022 * np.sin(a * .47 + H.get('side', 1)) + .0014 * np.sin(a * 1.1); return p[..., 1] - s.eye[1] - np.interp(np.abs(a), x, y) + pk + wob
+        a, _ = s.azel(p); x, y = s.line(H); pk = H.get('peak', 0.) * np.exp(-(a / 9) ** 2); wob = .0018 * np.sin(a * .21 + 1.3) + .0022 * np.sin(a * .47 + H.get('side', 1)) + .0014 * np.sin(a * 1.1); ar = H.get('arch', 0.) * np.exp(-np.abs((a - np.degrees(np.arctan2(H.get('at', .034) * H.get('side', 1), .09))) / 30) ** 1.5); return p[..., 1] - s.eye[1] - np.interp(np.abs(a), x, y) + pk + wob - ar  # arch: the hair opens like a curtain from the parting
 def comb_at(s, H, p, r0):  # which way the hair is combed at p; r0: where it is rooted
     q = p - s.C; n = norm(q); x, y, z = q[:, 0], q[:, 1], q[:, 2]; bk = ss(-.02, .07, z); st = H.get('comb', 'part'); sd = H.get('side', 1); px = H.get('at', .034) * sd
     if st == 'back': d = np.stack([x * 4, -.15 - .9 * bk - .5 * ss(.03, -.02, y), 1.1 - .9 * bk], 1)
@@ -30,7 +30,7 @@ def comb_at(s, H, p, r0):  # which way the hair is combed at p; r0: where it is 
     else:  # part: from the parting to both sides, back at the crown
         lf = np.where((r0[:, 0] - px) * sd > 0, sd, -sd); up = ss(.02, .075, y); d = np.stack([lf * (.25 + .9 * up), -.95 + .75 * up - .3 * bk, H.get('sweep', .55) * (1 - bk) + .1], 1); quiff = H.get('quiff', 0) * ss(-.04, -.08, r0[:, 2] - s.C[2]) * (lf != sd); d = d + quiff[:, None] * np.array([0, .0, 1.2])
     # keep out of the face: near the hairline at the front, hair turns aside and back
-    a, _ = s.azel(p); o = s.over(p, H); fr = ss(H.get('guard', .032), .006, o - .75 * H.get('fringe', 0.)) * ss(H.get('face', 82), H.get('face', 82) - 18, np.abs(a)); sg = np.where(st == 'part' and True, np.where((r0[:, 0] - px) * sd > 0, sd, -sd), np.sign(r0[:, 0] - px + 1e-9)) if st in ('part', 'bun') else np.sign(x + 1e-9); d = norm(d - n * (d * n).sum(1, keepdims=True)); d = d + fr[:, None] * np.stack([sg * H.get('aside', .55), .8 + 0 * x, .9 + 0 * x], 1) * 3.2
+    a, _ = s.azel(p); o = s.over(p, H); fr = ss(H.get('guard', .055), .008, o - .75 * H.get('fringe', 0.)) * ss(H.get('face', 82), H.get('face', 82) - 18, np.abs(a)); sg = np.where(st == 'part' and True, np.where((r0[:, 0] - px) * sd > 0, sd, -sd), np.sign(r0[:, 0] - px + 1e-9)) if st in ('part', 'bun') else np.sign(x + 1e-9); d = norm(d - n * (d * n).sum(1, keepdims=True)); tz = ss(30, 56, np.abs(a))[:, None]; tv = np.array(H.get('temple', [0, -.25, 1.])); d = d + fr[:, None] * ((1 - tz) * np.stack([sg * H.get('aside', .30), .8 + 0 * x, 1.1 + 0 * x], 1) + tz * np.stack([np.sign(x + 1e-9) * tv[0], tv[1] + 0 * x, tv[2] + 0 * x], 1)) * 3.2
     d = d - n * (d * n).sum(1, keepdims=True); return norm(d)
 def grow(s, H, r0, L, lift, seg, rng, wave=1.):
     n = len(r0); P = np.zeros((n, seg + 1, 3)); T = np.zeros_like(P); P[:, 0] = r0; p = r0.copy(); d = comb_at(s, H, p, r0); ds = (L / seg)[:, None]; fall = s.eye[1] + H.get('fall', -.2); jit = (rng.random((n, 3)) - .5) * H.get('mess', .10); wl, wa = H.get('waveLen', .05), H.get('wave', 0.) * wave; prof = lambda t: (1 - np.exp(-t * 4.5)) * 1.01 * (1 - H.get('tuck', .35) * t ** 2)
@@ -45,27 +45,47 @@ def ribbons(P, T, N, B, w, col, tip, v1=1.):  # strands -> cards
     return V.reshape(-1, 3), NN.reshape(-1, 3), TT.reshape(-1, 3), uv.reshape(-1, 2), f, np.tile(np.repeat(t, 2), n)
 def pick(s, H, P, F, n, rng, lo, hi, test=None):  # even roots inside the hairline
     tri = np.concatenate([F[:, [0, 1, 2]], F[:, [0, 2, 3]]]); T = P[tri]; ar = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1); i = rng.choice(len(T), 14000, p=ar / ar.sum()); a, b = rng.random((2, 14000)); k = a + b > 1; a[k], b[k] = 1 - a[k], 1 - b[k]; p = T[i, 0] + (T[i, 1] - T[i, 0]) * a[:, None] + (T[i, 2] - T[i, 0]) * b[:, None]; u = norm(p - s.C); p = s.C + u * s.R(u)[:, None]; o = s.over(p, H); k = (o > lo) & (o < hi) 
+    if H.get('partline'): k &= (np.abs(p[:, 0] - H.get('at', .034) * H.get('side', 1)) > .0020) | (p[:, 2] > s.C[2] + .03)
     if test is not None: k &= test(p)
     p = p[k]; 
     if not len(p): return p
     sel = [0]; d = np.linalg.norm(p - p[0], axis=1)
     while len(sel) < min(n, len(p)): j = int(d.argmax()); sel.append(j); d = np.minimum(d, np.linalg.norm(p - p[j], axis=1))
     return p[sel]
+def brows(g, rng):  # three rows of short hairs on each brow, leaning the way brows lean; they move with the face
+    R = g['R']; br = R.get('brows', {}); bp = g.get('browp'); n_ = br.get('cards', 54)
+    if bp is None or not n_: return
+    P = g['Pp']; F = g['F'][g['hf']]; eye = g['LM']['eye']; tri = np.concatenate([F[:, [0, 1, 2]], F[:, [0, 2, 3]]]); C = P[tri]; ok = (np.abs(C[..., 1] - eye[1] - .02).max(1) < .05) & (C[..., 2].max(1) < eye[2] + .05); C, tk = C[ok], tri[ok]; a, b, c = C[:, 0], C[:, 1], C[:, 2]; dd = (b[:, 0] - a[:, 0]) * (c[:, 1] - a[:, 1]) - (c[:, 0] - a[:, 0]) * (b[:, 1] - a[:, 1]); dd = np.where(np.abs(dd) < 1e-12, 1e-12, dd)
+    def at(x, y): u = ((x - a[:, 0]) * (c[:, 1] - a[:, 1]) - (c[:, 0] - a[:, 0]) * (y - a[:, 1])) / dd; v = ((b[:, 0] - a[:, 0]) * (y - a[:, 1]) - (x - a[:, 0]) * (b[:, 1] - a[:, 1])) / dd; z = np.where((u >= -.01) & (v >= -.01) & (u + v <= 1.01), a[:, 2] + u * (b[:, 2] - a[:, 2]) + v * (c[:, 2] - a[:, 2]), 9); j = z.argmin(); return z[j], j, u[j], v[j]
+    fn = np.cross(b - a, c - a); fn = norm(fn * np.sign(-fn[:, 2:3] + 1e-12)); Ps, Ns, mo, ws, cs = [], [], [], [], []; seg = 2
+    for s in (1, -1):
+        q = bp[bp[:, 0] * s > 0]; ax = np.abs(q[:, 0]); x0, x1 = ax.min() + .002, ax.max() - .003; X = np.linspace(x0, x1, 9); mid, hh = [], []
+        for x in X: k = np.abs(ax - x) < .0045; yy = q[k, 1]; mid.append((yy.max() + yy.min()) / 2); hh.append((yy.max() - yy.min()) / 2)
+        hh = np.array(hh) * br.get('tall', .50); f = R['seed'] if 'seed' in R else 1
+        for i in range(n_):
+            t = (i + rng.random()) / n_; row = i % 3 - 1; x = x0 + (x1 - x0) * t; h = np.interp(x, X, hh); y = np.interp(x, X, mid) + h * (row * .52 + (rng.random() - .5) * .5); sl = (np.interp(x + .003, X, mid) - np.interp(x - .003, X, mid)) / .006; an = np.arctan(sl) + (.75 - .75 * min(1, t * 2.2)) + (.16 - .42 * t) - row * .30 + (rng.random() - .5) * .35; L = br.get('long', .0088) * (.75 + .5 * rng.random()) * (1 - .35 * t); pts = []
+            for k in range(seg + 1): xx, yy = x + np.cos(an) * L * k / seg, y + np.sin(an - .25 * k / seg) * L * k / seg; z, j, u, v = at(xx * s, yy); z = z if z < 8 else pts[-1][2] + .001; pts.append((xx * s, yy, z - .0004 - .0006 * (k / seg)))
+            z, j, u, v = at(x * s, y)
+            if z > 8: continue
+            u, v = np.clip(u, 0, 1), np.clip(v, 0, 1); M = g['Mp']; m = M[:, tk[j, 0]] * (1 - u - v) + M[:, tk[j, 1]] * u + M[:, tk[j, 2]] * v; Ps.append(pts); Ns.append([fn[j]] * (seg + 1)); mo.append(m); ws.append(.0026 * (.8 + .5 * rng.random())); cs.append(int(rng.choice([6, 7, 7] if br.get('fine') else [5, 6, 6, 7])))
+    Ps, N = np.array(Ps), np.array(Ns); T = np.zeros_like(Ps); T[:, 1:-1] = Ps[:, 2:] - Ps[:, :-2]; T[:, 0] = Ps[:, 1] - Ps[:, 0]; T[:, -1] = Ps[:, -1] - Ps[:, -2]; T = norm(T); V, NN, TT, uv, f, t = ribbons(Ps, T, N, norm(np.cross(T, N)), np.array(ws), np.array(cs), .6); w = np.zeros((len(V), len(g['BN']))); w[:, g['bi']['hea']] = 1; m = np.repeat(np.stack(mo, 1), (seg + 1) * 2, 1); A = g['part']('brows', 'hair', V, f, f, uv, w, m, len(f) * 2, 0); q = A['src']; A.update(n=NN[q], tg=TT[q], ex=br.get('light', .42) + .30 * t[q]); print('brow cards', len(ws))
 def comb(g):
     R, mh, BN, bi = (g[k] for k in ('R', 'mh', 'BN', 'bi')); H = R.get('hair'); parts = g['parts']; F = g['F'][g['hf']]; Pp = g['Pp']; LM = g['LM']; rng = np.random.default_rng(R.get('seed', 1) + 5); out, far = [], []; eye = LM['eye']
     def lay(p, L, lift, w, cols, seg, dst, H_=None, tip=.15, wave=1., v1=1.):
-        if len(p): P, T, N, B = grow(s, H_ or H, p, L, lift, seg, rng, wave); q = list(ribbons(P, T, N, B, w, rng.choice(cols, len(p)), tip, v1)); e = np.repeat(ss(.016, .004, s.over(p, H)) * .30, (seg + 1) * 2); q[5] = e + (1 - e) * q[5]; dst.append(q)
+        if len(p): w = w * (.45 + .55 * ss(.004, .034, s.over(p, H))) if dst is out else w; P, T, N, B = grow(s, H_ or H, p, L, lift, seg, rng, wave); q = list(ribbons(P, T, N, B, w, rng.choice(cols, len(p)), tip, v1)); e = np.repeat(ss(.016, .004, s.over(p, H)) * .30, (seg + 1) * 2); q[5] = e + (1 - e) * q[5]; dst.append(q)
     if H:
         s = g['skull']; D = H.get('dense', 1.); ht = R.get('hat')
         def length(p): q = p - s.C; up = ss(.03, .075, q[:, 1]); fr = ss(-.02, -.07, q[:, 2]) * up; bk = ss(.02, .07, q[:, 2]) * (1 - up); return (H.get('sides', .03) * (1 - up) * (1 - bk) + H.get('back', .03) * bk + H.get('top', .07) * up * (1 - fr) + H.get('frontLen', H.get('top', .07)) * fr) * (.85 + .3 * rng.random(len(p)))
         def lift(p, k): q = p - s.C; up = ss(.03, .08, q[:, 1]); fr = ss(-.02, -.07, q[:, 2]) * up; l = H.get('close', .003) * (1 - up) + H.get('high', .012) * up + H.get('quiffUp', 0.) * fr; return l * (.35 + .65 * ss(.003, .022, s.over(p, H))) * k * (.8 + .4 * rng.random(len(p)))
         W = H.get('width', 1.); wd = lambda n, a: a * W * (.75 + .5 * rng.random(n)); test = None
         if ht: test = lambda p: p[:, 1] < eye[1] + ht.get('up', .055) - .12 * p[:, 2] - .002
-        p = pick(s, H, Pp, F, int(130 * D), rng, .009, 9, test); lay(p, length(p), lift(p, .55), wd(len(p), .025), [0, 1, 2], H.get('segs', 5) - 1, out)
+        p = pick(s, H, Pp, F, int(130 * D), rng, .014, 9, test); lay(p, length(p), lift(p, .55), wd(len(p), .025), [0, 1, 2], H.get('segs', 5) - 1, out)
         p = pick(s, H, Pp, F, int(120 * D), rng, .005, 9, test); lay(p, length(p) * 1.04, lift(p, .85) + .0006, wd(len(p), .019), [2, 3, 4], H.get('segs', 5), out)
         p = pick(s, H, Pp, F, int(110 * D), rng, .001, 9, test); lay(p, length(p) * 1.08, lift(p, 1.1) + .0010, wd(len(p), .014), [4, 5, 6], H.get('segs', 5), out)
         if not ht:
-            p = pick(s, H, Pp, F, int(95 * D), rng, -.0035, .005, lambda p: p[:, 1] > eye[1] - .03); lay(p, np.minimum(length(p) * .6, .05) * (.6 + .6 * rng.random(len(p))), lift(p, .22) + .0002, wd(len(p), .012), [5, 6, 6, 7], 3, out, dict(H, mess=H.get('mess', .1) + .18), v1=.85)  # the broken edge at the forehead and temples
+            up_ = lambda p: p[:, 1] > eye[1] - .03; E_ = dict(H, mess=H.get('mess', .1) + .22); nE = H.get('edge', 1.)
+            for lo_, hi_, n_, k_, w_, c_ in ((.006, .024, 120, 1., .020, [3, 4, 5]), (-.001, .012, 130, .75, .017, [5, 6, 6]), (-.0055, .004, 120, .42, .013, [6, 7, 7])):
+                p = pick(s, H, Pp, F, int(n_ * nE), rng, lo_, hi_, up_); lay(p, np.minimum(length(p), H.get('edgeLen', .075)) * k_ * (.45 + .75 * rng.random(len(p))), lift(p, .5) * k_ + .0003, wd(len(p), w_), c_, 3 if H.get('edgeLen', .075) < .1 else H.get('segs', 5), out, E_, v1=.9)  # the broken edge at the forehead and temples
         F_ = dict(H, mess=H.get('mess', .1) + H.get('stray', .55)); p = pick(s, H, Pp, F, int(30 * D), rng, .004, 9, test); lay(p, length(p) * 1.1, lift(p, 1.5) + H.get('strayUp', .004) * (.4 + rng.random(len(p))), wd(len(p), .013), [7], 5, out, F_)  # flyaways
         p = pick(s, H, Pp, F, int(95 * D), rng, .003, 9, test); lay(p, length(p), lift(p, .8), wd(len(p), .034), [0, 1], 3 if H.get('top', .07) < .1 else 4, far)
         if H.get('comb') == 'bun':  # a coil at the nape
@@ -97,6 +117,7 @@ def comb(g):
             G_ = R['goatee']
             for i in range(80): x = (rng.random() * 2 - 1) * mw * .60; y = mc[1] - .013 - rng.random() * .016; tuft(x, y, (np.sign(x) or 1) * .12 * (1 - abs(x) / mw), -1, G_.get('long', .026) * (.55 + .45 * rng.random()) * (1.15 - .8 * (abs(x) / (mw * .6)) ** 1.5), .0058, int(rng.choice([4, 5, 5, 6])), 0, .0006 + .0016 * rng.random())
         Ps = np.array(Ps); T = np.zeros_like(Ps); T[:, 1:-1] = Ps[:, 2:] - Ps[:, :-2]; T[:, 0] = Ps[:, 1] - Ps[:, 0]; T[:, -1] = Ps[:, -1] - Ps[:, -2]; T = norm(T); N = norm(np.stack([Ps[..., 0] * 9, Ps[..., 1] * 0 + .25, Ps[..., 2] * 0 - 1], 2)); V, NN, TT, uv, f, t = ribbons(Ps, T, N, norm(np.cross(T, N)), np.array(ws), np.array(cs), .8); w = np.zeros((len(V), len(BN))); w[:, bi['hea']] = 1; j = np.repeat(np.array(src), (seg + 1) * 2); a = g['part']('moustache', 'hair', V, f, f, uv, w, g['Mp'][:, j], len(f) * 2, 90); q = a['src']; a.update(n=NN[q], tg=TT[q], ex=.35 + .5 * t[q])
+    brows(g, rng)
     for nm, L_, near in (('hair', out, 1), ('hairfar', far, 0)):
         if not L_: continue
         o, X = 0, []; 

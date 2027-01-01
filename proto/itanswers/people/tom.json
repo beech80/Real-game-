@@ -62,7 +62,8 @@
    0.16,
    0.09
   ],
-  "k": 0.8
+  "k": 0.8,
+  "light": 0.8
  },
  "hair": {
   "color": [
@@ -80,12 +81,12 @@
   "close": 0.004,
   "high": 0.013,
   "quiffUp": 0.012,
-  "quiff": 1.0,
-  "front": 0.055,
+  "quiff": 0.4,
+  "front": 0.05,
   "recede": 0.008,
   "sideburn": -0.012,
   "nape": -0.062,
-  "mess": 0.28,
+  "mess": 0.16,
   "roots": 0.8,
   "rootDark": 0.6,
   "wave": 0.002,
