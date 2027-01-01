@@ -28,12 +28,12 @@
   "eyes/eye-bag": 0.6,
   "eyes/eye-corner2": -0.4,
   "eyes/eye-scale": 0.45,
-  "mouth/mouth-angles": 0.5,
+  "mouth/mouth-angles": 0.7,
   "eyebrows/eyebrows-angle": 0.75,
   "forehead/forehead-scale-vert": 0.2
  },
  "rest": {
-  "smile": 0.18,
+  "smile": 0.28,
   "brow": 0.26,
   "blink": -0.01
  },

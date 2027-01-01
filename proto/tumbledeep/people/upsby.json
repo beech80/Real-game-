@@ -26,20 +26,20 @@
   "eyes/eye-bag": 0.45,
   "eyes/eye-scale": 0.15,
   "eyes/eye-corner2": -0.2,
-  "mouth/mouth-angles": 0.25,
-  "eyebrows/eyebrows-angle": 0.1,
+  "mouth/mouth-angles": 0.5,
+  "eyebrows/eyebrows-angle": 0.3,
   "neck/neck-scale-horiz": 0.4
  },
  "rest": {
-  "smile": 0.08,
-  "brow": 0.14,
-  "blink": 0.04
+  "smile": 0.14,
+  "brow": 0.16,
+  "blink": 0.02
  },
  "skin": {
   "tone": [
    0.61,
-   0.44,
-   0.335
+   0.435,
+   0.33
   ],
   "blood": 0.55,
   "lipK": 0.2,

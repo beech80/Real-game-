@@ -26,31 +26,32 @@
   "chin/chin-bones": -0.4,
   "eyes/eye-scale": 0.6,
   "eyes/eye-corner2": 0.45,
-  "eyebrows/eyebrows-angle": 0.2,
-  "mouth/mouth-angles": 0.45,
+  "eyebrows/eyebrows-angle": 0.45,
+  "mouth/mouth-angles": 0.9,
+  "chin/chin-jaw-drop": -0.3,
   "neck/neck-scale-horiz": -0.4,
   "neck/neck-scale-depth": -0.3
  },
  "rest": {
-  "smile": 0.18,
+  "smile": 0.36,
   "brow": 0.12,
-  "blink": 0.02
+  "blink": 0.0
  },
  "skin": {
   "tone": [
-   0.63,
-   0.44,
-   0.335
+   0.67,
+   0.475,
+   0.365
   ],
-  "blood": 0.4,
+  "blood": 0.5,
   "lips": [
-   0.45,
-   0.22,
-   0.2
+   0.56,
+   0.3,
+   0.27
   ],
-  "lipK": 0.5,
+  "lipK": 0.45,
   "lines": 0.1,
-  "tired": 0.2
+  "tired": 0.05
  },
  "iris": [
   0.17,
@@ -64,9 +65,10 @@
    0.035,
    0.032
   ],
-  "k": 0.8,
+  "k": 0.5,
   "fine": 1,
-  "tall": 0.36
+  "tall": 0.34,
+  "light": 0.5
  },
  "lashes": {
   "style": "eyelashes01"

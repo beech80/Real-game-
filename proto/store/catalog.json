@@ -95,6 +95,7 @@
   },
   {
    "id": "tumbledeep",
+   "packs": true,
    "title": "TUMBLEDEEP",
    "kind": "Puzzle adventure",
    "line": "Wherever you throw the stone, that is down.",

@@ -14,7 +14,7 @@
 14. Weak: people look like good game figures, not photographs; the sky of the ending is soft and plain; letters in step, boat and hold are off the shortest way; no real phone, no ear test.
 
 ## PHOTOREAL PASS (2027-01-01). Newest state here
-Cameras: `node tests/photoreal.mjs <tag> [names]` -> tests/out/pr_<name>_<tag>.jpg at 2x, 25 fixed views (GAME=<folder with dist/> pictures another build, TIER=3 low quality); contact sheets with tests/sheet.py. Before pictures: pr_*_before.jpg. Before numbers in those views: 70k to 276k triangles, 38 to 59 calls; dist 5.0 MB.
+Cameras: `node tests/photoreal.mjs <tag> [names]` -> tests/out/pr_<name>_<tag>.jpg at 2x, 25 fixed views (GAME=<folder with dist/> pictures another build, TIER=3 low quality); contact sheets with tests/sheet.py. Before pictures: pr_*_before.jpg. Before numbers in those views: 70k to 276k triangles, 38 to 59 calls; dist 12.6 MB.
 ### The ten things that most say "game", ranked (looked at 2x, before any change)
 1. People are one doll in five paint jobs: puffed shoulders, same painted face, hair of turned wood with horns. Mira and Constance do not read as women.
 2. What you look at all game is their backs: Ibbe's cloak is a flat red board with a yellow rim, the professor's coat is a plastic bell, his books are bars of white soap.
@@ -37,5 +37,15 @@ Cameras: `node tests/photoreal.mjs <tag> [names]` -> tests/out/pr_<name>_<tag>.j
 - Far rock against the sun glitters when a bump turns a wall that faces away towards the light: fade the bump by dot(on, sun), lean it to the eye at a flat angle, but never on faces seen from behind (they light up).
 - Leaf cards seen edge on look like asterisks: fade by the angle between the card and the eye.
 - Rock seen from inside (cut away) must stay in shadow, .34 of its colour.
+- Round two. Ibbe is male=0, age 14 in the same field suit: the holes came with the old fit, none seen now in turnarounds. Her bob is `locks` (tools/make.py, a wrapper of the kit's make.py); locks must rise from the scalp over the first steps or the crown shows blunt blocks.
+- White smears on oilskin were the sky in a patchy roughness: one even roughness (.66), softened normal, f0 .017.
+- The face light (KEY in folk.js SKINL, uKey from main.js key()) comes from the lens' upper left, hits only people, and is stronger on darker skin, as a photographer exposes for the face. Resting faces: `rest` in recipes; kind lines (words in talk()) add a small smile.
+- Trees: limbs with own clouds of leaves; whole steps in the card's u say how deep in the shade it hangs (leaves.js tree()).
+- A smoke run on a loaded machine can stop at its own 112 s clock in the 11th place; it passes when the machine is free. The limit was not touched.
 ### Still looks like a game
-- Falling past a cut wall shows slivers of grass cards; far trees from above are round green heads; the whale and the lily light are fantasy; cloth of coats has little weight when sitting; faces hold one expression.
+- Falling past a cut wall shows grass cards edge on; Ibbe's fringe is flat ribbons from the side and the seam to the forehead is hard; Upsby's moustache is a black brush; the whale and the lily light are fantasy; coats have little weight when sitting; far rock shows small blocks at a flat angle; mushrooms are smooth.
+### Numbers (measured)
+- Same views, before -> after: 70k-276k triangles, 38-59 calls -> 96k-291k, 42-67. Through whole places (tests/busy.mjs, all 12 places): most 293k triangles, 69 calls; limits 330k and 85.
+- dist 12.6 MB -> 13.62 MB (limit 15). People textures 20.4 MB, low quality 5.4 MB (limit 25).
+- Passed on this build: check.mjs (rules, smoke and easy in both shapes), controls.mjs both, play both, flow, see portrait (63 views; darkest 19.2% near black, limit 25), busy. Not measured: a real phone.
+- Pictures: tests/out/photoreal_before_after.jpg, store_cover.jpg, store_1..3.jpg, face_sheet.jpg (tests/faces.mjs) (SIZE=960x540x1.25 node tests/photoreal.mjs store <names>). preview/ is a copy of dist/.
