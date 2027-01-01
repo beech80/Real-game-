@@ -5,8 +5,8 @@ Order of work: done = released on Playmoth after my own clean build, check.mjs, 
 1. IT ANSWERS: done 2027-01-01
 2. WILDSHOT: done 2027-01-01
 3. NAMETAKER: done 2027-01-01, on the site (weak: faces of Dot, Wren, Nadira)
-4. TUMBLEDEEP: look accepted 2027-01-02, final test queued (weak: fringe of hair, moustache, crossed grass cards when falling)
-5. BOLT THIEF: look accepted 2027-01-01, final test running (weak: bent windows and smooth snow in the ice town, basalt blocks)
+4. TUMBLEDEEP: look accepted 2027-01-01, final test queued (weak: fringe of hair, moustache, crossed grass cards when falling)
+5. BOLT THIEF: done 2027-01-01, on the site (weak: bent windows and smooth snow in the ice town, basalt blocks, hair up close)
 6. KNOCKWOOD: first round
 7. ACCOMPLICE: first round
 8. BIG MERCY
