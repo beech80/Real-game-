@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs'; import { join } from 'node:path';
 const shim = (names) => `<script>(()=>{const P=new Set(${JSON.stringify(names)}),C={},d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
 Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:true,get(){return d.get.call(this)},set(v){const m=/^tex\\/(.+)_([abo])\\.jpg(\\?.*)?$/.exec(v);if(!m||!P.has(m[1])){this._w=0;return d.set.call(this,v)}
-const n=m[1],t=this._w={};(C[n]||(C[n]=fetch('tex/'+n+'.json'+(m[3]||'')).then(r=>{if(!r.ok)throw 0;return r.json()}).finally(()=>setTimeout(()=>{delete C[n]},3000)))).then(j=>{if(this._w===t)d.set.call(this,'data:image/jpeg;base64,'+j[m[2]])}).catch(()=>{if(this._w===t)this.dispatchEvent(new Event('error'))})}})})()</script>`;
+const n=m[1],t=this._w={};(C[n]||(C[n]=fetch('tex/'+n+'.json'+(m[3]||'')).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{setTimeout(()=>{delete C[n]},3000);return j},e=>{delete C[n];throw e}))).then(j=>{if(this._w===t)d.set.call(this,'data:image/jpeg;base64,'+j[m[2]])}).catch(()=>{if(this._w===t)this.dispatchEvent(new Event('error'))})}})})()</script>`;
 export function packs(dir) {
   const t = join(dir, 'tex'), G = {}; let saved = 0; for (const f of readdirSync(t)) { const m = /^(.+)_([abo])\.jpg$/.exec(f); if (m) (G[m[1]] ||= {})[m[2]] = f; }
   const names = Object.keys(G).filter((n) => Object.keys(G[n]).length > 1); if (!names.length) return 0;

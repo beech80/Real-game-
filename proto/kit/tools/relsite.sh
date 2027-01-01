@@ -22,3 +22,4 @@ for r,_,fs in os.walk(f'{S}/{b}'):
 gone=[os.path.relpath(os.path.join(r,f),f'{S}/{a}') for r,_,fs in os.walk(f'{S}/{a}') for f in fs if not os.path.exists(os.path.join(S,b,os.path.relpath(os.path.join(r,f),f'{S}/{a}')))]
 print(len(L),'changed; gone:',gone); json.dump({'files':sorted(L,key=lambda x:x['as']),'private':sorted(priv,key=lambda x:x['as']),'gone':gone},open(f'{S}/{b}.json','w'))
 P
+if grep -q "_(\[abo\])" $S/$3/g/$g/index.html; then echo "bundled: now run the play-through on the store copy: rm -rf $R/proto/$g/dist; cp -r $S/$3/g/$g $R/proto/$g/dist; cd $R; STORE_COPY=1 node proto/kit/tools/check.mjs proto/$g --no-build; STORE_COPY=1 node proto/kit/tests/controls.mjs proto/$g portrait|land"; fi
