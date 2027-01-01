@@ -7,11 +7,11 @@ export const waterDepth = (G) => new T.ShaderMaterial({ uniforms: G.U, transpare
 export function waterMat(G, U) { return new T.ShaderMaterial({ uniforms: G.U, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor,
   vertexShader: VS,
   fragmentShader: `varying vec3 vW; varying vec3 vN; varying vec3 vA; ${COMMON} ${FOG}
-void main(){ vec3 V = uK - vW; float dist = length(V); V /= dist; vec3 N = normalize(vN); if(dot(N, V) < .0) discard; float r = vA.y, l = vA.x, veil = step(.5, vA.z), nr = smoothstep(60., 12., dist);
-  float s1 = nz2(vec2(r * 2., l * .030 + vA.z * .37)), s2 = nz2(vec2(r * 6. + .3, l * .055 + .2)), s3 = nz2(vec2(r * 17., l * .13)), s4 = nz2(vec2(r * 5., l * .62)); // long threads, and knots that ride down them
-  float th = s1 * .34 + s2 * .36 + mix(.5, s3, nr) * .30, foam = smoothstep(.27, .56, th + (s4 - .5) * .14), nv = dot(N, V), edge = smoothstep(.02, .62, nv + (s2 - .5) * .9);
-  float hx = nz2(vec2(r * 6. + .33, l * .055 + .2)) - s2; N = normalize(N + cross(N, vec3(uG0.xyz)) * hx * 5.);
-  float a = mix(mix(.42, .98, foam), foam * .85 * smoothstep(.40, .58, s4 * .5 + s1 * .5), veil) * edge; if(a < .02) discard;
+void main(){ vec3 V = uK - vW; float dist = length(V); V /= dist; vec3 N = normalize(vN); if(dot(N, V) < .0) discard; float l = vA.x, r = vA.y + (nz2(vec2(vA.y * 3., l * .22)) - .5) * .16 + (nz2(vec2(vA.y * 9., l * .7 + 3.)) - .5) * .05, veil = step(.5, vA.z), nr = smoothstep(60., 12., dist);
+  float s1 = nz2(vec2(r * 2., l * .030 + vA.z * .37)), s2 = nz2(vec2(r * 6. + .3, l * .11 + .2)), s3 = nz2(vec2(r * 19., l * .42)), s4 = nz2(vec2(r * 4., l * .85)), s5 = nz2(vec2(r * 11., l * 1.9 + s1)); // long threads, and knots that ride down them
+  float th = s1 * .26 + s2 * .26 + mix(.5, s3, nr) * .22 + s4 * .16 + s5 * .10, foam = smoothstep(.34, .60, th + (s4 - .5) * .22), nv = dot(N, V), edge = smoothstep(.0, .80, nv + (s2 - .5) * .7 + (s5 - .5) * .7);
+  float hx = nz2(vec2(r * 6. + .33, l * .11 + .2)) - s2; N = normalize(N + cross(N, vec3(uG0.xyz)) * hx * 5.);
+  float a = mix(mix(.34, .95, foam), foam * .85 * smoothstep(.40, .58, s4 * .5 + s1 * .5), veil) * edge; if(a < .02) discard;
   float back = pow(max(dot(-V, uS), 0.), 3.), wrap = .45 + .55 * max(dot(N, uS), 0.); vec3 irr = shIrr(N) * .75 + shIrr(-N) * .25;
   vec3 white = vec3(.86, .92, .95) * (irr + uSun * (.34 * wrap + .55 * back)); float fr = .03 + .97 * pow(1. - max(dot(N, V), 0.), 5.); vec3 deep = vec3(.05, .15, .17) * (irr + uSun * (.10 + .5 * back)) + skyLod(reflect(-V, N), 2.) * fr;
   vec3 h = normalize(uS + V); float sp = pow(max(dot(N, h), 0.), 90.) * (.3 + s3 * 1.2); vec3 c = mix(deep, white, foam) + uSun * sp * .8; c = fog(c, vW, -V, dist); gl_FragColor = vec4(min(c, vec3(12.)) * a, a); }` }); }

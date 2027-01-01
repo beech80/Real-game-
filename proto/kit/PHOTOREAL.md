@@ -3,9 +3,9 @@
 Order of work: done = released on Playmoth after my own clean build, check.mjs, both controls runs, and a look at the before/after sheet.
 
 1. IT ANSWERS: done 2027-01-01
-2. WILDSHOT: second round (Juniper's coat from behind, hair, red skin)
-3. NAMETAKER: first round
-4. TUMBLEDEEP
+2. WILDSHOT: done 2027-01-01
+3. NAMETAKER: second round
+4. TUMBLEDEEP: first round
 5. BOLT THIEF
 6. KNOCKWOOD (jagged near firs, grainy bear fur, repeating grass)
 7. ACCOMPLICE

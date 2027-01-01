@@ -1,0 +1,3 @@
+import { open } from '../../kit/tests/page.mjs'; import { SHOTS } from './photoreal.mjs'; import { readFileSync } from 'node:fs';
+const p = await open('/home/user/Real-game-/proto/nametaker', { w: 844, h: 390, dpr: 1 }), GO = readFileSync('/home/user/Real-game-/proto/nametaker/tools/go.js', 'utf8');
+console.log(await p.pg.evaluate(`(async()=>{const h=__h;h.at=4;${GO}h.fast=1;await h.go(5,0,-16,0);await h.mum();h.S.safe=0;await h.folk.ready();const o=[];let m=0;for(let i=0;i<90;i++){h.spin(1,1/30);h.snap();if(h.G.stats.tris>m){m=h.G.stats.tris;o.push(i+':'+(m/1000|0)+'k people '+(h.folk.S.tris/1000|0)+'k');}}return o.join('\\n')+JSON.stringify(Object.keys(h.folk))})()`)); await p.close();

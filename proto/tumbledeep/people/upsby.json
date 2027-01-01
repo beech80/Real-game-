@@ -1,0 +1,186 @@
+{
+ "id": "upsby",
+ "seed": 41,
+ "male": 1,
+ "age": 54,
+ "muscle": 0.45,
+ "weight": 0.74,
+ "height": 0.45,
+ "ancestry": {
+  "african": 0.45,
+  "asian": 0.35,
+  "caucasian": 0.2
+ },
+ "face": {
+  "head/head-square": 0.5,
+  "head/head-fat": 0.5,
+  "nose/nose-volume": 0.6,
+  "nose/nose-width2": 0.4,
+  "nose/nose-scale-horiz": 0.3,
+  "nose/nose-hump": 0.2,
+  "mouth/mouth-scale-horiz": 0.15,
+  "cheek/cheek-volume": 0.6,
+  "cheek/cheek-bones": 0.3,
+  "chin/chin-width": 0.4,
+  "chin/chin-prominent": 0.15,
+  "eyes/eye-bag": 0.45,
+  "eyes/eye-scale": 0.15,
+  "eyes/eye-corner2": -0.2,
+  "mouth/mouth-angles": 0.25,
+  "eyebrows/eyebrows-angle": 0.1,
+  "neck/neck-scale-horiz": 0.4
+ },
+ "rest": {
+  "smile": 0.08,
+  "brow": 0.14,
+  "blink": 0.04
+ },
+ "skin": {
+  "tone": [
+   0.52,
+   0.36,
+   0.265
+  ],
+  "blood": 0.55,
+  "lipK": 0.2,
+  "lines": 0.6,
+  "tired": 0.6,
+  "beard": 0.45
+ },
+ "iris": [
+  0.2,
+  0.11,
+  0.06
+ ],
+ "brows": {
+  "style": "eyebrow012",
+  "color": [
+   0.06,
+   0.05,
+   0.045
+  ],
+  "k": 1.0
+ },
+ "hair": {
+  "color": [
+   0.07,
+   0.058,
+   0.052
+  ],
+  "comb": "back",
+  "top": 0.06,
+  "sides": 0.03,
+  "back": 0.03,
+  "frontLen": 0.07,
+  "close": 0.004,
+  "high": 0.007,
+  "front": 0.066,
+  "recede": 0.022,
+  "sideburn": -0.02,
+  "nape": -0.066,
+  "mess": 0.2,
+  "roots": 0.8,
+  "rootDark": 0.7
+ },
+ "moustache": {
+  "long": 0.022,
+  "wax": 1
+ },
+ "wear": [
+  {
+   "item": "male_elegantsuit01",
+   "dye": {
+    "jacket": {
+     "color": [
+      0.07,
+      0.2,
+      0.165
+     ],
+     "cloth": "wool",
+     "keep": 0.45
+    },
+    "trousers": {
+     "color": [
+      0.13,
+      0.12,
+      0.11
+     ],
+     "cloth": "wool",
+     "keep": 0.4
+    },
+    "shirt": {
+     "color": [
+      0.84,
+      0.8,
+      0.7
+     ],
+     "cloth": "cotton",
+     "keep": 0.5
+    },
+    "tie": {
+     "color": [
+      0.46,
+      0.2,
+      0.07
+     ],
+     "cloth": "silk",
+     "keep": 0.35
+    }
+   },
+   "tris": 2200,
+   "folds": 1.4,
+   "paint": [
+    {
+     "t": "pullover",
+     "color": [
+      0.44,
+      0.22,
+      0.09
+     ],
+     "y": 1.335
+    },
+    {
+     "t": "buttons",
+     "x": 0.0,
+     "y": [
+      1.01,
+      1.07,
+      1.13
+     ],
+     "color": [
+      0.7,
+      0.52,
+      0.22
+     ]
+    },
+    {
+     "t": "pocket"
+    }
+   ]
+  },
+  {
+   "item": "shoes01",
+   "color": [
+    0.1,
+    0.065,
+    0.05
+   ]
+  }
+ ],
+ "shoulders": -0.012,
+ "hat": {
+  "color": [
+   0.16,
+   0.115,
+   0.085
+  ],
+  "band": [
+   0.5,
+   0.26,
+   0.08
+  ],
+  "tall": 0.105,
+  "tilt": -0.1,
+  "cloth": "velvet"
+ }
+}

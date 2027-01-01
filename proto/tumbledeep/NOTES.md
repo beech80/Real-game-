@@ -12,3 +12,17 @@
 12. White done: Where Your Feet Are (round: corners change down), Nobody Lands Here (wrap: out at the bottom, in at the top). Ending: edge, away, choice, two epilogues (save.fin, save.end); stills with tools/fin.mjs portrait|land.
 13. Shared tests: tests/smoke.mjs and tests/easy.mjs on tests/drive.mjs. The guide marks the edge when a walk ends in a long drop.
 14. Weak: people look like good game figures, not photographs; the sky of the ending is soft and plain; letters in step, boat and hold are off the shortest way; no real phone, no ear test.
+
+## PHOTOREAL PASS (2027-01-01). Newest state here
+Cameras: `node tests/photoreal.mjs <tag> [names]` -> tests/out/pr_<name>_<tag>.jpg at 2x, 25 fixed views (GAME=<folder with dist/> pictures another build, TIER=3 low quality); contact sheets with tests/sheet.py. Before pictures: pr_*_before.jpg. Before numbers in those views: 70k to 276k triangles, 38 to 59 calls; dist 5.0 MB.
+### The ten things that most say "game", ranked (looked at 2x, before any change)
+1. People are one doll in five paint jobs: puffed shoulders, same painted face, hair of turned wood with horns. Mira and Constance do not read as women.
+2. What you look at all game is their backs: Ibbe's cloak is a flat red board with a yellow rim, the professor's coat is a plastic bell, his books are bars of white soap.
+3. The far cave is a smooth, blurred blue clay wall: no cracks, no ledges, no scale. It fills half of every picture.
+4. Far trees are green paper balls and stars stuck to that wall; whole leaf cards seen edge on look like asterisks when falling.
+5. The grass is the same tuft set out in a grid, one neon green, on moss of the same green; no soil, no dead blades.
+6. Light: blue shade without bounce, objects glow (mushrooms, crystals, flowers) as if lit from inside; feet have no contact.
+7. Colour: the violet dark and the gold are one flat dye each; the white is an overexposed white without any shade.
+8. Water is a bundle of white threads with straight edges; no mist where it breaks.
+9. The moo is a rubber toy with a tube for a tail; its coat is a noise on a ball.
+10. Lens: veil of blur over everything behind and in front, halo round lamps, strong vignette, dark cut-away rock as flat black paper.
