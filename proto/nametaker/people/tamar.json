@@ -11,50 +11,51 @@
   "caucasian": 0.15
  },
  "face": {
-  "nose/nose-width2": 0.35,
+  "nose/nose-width2": 0.2,
   "nose/nose-hump": -0.25,
-  "mouth/mouth-lowerlip-volume": 0.8,
-  "mouth/mouth-upperlip-volume": 0.7,
+  "mouth/mouth-lowerlip-volume": 0.7,
+  "mouth/mouth-upperlip-volume": 0.6,
   "mouth/mouth-scale-horiz": 0.25,
-  "head/head-oval": 0.5,
-  "head/head-invertedtriangular": 0.6,
-  "nose/nose-point": 0.35,
-  "nose/nose-scale-vert": -0.2,
-  "nose/nose-volume": -0.15,
-  "cheek/cheek-bones": 0.9,
-  "cheek/cheek-volume": 0.1,
-  "chin/chin-width": -0.8,
+  "head/head-oval": 0.7,
+  "head/head-scale-horiz": -0.15,
+  "nose/nose-point": 0.4,
+  "nose/nose-scale-vert": -0.25,
+  "nose/nose-volume": -0.25,
+  "cheek/cheek-bones": 0.45,
+  "cheek/cheek-volume": 0.3,
+  "chin/chin-width": -0.6,
   "chin/chin-bones": -0.5,
-  "chin/chin-height": -0.2,
-  "chin/chin-prominent": 0.2,
-  "eyes/eye-scale": 0.95,
+  "chin/chin-jaw-drop": -0.3,
+  "chin/chin-height": -0.15,
+  "eyes/eye-scale": 0.5,
   "eyes/eye-corner2": 0.5,
-  "eyebrows/eyebrows-angle": 0.4,
+  "eyes/eye-push1": 0.1,
+  "eyebrows/eyebrows-angle": 0.2,
   "mouth/mouth-angles": 0.5,
-  "neck/neck-scale-horiz": -0.35,
-  "neck/neck-scale-depth": -0.25
+  "neck/neck-scale-horiz": -0.4,
+  "neck/neck-scale-depth": -0.3
  },
  "rest": {
-  "smile": 0.16,
-  "brow": 0.1,
-  "blink": 0
+  "smile": 0.2,
+  "brow": 0.08,
+  "blink": 0.03
  },
  "skin": {
   "tone": [
-   0.62,
-   0.43,
-   0.325
+   0.68,
+   0.48,
+   0.37
   ],
-  "blood": 0.5,
+  "blood": 0.45,
   "freckles": 0.15,
   "lips": [
-   0.56,
-   0.24,
-   0.235
+   0.6,
+   0.28,
+   0.27
   ],
-  "lipK": 0.7,
-  "lines": 0.05,
-  "tired": 0.25
+  "lipK": 0.6,
+  "lines": 0.0,
+  "tired": 0.05
  },
  "iris": [
   0.25,
@@ -64,13 +65,15 @@
  "brows": {
   "style": "eyebrow001",
   "color": [
-   0.06,
-   0.045,
-   0.04
+   0.07,
+   0.05,
+   0.045
   ],
-  "k": 0.7,
+  "k": 0.5,
   "fine": 1,
-  "cards": 46
+  "tall": 0.34,
+  "long": 0.0078,
+  "light": 0.5
  },
  "lashes": {
   "style": "eyelashes01"
@@ -84,10 +87,10 @@
   "comb": "bun",
   "bun": [
    0,
-   0.112,
+   0.1,
    0.03
   ],
-  "bunR": 0.074,
+  "bunR": 0.03,
   "at": 0.0,
   "top": 0.15,
   "sides": 0.13,
@@ -95,16 +98,18 @@
   "frontLen": 0.15,
   "close": 0.006,
   "high": 0.01,
-  "wave": 0.006,
-  "waveLen": 0.022,
+  "wave": 0.005,
+  "waveLen": 0.02,
   "phase": 40,
-  "front": 0.062,
-  "recede": 0.0,
-  "sideburn": 0.045,
-  "nape": -0.05,
-  "mess": 0.4,
-  "stray": 1.0,
-  "strayUp": 0.01,
+  "front": 0.054,
+  "recede": -0.004,
+  "sideburn": -0.012,
+  "nape": -0.075,
+  "edge": 0.5,
+  "edgeLen": 0.12,
+  "mess": 0.08,
+  "stray": 0.5,
+  "strayUp": 0.006,
   "roots": 0.9,
   "rootDark": 0.6,
   "segs": 7,

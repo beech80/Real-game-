@@ -54,3 +54,5 @@ Photoreal pass, state at the end (2027-01-01)
 - Rags: narrow ridges with dark valleys (`fold`, `dark`), hems with a seam and a light edge, two skirt layers that no longer cross.
 - The flash of a hit on named people is a third of what it was (she turned solid white).
 - New tools: `tests/june.mjs <tag> [turn face run aim roll hit ride zoom]` (8 pictures each), `tools/pack.py` (people.sh may now rebuild one person; the others stay).
+- First check run failed (345k triangles in chapter 4, 334k in chapter 5): distant rags at .38 detail with half the folds, coat grid 30 x 14, src/lod.js target 246e3. Second run: check.mjs all passed (1064 s), controls portrait and land passed, highest 328k triangles / 84 draws, people textures max 23.6 MB, dist 14.99 MB, preview = dist.
+- Still weak: the coat top is a little yellower than its skirt in some light; Gale's and the blue woman's hairline is choppy; the horse's hindquarters are lumpy; margins on triangles, draws and size are thin.
