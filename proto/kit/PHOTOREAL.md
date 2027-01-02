@@ -7,7 +7,7 @@ Order of work: done = released on Playmoth after my own clean build, check.mjs, 
 1. IT ANSWERS: done 2027-01-01
 2. WILDSHOT: done 2027-01-01
 3. NAMETAKER: done 2027-01-01, on the site (weak: faces of Dot, Wren, Nadira)
-4. TUMBLEDEEP: look accepted 2027-01-01, final test stopped by the director before its end: run relcheck.sh again before release (weak: fringe of hair, moustache, crossed grass cards when falling)
+4. TUMBLEDEEP: done 2027-01-02, all tests passed again, playmoth pull request 5 waits for the director (weak: fringe of hair, moustache, crossed grass cards when falling)
 5. BOLT THIEF: done 2027-01-01, on the site (weak: bent windows and smooth snow in the ice town, basalt blocks, hair up close)
 6. KNOCKWOOD: first round, stopped by the director on 2027-01-01, unfinished and untested.
 7. ACCOMPLICE: first round, stopped by the director on 2027-01-01, unfinished and untested.
