@@ -1,5 +1,7 @@
 # Photoreal pass: the director's order, one game at a time
 
+**2027-01-02: the director sent a graphics enhancement order (GRAPHICS_MASTER.md). The upgrades are on again, when a team place is free; upgrades go to the site by pull request for the director's Merge.**
+
 Order of work: done = released on Playmoth after my own clean build, check.mjs, both controls runs, and a look at the before/after sheet.
 
 1. IT ANSWERS: done 2027-01-01
@@ -7,8 +9,8 @@ Order of work: done = released on Playmoth after my own clean build, check.mjs, 
 3. NAMETAKER: done 2027-01-01, on the site (weak: faces of Dot, Wren, Nadira)
 4. TUMBLEDEEP: look accepted 2027-01-01, final test stopped by the director before its end: run relcheck.sh again before release (weak: fringe of hair, moustache, crossed grass cards when falling)
 5. BOLT THIEF: done 2027-01-01, on the site (weak: bent windows and smooth snow in the ice town, basalt blocks, hair up close)
-6. KNOCKWOOD: first round, stopped by the director on 2027-01-01, unfinished and untested. Do not restart without their word
-7. ACCOMPLICE: first round, stopped by the director on 2027-01-01, unfinished and untested. Do not restart without their word
+6. KNOCKWOOD: first round, stopped by the director on 2027-01-01, unfinished and untested.
+7. ACCOMPLICE: first round, stopped by the director on 2027-01-01, unfinished and untested.
 8. BIG MERCY
 9. NIGHT FREIGHT
 10. LOW WATER
