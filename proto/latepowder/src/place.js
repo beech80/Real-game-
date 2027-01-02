@@ -29,7 +29,7 @@ export const SOLID = [
   // garden: glass on three sides, the palace on the fourth
   box(-9.5, -9, -.5, 20.5), box(9, 9.5, -.5, 20.5), box(-9.5, 9.5, 20, 20.5), box(-9.5, -1.2, -.5, 0), box(1.2, 9.5, -.5, 0),
   ...BEDS.map(([a, b, c, d]) => box(a, b, c, d, .46, 'bed')), cyl(0, 9.9, 1.35, .55, 'fountain'), cyl(0, 9.9, .22, 1.75, 'jet'), ...TUBS.map(([x, z]) => cyl(x, z, .33, .62, 'tub')), ...TUBS.map(([x, z]) => cyl(x, z, .05, 1.4, 'trunk')),
-  ...TABLES.map(([x, z]) => cyl(x, z, .50, .74, 'table')), ...TABLES.flatMap(([x, z, a]) => [0, 1, 2, 3].map((i) => cyl(x + Math.sin(a + i * 1.5708) * .86, z + Math.cos(a + i * 1.5708) * .86, .27, .86, 'chair'))), box(-4.4, -2.7, 0, .58, .92, 'board'), cyl(TOMAS.x, TOMAS.z, .3, 1.82, 'tomas'),
+  ...TABLES.map(([x, z]) => cyl(x, z, .50, .74, 'table')), ...TABLES.flatMap(([x, z, a]) => [0, 1, 2, 3].map((i) => cyl(x + Math.sin(a + i * 1.5708) * .86, z + Math.cos(a + i * 1.5708) * .86, .27, .86, 'chair'))), box(-4.4, -2.7, 0, .58, .92, 'board'), ...[-4.55, 4.55].flatMap((x) => [6.9, 12.9].map((z) => cyl(x, z, .20, 9, 'pillar'))), cyl(TOMAS.x, TOMAS.z, .3, 1.82, 'tomas'),
   // gallery
   box(-3.2, -2.7, -28.5, -.5), box(2.7, 3, -6.1, -.5), box(2.7, 3, -21.8, -7.7), box(2.7, 3, -28.5, -24.2), ...[-5.7, -14.9, -23.9].map((z) => box(-2.7, -2.18, z - .8, z + .8, .47, 'bench')), ...[-11, -15.6, -20].map((z) => box(2.28, 2.7, z - .62, z + .62, .86, 'console')), ...[-3.6, -13.3, -26.2].map((z) => box(2.30, 2.7, z - .27, z + .27, 2.2, 'clock')), cyl(0, -14.6, .62, 1.95, 'flowers'),
   // cloakroom and stair

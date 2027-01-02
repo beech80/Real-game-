@@ -10,7 +10,7 @@ export const STAFF = {
   garden: [
     { id: 'emil', name: 'Emil', job: 'waiter', v: 1.25, lesson: 1, route: [[-2.0, 13.75, 2.0, 'serve', 2.2], [2.1, 13.1, 2.2, 'serve', -2.3]], after: [[-2.0, 13.75, 2, 'serve', 2.2], [-3.5, 1.25, 3, 'serve', 0], [-4.2, 9.0, 2, 'serve', 1.2]] },
     { id: 'otakar', name: 'Otakar', job: 'footman', v: 1.05, route: [[-.9, 1.7, 5, 'back', PI], [-2.9, 7.4, 2.5, 'watch', PI], [-2.6, 11.8, 2.5, 'back', -2.2]] },
-    { id: 'zdenka', name: 'Zdenka', job: 'housekeeper', v: 1.15, route: [[4.6, 7.4, 3.5, 'clasp', 2.2], [2.5, 7.3, 2, 'write', -.6], [2.6, 11.9, 3, 'write', 2.6], [6.9, 11.1, 3, 'clasp', -1.5]] }],
+    { id: 'zdenka', name: 'Zdenka', job: 'housekeeper', v: 1.15, route: [[3.6, 7.2, 3.5, 'clasp', 2.2], [2.5, 7.3, 2, 'write', -.6], [2.6, 11.9, 3, 'write', 2.6], [6.9, 11.1, 3, 'clasp', -1.5]] }],
   gallery: [
     { id: 'emil2', name: 'Jaro', job: 'page', v: 1.3, route: [[-1.5, -4.2, 2, 'clasp', PI / 2], [1.2, -9.6, 3, 'serve', -PI / 2], [1.4, -17.8, 2, 'serve', -PI / 2], [-1.5, -11.5, 2, 'back', PI / 2]] },
     { id: 'zdenka2', name: 'Mila', job: 'floor lady', v: 1.1, route: [[1.5, -22.9, 3, 'clasp', PI / 2], [-1.4, -19.5, 3, 'write', PI / 2], [-1.4, -26.5, 2, 'clasp', 0]] },
