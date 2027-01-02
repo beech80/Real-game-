@@ -13,6 +13,7 @@ export function makeSound() {
       draw: (t, v, p, k) => { k.N(t, .05, 3000, 1800, v * .16, { type: 'bandpass', q: 2 }); k.P(t + .04, 1900, v * .03, { h: 3, inh: .02, dur: .2 }); },
       // the shot goes off and is caught: a crack that stops in the middle, and a glassy note that stays
       hang: (t, v, p, k) => { k.N(t, .05, 5200, 900, v * .55, { type: 'bandpass', q: .7, wet: .3 }); k.O(t, .07, 240, 90, v * .6, {}); k.N(t + .03, .16, 1200, 5200, v * .12, { type: 'bandpass', q: 2.4, at: .1 }); k.P(t + .09, N(93 + [0, 3, 5, 7, 10, 12][X.n = ((X.n || 0) + 1) % 6]), v * .055, { h: 3, inh: .004, dur: 1.8, wet: .6 }); },
+      ripe: (t, v, p, k) => { k.P(t, 1976, v * .035, { h: 4, inh: .006, dur: .9, wet: .6, pan: p }); k.P(t + .07, 2637, v * .035, { h: 4, inh: .006, dur: 1.2, wet: .6, pan: p }); },
       snap: (t, v, p, k) => { k.N(t, .018, 3600, 1700, v * .9, { type: 'bandpass', q: 1.3, wet: .5 }); k.O(t, .03, 900, 380, v * .35, { wet: .4 }); }, dull: (t, v, p, k) => { k.N(t, .02, 2400, 1200, v * .35, { type: 'bandpass', q: 1.2, wet: .2 }); },
       fly: (t, v, p, k) => { k.N(t, .30, 1100, 5600, v * .30, { type: 'bandpass', q: 1.6, pan: p, wet: .3 }); k.P(t, 2093, v * .05, { h: 4, inh: .01, dur: .7, wet: .5 }); },
       stop: (t, v, p, k) => { k.O(t, .5, 130, 38, v * .6, { wet: .3 }); k.N(t, .55, 3200, 320, v * .32, { type: 'bandpass', q: .7, pan: p, wet: .5 }); [76, 83, 88].forEach((m, i) => k.P(t + .05 + i * .045, N(m), v * .07, { h: 4, inh: .005, dur: 2.4, wet: .7, pan: p })); k.P(t + .5, 2349, v * .03, { h: 2, dur: .1 }); },
