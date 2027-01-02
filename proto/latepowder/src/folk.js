@@ -1,7 +1,7 @@
 // The guests and the staff: bodies from proto/kit/people in the light of this house, long coats and a scarf that swing, silver dust on whoever has been stopped.
 import { T } from '../../kit/src/gfx.js'; import { createPeople } from '../../kit/people/people.js'; import { V as PV, VD as PVD } from '../../kit/people/glsl.js'; import { BONE, NB, ROWW, INV, RULES, skR } from './rig.js'; import { PFOG } from './look.js'; import PEOPLE from '../gen/people.json';
 const { sin, cos, abs, min, max, PI, hypot, atan2 } = Math, cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, ss = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t, lin_ = (c) => c.map((x) => Math.pow(x, 2.2));
-const MOSS = lin_([.275, .305, .215]), OX = lin_([.36, .085, .095]);
+const MOSS = lin_([.30, .315, .245]), OX = lin_([.36, .085, .095]);
 // strands: linear colour, gloss | coat: tails behind (linear colour, hem, opening) | duster: the jacket goes on as a coat
 export const LOOK = { ilka: { hair: [.060, .022, .010, 1], eyeLight: .8, coat: MOSS, duster: 1, hem: .34, open: .32, scarf: [.20, .205, .215], hat: lin_([.50, .43, .33]), bag: lin_([.42, .24, .13]), bright: 1 }, tomas: { hair: [.064, .024, .011, 1], eyeLight: .8 }, emil: { hair: [.20, .105, .038, 1], eyeLight: .9 }, otakar: { hair: [.040, .020, .011, .9], eyeLight: .8, coat: OX, hem: .60, open: .95, trim: 1 }, zdenka: { hair: [.17, .15, .135, .9], eyeLight: .8 }, brodl: { hair: [.42, .41, .39, .8], eyeLight: .9, coat: OX, hem: .42, open: .30, trim: 1 } };
 class Cloth { constructor() { this.P = []; this.U = []; this.X = []; this.B = []; this.W = []; this.T = []; this.I = []; this.n = 0; }

@@ -29,7 +29,7 @@ vec3 floorPat(vec2 p, out float g, out float id, out vec2 e){ vec2 q; float s = 
   q = (p - vec2(0., 9.9)) / s; vec2 i = floor(q), f = fract(q); e = (f - .5); vec2 m = min(f, 1. - f) * s; g = smoothstep(.0055, .0025, min(m.x, m.y)); id = i.x + i.y * 57.; dk = mod(i.x + i.y, 2.); vec2 cc = abs(f - .5); float dia = cc.x + cc.y; return dk < .5 ? cream : sea; }
 `;
 const SURF = `uniform sampler2D tFl; uniform vec4 uCk; uniform vec4 uFt; ${TILE}
-vec3 bmp(vec3 N, float h, float k){ vec3 a = dFdx(vW), b = dFdy(vW); float x = dFdx(h), y = dFdy(h); vec3 r1 = cross(b, N), r2 = cross(N, a); float d = dot(a, r1); vec3 g = (r1 * x + r2 * y) * sign(d); return normalize(abs(d) * N - g * k); }
+vec3 bmp(vec3 N, float h, float k){ vec3 a = dFdx(vW), b = dFdy(vW); float x = dFdx(h), y = dFdy(h); vec3 r1 = cross(b, N), r2 = cross(N, a); float d = dot(a, r1); vec3 g = (r1 * x + r2 * y) * sign(d); vec3 q = abs(d) * N - g * k; float l = dot(q, q); return l > 1e-32 && l < 1e20 ? q / sqrt(l) : N; }
 void surf(float mat, inout vec3 alb, inout float met, inout float ro, inout vec3 N, inout vec3 em, inout float ao){
   vec3 V = normalize(uK - vW); float dist = length(uK - vW), cl = smoothstep(9., 2., dist), wr = vAx.y; int m = int(mat + .5); float n0 = fbm2(vW.xz * .31 + vW.y * .27), n1 = nz2(vW.xy * 2.3 + vW.z * 1.9); if(!gl_FrontFacing && m != 7) N = -N;
   if(m == 1){ float g, id; vec2 e; vec2 p = vW.xz; alb = floorPat(p, g, id, e); float h = fract(sin(id * 12.9898) * 43758.5), h2 = fract(h * 17.3); vec2 mp = p * (h > .5 ? vec2(1.3, .5) : vec2(.5, 1.3)) + h * 9.; float v = fbm2(mp * .8), vein = smoothstep(.06, .0, abs(v - .47)) * smoothstep(.35, .7, nz2(mp * 1.7)); alb *= .84 + .26 * h; alb = mix(alb, alb.g > .3 ? alb * vec3(.70, .68, .64) : alb * 1.8 + .01, vein * .35); alb *= .88 + .24 * v; float di = fbm2(p * .55 + 3.); alb *= mix(1., .80, smoothstep(.5, .8, di)); alb = mix(alb, vec3(.10, .09, .075), g * .8);
@@ -58,6 +58,7 @@ void surf(float mat, inout vec3 alb, inout float met, inout float ro, inout vec3
   else if(m == 13){ alb *= mix(.8, 1., ao); em += vec3(.05, .08, .13) * .3; }
   else if(m == 14){ ao = 1.; if(wr > .9){ alb = vec3(.9, .86, .78); em = vec3(1.5, 1.15, .72) * 1.1; ro = .25; } else if(wr > .4){ met = 1.; alb = vec3(.80, .82, .80); ro = .045 + .22 * smoothstep(.62, .9, fbm2(vW.xy * .8 + 2.)); float ed = nz2(vW.xy * 1.3); alb *= mix(1., .6, smoothstep(.72, .9, ed)); N = normalize(N + vec3(nz2(vW.xy * .35) - .5, nz2(vW.yx * .35 + .5) - .5, 0.) * .010); } else { alb = vec3(.10, .11, .10); ro = .08; em = vec3(.95, .62, .28) * (.55 + .5 * nz2(vW.xy * .7)) * (1. - .35 * smoothstep(.3, 3., vW.y)); } }
   else if(m == 15){ alb *= mix(.5, 1., ao); }
+  em = clamp(em, vec3(0.), vec3(6.)); if(!(dot(N, N) > .5)) N = vec3(0., 1., 0.); alb = clamp(alb, vec3(0.), vec3(1.)); ro = clamp(ro, .03, 1.);
 }`;
 export const HOOK = {
   fog: `${LIGHT} vec3 fog(vec3 c, vec3 w, vec3 d, float t){ float f = 1. - exp(-max(t - 9., 0.) * (inRoom(w) > .5 ? .0035 : .012)); return mix(c, inRoom(w) > .5 ? vec3(.62, .60, .56) : vec3(.66, .74, .90), f * .8); }`,
