@@ -6,3 +6,9 @@ export function play(o = {}, lim = 1500, head = brain) { let ease = 0, outs = 0,
 const line = (r) => `${r.won ? 'won' : 'NOT'} ${r.T | 0} s, outs ${r.outs}, ` + Object.entries(r.st).map(([k, v]) => k + ' ' + (v | 0)).join(' ');
 if (process.argv[2] === 'log') { const r = play({ easy: process.argv[3] !== 'hard', seed: +process.argv[4] || 7 }, +process.argv[6] || 1500, process.argv[5] === 'rush' ? rush : brain); console.log(r.log.map((l) => l.join(' ')).join(' | ').slice(-6000), '\n' + line(r)); }
 else if (process.argv[2] === 'table') { for (const [n, h] of [['plans', brain], ['never plans', rush]]) for (const easy of [true, false]) for (let s = 1; s <= (+process.argv[3] || 6); s++) console.log(n, easy ? 'easy' : 'hard', 'seed', s, line(play({ easy, seed: s }, 1500, h))); }
+else {
+  test('somebody who plans reaches four o\u2019clock with help on, and is hardly ever shown out', () => { for (let seed = 1; seed <= 8; seed++) { const r = play({ easy: true, seed }); assert.ok(r.won, `seed ${seed}: ${line(r)}`); assert.ok(r.outs <= 2, `seed ${seed}: shown out ${r.outs} times`); } });
+  test('the hard visit can be done by planning', () => { for (let seed = 1; seed <= 8; seed++) { const r = play({ easy: false, seed }); assert.ok(r.won, `seed ${seed}: ${line(r)}`); } });
+  test('facing people, firing and stepping aside is not enough: nobody strolls through in ten minutes', () => { for (const easy of [true, false]) for (let seed = 1; seed <= 3; seed++) { const r = play({ easy, seed }, 600, rush); assert.ok(!r.won, `${easy ? 'easy' : 'hard'} seed ${seed}: ${line(r)}`); } });
+  test('every room asks for its plan: two at once, the bell, whoever comes to help, the piano, the gong, a walk round him', () => { const r = play({ easy: true, seed: 3 }); for (const k of ['gallery:pair', 'gallery:bell', 'gallery:brush', 'salon:pair', 'salon:piano', 'salon:gong', 'salon:round']) assert.ok(r.st[k] > 0, k + ' never came'); });
+}

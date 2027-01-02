@@ -9,7 +9,7 @@ Take that away and nothing is left: nobody can be stopped by a direct duel. The 
 | Room | Thrown away | Thrown away | Built |
 |---|---|---|---|
 | Winter garden | Shoot three waiters | Shots grow on trees | **A stopped man is bait.** His colleague walks over to ask what is wrong, and stands exactly where you want him |
-| Long gallery | A guard with a lamp | Mirrors that bend shots | **Service.** Ring the cloakroom bell and a proud member of staff has to come. You write their routes for them |
+| Long gallery | A guard with a lamp | Mirrors that bend shots | **Service.** Ring the cloakroom bell and a proud member of staff has to come. Two who brush each other free must be caught in one snap |
 | Music salon | Boss with more health | A dark room | **He does it too.** His amber shots hang in the same air. He snaps on the last beat of the piano's bar. Stop the piano and he goes to wind it up again, with his back to you |
 
 ## What they will tell a friend
@@ -33,7 +33,7 @@ Sit down at a coffee table. Snow falls. Nothing happens, and nobody disturbs a s
 
 ## Small secrets
 1. Shoot the fountain: the water stops, every drop of it.
-2. Shoot a clock in the gallery: for once they all agree.
+2. Shoot a clock in the gallery: they all tell the same lie, and now there is one liar less.
 3. Shoot the piano: the last note hangs too, until you snap.
 4. Sit down and then ring: Emil brings coffee, because a guest is a guest.
 5. Stand in the cloakroom among the coats: people look straight at you and see a coat.

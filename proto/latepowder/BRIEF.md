@@ -17,7 +17,7 @@ Ilka is dry, patient, and talks to clocks more kindly than to people. The guards
 - Guards patrol, chat, get curious, follow you, search. While you are only walking in the public rooms they are polite. Seen with the pistol up, or after an alarm, they give chase with umbrellas, trays and whistles; the head porter has a pistol of his own.
 - His shots hang too. You can see them (amber instead of silver). You do not know when he will snap.
 - A stopped person stays as an obstacle and as cover. Shots bounce once off a brass gong or a silver tray.
-- Easy by default: aim eases to where a guard WILL be, a faint line shows each waiting shot's path and glows when somebody stands in it.
+- Easy by default: aim eases to where a guard WILL be (strongly in the garden, little after it), rings of powder show where a line is needed, a faint line shows each waiting shot's path and glows when somebody stands in it.
 
 ## The slice: "Coffee at four"
 One connected, fully explorable place, bright winter afternoon, low sun through glass, snow mountains outside:

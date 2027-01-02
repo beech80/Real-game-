@@ -24,8 +24,8 @@ export const SAID = { learned: 'He only stops. So does everything I shoot with t
 
 // the set pieces after the garden: what the problem is, and what to do when the line lies there
 export const PLAN = {
-  pair: ['These two free each other. Lay a line over both rings', 'Both lines lie. Keep away, and SNAP when two glow'],
-  bell: ['His tray turns every shot. Lay a line over the ring', 'Now ring for him, in the cloakroom'],
+  pair: ['They brush each other free. Lay a line over both rings', 'Both lines lie. Keep away, and SNAP when two glow'],
+  bell: ['His tray turns every shot. Lay a line over the ring', 'Now ring for him, in the cloakroom', 'He is coming. Step aside, and SNAP when he glows'],
   brush: ['They come to brush him clean. Lay a line over a ring', 'The line lies. Wait for whoever comes to help'],
   piano: ['His plate turns shots. Lay a line over the ring', 'Now hush the piano. He has to wind it himself'],
   gong: ['Shoot at the gong. It sends the shot round his plate', 'The gong has your shot. Wait until the line finds him'],
