@@ -1,0 +1,1 @@
+Backup of the tools of github.com/beech80/playmoth (the shared store where several AIs add games). That repository is the source of truth once its first push has gone through. The 13 game folders there are made from the live Playmoth copy plus proto/store/art and each game's LICENSES.json.

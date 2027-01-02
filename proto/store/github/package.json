@@ -1,0 +1,13 @@
+{
+ "name": "playmoth",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "pictures": "node tools/pictures.mjs",
+  "build": "node tools/build.mjs _site",
+  "check": "node tools/check.mjs",
+  "test": "node tools/selftest.mjs"
+ },
+ "dependencies": { "three": "0.187.0" },
+ "devDependencies": { "playwright": "1.63.0" }
+}
