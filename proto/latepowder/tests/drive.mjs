@@ -1,7 +1,7 @@
 // Real touches on the real page. Time moves only when a test says so (spin), so a slow machine plays the same game as a fast one.
 import { open } from '../../kit/tests/page.mjs'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
 export const dir = join(dirname(fileURLToPath(import.meta.url)), '..');
-export async function drive(shape, name, { storage = {}, size } = {}) { const land = shape !== 'portrait', [w, h] = size || (land ? [844, 390] : [390, 844]), p = await open(dir, { w, h, storage }), ev = (s) => p.pg.evaluate(s), on = new Map(); let bad = 0, n = 0, t0 = Date.now();
+export async function drive(shape, name, { storage = {}, size, init = '' } = {}) { const land = shape !== 'portrait', [w, h] = size || (land ? [844, 390] : [390, 844]), p = await open(dir, { w, h, storage, init }), ev = (s) => p.pg.evaluate(s), on = new Map(); let bad = 0, n = 0, t0 = Date.now();
   const ok = (c, t, x = '') => { console.log((c ? 'ok   ' : 'FAIL ') + t, x ?? ''); if (!c) bad++; return c; }, run = (f) => ev(`(__h.spin(${f}),0)`), send = (type) => p.touch(type, [...on].map(([id, q]) => [q[0], q[1], id]));
   const down = async (id, x, y) => { on.set(id, [x, y]); await send('touchStart'); }, move = async (id, x, y) => { on.set(id, [x, y]); await send('touchMove'); }, up = async (id) => { const q = on.get(id); if (!q) return; on.delete(id); await p.touch('touchEnd', on.size ? [[q[0], q[1], id]] : []); };
   const tap = async (x, y, id = 9, hold = 2) => { await down(id, x, y); await run(hold); await up(id); }, walk = async (x, z) => { const bx = w * .2, by = h * (land ? .68 : .78); if (Math.hypot(x, z) < .1) { if (on.has(1)) await up(1); return; } if (!on.has(1)) await down(1, bx, by); await move(1, bx + x * 54, by + z * 54); };
