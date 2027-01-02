@@ -1,6 +1,6 @@
 // The Silberrain as numbers: rooms, walls and everything that stands on the floor. The rules, the pictures, the baked light and the tests all read this one file.
 // Metres, Y up. The guest walks from the garden (z 20) through the gallery to the salon (z -45): forward is -Z, the low sun stands at the front left.
-export const SUN = [-.795, .375, -.476];
+export const SUN = [-.8165, .3077, -.4885];
 export const ROOMS = {
   garden: { x0: -9, x1: 9, z0: 0, z1: 20, h: 8.6 },
   gallery: { x0: -2.7, x1: 2.7, z0: -28.5, z1: -.5, h: 4.9 },
