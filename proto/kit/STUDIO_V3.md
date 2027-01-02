@@ -17,3 +17,7 @@ Newest order. Where it differs from STUDIO_V2.md or TEAM.md, this wins; everythi
 13. **Sizes to test:** 360x800, 390x844, 430x932, 800x360, 844x390, 932x430 and one desktop size. These are pretend phones: say so.
 14. **Score out of 100, by somebody who did not build it, with evidence:** play and fun 25, graphics 20, controls and feel 15, world 10, originality 10, audio and presentation 5, progression 5, performance 5, stability 5. Target 90. Below 85 it goes back. No score excuses a broken control, a missing ending or a serious bug.
 15. **Report** with: title, made by, genre, description, signature mechanic, why it should be fun, look, controls, length, progression, ending, replay, techniques, measured speed, the three passes, tests done, not tested, known limits, score and evidence, pull request.
+
+## Posting (the director, 2027-01-02, after V3): "Post a game on the site when done making a game"
+
+For games made by Claude this replaces "never merge" and the yes needed for each game. The Producer, not the game's team, posts it, and only when ALL of this is true: the game is complete; its own tests pass; somebody who did not build it scored it 85 or more, with evidence; the pull request holds only that game; the store's check is green on GitHub. Then merge, wait for the site, open the live game, and tell the director with the link, the score and the weak points. Games by other studios still wait for the director's own yes. Changes to the store itself never ride along.
