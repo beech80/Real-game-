@@ -3518,6 +3518,186 @@
       "shippable": true,
       "date": "2026-12-29",
       "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0196",
+      "name": "LATE POWDER: Poly Haven black_walnut_veneer_01",
+      "kind": "texture",
+      "paths": [
+        "proto/latepowder/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/black_walnut_veneer_01",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2027-01-02",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0197",
+      "name": "LATE POWDER: Poly Haven herringbone_parquet",
+      "kind": "texture",
+      "paths": [
+        "proto/latepowder/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/herringbone_parquet",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2027-01-02",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0198",
+      "name": "LATE POWDER: Poly Haven painted_plaster_wall",
+      "kind": "texture",
+      "paths": [
+        "proto/latepowder/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/painted_plaster_wall",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2027-01-02",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0199",
+      "name": "LATE POWDER: Poly Haven floral_jacquard",
+      "kind": "texture",
+      "paths": [
+        "proto/latepowder/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/floral_jacquard",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2027-01-02",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0200",
+      "name": "LATE POWDER: Poly Haven snow_02",
+      "kind": "texture",
+      "paths": [
+        "proto/latepowder/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/snow_02",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2027-01-02",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0201",
+      "name": "LATE POWDER: Poly Haven farm_soil",
+      "kind": "texture",
+      "paths": [
+        "proto/latepowder/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/farm_soil",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2027-01-02",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0202",
+      "name": "LATE POWDER: Poly Haven rough_linen",
+      "kind": "texture",
+      "paths": [
+        "proto/latepowder/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/rough_linen",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2027-01-02",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0203",
+      "name": "LATE POWDER: Poly Haven passendorf_snow",
+      "kind": "hdri",
+      "paths": [
+        "proto/latepowder/assets.json"
+      ],
+      "source": "polyhaven",
+      "source_ref": "https://polyhaven.com/a/passendorf_snow",
+      "license": "CC0-1.0",
+      "author": "Poly Haven contributors",
+      "tool": "proto/kit/tools/assets.py",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2027-01-02",
+      "notes": "Packed files are git-ignored and rebuilt from assets.json."
+    },
+    {
+      "id": "AST-0204",
+      "name": "LATE POWDER: models",
+      "kind": "mesh",
+      "paths": [
+        "proto/latepowder/models"
+      ],
+      "source": "original",
+      "source_ref": "Sculta scripts in proto/latepowder/models",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "Sculta (pipeline tool only, not bundled)",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2027-01-02",
+      "notes": ""
+    },
+    {
+      "id": "AST-0205",
+      "name": "LATE POWDER: shaders, sound, story and code",
+      "kind": "shader",
+      "paths": [
+        "proto/latepowder/src"
+      ],
+      "source": "original",
+      "source_ref": "written for LATE POWDER",
+      "license": "Proprietary (studio original)",
+      "author": "REAL Studio",
+      "tool": "hand-written GLSL, WebAudio and JavaScript",
+      "status": "imported",
+      "hero": false,
+      "shippable": true,
+      "date": "2027-01-02",
+      "notes": "three.js (MIT) is bundled with its notice."
     }
   ]
 }
