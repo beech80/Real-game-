@@ -1,0 +1,20 @@
+// Every word in the game.
+const any = (...a) => a;
+export const LINES = {
+  greet: { emil: any('Coffee is at four, madam.', 'May I find madam a chair?'), otakar: any('Madam is early. Nobody is early here.', 'The gardens are for guests, madam. You are a guest?'), zdenka: any('Your shoes are wet, madam.', 'Room number, please. No? Then I walk with you.'), brodl: any('Miss Vesely. The clock is the other way.') },
+  leave: { emil: any('Very good, madam.'), otakar: any('My knees thank you, madam.'), zdenka: any('I shall remember the coat.') },
+  bell: { emil: any('Coming, madam!', 'At once! Nearly at once!'), otakar: any('I heard it. I heard it.', 'In 1919 we had people for this.'), zdenka: any('Who rings like that?', 'One ring is enough.') },
+  coffee: { emil: any('Black, and very hot. Do sit as long as you like. I would.'), otakar: any('Coffee, madam. I carried it myself.'), zdenka: any('Mind the tablecloth, madam.') },
+  curious: { emil: any('Is that... hello? Are you all right?'), otakar: any('That man is standing. Nobody pays us to stand.'), zdenka: any('Not in the middle of the floor, please.'), any: any('Hello?') },
+  look: { emil: any('He is not blinking. Should he blink?'), otakar: any('Emil? If this is a strike, I want to be told.', 'Hello? It is only just past three.'), zdenka: any('Dust. Silver dust. On my floor.'), any: any('He is quite stiff.') },
+  search: { emil: any('Somebody is here. I am almost sure.'), otakar: any('I shall look. Slowly.'), zdenka: any('I know every cupboard in this house.') },
+  calm: { emil: any('Nothing. Back to the cups.'), otakar: any('Nobody. Good.'), zdenka: any('They always leave something behind.') },
+  alarm: { emil: any('She has a pistol! Madam, please!'), otakar: any('That is not on the menu!'), zdenka: any('Put that away this instant!') },
+  caught: { emil: any('So sorry. That will be one minute.'), otakar: any('One minute, for the house.'), zdenka: any('I shall take that minute, thank you.') },
+  duel: { brodl: any('You have been tidying up my staff, Miss Vesely. Allow me.') }, music: { brodl: any('The music, please! One moment.', 'Who stopped the music?') }, silver: { brodl: any('I see it, Miss Vesely.', 'After you.') }, parry: { brodl: any('From the front? Really.', 'Silver against silver.') },
+};
+export const LESSON = { touch: ['Drag your left thumb to walk', 'Press FIRE. The shot will not fly yet', 'It waits. Walk away from it', 'When the line glows, SNAP'], keys: ['Walk with W A S D', 'Press the left mouse button. The shot will not fly yet', 'It waits. Walk away from it', 'When the line glows, press the right button or E'], pad: ['Walk with the left stick', 'Press the right trigger. The shot will not fly yet', 'It waits. Walk away from it', 'When the line glows, press the left trigger'] };
+export const INTRO = [{ who: '', text: 'The Silberrain, high in the snow. People come here for the air, and leave with less time than they paid for.' }, { who: 'Ilka', text: 'I was sent to mend your clock. Nobody said my brother was standing in the garden.' }, { who: 'Ilka', text: 'You waved at me, Tomas. Then you stopped. I will be quick.' }];
+export const TOMAS_TALK = ['You look well. You always look well. It is annoying.', 'The great clock is four minutes slow. They did that, too.', 'Do not move. Sorry. That was not funny.', 'I am counting, you know. Every minute.'];
+export const SIT_TALK = ['Nobody disturbs a seated guest. What a strange house.', 'It is snowing upwards, near the glass.', 'I could stay. That is how they do it.'];
+export const SAID = { learned: 'He only stops. So does everything I shoot with this.', two: ['Two for coffee.', 'One snap. Two cups.'], three: ['Three at one table.'], empty: 'All six are out. Snap, and they come back.', fountain: 'Even the water.', fountainOn: 'There. Carry on.', clock: 'Well. Finally you agree.', open: 'The gallery is open.', hide: 'I am a coat. I am a good coat.', nobody: 'Nobody comes.', gone: 'He stays where he is. His friends will want to know why.' };
