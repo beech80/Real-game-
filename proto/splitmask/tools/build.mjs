@@ -1,0 +1,6 @@
+// The everyday build: program, pictures, models into dist/.   node tools/build.mjs
+import { build } from 'esbuild'; import { mkdirSync, copyFileSync, statSync, rmSync, readdirSync } from 'node:fs'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
+const g = join(dirname(fileURLToPath(import.meta.url)), '..'), d = process.env.OUT || join(g, 'dist'), kit = join(g, '../kit'); rmSync(d, { recursive: true, force: true }); mkdirSync(join(d, 'tex'), { recursive: true });
+await build({ entryPoints: [join(g, 'src/main.js')], bundle: true, minify: true, format: 'esm', target: ['es2022', 'safari15'], outfile: join(d, 'main.js'), nodePaths: [join(kit, 'node_modules')], loader: { '.json': 'json' }, legalComments: 'none' });
+copyFileSync(join(g, 'index.html'), join(d, 'index.html')); copyFileSync(join(g, 'gen/chars.bin'), join(d, 'chars.bin')); for (const f of readdirSync(join(g, 'assets'))) copyFileSync(join(g, 'assets', f), join(d, 'tex', f));
+const sz = (p) => readdirSync(p, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? sz(join(p, e.name)) : statSync(join(p, e.name)).size), 0); console.log('dist', (sz(d) / 1048576).toFixed(2), 'MB, main', (statSync(join(d, 'main.js')).size / 1048576).toFixed(2));
