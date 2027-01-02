@@ -26,3 +26,13 @@ One night a year, on a mountain above the clouds, mask carvers' champions fight 
 4. **Look.** Night light, wet stone, rim light on the fighters. They fill the screen: the picture of two fighters must stand beside a modern console game.
 
 Cut fighters and arenas before quality. Two fighters in one arena must be excellent before a third is started.
+
+## Look: anime (the director's order; replaces the realistic look in "What makes or breaks it", point 4)
+The game must look like a high-end hand-drawn anime that moves, in real 3D. Our own style: no existing show, studio, artist or character is imitated.
+- **Fighters:** anime proportions and design: clean strong shapes, large graphic hair locks, expressive drawn eyes when a mask splits. Two or three flat tones with hard, art-directed shadow edges (smoothed or painted normals, above all on faces), coloured shadows, a crisp rim, hair shine bands. Ink lines with varying weight: outer line, inner creases, lines that hold at phone size without shimmer.
+- **Not photo skin or photo textures on people.** A realistic body with a toon filter over it is a fail.
+- **Arenas:** painted backgrounds: brushed skies, layered mist, simplified painted stone and wood, strong colour keys per arena. Fighters always stand out from them.
+- **Motion:** poses drawn like key frames: strong silhouettes, holds and snaps, fighters animated on twos where it helps while the camera and controls stay at 60, smear shapes on fast limbs, impact frames (one or two frames of reversed or two-colour drawing), speed lines, drawn fire, water, dust and lightning. Flashes stay safe: never more than three a second, and a setting to soften them.
+- **Camera:** dramatic cut-ins for the big mask move, the split and the unmasking.
+- **Interface:** bold anime title cards and brush-like lettering drawn by us or in a free font with a licence record.
+All fighters are clearly adults, fully dressed, not sexualised.
